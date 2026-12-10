@@ -1,0 +1,83 @@
+import type { DiagramConfig, DiagramTone, SegmentDiagram } from '../types/schema';
+import { el } from './dom';
+
+const toneOrder: DiagramTone[] = ['a', 'b', 'c'];
+
+function formatValue(value: number, unit?: string): string {
+  return unit ? `${value} ${unit}` : String(value);
+}
+
+function renderInlineSvg(
+  diagram: Extract<DiagramConfig, { type: 'inline-svg' }>,
+): HTMLElement {
+  const figure = el('figure', 'diagram-wrap');
+  if (diagram.ariaLabel) {
+    figure.setAttribute('aria-label', diagram.ariaLabel);
+  }
+  figure.innerHTML = diagram.svg;
+  if (diagram.caption) {
+    figure.append(el('figcaption', 'diagram-caption', diagram.caption));
+  }
+  return figure;
+}
+
+function renderSegmentModel(diagram: SegmentDiagram): HTMLElement {
+  const figure = el('figure', 'diagram-wrap structured-diagram');
+  const model = el('div', 'segment-model');
+  model.append(el('span', 'diagram-label', diagram.label));
+
+  const totalWidth = diagram.values.reduce((sum, value) => sum + value.value, 0);
+  const highlights = new Set(diagram.highlights ?? []);
+  const bar = el('div', 'segment-bar');
+  bar.setAttribute('role', 'img');
+  bar.setAttribute(
+    'aria-label',
+    diagram.values.map((value) => `${value.label}: ${value.value}`).join(', '),
+  );
+
+  diagram.values.forEach((value, index) => {
+    const tone = value.tone ?? toneOrder[index % toneOrder.length] ?? 'a';
+    const piece = el('div', `segment-piece tone-${tone}`);
+    if (highlights.has(value.id)) {
+      piece.classList.add('is-highlighted');
+    }
+    const percent =
+      totalWidth > 0 ? (value.value / totalWidth) * 100 : 100 / diagram.values.length;
+    piece.style.width = `${percent}%`;
+    piece.title = `${value.label}՝ ${formatValue(value.value, diagram.unit)}`;
+    const valueNode = el('strong', 'segment-value', formatValue(value.value, diagram.unit));
+    const labelNode = el('span', 'segment-label', value.label);
+    piece.append(valueNode, labelNode);
+    bar.append(piece);
+  });
+
+  model.append(bar);
+
+  if (diagram.showTotal) {
+    const total = diagram.values.reduce((sum, value) => sum + value.value, 0);
+    const totalRow = el('div', 'segment-total');
+    totalRow.append(
+      el('span', 'segment-total-label', diagram.totalLabel ?? 'Ամբողջը'),
+      el('strong', 'segment-total-value', formatValue(total, diagram.unit)),
+    );
+    model.append(totalRow);
+  }
+
+  if (diagram.highlightNote) {
+    model.append(el('p', 'segment-highlight-note', diagram.highlightNote));
+  }
+
+  figure.append(model);
+  if (diagram.caption) {
+    figure.append(el('figcaption', 'diagram-caption', diagram.caption));
+  }
+  return figure;
+}
+
+export function renderDiagram(diagram: DiagramConfig, container: HTMLElement): void {
+  if (diagram.type === 'inline-svg') {
+    container.replaceChildren(renderInlineSvg(diagram));
+    return;
+  }
+  container.replaceChildren(renderSegmentModel(diagram));
+}

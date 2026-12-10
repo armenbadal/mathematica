@@ -1,0 +1,48 @@
+# AGENTS.md
+
+## Project
+
+Armenian-language interactive math textbook for 5th graders. Vite + vanilla TypeScript/DOM; no UI framework. The child-facing UI is separate from the technical JSON authoring docs.
+
+## Commands
+
+- Install: `npm install`
+- Dev: `npm run dev`
+- Typecheck: `npm run typecheck`
+- Build (primary gate): `npm run build` — runs `tsc` then `vite build`
+- Preview production build: `npm run preview`
+
+There is no test suite, lint step, formatter, CI, or codegen in this repo. Verify behavior in a browser; use the build as the compile-time gate.
+
+## Content is JSON-driven
+
+- Modules and lessons are loaded eagerly by `import.meta.glob` in `src/data/loader.ts` from `src/data/modules/*.json` and `src/data/lessons/*.json`.
+- Do not hardcode module/lesson lists or content in TypeScript. Adding a lesson should require only a new JSON file; adding a theme should require only a module JSON plus its lessons.
+- Canonical authoring reference: `docs/adding-lessons-and-modules.md`. Runtime types and validators: `src/types/schema.ts`.
+- IDs must match `^[a-z0-9][a-z0-9-]*$` (lowercase ASCII letters, digits, hyphens). This applies to modules, lessons, sections, templates, questions, and option IDs.
+- A module with `"status": "coming-soon"` becomes available automatically when a lesson references its ID. Modules/lessons are sorted by `order`.
+- Invalid JSON is skipped; validation issues are only logged via `console.warn` in `src/main.ts`. Do not surface technical validation/admin information in the UI.
+- Dev server picks up new JSON files after a reload. Production requires `npm run build`.
+
+## Generator / schema constraints
+
+- `src/engine/templateGenerator.ts` evaluates JSON templates with a small safe arithmetic parser: `+ - * / %`, parentheses, and unary signs only. Do not introduce `eval` or arbitrary JS expressions.
+- `derived` variables may reference only variables declared earlier in the same template object.
+- Numeric answers must resolve to an integer. Enforce exact division with `step` and/or `constraints` (`integer`, `positive`, `divisibleBy`).
+- Templates require exactly two hints, at least one solution step, and every `{{variable}}` placeholder must exist in `variables`.
+- If the schema or generator changes, update `docs/adding-lessons-and-modules.md` and all existing lesson JSON, then run the build and manually smoke-test an exercise.
+
+## UI conventions
+
+- All user-facing text is Armenian and written for 5th graders.
+- Never expose technical content in the UI: JSON, `src/data` paths, `moduleId`, template/generator wording, validation errors, or authoring instructions. Technical docs stay in `docs/`.
+- Internal tab IDs are stable: `theory`, `lab`, `generator`, `test`. Visible labels are child-friendly (Տեսություն / Փորձարկիր / Վարժություններ / Թեստ).
+- No external CDNs, web fonts, or network assets; the app must work offline in the future Tauri build.
+- All styling lives in `src/styles/main.css`.
+
+## Architecture and persistence
+
+- `src/main.ts` owns hash routing (`#/lesson/<id>`) and progress state. UI entrypoints are `src/ui/HubView.ts` and `src/ui/LessonView.ts`; diagrams/labs render through `DiagramRenderer` and `LabRenderer`.
+- Keep storage behind `StorageAdapter`. `LocalStorageAdapter` uses key `matematika5.progress.v2` with per-lesson progress; stars are capped at `LESSON_STAR_CAP` (30) per lesson.
+- `TauriStorageAdapter` is an intentional stub. Keep `createStorageAdapter()` as the single switch point for future Tauri integration.
+- `vite.config.ts` uses `base: './'` for GitHub Pages and Tauri compatibility. Do not change it to an absolute base path.
