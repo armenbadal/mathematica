@@ -3822,3 +3822,339 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Lab presets ---------- */
+
+.lab-presets {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px dashed var(--border);
+}
+
+.lab-presets-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.lab-presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lab-preset-btn {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+}
+
+/* ---------- Order of Operations Lab ---------- */
+
+.oo-board {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+}
+
+.oo-expression {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 3.5rem;
+}
+
+.oo-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.7rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.oo-operator {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--module-accent) 45%, var(--border));
+  background: var(--module-accent-soft);
+  color: var(--module-accent);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background 0.15s ease;
+}
+
+.oo-operator:hover {
+  background: color-mix(in srgb, var(--module-accent-soft) 60%, #ffffff);
+  transform: translateY(-1px);
+}
+
+.oo-operator:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--module-accent) 30%, transparent);
+  outline-offset: 2px;
+}
+
+.oo-paren {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--module-accent);
+}
+
+.oo-board-caption {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.oo-paren-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.oo-paren-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.oo-paren-select,
+.uc-select {
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.oo-paren-select:focus-visible,
+.uc-select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--module-accent) 30%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---------- Unit Converter Lab ---------- */
+
+.uc-controls {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.uc-select-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.uc-select-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.uc-select-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.uc-visual {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.uc-bar-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.uc-bar-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.uc-bar-track {
+  height: 26px;
+  border-radius: 999px;
+  background: #e8eef3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.uc-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.22s ease;
+}
+
+.uc-bar-fill.is-from {
+  background: linear-gradient(90deg, var(--module-accent), color-mix(in srgb, var(--module-accent) 65%, #14b8a6));
+}
+
+.uc-bar-fill.is-to {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.uc-equality {
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ---------- Error Spotter Lab ---------- */
+
+.es-scenario {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+}
+
+.es-scenario-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.es-scenario-title {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.es-scenario-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+.es-problem {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.es-question {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--module-accent);
+}
+
+.es-select-field {
+  max-width: 22rem;
+}
+
+.es-steps {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.es-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.es-step:hover:not(:disabled) {
+  border-color: var(--module-accent);
+  background: var(--module-accent-soft);
+}
+
+.es-step.is-correct {
+  border-color: #86efac;
+  background: var(--success-soft);
+}
+
+.es-step.is-error {
+  border-color: #fca5a5;
+  background: var(--danger-soft);
+}
+
+.es-step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--module-accent-soft);
+  color: var(--module-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.es-step.is-correct .es-step-number {
+  background: #dcfce7;
+  color: var(--success);
+}
+
+.es-step.is-error .es-step-number {
+  background: #fee2e2;
+  color: var(--danger);
+}
+
+.es-step-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.es-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.es-feedback.is-correct {
+  background: var(--success-soft);
+  color: #16572f;
+  border: 1px solid #86efac;
+}
+
+.es-feedback.is-error {
+  background: var(--danger-soft);
+  color: #7f1d1d;
+  border: 1px solid #fca5a5;
+}

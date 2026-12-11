@@ -198,7 +198,9 @@ src/data/
 
 ## Քայլ 4․ Լաբորատորիա
 
-Աջակցվում են վեց տեսակ՝ `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder` և `area-grid`։ Բոլոր լաբորատորիաները կարող են ունենալ ոչ պարտադիր `missions` զանգված՝ ներսում կատարվող առաջադրանքների համար։
+Աջակցվում են ինը տեսակ՝ `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder`, `area-grid`, `order-of-operations`, `unit-converter` և `error-spotter`։ Բոլոր լաբորատորիաները կարող են ունենալ ոչ պարտադիր `missions` և `presets` զանգվածներ։
+
+Լաբորատորիաների ռեժիսորները բաժանված են `src/ui/labs/` պանակում․ `registry.ts`-ը միացնում է `type` դաշտը համապատասխան մոդուլին։ Կոդը չի պարունակում դասերի ցանկ կամ դասին հատուկ տեքստ․ ամեն ինչ գալիս է JSON-ից։
 
 ### Լաբորատորիայի առաջադրանքներ (`missions`, ոչ պարտադիր)
 
@@ -216,7 +218,51 @@ src/data/
 ]
 ```
 
-Աջակցվող `checks` կանոնները՝ `totalEquals`, `allEqual`, `diffEquals`, `valueEquals`, `valueAtLeast`, `valueAtMost`, `strictlyIncreasing`, `uniqueExtreme` (`which`: `max` / `min`), `composedEquals`, `fractionEquals` (`numerator`, `denominator`), `rectMeasures` (`area?`, `perimeter?`)։
+Աջակցվող `checks` կանոնները՝
+
+| Կանոն | Իմաստ |
+| --- | --- |
+| `totalEquals` / `diffEquals` / `composedEquals` | Գումարը / տարբերությունը / կազմված թիվը հավասար է `target`-ի։ |
+| `allEqual` | Բոլոր արժեքները հավասար են։ |
+| `valueEquals` / `valueAtLeast` / `valueAtMost` | `index`-ով արժեքը հավասար է / առնվազն / առավելագույնը `target`-ի։ |
+| `strictlyIncreasing` | Արժեքները խստորեն աճում են ձախից աջ։ |
+| `uniqueExtreme` | `index`-ով արժեքը միակ ամենամեծն է (`max`) կամ ամենափոքրը (`min`)։ |
+| `fractionEquals` | Կոտորակը համարժեք է `numerator`/`denominator`-ին։ |
+| `rectMeasures` | Ուղղանկյան `area?` և/կամ `perimeter?` հավասար են տրվածներին։ |
+| `resultEquals` | Արտահայտության արդյունքը հավասար է `target`-ի (`order-of-operations`)։ |
+| `hasParentheses` | Փակագծերն օգտագործված են (`value: true`) կամ չեն օգտագործված (`value: false`)։ |
+| `operatorAt` | `index` դիրքի գործողությունը հավասար է `operator`-ին (`+`, `-`, `*`, `/`)։ |
+| `convertedEquals` | Փոխարկված արժեքը հավասար է `target`-ի (`unit-converter`)։ |
+| `unitSelected` | `from` կամ `to` միավորը հավասար է `unit` id-ին։ |
+| `errorStepEquals` | Ընտրված սխալ քայլի id-ն հավասար է `stepId`-ին (`error-spotter`)։ |
+| `scenarioSelected` | Ընթացիկ սցենարի ինդեքսը հավասար է `index`-ին։ |
+
+### Նախադրված օրինակներ (`presets`, ոչ պարտադիր)
+
+`presets`-ը թույլ է տալիս աշակերտին մեկ սեղմումով բեռնել պատրաստի օրինակ։ Բոլոր դաշտերը ոչ պարտադիր են, բայց յուրաքանչյուր նախադրված պետք է ունենա գոնե մեկ վիճակ։
+
+```json
+"presets": [
+  { "id": "half", "label": "1/2", "values": [1, 2] },
+  {
+    "id": "with-parentheses",
+    "label": "(12 + 8) · 3 − 15",
+    "values": [12, 8, 3, 15],
+    "operators": ["+", "*", "-"],
+    "parentheses": [0, 1]
+  },
+  { "id": "two-meters", "label": "2 մ → սմ", "values": [2], "units": ["m", "cm"] },
+  { "id": "scenario-two", "label": "Հանման սխալ", "scenarioId": "scenario-subtract-wrong-order" }
+]
+```
+
+| Դաշտ | Նշանակություն |
+| --- | --- |
+| `values` | Թվային վիճակ․ սահիչների արժեքներ, թվանշաններ, կոտորակի համարիչ/հայտարար, ուղղանկյան կողմեր կամ փոխարկվող արժեք։ |
+| `units` | Երկու միավորի id՝ `[from, to]` (`unit-converter`)։ |
+| `operators` | Գործողությունների ցանկ (`order-of-operations`)։ |
+| `parentheses` | Փակագծերի տիրույթը՝ `[սկիզբ, վերջ]` թվերի ինդեքսներով։ |
+| `scenarioId` | Սցենարի id (`error-spotter`)։ |
 
 ### equalizer
 
@@ -319,6 +365,154 @@ src/data/
 ### area-grid
 
 Ուղղանկյան պարագծի և մակերեսի ինտերակտիվ վանդակավոր ցանց (`maxWidth`: 2–14, `maxHeight`: 2–12)։
+
+### order-of-operations
+
+Գործողությունների կարգի և փակագծերի կոնստրուկտոր։ Թվերը հաստատուն են, իսկ աշակերտը սեղմելով փոխում է գործողությունները և ընտրում փակագծերի տիրույթը։ Արդյունքը հաշվարկվում է նույն անվտանգ թվաբանական պարսերով, այլ ոչ թե `eval`-ով։
+
+```json
+{
+  "type": "order-of-operations",
+  "title": "Գործողությունների կարգի կոնստրուկտոր",
+  "description": "Փոխիր գործողություններն ու փակագծերը և ստացիր 45։",
+  "missions": [
+    {
+      "id": "make-45",
+      "prompt": "Ստացիր 45 և օգտագործիր փակագծեր։",
+      "hint": "Փորձիր (12 + 8) · 3 − 15։",
+      "checks": [
+        { "type": "resultEquals", "target": 45 },
+        { "type": "hasParentheses", "value": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset-45",
+      "label": "(12 + 8) · 3 − 15",
+      "values": [12, 8, 3, 15],
+      "operators": ["+", "*", "-"],
+      "parentheses": [0, 1]
+    }
+  ],
+  "config": {
+    "numbers": [12, 8, 3, 15],
+    "operations": ["+", "-", "*", "/"],
+    "initialOperators": ["+", "+", "+"],
+    "target": 45
+  }
+}
+```
+
+- `numbers`՝ 2–6 ոչ բացասական թիվ։
+- `operations`՝ թույլատրելի գործողությունների ցանկ, լռելյայն՝ `+ - * /`։
+- `initialOperators`՝ ոչ պարտադիր․ երկարությունը պետք է լինի `numbers.length - 1`։
+- `initialParentheses`՝ ոչ պարտադիր `[start, end]` կամ `null`, որտեղ `0 ≤ start < end < numbers.length`։
+- `target`՝ ոչ պարտադիր նպատակային արդյունք՝ ցուցադրման համար։
+
+### unit-converter
+
+Չափման միավորների տեսողական փոխարկում և համեմատություն։ Յուրաքանչյուր միավոր ունի `factor`՝ հարաբերական բազային միավորի նկատմամբ։
+
+```json
+{
+  "type": "unit-converter",
+  "title": "Միավորների փոխարկման լաբորատորիա",
+  "description": "Փոխարկիր երկարության միավորները։",
+  "missions": [
+    {
+      "id": "two-meters",
+      "prompt": "Փոխարկիր 2 մետրը սանտիմետրերի և ստացիր 200։",
+      "hint": "1 մ = 100 սմ։",
+      "checks": [
+        { "type": "unitSelected", "role": "from", "unit": "m" },
+        { "type": "unitSelected", "role": "to", "unit": "cm" },
+        { "type": "valueEquals", "index": 0, "target": 2 },
+        { "type": "convertedEquals", "target": 200 }
+      ]
+    }
+  ],
+  "config": {
+    "units": [
+      { "id": "m", "label": "մետր (մ)", "factor": 1 },
+      { "id": "dm", "label": "դեցիմետր (դմ)", "factor": 0.1 },
+      { "id": "cm", "label": "սանտիմետր (սմ)", "factor": 0.01 }
+    ],
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "initialValue": 1,
+    "initialFrom": "m",
+    "initialTo": "cm",
+    "groupLabel": "Երկարություն",
+    "precision": 2
+  }
+}
+```
+
+- `units`՝ առնվազն երկու միավոր, յուրաքանչյուրը՝ `id`, `label`, դրական `factor`։
+- `initialFrom` և `initialTo` պետք է լինեն `units[].id`-ներից։
+- `step` և `precision` ոչ պարտադիր են․ լռելյայն՝ `1` և `4`։
+
+### error-spotter
+
+Սխալ քայլի վերլուծություն․ աշակերտը սեղմում է լուծման այն քայլի վրա, որտեղ, իր կարծիքով, սխալ կա։ Յուրաքանչյուր սցենարում պետք է լինի ուղիղ մեկ սխալ քայլ։
+
+```json
+{
+  "type": "error-spotter",
+  "title": "Գտիր սխալ քայլը",
+  "description": "Կարդա լուծումը և գտիր սխալը։",
+  "missions": [
+    {
+      "id": "find-subtract-mistake",
+      "prompt": "Գտիր սխալ քայլը։",
+      "hint": "Ուշադիր նայիր հանման կարգին։",
+      "checks": [
+        { "type": "scenarioSelected", "index": 0 },
+        { "type": "errorStepEquals", "stepId": "wrong-subtract" }
+      ]
+    }
+  ],
+  "config": {
+    "initialScenario": "scenario-one",
+    "scenarios": [
+      {
+        "id": "scenario-one",
+        "title": "Լուծում 1",
+        "problem": "Երկու օրվա ընթացքում անցել են 65 կմ, առաջին օրը՝ 28 կմ։",
+        "question": "Ո՞ր քայլում է սխալը։",
+        "steps": [
+          {
+            "id": "read-data",
+            "text": "Տվյալները ճիշտ են գրված։",
+            "correct": true,
+            "explanation": "Սա ճիշտ մեկնարկ է։"
+          },
+          {
+            "id": "wrong-subtract",
+            "text": "Հանում ենք 28 − 65 = −37։",
+            "correct": false,
+            "explanation": "Պետք է հանել 65 − 28 = 37։"
+          },
+          {
+            "id": "check",
+            "text": "Ստուգում՝ 28 + 37 = 65։",
+            "correct": true,
+            "explanation": "Ճիշտ է։"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- `scenarios`՝ առնվազն մեկ սցենար։
+- Յուրաքանչյուր սցենար ունի `id`, `title`, `problem`, `question` և առնվազն երկու `steps`։
+- Քայլերը ունեն `id`, `text`, `correct` և `explanation`։
+- Սցենարում պետք է լինի ուղիղ մեկ `"correct": false` քայլ։
+- `errorStepEquals.stepId`-ն պետք է համապատասխանի սցենարի քայլի `id`-ին։
 
 ## Քայլ 5․ Վարժությունների գեներատոր
 
@@ -559,6 +753,23 @@ src/data/
 | SVG-ն չի ցուցադրվում | Ստուգիր, որ տողը սկսվում է `<svg`-ով և չի պարունակում `<script>`։ |
 | `path-builder`-ի `initial`-ը չի համապատասխանում հատվածներին | `initial`-ի երկարությունը պետք է հավասար լինի `segments`-ի քանակին։ |
 | JSON-ը լռելյայն անտեսվում է | Բացիր բրաուզերի Developer Console-ը․ վալիդացիայի սխալները տպվում են այնտեղ՝ ֆայլի անվան և սխալ դաշտի նշումով։ |
+
+## Ինչպես ավելացնել փորձարկման նոր տիպ
+
+Նոր ինտերակտիվ փորձարկում ավելացնելը մեկուսացված է և չի պահանջում փոխել դասերի JSON-ները կամ `LessonView.ts`-ը։ Քայլերը՝
+
+1. **Սխեմա և վալիդացիա**՝ `src/types/schema.ts`-ում ավելացրու նոր `interface`-ը (`extends LabBase`), ներառիր այն `LabConfig` union-ում և գրիր վալիդատորը `parseLab`-ում։ Եթե նոր ստուգման կանոն է պետք, ավելացրու այն `LabMissionRule`-ում և `parseMissionRule`-ում։
+2. **Ռեժիսոր**՝ ստեղծիր `src/ui/labs/<type>.ts` ֆայլ և արտահանիր `render<Type>(lab)` ֆունկցիա։ Օգտագործիր `shared.ts`-ի օգնականները (`createSlider`, `createCounter`, `makeResultCard`, `createPresetBar`, `formatValue`) և `createMissionController`-ը։
+3. **Գրանցում**՝ `src/ui/labs/registry.ts`-ի `switch`-ում ավելացրու նոր `case`-ը։
+4. **Ստուգման արձագանք**՝ ռեժիսորում `missionCtrl.evaluate(...)`-ին փոխանցիր `LabSnapshot`-ի անհրաժեշտ դաշտերը։ Եթե նոր դաշտ է պետք, ավելացրու այն `missionRules.ts`-ում և մշակիր համապատասխան `case`-ը։
+5. **Ոճեր**՝ նոր դասերը ավելացրու `src/styles/main.css`-ում՝ օգտագործելով գործող CSS փոփոխականները։
+6. **Փաստաթուղթ**՝ այս ֆայլում ավելացրու նոր տիպի JSON օրինակը և կանոնները։
+7. **Ստուգում**՝ գործարկիր `npm run typecheck` և `npm run build`, ապա բրաուզերում փորձարկիր առնվազն մեկ դաս՝ նոր տիպով։
+
+Յուրաքանչյուր լաբորատորիա պարտավոր է ունենալ․
+- կենդանի տեսողական արձագանք (SVG կամ ինտերակտիվ DOM),
+- 2–3 `missions` հստակ նպատակներով և «Հուշում» կոճակով,
+- «Վերականգնել սկզբնական վիճակը» կոճակ։
 
 ## Առաջընթացի պահպանում
 

@@ -134,6 +134,11 @@
         ]
       }
     ],
+    "presets": [
+      { "id": "preset-3405", "label": "3 405", "values": [3, 4, 0, 5] },
+      { "id": "preset-4406", "label": "4 406", "values": [4, 4, 0, 6] },
+      { "id": "preset-2531", "label": "2 531", "values": [2, 5, 3, 1] }
+    ],
     "config": {
       "places": [
         { "label": "Հազարյակ", "multiplier": 1000, "tone": "a" },

@@ -127,7 +127,19 @@
         "checks": [
           { "type": "valueEquals", "index": 0, "target": 60 }
         ]
+      },
+      {
+        "id": "reach-90",
+        "prompt": "Տեղադրիր A կետը 90 կոորդինատի վրա և դիտիր, թե որ հարյուրյակին է այն ավելի մոտ։",
+        "hint": "90-ը գտնվում է 0-ի և 100-ի միջև՝ 100-ին ավելի մոտ։",
+        "checks": [
+          { "type": "valueEquals", "index": 0, "target": 90 }
+        ]
       }
+    ],
+    "presets": [
+      { "id": "point-twenty", "label": "A = 20", "values": [20] },
+      { "id": "point-seventy", "label": "A = 70", "values": [70] }
     ]
   },
   "generator": {

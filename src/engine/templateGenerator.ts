@@ -159,6 +159,10 @@ function evaluateArithmetic(input: string): number {
   return result;
 }
 
+export function evaluateArithmeticExpression(expression: string): number {
+  return evaluateArithmetic(expression);
+}
+
 function evaluateTemplateExpression(expression: string, variables: VariableMap): number {
   const rendered = renderTemplate(expression, variables);
   const value = evaluateArithmetic(rendered);

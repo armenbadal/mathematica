@@ -18,6 +18,8 @@ There is no test suite, lint step, formatter, CI, or codegen in this repo. Verif
 
 - Modules and lessons are loaded eagerly by `import.meta.glob` in `src/data/loader.ts` from `src/data/modules/*.json` and `src/data/lessons/*.json`.
 - Do not hardcode module/lesson lists or content in TypeScript. Adding a lesson should require only a new JSON file; adding a theme should require only a module JSON plus its lessons.
+- Lab types are rendered through `src/ui/labs/registry.ts`; each type lives in its own file under `src/ui/labs/`. `src/ui/LabRenderer.ts` is only a thin public entrypoint.
+- Supported lab types: `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder`, `area-grid`, `order-of-operations`, `unit-converter`, `error-spotter`. Labs may declare `missions` and `presets` in JSON.
 - Canonical authoring reference: `docs/adding-lessons-and-modules.md`. Runtime types and validators: `src/types/schema.ts`.
 - IDs must match `^[a-z0-9][a-z0-9-]*$` (lowercase ASCII letters, digits, hyphens). This applies to modules, lessons, sections, templates, questions, and option IDs.
 - A module with `"status": "coming-soon"` becomes available automatically when a lesson references its ID. Modules/lessons are sorted by `order`.
@@ -42,7 +44,7 @@ There is no test suite, lint step, formatter, CI, or codegen in this repo. Verif
 
 ## Architecture and persistence
 
-- `src/main.ts` owns hash routing (`#/lesson/<id>`) and progress state. UI entrypoints are `src/ui/HubView.ts` and `src/ui/LessonView.ts`; diagrams/labs render through `DiagramRenderer` and `LabRenderer`.
+- `src/main.ts` owns hash routing (`#/lesson/<id>`) and progress state. UI entrypoints are `src/ui/HubView.ts` and `src/ui/LessonView.ts`; diagrams/labs render through `DiagramRenderer` and the `src/ui/labs/registry.ts` registry.
 - Keep storage behind `StorageAdapter`. `LocalStorageAdapter` uses key `matematika5.progress.v2` with per-lesson progress; stars are capped at `LESSON_STAR_CAP` (30) per lesson.
 - `TauriStorageAdapter` is an intentional stub. Keep `createStorageAdapter()` as the single switch point for future Tauri integration.
 - `vite.config.ts` uses `base: './'` for GitHub Pages and Tauri compatibility. Do not change it to an absolute base path.

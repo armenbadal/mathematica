@@ -188,6 +188,11 @@
         ]
       }
     ],
+    "presets": [
+      { "id": "equal-14-9", "label": "14 և 9", "values": [14, 9] },
+      { "id": "equal-18-10", "label": "18 և 10", "values": [18, 10] },
+      { "id": "equal-22-12", "label": "22 և 12", "values": [22, 12] }
+    ],
     "config": {
       "min": 0,
       "max": 30,

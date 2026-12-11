@@ -140,6 +140,11 @@
         ]
       }
     ],
+    "presets": [
+      { "id": "round-240", "label": "240", "values": [240] },
+      { "id": "round-250", "label": "250", "values": [250] },
+      { "id": "round-410", "label": "410", "values": [410] }
+    ],
     "config": {
       "min": 100,
       "max": 500,

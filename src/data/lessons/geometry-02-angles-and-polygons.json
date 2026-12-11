@@ -124,7 +124,19 @@
         "checks": [
           { "type": "rectMeasures", "area": 24 }
         ]
+      },
+      {
+        "id": "make-perimeter-24",
+        "prompt": "Կառուցիր ուղղանկյուն, որի պարագիծը 24 է։",
+        "hint": "Պարագիծը 2 · (ա + բ) է, ուստի կողմերի գումարը պետք է լինի 12։ Փորձիր 8 և 4։",
+        "checks": [
+          { "type": "rectMeasures", "perimeter": 24 }
+        ]
       }
+    ],
+    "presets": [
+      { "id": "rect-6-4", "label": "6 × 4", "values": [6, 4] },
+      { "id": "rect-8-3", "label": "8 × 3", "values": [8, 3] }
     ]
   },
   "generator": {

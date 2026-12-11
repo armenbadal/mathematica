@@ -123,6 +123,11 @@
         ]
       }
     ],
+    "presets": [
+      { "id": "compare-180", "label": "180", "values": [180] },
+      { "id": "compare-110", "label": "110", "values": [110] },
+      { "id": "compare-250", "label": "250", "values": [250] }
+    ],
     "config": {
       "min": 0,
       "max": 300,

@@ -91,6 +91,8 @@ export interface TheorySection {
   diagrams?: DiagramConfig[];
 }
 
+export type ArithmeticOperator = '+' | '-' | '*' | '/';
+
 export type LabMissionRule =
   | { type: 'totalEquals'; target: number }
   | { type: 'allEqual' }
@@ -102,7 +104,14 @@ export type LabMissionRule =
   | { type: 'uniqueExtreme'; which: 'max' | 'min'; index: number }
   | { type: 'composedEquals'; target: number }
   | { type: 'fractionEquals'; numerator: number; denominator: number }
-  | { type: 'rectMeasures'; area?: number; perimeter?: number };
+  | { type: 'rectMeasures'; area?: number; perimeter?: number }
+  | { type: 'resultEquals'; target: number }
+  | { type: 'hasParentheses'; value: boolean }
+  | { type: 'operatorAt'; index: number; operator: ArithmeticOperator }
+  | { type: 'convertedEquals'; target: number }
+  | { type: 'unitSelected'; role: 'from' | 'to'; unit: string }
+  | { type: 'errorStepEquals'; stepId: string }
+  | { type: 'scenarioSelected'; index: number };
 
 export interface LabMission {
   id: string;
@@ -111,11 +120,26 @@ export interface LabMission {
   checks: LabMissionRule[];
 }
 
-export interface EqualizerLab {
-  type: 'equalizer';
+export interface LabPreset {
+  id: string;
+  label: string;
+  note?: string;
+  values?: number[];
+  units?: [string, string];
+  operators?: ArithmeticOperator[];
+  parentheses?: [number, number];
+  scenarioId?: string;
+}
+
+export interface LabBase {
   title: string;
   description: string;
   missions?: LabMission[];
+  presets?: LabPreset[];
+}
+
+export interface EqualizerLab extends LabBase {
+  type: 'equalizer';
   config: {
     min: number;
     max: number;
@@ -132,11 +156,8 @@ export interface PathSegment {
   tone?: DiagramTone;
 }
 
-export interface PathBuilderLab {
+export interface PathBuilderLab extends LabBase {
   type: 'path-builder';
-  title: string;
-  description: string;
-  missions?: LabMission[];
   config: {
     min: number;
     max: number;
@@ -154,22 +175,16 @@ export interface PlaceColumn {
   tone?: DiagramTone;
 }
 
-export interface PlaceValueLab {
+export interface PlaceValueLab extends LabBase {
   type: 'place-value';
-  title: string;
-  description: string;
-  missions?: LabMission[];
   config: {
     places: PlaceColumn[];
     initialDigits: number[];
   };
 }
 
-export interface NumberLineLab {
+export interface NumberLineLab extends LabBase {
   type: 'number-line';
-  title: string;
-  description: string;
-  missions?: LabMission[];
   config: {
     min: number;
     max: number;
@@ -183,11 +198,8 @@ export interface NumberLineLab {
   };
 }
 
-export interface FractionBuilderLab {
+export interface FractionBuilderLab extends LabBase {
   type: 'fraction-builder';
-  title: string;
-  description: string;
-  missions?: LabMission[];
   config: {
     maxDenominator: number;
     initialNumerator: number;
@@ -197,11 +209,8 @@ export interface FractionBuilderLab {
   };
 }
 
-export interface AreaGridLab {
+export interface AreaGridLab extends LabBase {
   type: 'area-grid';
-  title: string;
-  description: string;
-  missions?: LabMission[];
   config: {
     maxWidth: number;
     maxHeight: number;
@@ -211,13 +220,72 @@ export interface AreaGridLab {
   };
 }
 
+export interface OrderOfOperationsLab extends LabBase {
+  type: 'order-of-operations';
+  config: {
+    numbers: number[];
+    operations: ArithmeticOperator[];
+    initialOperators?: ArithmeticOperator[];
+    initialParentheses?: [number, number] | null;
+    target?: number;
+    unit?: string;
+  };
+}
+
+export interface UnitDefinition {
+  id: string;
+  label: string;
+  factor: number;
+}
+
+export interface UnitConverterLab extends LabBase {
+  type: 'unit-converter';
+  config: {
+    units: UnitDefinition[];
+    min: number;
+    max: number;
+    step?: number;
+    initialValue: number;
+    initialFrom: string;
+    initialTo: string;
+    groupLabel?: string;
+    precision?: number;
+  };
+}
+
+export interface ErrorSpotterStep {
+  id: string;
+  text: string;
+  correct: boolean;
+  explanation: string;
+}
+
+export interface ErrorSpotterScenario {
+  id: string;
+  title: string;
+  problem: string;
+  question: string;
+  steps: ErrorSpotterStep[];
+}
+
+export interface ErrorSpotterLab extends LabBase {
+  type: 'error-spotter';
+  config: {
+    scenarios: ErrorSpotterScenario[];
+    initialScenario?: string;
+  };
+}
+
 export type LabConfig =
   | EqualizerLab
   | PathBuilderLab
   | PlaceValueLab
   | NumberLineLab
   | FractionBuilderLab
-  | AreaGridLab;
+  | AreaGridLab
+  | OrderOfOperationsLab
+  | UnitConverterLab
+  | ErrorSpotterLab;
 
 export type VariableSpec =
   | { type: 'int'; min: number; max: number; step?: number }
@@ -709,6 +777,13 @@ function parseTheorySection(raw: unknown, path: string): TheorySection {
   };
 }
 
+function parseArithmeticOperator(raw: unknown, path: string): ArithmeticOperator {
+  if (typeof raw !== 'string' || !['+', '-', '*', '/'].includes(raw)) {
+    fail(path, 'թույլատրվում է միայն «+», «-», «*» կամ «/»');
+  }
+  return raw as ArithmeticOperator;
+}
+
 function parseMissionRule(raw: unknown, path: string): LabMissionRule {
   const record = requireRecord(raw, path);
   const type = requireString(record, 'type', path);
@@ -716,6 +791,8 @@ function parseMissionRule(raw: unknown, path: string): LabMissionRule {
     case 'totalEquals':
     case 'diffEquals':
     case 'composedEquals':
+    case 'resultEquals':
+    case 'convertedEquals':
       return { type, target: requireNumber(record, 'target', path) };
     case 'allEqual':
     case 'strictlyIncreasing':
@@ -753,6 +830,30 @@ function parseMissionRule(raw: unknown, path: string): LabMissionRule {
       }
       return { type, area, perimeter };
     }
+    case 'hasParentheses': {
+      const value = record.value;
+      if (typeof value !== 'boolean') {
+        fail(`${path}.value`, 'boolean արժեք է պահանջվում');
+      }
+      return { type, value };
+    }
+    case 'operatorAt':
+      return {
+        type,
+        index: requireNumber(record, 'index', path, { integer: true, min: 0 }),
+        operator: parseArithmeticOperator(record.operator, `${path}.operator`),
+      };
+    case 'unitSelected': {
+      const role = requireString(record, 'role', path);
+      if (role !== 'from' && role !== 'to') {
+        fail(`${path}.role`, 'պետք է լինի «from» կամ «to»');
+      }
+      return { type, role, unit: requireId(record, 'unit', path) };
+    }
+    case 'errorStepEquals':
+      return { type, stepId: requireId(record, 'stepId', path) };
+    case 'scenarioSelected':
+      return { type, index: requireNumber(record, 'index', path, { integer: true, min: 0 }) };
     default:
       return fail(`${path}.type`, `անհայտ առաջադրանքի կանոն՝ ${type}`);
   }
@@ -789,12 +890,100 @@ function parseLabMissions(raw: unknown, path: string): LabMission[] | undefined 
   return missions;
 }
 
+function parseLabPresets(raw: unknown, path: string): LabPreset[] | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+  const list = requireArray({ presets: raw }, 'presets', path);
+  if (list.length === 0) {
+    return undefined;
+  }
+  const presets = list.map((item, index) => {
+    const itemPath = `${path}[${index}]`;
+    const record = requireRecord(item, itemPath);
+
+    const valuesRaw = optionalArray(record, 'values', itemPath);
+    const values = valuesRaw?.map((value, valueIndex) => {
+      if (typeof value !== 'number' || !Number.isFinite(value)) {
+        fail(`${itemPath}.values[${valueIndex}]`, 'թիվ է պահանջվում');
+      }
+      return value;
+    });
+
+    const unitsRaw = optionalArray(record, 'units', itemPath);
+    let units: [string, string] | undefined;
+    if (unitsRaw) {
+      if (unitsRaw.length !== 2) {
+        fail(`${itemPath}.units`, 'ուղիղ երկու միավոր id է պահանջվում');
+      }
+      const first = requireId({ unit: unitsRaw[0] }, 'unit', `${itemPath}.units[0]`);
+      const second = requireId({ unit: unitsRaw[1] }, 'unit', `${itemPath}.units[1]`);
+      units = [first, second];
+    }
+
+    const operatorsRaw = optionalArray(record, 'operators', itemPath);
+    const operators = operatorsRaw?.map((operator, operatorIndex) =>
+      parseArithmeticOperator(operator, `${itemPath}.operators[${operatorIndex}]`),
+    );
+
+    const parenthesesRaw = optionalArray(record, 'parentheses', itemPath);
+    let parentheses: [number, number] | undefined;
+    if (parenthesesRaw) {
+      if (
+        parenthesesRaw.length !== 2 ||
+        !Number.isInteger(parenthesesRaw[0]) ||
+        !Number.isInteger(parenthesesRaw[1])
+      ) {
+        fail(`${itemPath}.parentheses`, 'երկու ամբողջ թիվ է պահանջվում');
+      }
+      const start = parenthesesRaw[0] as number;
+      const end = parenthesesRaw[1] as number;
+      if (start < 0 || end <= start) {
+        fail(`${itemPath}.parentheses`, 'սկիզբը պետք է փոքր լինի վերջից');
+      }
+      parentheses = [start, end];
+    }
+
+    const scenarioId = optionalString(record, 'scenarioId', itemPath);
+    if (scenarioId !== undefined && !idPattern.test(scenarioId)) {
+      fail(`${itemPath}.scenarioId`, 'id-ը պարունակում է անվավեր նշաններ');
+    }
+
+    if (
+      values === undefined &&
+      units === undefined &&
+      operators === undefined &&
+      parentheses === undefined &&
+      scenarioId === undefined
+    ) {
+      fail(itemPath, 'նախադրվածը պետք է ունենա գոնե մեկ վիճակ (values, units, operators, parentheses կամ scenarioId)');
+    }
+
+    return {
+      id: requireId(record, 'id', itemPath),
+      label: requireString(record, 'label', itemPath),
+      note: optionalString(record, 'note', itemPath),
+      values,
+      units,
+      operators,
+      parentheses,
+      scenarioId,
+    } satisfies LabPreset;
+  });
+  assertUnique(
+    presets.map((preset) => preset.id),
+    path,
+  );
+  return presets;
+}
+
 function parseLab(raw: unknown, path: string): LabConfig {
   const record = requireRecord(raw, path);
   const type = requireString(record, 'type', path);
   const title = requireString(record, 'title', path);
   const description = requireString(record, 'description', path);
   const missions = parseLabMissions(record.missions, `${path}.missions`);
+  const presets = parseLabPresets(record.presets, `${path}.presets`);
   const config = requireRecord(record.config, `${path}.config`);
 
   if (type === 'equalizer') {
@@ -817,6 +1006,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
       title,
       description,
       missions,
+      presets,
       config: {
         min,
         max,
@@ -871,6 +1061,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
       title,
       description,
       missions,
+      presets,
       config: {
         min,
         max,
@@ -913,6 +1104,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
       title,
       description,
       missions,
+      presets,
       config: {
         places,
         initialDigits: initialRaw as number[],
@@ -936,6 +1128,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
       title,
       description,
       missions,
+      presets,
       config: {
         min,
         max,
@@ -975,6 +1168,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
       title,
       description,
       missions,
+      presets,
       config: {
         maxDenominator,
         initialNumerator,
@@ -1011,12 +1205,236 @@ function parseLab(raw: unknown, path: string): LabConfig {
       title,
       description,
       missions,
+      presets,
       config: {
         maxWidth,
         maxHeight,
         initialWidth,
         initialHeight,
         unit: optionalString(config, 'unit', `${path}.config`),
+      },
+    };
+  }
+
+  if (type === 'order-of-operations') {
+    const numbersRaw = requireArray(config, 'numbers', `${path}.config`);
+    if (numbersRaw.length < 2 || numbersRaw.length > 6) {
+      fail(`${path}.config.numbers`, 'պահանջվում է 2-ից 6 թիվ');
+    }
+    const numbers = numbersRaw.map((value, index) => {
+      if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+        fail(`${path}.config.numbers[${index}]`, 'ոչ բացասական թիվ է պահանջվում');
+      }
+      return value;
+    });
+
+    const operationsRaw = optionalArray(config, 'operations', `${path}.config`);
+    const operations =
+      operationsRaw === undefined
+        ? (['+', '-', '*', '/'] as ArithmeticOperator[])
+        : operationsRaw.map((operator, index) =>
+            parseArithmeticOperator(operator, `${path}.config.operations[${index}]`),
+          );
+    if (operations.length === 0) {
+      fail(`${path}.config.operations`, 'առնվազն մեկ գործողություն է պահանջվում');
+    }
+    assertUnique(operations, `${path}.config.operations`);
+
+    const initialOperatorsRaw = optionalArray(
+      config,
+      'initialOperators',
+      `${path}.config`,
+    );
+    let initialOperators: ArithmeticOperator[] | undefined;
+    if (initialOperatorsRaw) {
+      if (initialOperatorsRaw.length !== numbers.length - 1) {
+        fail(
+          `${path}.config.initialOperators`,
+          `պահանջվում է ${numbers.length - 1} գործողություն`,
+        );
+      }
+      initialOperators = initialOperatorsRaw.map((operator, index) => {
+        const parsed = parseArithmeticOperator(
+          operator,
+          `${path}.config.initialOperators[${index}]`,
+        );
+        if (!operations.includes(parsed)) {
+          fail(
+            `${path}.config.initialOperators[${index}]`,
+            `գործողությունը թույլատրված չէ՝ ${parsed}`,
+          );
+        }
+        return parsed;
+      });
+    }
+
+    const parenthesesRaw = config.initialParentheses;
+    let initialParentheses: [number, number] | null | undefined;
+    if (parenthesesRaw === null) {
+      initialParentheses = null;
+    } else if (parenthesesRaw !== undefined) {
+      if (
+        !Array.isArray(parenthesesRaw) ||
+        parenthesesRaw.length !== 2 ||
+        !Number.isInteger(parenthesesRaw[0]) ||
+        !Number.isInteger(parenthesesRaw[1])
+      ) {
+        fail(`${path}.config.initialParentheses`, 'երկու ամբողջ թիվ է պահանջվում');
+      }
+      const start = parenthesesRaw[0] as number;
+      const end = parenthesesRaw[1] as number;
+      if (start < 0 || end >= numbers.length || start >= end) {
+        fail(
+          `${path}.config.initialParentheses`,
+          `սկիզբը և վերջը պետք է ընկած լինեն 0–${numbers.length - 1} սահմաններում և սկիզբը փոքր լինի վերջից`,
+        );
+      }
+      initialParentheses = [start, end];
+    }
+
+    return {
+      type,
+      title,
+      description,
+      missions,
+      presets,
+      config: {
+        numbers,
+        operations,
+        initialOperators,
+        initialParentheses,
+        target: optionalNumber(config, 'target', `${path}.config`),
+        unit: optionalString(config, 'unit', `${path}.config`),
+      },
+    };
+  }
+
+  if (type === 'unit-converter') {
+    const unitsRaw = requireArray(config, 'units', `${path}.config`);
+    if (unitsRaw.length < 2) {
+      fail(`${path}.config.units`, 'առնվազն երկու միավոր է պահանջվում');
+    }
+    const units = unitsRaw.map((unit, index) => {
+      const unitPath = `${path}.config.units[${index}]`;
+      const unitRecord = requireRecord(unit, unitPath);
+      return {
+        id: requireId(unitRecord, 'id', unitPath),
+        label: requireString(unitRecord, 'label', unitPath),
+        factor: requireNumber(unitRecord, 'factor', unitPath, { min: 0.000001 }),
+      };
+    });
+    assertUnique(
+      units.map((unit) => unit.id),
+      `${path}.config.units`,
+    );
+    const unitIds = new Set(units.map((unit) => unit.id));
+
+    const min = requireNumber(config, 'min', `${path}.config`);
+    const max = requireNumber(config, 'max', `${path}.config`);
+    if (min >= max) {
+      fail(`${path}.config`, 'min-ը պետք է փոքր լինի max-ից');
+    }
+    const step =
+      optionalNumber(config, 'step', `${path}.config`, { min: 0.000001 }) ?? 1;
+    const initialValue = requireNumber(config, 'initialValue', `${path}.config`, {
+      min,
+      max,
+    });
+    const initialFrom = requireId(config, 'initialFrom', `${path}.config`);
+    const initialTo = requireId(config, 'initialTo', `${path}.config`);
+    if (!unitIds.has(initialFrom)) {
+      fail(`${path}.config.initialFrom`, `չգտնված միավոր՝ ${initialFrom}`);
+    }
+    if (!unitIds.has(initialTo)) {
+      fail(`${path}.config.initialTo`, `չգտնված միավոր՝ ${initialTo}`);
+    }
+
+    return {
+      type,
+      title,
+      description,
+      missions,
+      presets,
+      config: {
+        units,
+        min,
+        max,
+        step,
+        initialValue,
+        initialFrom,
+        initialTo,
+        groupLabel: optionalString(config, 'groupLabel', `${path}.config`),
+        precision: optionalNumber(config, 'precision', `${path}.config`, {
+          integer: true,
+          min: 0,
+          max: 6,
+        }),
+      },
+    };
+  }
+
+  if (type === 'error-spotter') {
+    const scenariosRaw = requireArray(config, 'scenarios', `${path}.config`);
+    if (scenariosRaw.length === 0) {
+      fail(`${path}.config.scenarios`, 'առնվազն մեկ սցենար է պահանջվում');
+    }
+    const scenarios = scenariosRaw.map((scenario, scenarioIndex) => {
+      const scenarioPath = `${path}.config.scenarios[${scenarioIndex}]`;
+      const scenarioRecord = requireRecord(scenario, scenarioPath);
+      const stepsRaw = requireArray(scenarioRecord, 'steps', scenarioPath);
+      if (stepsRaw.length < 2) {
+        fail(`${scenarioPath}.steps`, 'առնվազն երկու քայլ է պահանջվում');
+      }
+      const steps = stepsRaw.map((step, stepIndex) => {
+        const stepPath = `${scenarioPath}.steps[${stepIndex}]`;
+        const stepRecord = requireRecord(step, stepPath);
+        const correct = stepRecord.correct;
+        if (typeof correct !== 'boolean') {
+          fail(`${stepPath}.correct`, 'boolean արժեք է պահանջվում');
+        }
+        return {
+          id: requireId(stepRecord, 'id', stepPath),
+          text: requireString(stepRecord, 'text', stepPath),
+          correct,
+          explanation: requireString(stepRecord, 'explanation', stepPath),
+        };
+      });
+      assertUnique(
+        steps.map((step) => step.id),
+        `${scenarioPath}.steps`,
+      );
+      if (steps.filter((step) => !step.correct).length !== 1) {
+        fail(`${scenarioPath}.steps`, 'պետք է լինի ուղիղ մեկ սխալ քայլ');
+      }
+      return {
+        id: requireId(scenarioRecord, 'id', scenarioPath),
+        title: requireString(scenarioRecord, 'title', scenarioPath),
+        problem: requireString(scenarioRecord, 'problem', scenarioPath),
+        question: requireString(scenarioRecord, 'question', scenarioPath),
+        steps,
+      };
+    });
+    assertUnique(
+      scenarios.map((scenario) => scenario.id),
+      `${path}.config.scenarios`,
+    );
+    const initialScenario = optionalString(config, 'initialScenario', `${path}.config`);
+    if (
+      initialScenario !== undefined &&
+      !scenarios.some((scenario) => scenario.id === initialScenario)
+    ) {
+      fail(`${path}.config.initialScenario`, `չգտնված սցենար՝ ${initialScenario}`);
+    }
+
+    return {
+      type,
+      title,
+      description,
+      missions,
+      presets,
+      config: {
+        scenarios,
+        initialScenario,
       },
     };
   }
