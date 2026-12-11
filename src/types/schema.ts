@@ -22,6 +22,7 @@ export interface SegmentValue {
   label: string;
   value: number;
   tone?: DiagramTone;
+  hideValue?: boolean;
 }
 
 export interface InlineSvgDiagram {
@@ -39,11 +40,44 @@ export interface SegmentDiagram {
   highlightNote?: string;
   totalLabel?: string;
   showTotal?: boolean;
+  hideTotal?: boolean;
   unit?: string;
   caption?: string;
 }
 
 export type DiagramConfig = InlineSvgDiagram | SegmentDiagram;
+
+export type TheoryCalloutKind = 'story' | 'pitfall' | 'tip';
+
+export interface TheoryCallout {
+  kind: TheoryCalloutKind;
+  title?: string;
+  text: string;
+}
+
+export interface WorkedExampleStep {
+  label?: string;
+  text: string;
+}
+
+export interface WorkedExample {
+  title: string;
+  problem: string;
+  steps: WorkedExampleStep[];
+  conclusion?: string;
+}
+
+export interface TheoryCheckInOption {
+  id: string;
+  text: string;
+  correct: boolean;
+  feedback: string;
+}
+
+export interface TheoryCheckIn {
+  prompt: string;
+  options: TheoryCheckInOption[];
+}
 
 export interface TheorySection {
   id: string;
@@ -51,13 +85,37 @@ export interface TheorySection {
   paragraphs: string[];
   bullets?: string[];
   rule?: string;
+  callout?: TheoryCallout;
+  workedExample?: WorkedExample;
+  checkIn?: TheoryCheckIn;
   diagrams?: DiagramConfig[];
+}
+
+export type LabMissionRule =
+  | { type: 'totalEquals'; target: number }
+  | { type: 'allEqual' }
+  | { type: 'diffEquals'; target: number }
+  | { type: 'valueEquals'; index: number; target: number }
+  | { type: 'valueAtLeast'; index: number; target: number }
+  | { type: 'valueAtMost'; index: number; target: number }
+  | { type: 'strictlyIncreasing' }
+  | { type: 'uniqueExtreme'; which: 'max' | 'min'; index: number }
+  | { type: 'composedEquals'; target: number }
+  | { type: 'fractionEquals'; numerator: number; denominator: number }
+  | { type: 'rectMeasures'; area?: number; perimeter?: number };
+
+export interface LabMission {
+  id: string;
+  prompt: string;
+  hint?: string;
+  checks: LabMissionRule[];
 }
 
 export interface EqualizerLab {
   type: 'equalizer';
   title: string;
   description: string;
+  missions?: LabMission[];
   config: {
     min: number;
     max: number;
@@ -78,6 +136,7 @@ export interface PathBuilderLab {
   type: 'path-builder';
   title: string;
   description: string;
+  missions?: LabMission[];
   config: {
     min: number;
     max: number;
@@ -89,7 +148,76 @@ export interface PathBuilderLab {
   };
 }
 
-export type LabConfig = EqualizerLab | PathBuilderLab;
+export interface PlaceColumn {
+  label: string;
+  multiplier: number;
+  tone?: DiagramTone;
+}
+
+export interface PlaceValueLab {
+  type: 'place-value';
+  title: string;
+  description: string;
+  missions?: LabMission[];
+  config: {
+    places: PlaceColumn[];
+    initialDigits: number[];
+  };
+}
+
+export interface NumberLineLab {
+  type: 'number-line';
+  title: string;
+  description: string;
+  missions?: LabMission[];
+  config: {
+    min: number;
+    max: number;
+    step?: number;
+    majorStep?: number;
+    initial: number;
+    compareTo?: number;
+    roundTo?: number;
+    label?: string;
+    unit?: string;
+  };
+}
+
+export interface FractionBuilderLab {
+  type: 'fraction-builder';
+  title: string;
+  description: string;
+  missions?: LabMission[];
+  config: {
+    maxDenominator: number;
+    initialNumerator: number;
+    initialDenominator: number;
+    shape?: 'bar' | 'circle';
+    unitLabel?: string;
+  };
+}
+
+export interface AreaGridLab {
+  type: 'area-grid';
+  title: string;
+  description: string;
+  missions?: LabMission[];
+  config: {
+    maxWidth: number;
+    maxHeight: number;
+    initialWidth: number;
+    initialHeight: number;
+    unit?: string;
+  };
+}
+
+export type LabConfig =
+  | EqualizerLab
+  | PathBuilderLab
+  | PlaceValueLab
+  | NumberLineLab
+  | FractionBuilderLab
+  | AreaGridLab;
 
 export type VariableSpec =
   | { type: 'int'; min: number; max: number; step?: number }
@@ -103,14 +231,56 @@ export interface GeneratorConstraints {
   maxAttempts?: number;
 }
 
+export type ExerciseKind = 'input' | 'compare' | 'choice';
+
+export interface TemplateSegmentValue {
+  id: string;
+  label: string;
+  value: number | string;
+  tone?: DiagramTone;
+  hideValue?: boolean;
+}
+
+export interface TemplateSegmentDiagram {
+  type: 'segment-model';
+  label: string;
+  values: TemplateSegmentValue[];
+  highlights?: string[];
+  highlightNote?: string;
+  totalLabel?: string;
+  showTotal?: boolean;
+  hideTotal?: boolean;
+  unit?: string;
+  caption?: string;
+}
+
+export interface CompareConfig {
+  leftLabel: string;
+  rightLabel: string;
+  leftValue: string;
+  rightValue: string;
+}
+
+export interface ExerciseChoiceOption {
+  id: string;
+  text: string;
+  correct: boolean;
+  feedback?: string;
+}
+
 export interface GeneratorTemplate {
   id: string;
   label: string;
   description?: string;
+  kind?: ExerciseKind;
   variables: Record<string, VariableSpec>;
   constraints?: GeneratorConstraints;
   prompt: string;
-  answer: string;
+  equation?: string;
+  diagram?: TemplateSegmentDiagram;
+  compare?: CompareConfig;
+  choices?: ExerciseChoiceOption[];
+  answer?: string;
   answerType?: 'number' | 'text';
   unit?: string;
   hints: [string, string];
@@ -150,11 +320,22 @@ export interface LessonData {
   test: TestQuestion[];
 }
 
+export interface GeneratedCompareData {
+  leftLabel: string;
+  rightLabel: string;
+  correctOperator: '<' | '=' | '>';
+}
+
 export interface GeneratedExercise {
   id: string;
   templateId: string;
   templateLabel: string;
+  kind: ExerciseKind;
   prompt: string;
+  equation?: string;
+  diagram?: SegmentDiagram;
+  compare?: GeneratedCompareData;
+  choices?: ExerciseChoiceOption[];
   answer: string;
   answerType: 'number' | 'text';
   unit?: string;
@@ -376,6 +557,7 @@ function parseSegmentValue(raw: unknown, path: string, index: number): SegmentVa
     label: requireString(record, 'label', path),
     value: requireNumber(record, 'value', path, { min: 0 }),
     tone: tone as DiagramTone | undefined,
+    hideValue: optionalBoolean(record, 'hideValue', path),
   };
 }
 
@@ -421,11 +603,89 @@ function parseDiagram(raw: unknown, path: string): DiagramConfig {
       highlightNote: optionalString(record, 'highlightNote', path),
       totalLabel: optionalString(record, 'totalLabel', path),
       showTotal: optionalBoolean(record, 'showTotal', path),
+      hideTotal: optionalBoolean(record, 'hideTotal', path),
       unit: optionalString(record, 'unit', path),
       caption: optionalString(record, 'caption', path),
     };
   }
   return fail(`${path}.type`, `անհայտ գծագրի տեսակ՝ ${type}`);
+}
+
+function parseTheoryCallout(raw: unknown, path: string): TheoryCallout | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+  const record = requireRecord(raw, path);
+  const kind = requireString(record, 'kind', path);
+  if (kind !== 'story' && kind !== 'pitfall' && kind !== 'tip') {
+    fail(`${path}.kind`, 'պետք է լինի «story», «pitfall» կամ «tip»');
+  }
+  return {
+    kind,
+    title: optionalString(record, 'title', path),
+    text: requireString(record, 'text', path),
+  };
+}
+
+function parseWorkedExample(raw: unknown, path: string): WorkedExample | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+  const record = requireRecord(raw, path);
+  const stepsRaw = requireArray(record, 'steps', path);
+  if (stepsRaw.length === 0) {
+    fail(`${path}.steps`, 'առնվազն մեկ քայլ է պահանջվում');
+  }
+  const steps = stepsRaw.map((step, index) => {
+    const stepPath = `${path}.steps[${index}]`;
+    const stepRecord = requireRecord(step, stepPath);
+    return {
+      label: optionalString(stepRecord, 'label', stepPath),
+      text: requireString(stepRecord, 'text', stepPath),
+    };
+  });
+  return {
+    title: requireString(record, 'title', path),
+    problem: requireString(record, 'problem', path),
+    steps,
+    conclusion: optionalString(record, 'conclusion', path),
+  };
+}
+
+function parseTheoryCheckIn(raw: unknown, path: string): TheoryCheckIn | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+  const record = requireRecord(raw, path);
+  const optionsRaw = requireArray(record, 'options', path);
+  if (optionsRaw.length < 2) {
+    fail(`${path}.options`, 'առնվազն երկու տարբերակ է պահանջվում');
+  }
+  const options = optionsRaw.map((option, index) => {
+    const optionPath = `${path}.options[${index}]`;
+    const optionRecord = requireRecord(option, optionPath);
+    const correct = optionRecord.correct;
+    if (typeof correct !== 'boolean') {
+      fail(`${optionPath}.correct`, 'boolean արժեք է պահանջվում');
+    }
+    return {
+      id: requireId(optionRecord, 'id', optionPath),
+      text: requireString(optionRecord, 'text', optionPath),
+      correct,
+      feedback: requireString(optionRecord, 'feedback', optionPath),
+    };
+  });
+  assertUnique(
+    options.map((option) => option.id),
+    `${path}.options`,
+  );
+  if (options.filter((option) => option.correct).length !== 1) {
+    fail(`${path}.options`, 'պետք է լինի ուղիղ մեկ ճիշտ պատասխան');
+  }
+  return {
+    prompt: requireString(record, 'prompt', path),
+    options,
+  };
 }
 
 function parseTheorySection(raw: unknown, path: string): TheorySection {
@@ -442,8 +702,91 @@ function parseTheorySection(raw: unknown, path: string): TheorySection {
     paragraphs,
     bullets: optionalStringArray(record, 'bullets', path),
     rule: optionalString(record, 'rule', path),
+    callout: parseTheoryCallout(record.callout, `${path}.callout`),
+    workedExample: parseWorkedExample(record.workedExample, `${path}.workedExample`),
+    checkIn: parseTheoryCheckIn(record.checkIn, `${path}.checkIn`),
     diagrams,
   };
+}
+
+function parseMissionRule(raw: unknown, path: string): LabMissionRule {
+  const record = requireRecord(raw, path);
+  const type = requireString(record, 'type', path);
+  switch (type) {
+    case 'totalEquals':
+    case 'diffEquals':
+    case 'composedEquals':
+      return { type, target: requireNumber(record, 'target', path) };
+    case 'allEqual':
+    case 'strictlyIncreasing':
+      return { type };
+    case 'valueEquals':
+    case 'valueAtLeast':
+    case 'valueAtMost':
+      return {
+        type,
+        index: requireNumber(record, 'index', path, { integer: true, min: 0 }),
+        target: requireNumber(record, 'target', path),
+      };
+    case 'uniqueExtreme': {
+      const which = requireString(record, 'which', path);
+      if (which !== 'max' && which !== 'min') {
+        fail(`${path}.which`, 'պետք է լինի «max» կամ «min»');
+      }
+      return {
+        type,
+        which,
+        index: requireNumber(record, 'index', path, { integer: true, min: 0 }),
+      };
+    }
+    case 'fractionEquals':
+      return {
+        type,
+        numerator: requireNumber(record, 'numerator', path, { integer: true, min: 0 }),
+        denominator: requireNumber(record, 'denominator', path, { integer: true, min: 1 }),
+      };
+    case 'rectMeasures': {
+      const area = optionalNumber(record, 'area', path, { integer: true, min: 1 });
+      const perimeter = optionalNumber(record, 'perimeter', path, { integer: true, min: 1 });
+      if (area === undefined && perimeter === undefined) {
+        fail(path, 'առնվազն area կամ perimeter է պահանջվում');
+      }
+      return { type, area, perimeter };
+    }
+    default:
+      return fail(`${path}.type`, `անհայտ առաջադրանքի կանոն՝ ${type}`);
+  }
+}
+
+function parseLabMissions(raw: unknown, path: string): LabMission[] | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+  const list = requireArray({ missions: raw }, 'missions', path);
+  if (list.length === 0) {
+    return undefined;
+  }
+  const missions = list.map((item, index) => {
+    const itemPath = `${path}[${index}]`;
+    const record = requireRecord(item, itemPath);
+    const checksRaw = requireArray(record, 'checks', itemPath);
+    if (checksRaw.length === 0) {
+      fail(`${itemPath}.checks`, 'առնվազն մեկ ստուգման կանոն է պահանջվում');
+    }
+    return {
+      id: requireId(record, 'id', itemPath),
+      prompt: requireString(record, 'prompt', itemPath),
+      hint: optionalString(record, 'hint', itemPath),
+      checks: checksRaw.map((rule, ruleIndex) =>
+        parseMissionRule(rule, `${itemPath}.checks[${ruleIndex}]`),
+      ),
+    };
+  });
+  assertUnique(
+    missions.map((mission) => mission.id),
+    path,
+  );
+  return missions;
 }
 
 function parseLab(raw: unknown, path: string): LabConfig {
@@ -451,6 +794,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
   const type = requireString(record, 'type', path);
   const title = requireString(record, 'title', path);
   const description = requireString(record, 'description', path);
+  const missions = parseLabMissions(record.missions, `${path}.missions`);
   const config = requireRecord(record.config, `${path}.config`);
 
   if (type === 'equalizer') {
@@ -472,6 +816,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
       type,
       title,
       description,
+      missions,
       config: {
         min,
         max,
@@ -525,6 +870,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
       type,
       title,
       description,
+      missions,
       config: {
         min,
         max,
@@ -532,6 +878,144 @@ function parseLab(raw: unknown, path: string): LabConfig {
         initial: initialRaw as number[],
         segments,
         totalLabel: optionalString(config, 'totalLabel', `${path}.config`),
+        unit: optionalString(config, 'unit', `${path}.config`),
+      },
+    };
+  }
+
+  if (type === 'place-value') {
+    const placesRaw = requireArray(config, 'places', `${path}.config`);
+    if (placesRaw.length < 2 || placesRaw.length > 5) {
+      fail(`${path}.config.places`, 'պահանջվում է 2-ից 5 կարգ');
+    }
+    const places = placesRaw.map((place, index) => {
+      const placePath = `${path}.config.places[${index}]`;
+      const placeRecord = requireRecord(place, placePath);
+      const tone = optionalString(placeRecord, 'tone', placePath);
+      if (tone !== undefined && !['a', 'b', 'c', 'diff', 'total'].includes(tone)) {
+        fail(`${placePath}.tone`, 'անհայտ գույնի նշում');
+      }
+      return {
+        label: requireString(placeRecord, 'label', placePath),
+        multiplier: requireNumber(placeRecord, 'multiplier', placePath, { integer: true, min: 1 }),
+        tone: tone as DiagramTone | undefined,
+      };
+    });
+    const initialRaw = requireArray(config, 'initialDigits', `${path}.config`);
+    if (
+      initialRaw.length !== places.length ||
+      initialRaw.some((value) => typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value > 9)
+    ) {
+      fail(`${path}.config.initialDigits`, `պահանջվում է ${places.length} թվանշան (0–9)`);
+    }
+    return {
+      type,
+      title,
+      description,
+      missions,
+      config: {
+        places,
+        initialDigits: initialRaw as number[],
+      },
+    };
+  }
+
+  if (type === 'number-line') {
+    const min = requireNumber(config, 'min', `${path}.config`, { integer: true });
+    const max = requireNumber(config, 'max', `${path}.config`, { integer: true });
+    if (min >= max) {
+      fail(`${path}.config`, 'min-ը պետք է փոքր լինի max-ից');
+    }
+    const step = optionalNumber(config, 'step', `${path}.config`, { integer: true, min: 1 }) ?? 1;
+    const majorStep = optionalNumber(config, 'majorStep', `${path}.config`, { integer: true, min: 1 });
+    const initial = requireNumber(config, 'initial', `${path}.config`, { integer: true, min, max });
+    const compareTo = optionalNumber(config, 'compareTo', `${path}.config`, { integer: true, min, max });
+    const roundTo = optionalNumber(config, 'roundTo', `${path}.config`, { integer: true, min: 2 });
+    return {
+      type,
+      title,
+      description,
+      missions,
+      config: {
+        min,
+        max,
+        step,
+        majorStep,
+        initial,
+        compareTo,
+        roundTo,
+        label: optionalString(config, 'label', `${path}.config`),
+        unit: optionalString(config, 'unit', `${path}.config`),
+      },
+    };
+  }
+
+  if (type === 'fraction-builder') {
+    const maxDenominator = requireNumber(config, 'maxDenominator', `${path}.config`, {
+      integer: true,
+      min: 2,
+      max: 16,
+    });
+    const initialDenominator = requireNumber(config, 'initialDenominator', `${path}.config`, {
+      integer: true,
+      min: 2,
+      max: maxDenominator,
+    });
+    const initialNumerator = requireNumber(config, 'initialNumerator', `${path}.config`, {
+      integer: true,
+      min: 0,
+      max: initialDenominator,
+    });
+    const shapeRaw = optionalString(config, 'shape', `${path}.config`) ?? 'bar';
+    if (shapeRaw !== 'bar' && shapeRaw !== 'circle') {
+      fail(`${path}.config.shape`, 'պետք է լինի «bar» կամ «circle»');
+    }
+    return {
+      type,
+      title,
+      description,
+      missions,
+      config: {
+        maxDenominator,
+        initialNumerator,
+        initialDenominator,
+        shape: shapeRaw,
+        unitLabel: optionalString(config, 'unitLabel', `${path}.config`),
+      },
+    };
+  }
+
+  if (type === 'area-grid') {
+    const maxWidth = requireNumber(config, 'maxWidth', `${path}.config`, {
+      integer: true,
+      min: 2,
+      max: 14,
+    });
+    const maxHeight = requireNumber(config, 'maxHeight', `${path}.config`, {
+      integer: true,
+      min: 2,
+      max: 12,
+    });
+    const initialWidth = requireNumber(config, 'initialWidth', `${path}.config`, {
+      integer: true,
+      min: 1,
+      max: maxWidth,
+    });
+    const initialHeight = requireNumber(config, 'initialHeight', `${path}.config`, {
+      integer: true,
+      min: 1,
+      max: maxHeight,
+    });
+    return {
+      type,
+      title,
+      description,
+      missions,
+      config: {
+        maxWidth,
+        maxHeight,
+        initialWidth,
+        initialHeight,
         unit: optionalString(config, 'unit', `${path}.config`),
       },
     };
@@ -624,6 +1108,111 @@ function parseConstraints(raw: unknown, path: string): GeneratorConstraints | un
   };
 }
 
+function parseTemplateDiagram(
+  raw: unknown,
+  path: string,
+): TemplateSegmentDiagram | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+  const record = requireRecord(raw, path);
+  const type = requireString(record, 'type', path);
+  if (type !== 'segment-model') {
+    fail(`${path}.type`, 'վարժության գծագրի համար աջակցվում է միայն «segment-model»');
+  }
+  const valuesRaw = requireArray(record, 'values', path);
+  if (valuesRaw.length === 0) {
+    fail(`${path}.values`, 'առնվազն մեկ արժեք է պահանջվում');
+  }
+  const values: TemplateSegmentValue[] = valuesRaw.map((item, index) => {
+    const itemPath = `${path}.values[${index}]`;
+    const itemRecord = requireRecord(item, itemPath);
+    const id = optionalString(itemRecord, 'id', itemPath) ?? `part-${index + 1}`;
+    if (!idPattern.test(id)) {
+      fail(`${itemPath}.id`, 'id-ը պարունակում է անվավեր նշաններ');
+    }
+    const tone = optionalString(itemRecord, 'tone', itemPath);
+    if (tone !== undefined && !['a', 'b', 'c', 'diff', 'total'].includes(tone)) {
+      fail(`${itemPath}.tone`, 'անհայտ գույնի նշում');
+    }
+    const rawValue = itemRecord.value;
+    let value: number | string;
+    if (typeof rawValue === 'number' && Number.isFinite(rawValue) && rawValue >= 0) {
+      value = rawValue;
+    } else if (typeof rawValue === 'string' && rawValue.trim().length > 0) {
+      value = rawValue;
+    } else {
+      fail(`${itemPath}.value`, 'պահանջվում է ոչ բացասական թիվ կամ արտահայտություն');
+    }
+    return {
+      id,
+      label: requireString(itemRecord, 'label', itemPath),
+      value,
+      tone: tone as DiagramTone | undefined,
+      hideValue: optionalBoolean(itemRecord, 'hideValue', itemPath),
+    };
+  });
+  const highlights = optionalStringArray(record, 'highlights', path);
+  if (highlights) {
+    for (const highlight of highlights) {
+      if (!values.some((value) => value.id === highlight)) {
+        fail(`${path}.highlights`, `չգտնված արժեք՝ ${highlight}`);
+      }
+    }
+  }
+  return {
+    type,
+    label: requireString(record, 'label', path),
+    values,
+    highlights,
+    highlightNote: optionalString(record, 'highlightNote', path),
+    totalLabel: optionalString(record, 'totalLabel', path),
+    showTotal: optionalBoolean(record, 'showTotal', path),
+    hideTotal: optionalBoolean(record, 'hideTotal', path),
+    unit: optionalString(record, 'unit', path),
+    caption: optionalString(record, 'caption', path),
+  };
+}
+
+function parseCompareConfig(raw: unknown, path: string): CompareConfig {
+  const record = requireRecord(raw, path);
+  return {
+    leftLabel: requireString(record, 'leftLabel', path),
+    rightLabel: requireString(record, 'rightLabel', path),
+    leftValue: requireString(record, 'leftValue', path),
+    rightValue: requireString(record, 'rightValue', path),
+  };
+}
+
+function parseExerciseChoices(raw: unknown, path: string): ExerciseChoiceOption[] {
+  const optionsRaw = requireArray({ options: raw }, 'options', path);
+  if (optionsRaw.length < 2) {
+    fail(path, 'առնվազն երկու տարբերակ է պահանջվում');
+  }
+  const choices = optionsRaw.map((option, index) => {
+    const optionPath = `${path}[${index}]`;
+    const optionRecord = requireRecord(option, optionPath);
+    const correct = optionRecord.correct;
+    if (typeof correct !== 'boolean') {
+      fail(`${optionPath}.correct`, 'boolean արժեք է պահանջվում');
+    }
+    return {
+      id: requireId(optionRecord, 'id', optionPath),
+      text: requireString(optionRecord, 'text', optionPath),
+      correct,
+      feedback: optionalString(optionRecord, 'feedback', optionPath),
+    };
+  });
+  assertUnique(
+    choices.map((choice) => choice.id),
+    path,
+  );
+  if (choices.filter((choice) => choice.correct).length !== 1) {
+    fail(path, 'պետք է լինի ուղիղ մեկ ճիշտ պատասխան');
+  }
+  return choices;
+}
+
 function parseTemplate(raw: unknown, path: string): GeneratorTemplate {
   const record = requireRecord(raw, path);
   const variablesRaw = requireRecord(record.variables, `${path}.variables`);
@@ -649,6 +1238,11 @@ function parseTemplate(raw: unknown, path: string): GeneratorTemplate {
     definedVariables.add(name);
   }
 
+  const kindRaw = optionalString(record, 'kind', path) ?? 'input';
+  if (kindRaw !== 'input' && kindRaw !== 'compare' && kindRaw !== 'choice') {
+    fail(`${path}.kind`, 'պետք է լինի «input», «compare» կամ «choice»');
+  }
+
   const hintsRaw = requireArray(record, 'hints', path);
   if (hintsRaw.length !== 2) {
     fail(`${path}.hints`, 'ճիշտ երկու հուշում է պահանջվում');
@@ -665,29 +1259,83 @@ function parseTemplate(raw: unknown, path: string): GeneratorTemplate {
     fail(`${path}.answerType`, 'պետք է լինի «number» կամ «text»');
   }
 
+  const equation = optionalString(record, 'equation', path);
+  if (equation !== undefined && !equation.includes('?')) {
+    fail(`${path}.equation`, 'հավասարումը պետք է պարունակի «?» նշան՝ դատարկ արկղիկի համար');
+  }
+
+  const diagram = parseTemplateDiagram(record.diagram, `${path}.diagram`);
+  const compare =
+    kindRaw === 'compare'
+      ? parseCompareConfig(record.compare, `${path}.compare`)
+      : undefined;
+  const choices =
+    kindRaw === 'choice'
+      ? parseExerciseChoices(record.choices, `${path}.choices`)
+      : undefined;
+  const answer =
+    kindRaw === 'input'
+      ? requireString(record, 'answer', path)
+      : optionalString(record, 'answer', path);
+
   const template: GeneratorTemplate = {
     id: requireId(record, 'id', path),
     label: requireString(record, 'label', path),
     description: optionalString(record, 'description', path),
+    kind: kindRaw,
     variables,
     constraints: parseConstraints(record.constraints, `${path}.constraints`),
     prompt: requireString(record, 'prompt', path),
-    answer: requireString(record, 'answer', path),
+    equation,
+    diagram,
+    compare,
+    choices,
+    answer,
     answerType: answerTypeRaw,
     unit: optionalString(record, 'unit', path),
     hints,
     solutionSteps: requireStringArray(record, 'solutionSteps', path),
   };
 
-  const placeholders = [
+  const placeholderSources: string[] = [
     template.prompt,
-    template.answer,
+    template.equation ?? '',
+    template.answer ?? '',
     template.unit ?? '',
     template.hints[0],
     template.hints[1],
     ...template.solutionSteps,
-  ].flatMap(collectPlaceholders);
-  for (const placeholder of placeholders) {
+  ];
+  if (template.compare) {
+    placeholderSources.push(
+      template.compare.leftLabel,
+      template.compare.rightLabel,
+      template.compare.leftValue,
+      template.compare.rightValue,
+    );
+  }
+  if (template.choices) {
+    for (const choice of template.choices) {
+      placeholderSources.push(choice.text, choice.feedback ?? '');
+    }
+  }
+  if (template.diagram) {
+    placeholderSources.push(
+      template.diagram.label,
+      template.diagram.highlightNote ?? '',
+      template.diagram.totalLabel ?? '',
+      template.diagram.unit ?? '',
+      template.diagram.caption ?? '',
+    );
+    for (const item of template.diagram.values) {
+      placeholderSources.push(item.label);
+      if (typeof item.value === 'string') {
+        placeholderSources.push(item.value);
+      }
+    }
+  }
+
+  for (const placeholder of placeholderSources.flatMap(collectPlaceholders)) {
     if (!(placeholder in variables)) {
       fail(`${path}`, `անհայտ փոփոխական՝ {{${placeholder}}}`);
     }

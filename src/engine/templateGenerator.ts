@@ -1,9 +1,13 @@
 import {
   LESSON_STAR_CAP,
+  type ExerciseChoiceOption,
+  type GeneratedCompareData,
   type GeneratedExercise,
   type GeneratorTemplate,
   type LessonData,
   type LessonProgress,
+  type SegmentDiagram,
+  type TemplateSegmentDiagram,
   type VariableSpec,
 } from '../types/schema';
 
@@ -16,6 +20,17 @@ function randomInt(min: number, max: number): number {
 
 function pickValue<T>(values: readonly T[]): T {
   return values[Math.floor(Math.random() * values.length)] as T;
+}
+
+function shuffle<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    const current = copy[index] as T;
+    copy[index] = copy[swapIndex] as T;
+    copy[swapIndex] = current;
+  }
+  return copy;
 }
 
 export function renderTemplate(template: string, variables: VariableMap): string {
@@ -205,6 +220,41 @@ function constraintsSatisfied(template: GeneratorTemplate, variables: VariableMa
   return true;
 }
 
+function resolveTemplateDiagram(
+  diagram: TemplateSegmentDiagram,
+  variables: VariableMap,
+): SegmentDiagram {
+  return {
+    type: 'segment-model',
+    label: renderTemplate(diagram.label, variables),
+    values: diagram.values.map((item) => {
+      const value =
+        typeof item.value === 'number'
+          ? item.value
+          : evaluateTemplateExpression(item.value, variables);
+      if (!Number.isFinite(value) || value < 0) {
+        throw new Error(`Գծագրի «${item.label}» արժեքը անվավեր է`);
+      }
+      return {
+        id: item.id,
+        label: renderTemplate(item.label, variables),
+        value,
+        tone: item.tone,
+        hideValue: item.hideValue,
+      };
+    }),
+    highlights: diagram.highlights,
+    highlightNote: diagram.highlightNote
+      ? renderTemplate(diagram.highlightNote, variables)
+      : undefined,
+    totalLabel: diagram.totalLabel ? renderTemplate(diagram.totalLabel, variables) : undefined,
+    showTotal: diagram.showTotal,
+    hideTotal: diagram.hideTotal,
+    unit: diagram.unit ? renderTemplate(diagram.unit, variables) : undefined,
+    caption: diagram.caption ? renderTemplate(diagram.caption, variables) : undefined,
+  };
+}
+
 export function getTemplate(lesson: LessonData, templateId: string): GeneratorTemplate | undefined {
   return lesson.generator.templates.find((template) => template.id === templateId);
 }
@@ -225,21 +275,62 @@ export function generateExercise(lesson: LessonData, templateId: string): Genera
     }
   }
   if (!variables) {
-    throw new Error(`Չհաջողվեց գեներացնել «${template.label}» վարժությունը՝ սահմանափակումները չբավարարվեցին`);
+    throw new Error(
+      `Չհաջողվեց գեներացնել «${template.label}» վարժությունը՝ սահմանափակումները չբավարարվեցին`,
+    );
   }
 
-  const answerType = template.answerType ?? 'number';
-  let answer: string;
-  if (answerType === 'number') {
-    const value = evaluateTemplateExpression(template.answer, variables);
-    if (!Number.isInteger(value)) {
-      throw new Error(`«${template.label}» պատասխանը ամբողջ թիվ չէ`);
+  const kind = template.kind ?? 'input';
+  let answerType = template.answerType ?? 'number';
+  let answer = '';
+  let compare: GeneratedCompareData | undefined;
+  let choices: ExerciseChoiceOption[] | undefined;
+
+  if (kind === 'compare') {
+    if (!template.compare) {
+      throw new Error(`«${template.label}» համեմատման տվյալները բացակայում են`);
     }
-    answer = String(value);
+    const left = evaluateTemplateExpression(template.compare.leftValue, variables);
+    const right = evaluateTemplateExpression(template.compare.rightValue, variables);
+    const correctOperator: '<' | '=' | '>' = left < right ? '<' : left > right ? '>' : '=';
+    compare = {
+      leftLabel: renderTemplate(template.compare.leftLabel, variables),
+      rightLabel: renderTemplate(template.compare.rightLabel, variables),
+      correctOperator,
+    };
+    answer = correctOperator;
+    answerType = 'text';
+  } else if (kind === 'choice') {
+    if (!template.choices || template.choices.length < 2) {
+      throw new Error(`«${template.label}» ընտրության տարբերակները բացակայում են`);
+    }
+    choices = shuffle(
+      template.choices.map((option) => ({
+        id: option.id,
+        text: renderTemplate(option.text, variables),
+        correct: option.correct,
+        feedback: option.feedback ? renderTemplate(option.feedback, variables) : undefined,
+      })),
+    );
+    const correctOption = choices.find((option) => option.correct);
+    if (!correctOption) {
+      throw new Error(`«${template.label}» ճիշտ տարբերակը չի գտնվել`);
+    }
+    answer = correctOption.text;
+    answerType = 'text';
   } else {
-    answer = renderTemplate(template.answer, variables).trim();
-    if (answer.length === 0) {
-      throw new Error(`«${template.label}» պատասխանը դատարկ է`);
+    const rawAnswer = template.answer ?? '';
+    if (answerType === 'number') {
+      const value = evaluateTemplateExpression(rawAnswer, variables);
+      if (!Number.isInteger(value)) {
+        throw new Error(`«${template.label}» պատասխանը ամբողջ թիվ չէ`);
+      }
+      answer = String(value);
+    } else {
+      answer = renderTemplate(rawAnswer, variables).trim();
+      if (answer.length === 0) {
+        throw new Error(`«${template.label}» պատասխանը դատարկ է`);
+      }
     }
   }
 
@@ -249,7 +340,12 @@ export function generateExercise(lesson: LessonData, templateId: string): Genera
       .slice(2, 7)}`,
     templateId: template.id,
     templateLabel: template.label,
+    kind,
     prompt: renderTemplate(template.prompt, variables),
+    equation: template.equation ? renderTemplate(template.equation, variables) : undefined,
+    diagram: template.diagram ? resolveTemplateDiagram(template.diagram, variables) : undefined,
+    compare,
+    choices,
     answer,
     answerType,
     unit: template.unit ? renderTemplate(template.unit, variables) : undefined,
@@ -278,6 +374,12 @@ export function normalizeAnswer(raw: string): string {
 }
 
 export function isAnswerCorrect(exercise: GeneratedExercise, raw: string): boolean {
+  if (exercise.kind === 'compare') {
+    return raw.trim() === exercise.compare?.correctOperator;
+  }
+  if (exercise.kind === 'choice') {
+    return Boolean(exercise.choices?.some((choice) => choice.id === raw && choice.correct));
+  }
   const normalized = normalizeAnswer(raw);
   if (normalized.length === 0) {
     return false;

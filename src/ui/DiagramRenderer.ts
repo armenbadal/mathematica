@@ -43,9 +43,13 @@ function renderSegmentModel(diagram: SegmentDiagram): HTMLElement {
     }
     const percent =
       totalWidth > 0 ? (value.value / totalWidth) * 100 : 100 / diagram.values.length;
+    const displayValue = value.hideValue ? '?' : formatValue(value.value, diagram.unit);
     piece.style.width = `${percent}%`;
-    piece.title = `${value.label}՝ ${formatValue(value.value, diagram.unit)}`;
-    const valueNode = el('strong', 'segment-value', formatValue(value.value, diagram.unit));
+    piece.title = `${value.label}՝ ${displayValue}`;
+    if (value.hideValue) {
+      piece.classList.add('is-unknown');
+    }
+    const valueNode = el('strong', 'segment-value', displayValue);
     const labelNode = el('span', 'segment-label', value.label);
     piece.append(valueNode, labelNode);
     bar.append(piece);
@@ -55,10 +59,11 @@ function renderSegmentModel(diagram: SegmentDiagram): HTMLElement {
 
   if (diagram.showTotal) {
     const total = diagram.values.reduce((sum, value) => sum + value.value, 0);
+    const totalDisplay = diagram.hideTotal ? '?' : formatValue(total, diagram.unit);
     const totalRow = el('div', 'segment-total');
     totalRow.append(
       el('span', 'segment-total-label', diagram.totalLabel ?? 'Ամբողջը'),
-      el('strong', 'segment-total-value', formatValue(total, diagram.unit)),
+      el('strong', 'segment-total-value', totalDisplay),
     );
     model.append(totalRow);
   }

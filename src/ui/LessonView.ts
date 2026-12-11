@@ -14,6 +14,9 @@ import {
   type LessonProgress,
   type ModuleMeta,
   type TestQuestion,
+  type TheoryCallout,
+  type TheoryCheckIn,
+  type WorkedExample,
 } from '../types/schema';
 import { renderDiagram } from './DiagramRenderer';
 import { renderLab } from './LabRenderer';
@@ -37,6 +40,130 @@ const tabDefinitions: Array<{ id: TabId; label: string; icon: IconName }> = [
 ];
 
 const optionLetters = ['Ա', 'Բ', 'Գ', 'Դ', 'Ե', 'Զ'];
+
+const calloutDefaultTitles: Record<TheoryCallout['kind'], string> = {
+  story: 'Առօրյա օրինակ',
+  pitfall: 'Զգույշ եղիր՝ մի՛ շփոթիր',
+  tip: 'Օգտակար հնարք',
+};
+
+function renderTheoryCallout(callout: TheoryCallout): HTMLElement {
+  const box = el('div', `theory-callout is-${callout.kind}`);
+  box.append(
+    el('span', 'theory-callout-label', callout.title ?? calloutDefaultTitles[callout.kind]),
+    el('p', 'theory-callout-text', callout.text),
+  );
+  return box;
+}
+
+function renderWorkedExample(example: WorkedExample): HTMLElement {
+  const card = el('div', 'worked-example');
+  const head = el('div', 'worked-example-head');
+  head.append(
+    el('span', 'worked-example-badge', 'Քայլ առ քայլ օրինակ'),
+    el('h4', 'worked-example-title', example.title),
+  );
+  const problem = el('p', 'worked-example-problem', example.problem);
+  const stepsHost = el('ol', 'worked-example-steps');
+  const conclusion = el('div', 'worked-example-conclusion');
+  conclusion.hidden = true;
+
+  const actions = el('div', 'worked-example-actions');
+  const nextStepBtn = el('button', 'btn btn-outline', 'Բացել առաջին քայլը');
+  nextStepBtn.type = 'button';
+  const showAllBtn = el('button', 'btn btn-ghost', 'Ցույց տալ բոլորը');
+  showAllBtn.type = 'button';
+  actions.append(nextStepBtn, showAllBtn);
+
+  let revealed = 0;
+
+  const appendStep = (index: number): void => {
+    const step = example.steps[index];
+    if (!step) {
+      return;
+    }
+    const item = el('li', 'worked-example-step');
+    if (step.label) {
+      item.append(el('span', 'worked-step-label', step.label));
+    }
+    item.append(el('p', 'worked-step-text', step.text));
+    stepsHost.append(item);
+  };
+
+  const syncButtons = (): void => {
+    const allStepsShown = revealed >= example.steps.length;
+    if (allStepsShown) {
+      if (example.conclusion) {
+        conclusion.hidden = false;
+        conclusion.replaceChildren(
+          el('span', 'worked-conclusion-label', 'Եզրակացություն'),
+          el('p', undefined, example.conclusion),
+        );
+      }
+      nextStepBtn.disabled = true;
+      nextStepBtn.textContent = 'Բոլոր քայլերը բացված են';
+      showAllBtn.hidden = true;
+    } else {
+      nextStepBtn.textContent =
+        revealed === 0 ? 'Բացել առաջին քայլը' : `Հաջորդ քայլը (${revealed + 1}/${example.steps.length})`;
+    }
+  };
+
+  nextStepBtn.addEventListener('click', () => {
+    if (revealed >= example.steps.length) {
+      return;
+    }
+    appendStep(revealed);
+    revealed += 1;
+    syncButtons();
+  });
+
+  showAllBtn.addEventListener('click', () => {
+    while (revealed < example.steps.length) {
+      appendStep(revealed);
+      revealed += 1;
+    }
+    syncButtons();
+  });
+
+  card.append(head, problem, stepsHost, conclusion, actions);
+  return card;
+}
+
+function renderTheoryCheckIn(checkIn: TheoryCheckIn): HTMLElement {
+  const box = el('div', 'theory-checkin');
+  box.append(
+    el('span', 'theory-checkin-label', 'Մինի-ստուգում'),
+    el('p', 'theory-checkin-prompt', checkIn.prompt),
+  );
+  const optionsRow = el('div', 'theory-checkin-options');
+  const feedback = el('div', 'theory-checkin-feedback');
+  feedback.hidden = true;
+  feedback.setAttribute('aria-live', 'polite');
+
+  const buttons: HTMLButtonElement[] = [];
+  checkIn.options.forEach((option) => {
+    const button = el('button', 'checkin-option', option.text);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      buttons.forEach((btn) => {
+        btn.classList.remove('is-selected', 'is-correct', 'is-wrong');
+      });
+      button.classList.add('is-selected', option.correct ? 'is-correct' : 'is-wrong');
+      feedback.hidden = false;
+      feedback.className = `theory-checkin-feedback ${option.correct ? 'is-correct' : 'is-wrong'}`;
+      feedback.replaceChildren(
+        svgIcon(option.correct ? 'check' : 'hint', 'feedback-icon'),
+        el('span', undefined, option.feedback),
+      );
+    });
+    buttons.push(button);
+    optionsRow.append(button);
+  });
+
+  box.append(optionsRow, feedback);
+  return box;
+}
 
 function makeStarRow(stars: number): HTMLElement {
   const row = el('span', 'earned-stars');
@@ -220,6 +347,10 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
       card.append(host);
     }
 
+    if (section.callout) {
+      card.append(renderTheoryCallout(section.callout));
+    }
+
     if (section.bullets && section.bullets.length > 0) {
       const list = el('ul', 'theory-list');
       for (const bullet of section.bullets) {
@@ -228,11 +359,19 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
       card.append(list);
     }
 
+    if (section.workedExample) {
+      card.append(renderWorkedExample(section.workedExample));
+    }
+
     if (section.rule) {
       const rule = el('div', 'rule-callout');
       rule.append(el('span', 'rule-label', 'Կարևոր կանոն'));
       rule.append(el('p', 'rule-text', section.rule));
       card.append(rule);
+    }
+
+    if (section.checkIn) {
+      card.append(renderTheoryCheckIn(section.checkIn));
     }
 
     theoryPanel.append(card);
@@ -340,20 +479,13 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
     );
 
     const prompt = el('p', 'exercise-prompt', exercise.prompt);
-    const form = el('form', 'answer-form');
-    const field = el('div', 'answer-field');
-    const input = el('input', 'answer-input');
-    input.type = 'text';
-    input.inputMode = exercise.answerType === 'number' ? 'numeric' : 'text';
-    input.autocomplete = 'off';
-    input.placeholder = 'Քո պատասխանը';
-    input.setAttribute('aria-label', 'Քո պատասխանը');
-    const unit = el('span', 'answer-unit', exercise.unit ?? '');
-    field.append(input, unit);
-    const submitButton = el('button', 'btn btn-primary');
-    submitButton.type = 'submit';
-    submitButton.append(svgIcon('check', 'button-icon'), el('span', undefined, 'Ստուգել'));
-    form.append(field, submitButton);
+    card.append(head, prompt);
+
+    if (exercise.diagram) {
+      const diagramHost = el('div', 'exercise-diagram-host');
+      renderDiagram(exercise.diagram, diagramHost);
+      card.append(diagramHost);
+    }
 
     const feedback = el('div', 'exercise-feedback');
     feedback.hidden = true;
@@ -381,6 +513,7 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
     hintArea.append(hintActions, hintNote);
 
     let solved = false;
+    let disableInteraction = (): void => {};
 
     const addHintCard = (index: 0 | 1): void => {
       if (hintArea.querySelector(`[data-hint="${index}"]`)) {
@@ -439,45 +572,26 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
       updateHintButtons();
     });
 
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (solved) {
-        return;
-      }
-      const raw = input.value;
-      if (raw.trim().length === 0) {
-        feedback.hidden = false;
-        feedback.className = 'exercise-feedback is-note';
-        feedback.replaceChildren(
-          svgIcon('hint', 'feedback-icon'),
-          el('span', undefined, 'Նախ գրի՛ր պատասխանդ, ապա ստուգիր։'),
-        );
-        input.focus();
-        return;
-      }
-
-      attempts += 1;
-      if (!isAnswerCorrect(exercise, raw)) {
-        mutateProgress(registerAttempt);
-        feedback.hidden = false;
-        feedback.className = 'exercise-feedback is-wrong';
-        const headNode = el('div', 'feedback-head');
-        headNode.append(svgIcon('hint', 'feedback-icon'), el('strong', undefined, 'Դեռ ճիշտ չէ'));
-        feedback.replaceChildren(headNode);
-        feedback.append(
-          el(
-            'p',
-            undefined,
-            attempts >= 2
+    const showWrongFeedback = (customMessage?: string): void => {
+      mutateProgress(registerAttempt);
+      feedback.hidden = false;
+      feedback.className = 'exercise-feedback is-wrong';
+      const headNode = el('div', 'feedback-head');
+      headNode.append(svgIcon('hint', 'feedback-icon'), el('strong', undefined, 'Դեռ ճիշտ չէ'));
+      feedback.replaceChildren(headNode);
+      feedback.append(
+        el(
+          'p',
+          undefined,
+          customMessage ??
+            (attempts >= 2
               ? 'Կարդա՛ պայմանը ևս մեկ անգամ։ Կարող ես բացել առաջին հուշումը։'
-              : 'Ստուգի՛ր հաշվարկդ և համոզվի՛ր, որ պատասխանում ես հենց տրված հարցին։',
-          ),
-        );
-        input.select();
-        input.focus();
-        return;
-      }
+              : 'Ստուգի՛ր հաշվարկդ և համոզվի՛ր, որ պատասխանում ես հենց տրված հարցին։'),
+        ),
+      );
+    };
 
+    const completeExercise = (customMessage?: string): void => {
       solved = true;
       const earnedStars = computeStars(attempts, hintsUsed, solutionShown);
       sessionSolved += 1;
@@ -486,9 +600,7 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
       solutionShown = true;
       addSolution();
       updateHintButtons();
-
-      input.disabled = true;
-      submitButton.disabled = true;
+      disableInteraction();
 
       feedback.hidden = false;
       feedback.className = 'exercise-feedback is-correct';
@@ -503,11 +615,12 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
         el(
           'p',
           undefined,
-          earnedStars === 3
-            ? 'Գերազանց․ պատասխանել ես առաջին փորձից և առանց հուշումների։'
-            : earnedStars === 2
-              ? 'Լավ արդյունք։ Հաջորդ անգամ փորձիր հասնել երեք աստղի։'
-              : 'Այժմ փորձիր լուծել նմանատիպ խնդիր ինքնուրույն՝ առանց լուծումը բացելու։',
+          customMessage ??
+            (earnedStars === 3
+              ? 'Գերազանց․ պատասխանել ես առաջին փորձից և առանց հուշումների։'
+              : earnedStars === 2
+                ? 'Լավ արդյունք։ Հաջորդ անգամ փորձիր հասնել երեք աստղի։'
+                : 'Այժմ փորձիր լուծել նմանատիպ խնդիր ինքնուրույն՝ առանց լուծումը բացելու։'),
         ),
       );
 
@@ -521,9 +634,174 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
       card.append(footer);
 
       sessionNote.textContent = `Այս այցի ընթացքում՝ ${sessionSolved} վարժություն, ${sessionStars} աստղ։`;
-    });
+    };
 
-    card.append(head, prompt, form, feedback, hintArea);
+    if (exercise.kind === 'compare' && exercise.compare) {
+      const compareWrap = el('div', 'compare-exercise');
+      const board = el('div', 'compare-board');
+      const leftCard = el('div', 'compare-side', exercise.compare.leftLabel);
+      const slot = el('div', 'compare-slot', '?');
+      const rightCard = el('div', 'compare-side', exercise.compare.rightLabel);
+      board.append(leftCard, slot, rightCard);
+
+      const operators: Array<'<' | '=' | '>'> = ['<', '=', '>'];
+      const operatorLabels: Record<'<' | '=' | '>', string> = {
+        '<': 'փոքր է',
+        '=': 'հավասար է',
+        '>': 'մեծ է',
+      };
+      const actions = el('div', 'compare-actions');
+      const opButtons: HTMLButtonElement[] = [];
+
+      disableInteraction = () => {
+        opButtons.forEach((btn) => {
+          btn.disabled = true;
+        });
+      };
+
+      operators.forEach((operator) => {
+        const button = el('button', 'compare-btn');
+        button.type = 'button';
+        button.setAttribute('aria-label', `${operator} (${operatorLabels[operator]})`);
+        button.append(
+          el('span', 'compare-symbol', operator),
+          el('span', 'compare-word', operatorLabels[operator]),
+        );
+        button.addEventListener('click', () => {
+          if (solved) {
+            return;
+          }
+          attempts += 1;
+          slot.textContent = operator;
+          if (!isAnswerCorrect(exercise, operator)) {
+            button.classList.add('is-wrong');
+            button.disabled = true;
+            slot.classList.add('is-wrong');
+            showWrongFeedback('Հաշվի՛ր երկու կողմերի արժեքները առանձին-առանձին և նորից համեմատիր։');
+            return;
+          }
+          slot.classList.remove('is-wrong');
+          slot.classList.add('is-correct');
+          button.classList.add('is-correct');
+          completeExercise();
+        });
+        opButtons.push(button);
+        actions.append(button);
+      });
+
+      compareWrap.append(board, actions);
+      card.append(compareWrap);
+    } else if (exercise.kind === 'choice' && exercise.choices) {
+      const choiceList = el('div', 'exercise-choices');
+      const choiceButtons: HTMLButtonElement[] = [];
+
+      disableInteraction = () => {
+        choiceButtons.forEach((btn) => {
+          btn.disabled = true;
+        });
+      };
+
+      exercise.choices.forEach((choice, index) => {
+        const button = el('button', 'exercise-choice');
+        button.type = 'button';
+        button.append(
+          el('span', 'option-letter', optionLetters[index] ?? String(index + 1)),
+          el('span', 'option-text', choice.text),
+        );
+        button.addEventListener('click', () => {
+          if (solved) {
+            return;
+          }
+          attempts += 1;
+          if (!isAnswerCorrect(exercise, choice.id)) {
+            button.classList.add('is-wrong');
+            button.disabled = true;
+            showWrongFeedback(choice.feedback);
+            return;
+          }
+          button.classList.add('is-correct');
+          completeExercise(choice.feedback);
+        });
+        choiceButtons.push(button);
+        choiceList.append(button);
+      });
+
+      card.append(choiceList);
+    } else {
+      const form = el('form', 'answer-form');
+      const input = el('input', 'answer-input');
+      input.type = 'text';
+      input.inputMode = exercise.answerType === 'number' ? 'numeric' : 'text';
+      input.autocomplete = 'off';
+      input.placeholder = exercise.equation ? '?' : 'Քո պատասխանը';
+      input.setAttribute('aria-label', 'Քո պատասխանը');
+      const submitButton = el('button', 'btn btn-primary');
+      submitButton.type = 'submit';
+      submitButton.append(svgIcon('check', 'button-icon'), el('span', undefined, 'Ստուգել'));
+
+      if (exercise.equation) {
+        form.classList.add('answer-form-equation');
+        const board = el('div', 'equation-board');
+        const [before, ...rest] = exercise.equation.split('?');
+        const after = rest.join('?');
+        if (before) {
+          board.append(el('span', 'equation-part', before.trimEnd()));
+        }
+        const blankBox = el('span', 'equation-blank');
+        input.classList.add('equation-input');
+        blankBox.append(input);
+        board.append(blankBox);
+        if (after) {
+          board.append(el('span', 'equation-part', after.trimStart()));
+        }
+        if (exercise.unit) {
+          board.append(el('span', 'answer-unit', exercise.unit));
+        }
+        form.append(board, submitButton);
+      } else {
+        const field = el('div', 'answer-field');
+        const unit = el('span', 'answer-unit', exercise.unit ?? '');
+        field.append(input, unit);
+        form.append(field, submitButton);
+      }
+
+      disableInteraction = () => {
+        input.disabled = true;
+        submitButton.disabled = true;
+      };
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (solved) {
+          return;
+        }
+        const raw = input.value;
+        if (raw.trim().length === 0) {
+          feedback.hidden = false;
+          feedback.className = 'exercise-feedback is-note';
+          feedback.replaceChildren(
+            svgIcon('hint', 'feedback-icon'),
+            el('span', undefined, 'Նախ գրի՛ր պատասխանդ, ապա ստուգիր։'),
+          );
+          input.focus();
+          return;
+        }
+
+        attempts += 1;
+        if (!isAnswerCorrect(exercise, raw)) {
+          showWrongFeedback();
+          input.select();
+          input.focus();
+          return;
+        }
+
+        completeExercise();
+      });
+
+      card.append(form);
+    }
+
+    card.append(feedback, hintArea);
     exerciseHost.append(card);
   };
 
@@ -716,7 +994,23 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
         options.append(button);
       });
 
-      card.append(head, options, feedback);
+      card.append(head);
+
+      if (question.hint) {
+        const hintWrap = el('div', 'test-hint-wrap');
+        const hintBtn = el('button', 'btn btn-hint test-hint-btn');
+        hintBtn.type = 'button';
+        hintBtn.append(svgIcon('hint', 'button-icon'), el('span', undefined, 'Հուշում'));
+        const hintBox = el('div', 'test-hint-box', question.hint);
+        hintBox.hidden = true;
+        hintBtn.addEventListener('click', () => {
+          hintBox.hidden = !hintBox.hidden;
+        });
+        hintWrap.append(hintBtn, hintBox);
+        card.append(hintWrap);
+      }
+
+      card.append(options, feedback);
       quizHost.append(card);
     });
 
