@@ -71,7 +71,7 @@ function createModuleCard(
   module: ModuleMeta,
   lessons: LessonData[],
   progress: ProgressState,
-  onShowLessons: () => void,
+  onShowLessons: (lessonId: string) => void,
 ): HTMLElement {
   const hasLessons = lessons.length > 0;
   const moduleStars = lessons.reduce(
@@ -147,7 +147,10 @@ function createModuleCard(
     const showButton = el('button', 'btn btn-module');
     showButton.type = 'button';
     showButton.append(el('span', undefined, 'Տես դասերը'), svgIcon('arrow', 'button-icon'));
-    showButton.addEventListener('click', onShowLessons);
+    const firstLesson = lessons[0];
+    if (firstLesson) {
+      showButton.addEventListener('click', () => onShowLessons(firstLesson.id));
+    }
     footer.append(showButton);
   } else {
     const soon = el('button', 'btn btn-disabled');
@@ -169,6 +172,7 @@ function createLessonCard(
   const { lesson, module, indexInModule } = entry;
   const stat = lessonProgress(progress, lesson.id);
   const card = el('article', 'lesson-card');
+  card.id = `lesson-card-${lesson.id}`;
   card.style.setProperty('--module-accent', module.accent);
   card.style.setProperty('--module-accent-soft', module.accentSoft);
 
@@ -372,8 +376,13 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
   );
 
   const lessonsSection = createLessonsSection(library, progress, options.onOpenLesson);
-  const scrollToLessons = (): void => {
-    lessonsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const showModuleLessons = (lessonId: string): void => {
+    const target = document.getElementById(`lesson-card-${lessonId}`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      lessonsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const modulesSection = el('section', 'modules-section');
@@ -393,7 +402,7 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
         module,
         getModuleLessons(library, module.id),
         progress,
-        scrollToLessons,
+        showModuleLessons,
       ),
     );
   }

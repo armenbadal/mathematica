@@ -4290,13 +4290,21 @@ svg {
 /* --- Lesson worksheet cards --- */
 
 .hub .lessons-grid {
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
 }
 
 .hub .lesson-card {
-  gap: 0.55rem;
-  padding: 1.2rem 1.15rem 1.05rem 3.15rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(10rem, 0.55fr) auto;
+  grid-template-areas:
+    'top title       meta     footer'
+    'top description progress footer';
+  align-items: center;
+  column-gap: 1.1rem;
+  row-gap: 0.3rem;
+  min-height: 4.7rem;
+  padding: 0.75rem 1rem 0.75rem 3.15rem;
   border: 1.5px solid var(--text);
   border-left: 7px solid var(--module-accent);
   border-radius: 6px;
@@ -4322,8 +4330,8 @@ svg {
   border-radius: 50%;
   background: #e8ddc9;
   box-shadow:
-    0 1.8rem 0 #e8ddc9,
-    0 3.6rem 0 #e8ddc9;
+    0 1.6rem 0 #e8ddc9,
+    0 3.2rem 0 #e8ddc9;
 }
 
 .hub .lesson-card::after {
@@ -4344,6 +4352,13 @@ svg {
   box-shadow: 5px 5px 0 color-mix(in srgb, var(--module-accent) 30%, transparent);
 }
 
+.hub .lesson-card-top {
+  grid-area: top;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
 .hub .lesson-module-badge {
   padding: 0.18rem 0.45rem;
   border: 1px solid var(--module-accent);
@@ -4360,6 +4375,7 @@ svg {
 }
 
 .hub .lesson-title {
+  grid-area: title;
   font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 700;
@@ -4367,22 +4383,37 @@ svg {
 }
 
 .hub .lesson-description {
+  grid-area: description;
   color: var(--text-soft);
   font-size: 0.84rem;
 }
 
+.hub .lesson-card .lesson-description {
+  -webkit-line-clamp: 1;
+}
+
 .hub .lesson-meta {
+  grid-area: meta;
+  justify-content: flex-end;
   color: var(--text-faint);
   font-size: 0.7rem;
 }
 
 .hub .lesson-card .progress-track {
+  grid-area: progress;
   height: 7px;
-  margin: 0.15rem 0 0.25rem;
+  margin: 0;
 }
 
 .hub .lesson-card-footer {
-  border-top: 1px dashed var(--border);
+  grid-area: footer;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  margin-top: 0;
+  padding: 0 0 0 0.9rem;
+  border-top: 0;
+  border-left: 1px dashed var(--border);
 }
 
 .hub .lesson-card-note {
@@ -4451,6 +4482,39 @@ svg {
   .hub .modules-grid,
   .hub .lessons-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hub .lesson-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-height: 0;
+    padding: 0.9rem 1rem 0.9rem 1.1rem;
+    border-left-width: 5px;
+    background: var(--surface);
+  }
+
+  .hub .lesson-card-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hub .lesson-meta {
+    justify-content: flex-start;
+  }
+
+  .hub .lesson-card .lesson-description {
+    -webkit-line-clamp: 2;
+  }
+
+  .hub .lesson-card-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0 0;
+    border-left: 0;
+    border-top: 1px dashed var(--border);
   }
 }
 
