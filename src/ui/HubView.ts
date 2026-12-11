@@ -294,7 +294,6 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
   const firstLesson = entries[0]?.lesson;
 
   const page = el('main', 'hub');
-  page.append(el('div', 'hub-glow hub-glow-a'), el('div', 'hub-glow hub-glow-b'));
 
   const hero = el('section', 'hero');
   const heroCopy = el('div', 'hero-copy');
