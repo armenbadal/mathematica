@@ -8,6 +8,14 @@ import { renderOrderOfOperations } from './orderOfOperations';
 import { renderPathBuilder } from './pathBuilder';
 import { renderPlaceValue } from './placeValue';
 import { renderUnitConverter } from './unitConverter';
+import { renderFractionEquivalence } from './fractionEquivalence';
+import { renderMixedNumber } from './mixedNumber';
+import { renderAngleBuilder } from './angleBuilder';
+import { renderGeometryBuilder } from './geometryBuilder';
+import { renderCircleBuilder } from './circleBuilder';
+import { renderDataGraph } from './dataGraph';
+import { renderClockTime } from './clockTime';
+import { renderFractionOperations } from './fractionOperations';
 
 export type LabRenderer = (lab: LabConfig) => HTMLElement;
 
@@ -39,6 +47,30 @@ export function renderLabInto(lab: LabConfig, container: HTMLElement): void {
       return;
     case 'error-spotter':
       container.replaceChildren(renderErrorSpotter(lab));
+      return;
+    case 'fraction-equivalence':
+      container.replaceChildren(renderFractionEquivalence(lab));
+      return;
+    case 'mixed-number':
+      container.replaceChildren(renderMixedNumber(lab));
+      return;
+    case 'angle-builder':
+      container.replaceChildren(renderAngleBuilder(lab));
+      return;
+    case 'geometry-builder':
+      container.replaceChildren(renderGeometryBuilder(lab));
+      return;
+    case 'circle-builder':
+      container.replaceChildren(renderCircleBuilder(lab));
+      return;
+    case 'data-graph':
+      container.replaceChildren(renderDataGraph(lab));
+      return;
+    case 'clock-time':
+      container.replaceChildren(renderClockTime(lab));
+      return;
+    case 'fraction-operations':
+      container.replaceChildren(renderFractionOperations(lab));
       return;
   }
 }

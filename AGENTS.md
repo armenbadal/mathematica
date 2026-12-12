@@ -19,7 +19,7 @@ There is no test suite, lint step, formatter, CI, or codegen in this repo. Verif
 - Modules and lessons are loaded eagerly by `import.meta.glob` in `src/data/loader.ts` from `src/data/modules/*.json` and `src/data/lessons/*.json`.
 - Do not hardcode module/lesson lists or content in TypeScript. Adding a lesson should require only a new JSON file; adding a theme should require only a module JSON plus its lessons.
 - Lab types are rendered through `src/ui/labs/registry.ts`; each type lives in its own file under `src/ui/labs/`. `src/ui/LabRenderer.ts` is only a thin public entrypoint.
-- Supported lab types: `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder`, `area-grid`, `order-of-operations`, `unit-converter`, `error-spotter`. Labs may declare `missions` and `presets` in JSON.
+- Supported lab types: `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder`, `area-grid`, `order-of-operations`, `unit-converter`, `error-spotter`, `fraction-equivalence`, `mixed-number`, `angle-builder`, `geometry-builder`, `circle-builder`, `data-graph`, `clock-time`, `fraction-operations`. Labs may declare `missions` and `presets` in JSON.
 - Canonical authoring reference: `docs/adding-lessons-and-modules.md`. Runtime types and validators: `src/types/schema.ts`.
 - IDs must match `^[a-z0-9][a-z0-9-]*$` (lowercase ASCII letters, digits, hyphens). This applies to modules, lessons, sections, templates, questions, and option IDs.
 - A module with `"status": "coming-soon"` becomes available automatically when a lesson references its ID. Modules/lessons are sorted by `order`.

@@ -26,6 +26,190 @@
   --radius-lg: 12px;
 }
 
+/* ---------- Additional interactive labs ---------- */
+.equiv-visual,
+.mixed-visual,
+.angle-stage,
+.geometry-stage,
+.circle-stage,
+.data-stage,
+.clock-face,
+.fraction-operation-visual {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 20%, rgba(47, 95, 168, 0.07), transparent 45%),
+    var(--surface);
+  padding: 1.25rem;
+}
+
+.equiv-bar {
+  width: min(520px, 100%);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: 70px;
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.equiv-slice {
+  border: 0;
+  border-right: 1px solid var(--primary);
+  background: #fff;
+  cursor: pointer;
+}
+
+.equiv-slice:last-child { border-right: 0; }
+.equiv-slice.is-filled { background: #86b2e8; }
+
+.mixed-pieces {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mixed-whole { font-size: 3.2rem; color: var(--primary-dark); }
+.mixed-fraction-bar {
+  width: 160px;
+  height: 52px;
+  display: flex;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mixed-fraction-part { flex: 1; border-right: 1px solid var(--primary); background: #fff; }
+.mixed-fraction-part:last-child { border-right: 0; }
+.mixed-fraction-part.is-filled { background: #86b2e8; }
+.mixed-fraction-text { font-size: 1.35rem; font-weight: 800; }
+
+.shape-toggle { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+.shape-toggle .is-active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+.angle-svg { max-height: 210px; }
+.angle-line, .angle-arm { stroke: #314452; stroke-width: 8; stroke-linecap: round; }
+.angle-arm { stroke: var(--primary); }
+.angle-arc { fill: none; stroke: #c98a2e; stroke-width: 5; }
+
+.geometry-shape {
+  display: block;
+  border: 3px solid var(--primary);
+  background: rgba(47, 95, 168, 0.16);
+  max-width: 100%;
+}
+.geometry-triangle { width: min(360px, 90%); max-height: 260px; }
+.triangle-polygon { fill: rgba(47, 95, 168, 0.16); stroke: var(--primary); stroke-width: 3; }
+
+.circle-shape {
+  position: relative;
+  max-width: 280px;
+  max-height: 280px;
+  aspect-ratio: 1;
+  border: 4px solid var(--primary);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47,95,168,.12) 0 8%, transparent 9%), var(--surface);
+}
+.circle-shape::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 3px;
+  background: #c98a2e;
+  transform-origin: left center;
+}
+.circle-center {
+  position: absolute;
+  left: calc(50% - 5px);
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text);
+  z-index: 2;
+}
+
+.data-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.data-category {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 0.75rem;
+}
+.data-category-label { display: block; margin-bottom: 0.35rem; text-align: center; }
+.data-category-row { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 0.35rem; }
+.data-category-value { text-align: center; font-weight: 800; }
+.bar-chart {
+  width: min(600px, 100%);
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  border-left: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  padding: 0.5rem 0.75rem 0;
+}
+.bar-column { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bar-column-fill {
+  width: min(70px, 80%);
+  min-height: 4px;
+  position: relative;
+  background: linear-gradient(180deg, #86b2e8, var(--primary));
+  border-radius: 6px 6px 0 0;
+  transition: height 0.2s ease;
+}
+.bar-column-value { position: absolute; width: 100%; top: -1.55rem; text-align: center; }
+.bar-column-label { min-height: 2.5rem; padding-top: 0.35rem; text-align: center; font-size: 0.85rem; }
+.data-table {
+  width: min(520px, 100%);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  background: var(--surface);
+}
+.data-table-value { text-align: right; }
+
+.clock-face {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  min-height: 240px;
+  border: 5px solid var(--primary-dark);
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1deg, var(--border) 0deg 2deg, transparent 2deg 30deg), #fffdf6;
+}
+.clock-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+  transition: transform 0.18s ease;
+}
+.clock-hour { width: 9px; height: 67px; background: var(--text); margin-left: -4.5px; }
+.clock-minute { width: 5px; height: 92px; background: var(--primary); margin-left: -2.5px; }
+.clock-pin { position: absolute; left: calc(50% - 7px); top: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: #c98a2e; }
+
+.fraction-operation-equation { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.8rem; font-size: 1.25rem; }
+.fraction-term { min-width: 78px; padding: 0.65rem; border: 2px solid var(--border); border-radius: 8px; background: #fff; text-align: center; }
+.fraction-term.is-result { border-color: var(--primary); color: var(--primary-dark); }
+.fraction-operation-sign { color: var(--primary-dark); font-size: 1.5rem; }
+
 *,
 *::before,
 *::after {

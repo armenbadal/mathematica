@@ -276,6 +276,87 @@ export interface ErrorSpotterLab extends LabBase {
   };
 }
 
+export interface FractionEquivalenceLab extends LabBase {
+  type: 'fraction-equivalence';
+  config: {
+    maxDenominator: number;
+    initialNumerator: number;
+    initialDenominator: number;
+    targetNumerator?: number;
+    targetDenominator?: number;
+  };
+}
+
+export interface MixedNumberLab extends LabBase {
+  type: 'mixed-number';
+  config: {
+    maxWhole: number;
+    maxDenominator: number;
+    initialWhole: number;
+    initialNumerator: number;
+    initialDenominator: number;
+  };
+}
+
+export interface AngleBuilderLab extends LabBase {
+  type: 'angle-builder';
+  config: {
+    minAngle: number;
+    maxAngle: number;
+    step?: number;
+    initialAngle: number;
+    targetAngle?: number;
+  };
+}
+
+export interface GeometryBuilderLab extends LabBase {
+  type: 'geometry-builder';
+  config: {
+    maxWidth: number;
+    maxHeight: number;
+    initialWidth: number;
+    initialHeight: number;
+    unit?: string;
+  };
+}
+
+export interface CircleBuilderLab extends LabBase {
+  type: 'circle-builder';
+  config: {
+    maxRadius: number;
+    initialRadius: number;
+    unit?: string;
+  };
+}
+
+export interface DataGraphLab extends LabBase {
+  type: 'data-graph';
+  config: {
+    labels: string[];
+    initialValues: number[];
+    maxValue: number;
+  };
+}
+
+export interface ClockTimeLab extends LabBase {
+  type: 'clock-time';
+  config: {
+    initialHour: number;
+    initialMinute: number;
+  };
+}
+
+export interface FractionOperationsLab extends LabBase {
+  type: 'fraction-operations';
+  config: {
+    maxDenominator: number;
+    initialFirstNumerator: number;
+    initialFirstDenominator: number;
+    initialSecondNumerator: number;
+    initialSecondDenominator: number;
+  };
+}
+
 export type LabConfig =
   | EqualizerLab
   | PathBuilderLab
@@ -285,7 +366,15 @@ export type LabConfig =
   | AreaGridLab
   | OrderOfOperationsLab
   | UnitConverterLab
-  | ErrorSpotterLab;
+  | ErrorSpotterLab
+  | FractionEquivalenceLab
+  | MixedNumberLab
+  | AngleBuilderLab
+  | GeometryBuilderLab
+  | CircleBuilderLab
+  | DataGraphLab
+  | ClockTimeLab
+  | FractionOperationsLab;
 
 export type VariableSpec =
   | { type: 'int'; min: number; max: number; step?: number }
@@ -1369,6 +1458,117 @@ function parseLab(raw: unknown, path: string): LabConfig {
           min: 0,
           max: 6,
         }),
+      },
+    };
+  }
+
+  if (type === 'fraction-equivalence') {
+    const maxDenominator = requireNumber(config, 'maxDenominator', `${path}.config`, { integer: true, min: 2, max: 16 });
+    const initialDenominator = requireNumber(config, 'initialDenominator', `${path}.config`, { integer: true, min: 2, max: maxDenominator });
+    const initialNumerator = requireNumber(config, 'initialNumerator', `${path}.config`, { integer: true, min: 0, max: initialDenominator });
+    return {
+      type, title, description, missions, presets,
+      config: {
+        maxDenominator,
+        initialNumerator,
+        initialDenominator,
+        targetNumerator: optionalNumber(config, 'targetNumerator', `${path}.config`, { integer: true, min: 0 }),
+        targetDenominator: optionalNumber(config, 'targetDenominator', `${path}.config`, { integer: true, min: 2, max: maxDenominator }),
+      },
+    };
+  }
+
+  if (type === 'mixed-number') {
+    const maxWhole = requireNumber(config, 'maxWhole', `${path}.config`, { integer: true, min: 1, max: 20 });
+    const maxDenominator = requireNumber(config, 'maxDenominator', `${path}.config`, { integer: true, min: 2, max: 16 });
+    const initialDenominator = requireNumber(config, 'initialDenominator', `${path}.config`, { integer: true, min: 2, max: maxDenominator });
+    const initialWhole = requireNumber(config, 'initialWhole', `${path}.config`, { integer: true, min: 0, max: maxWhole });
+    const initialNumerator = requireNumber(config, 'initialNumerator', `${path}.config`, { integer: true, min: 0, max: initialDenominator - 1 });
+    return {
+      type, title, description, missions, presets,
+      config: { maxWhole, maxDenominator, initialWhole, initialNumerator, initialDenominator },
+    };
+  }
+
+  if (type === 'angle-builder') {
+    const minAngle = optionalNumber(config, 'minAngle', `${path}.config`, { integer: true, min: 0, max: 180 }) ?? 0;
+    const maxAngle = optionalNumber(config, 'maxAngle', `${path}.config`, { integer: true, min: minAngle + 1, max: 180 }) ?? 180;
+    const step = optionalNumber(config, 'step', `${path}.config`, { integer: true, min: 1, max: 30 }) ?? 5;
+    const initialAngle = requireNumber(config, 'initialAngle', `${path}.config`, { integer: true, min: minAngle, max: maxAngle });
+    return {
+      type, title, description, missions, presets,
+      config: {
+        minAngle,
+        maxAngle,
+        step,
+        initialAngle,
+        targetAngle: optionalNumber(config, 'targetAngle', `${path}.config`, { integer: true, min: minAngle, max: maxAngle }),
+      },
+    };
+  }
+
+  if (type === 'geometry-builder') {
+    const maxWidth = requireNumber(config, 'maxWidth', `${path}.config`, { integer: true, min: 2, max: 14 });
+    const maxHeight = requireNumber(config, 'maxHeight', `${path}.config`, { integer: true, min: 2, max: 12 });
+    const initialWidth = requireNumber(config, 'initialWidth', `${path}.config`, { integer: true, min: 1, max: maxWidth });
+    const initialHeight = requireNumber(config, 'initialHeight', `${path}.config`, { integer: true, min: 1, max: maxHeight });
+    return {
+      type, title, description, missions, presets,
+      config: { maxWidth, maxHeight, initialWidth, initialHeight, unit: optionalString(config, 'unit', `${path}.config`) },
+    };
+  }
+
+  if (type === 'circle-builder') {
+    const maxRadius = requireNumber(config, 'maxRadius', `${path}.config`, { integer: true, min: 2, max: 20 });
+    const initialRadius = requireNumber(config, 'initialRadius', `${path}.config`, { integer: true, min: 1, max: maxRadius });
+    return {
+      type, title, description, missions, presets,
+      config: { maxRadius, initialRadius, unit: optionalString(config, 'unit', `${path}.config`) },
+    };
+  }
+
+  if (type === 'data-graph') {
+    const labels = requireStringArray(config, 'labels', `${path}.config`);
+    if (labels.length < 2 || labels.length > 8) {
+      fail(`${path}.config.labels`, 'պահանջվում է 2-ից 8 կատեգորիա');
+    }
+    const initialValuesRaw = requireArray(config, 'initialValues', `${path}.config`);
+    if (initialValuesRaw.length !== labels.length || initialValuesRaw.some((value) => typeof value !== 'number' || !Number.isInteger(value))) {
+      fail(`${path}.config.initialValues`, 'կատեգորիաների քանակին համապատասխան ամբողջ թվերի զանգված է պահանջվում');
+    }
+    const maxValue = requireNumber(config, 'maxValue', `${path}.config`, { integer: true, min: 1, max: 100 });
+    if ((initialValuesRaw as number[]).some((value) => value < 0 || value > maxValue)) {
+      fail(`${path}.config.initialValues`, `արժեքները պետք է լինեն 0–${maxValue} սահմաններում`);
+    }
+    return {
+      type, title, description, missions, presets,
+      config: { labels, initialValues: initialValuesRaw as number[], maxValue },
+    };
+  }
+
+  if (type === 'clock-time') {
+    const initialHour = requireNumber(config, 'initialHour', `${path}.config`, { integer: true, min: 0, max: 23 });
+    const initialMinute = requireNumber(config, 'initialMinute', `${path}.config`, { integer: true, min: 0, max: 59 });
+    return {
+      type, title, description, missions, presets,
+      config: { initialHour, initialMinute },
+    };
+  }
+
+  if (type === 'fraction-operations') {
+    const maxDenominator = requireNumber(config, 'maxDenominator', `${path}.config`, { integer: true, min: 2, max: 16 });
+    const initialFirstDenominator = requireNumber(config, 'initialFirstDenominator', `${path}.config`, { integer: true, min: 2, max: maxDenominator });
+    const initialSecondDenominator = requireNumber(config, 'initialSecondDenominator', `${path}.config`, { integer: true, min: 2, max: maxDenominator });
+    const initialFirstNumerator = requireNumber(config, 'initialFirstNumerator', `${path}.config`, { integer: true, min: 0, max: initialFirstDenominator });
+    const initialSecondNumerator = requireNumber(config, 'initialSecondNumerator', `${path}.config`, { integer: true, min: 0, max: initialSecondDenominator });
+    return {
+      type, title, description, missions, presets,
+      config: {
+        maxDenominator,
+        initialFirstNumerator,
+        initialFirstDenominator,
+        initialSecondNumerator,
+        initialSecondDenominator,
       },
     };
   }
