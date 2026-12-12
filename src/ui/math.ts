@@ -20,12 +20,17 @@ export function appendMathText(parent: HTMLElement, text: string): void {
 
     const display = match[1] !== undefined;
     const source = display ? match[1] : match[2];
-    const host = document.createElement(display ? 'div' : 'span');
-    host.className = display ? 'math-display' : 'math-inline';
+    const before = text.slice(0, match.index);
+    const after = text.slice(match.index + match[0].length);
+    const isStandaloneDisplay =
+      display && before.trim() === '' && after.trim() === '';
+    const host = document.createElement(isStandaloneDisplay ? 'div' : 'span');
+    host.className =
+      display && isStandaloneDisplay ? 'math-display' : 'math-inline';
 
     try {
       katex.render(source.trim(), host, {
-        displayMode: display,
+        displayMode: isStandaloneDisplay,
         throwOnError: false,
         strict: 'ignore',
       });

@@ -1361,6 +1361,18 @@ svg {
   border-radius: 16px;
 }
 
+.diagram-wrap svg text {
+  font-size: 12px;
+}
+
+.diagram-wrap svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-inline: auto;
+}
+
 .diagram {
   display: block;
   width: 100%;
