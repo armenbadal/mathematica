@@ -2183,8 +2183,10 @@ svg {
 
 .area-grid {
   display: grid;
-  gap: 4px;
-  padding: 0.85rem;
+  width: 50%;
+  margin-inline: auto;
+  gap: 2px;
+  padding: 0.425rem;
   border-radius: 16px;
   background: #f8fafc;
   border: 1px solid var(--border);
@@ -2192,7 +2194,7 @@ svg {
 
 .area-cell {
   aspect-ratio: 1;
-  min-height: 22px;
+  min-height: 11px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -5945,14 +5947,14 @@ h4 {
       rgba(47, 95, 168, 0.06) 0,
       rgba(47, 95, 168, 0.06) 1px,
       transparent 1px,
-      transparent 20px
+      transparent 10px
     ),
     repeating-linear-gradient(
       90deg,
       rgba(47, 95, 168, 0.06) 0,
       rgba(47, 95, 168, 0.06) 1px,
       transparent 1px,
-      transparent 20px
+      transparent 10px
     ),
     var(--surface);
 }
