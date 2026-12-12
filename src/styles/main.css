@@ -1166,7 +1166,7 @@ svg {
 
 .diagram text {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 12px;
   fill: var(--text);
 }
 
@@ -1176,17 +1176,17 @@ svg {
 }
 
 .diagram .svg-strong {
-  font-size: 17px;
+  font-size: 13.6px;
   font-weight: 800;
 }
 
 .diagram .svg-muted {
-  font-size: 13px;
+  font-size: 10.4px;
   fill: #64748b;
 }
 
 .diagram .svg-caption {
-  font-size: 14px;
+  font-size: 11.2px;
   font-weight: 700;
   fill: #475569;
 }

@@ -3,46 +3,56 @@
   "moduleId": "operations",
   "order": 1,
   "title": "Գործողությունների կարգը արտահայտություններում և բաշխական օրենքը",
-  "description": "Սովորում ենք ճիշտ հաջորդականությամբ կատարել գումարման, հանման, բազմապատկման և բաժանման գործողությունները՝ փակագծերով և առանց փակագծերի, ինչպես նաև կիրառել բաշխական օրենքը։",
+  "description": "Սովորում ենք նույն կարգի գործողությունները կատարել ձախից աջ, բարձր կարգի գործողությունները՝ ցածր կարգից առաջ, փակագծերի ներսը հաշվել առաջինը, ինչպես նաև կիրառել բաշխական օրենքը երկու ուղղությամբ։",
   "objectives": [
-    "Ճիշտ հերթականությամբ հաշվել միևնույն կարգի և տարբեր կարգի գործողություններ պարունակող արտահայտությունները։",
-    "Կիրառել փակագծերի կանոնը՝ նախ հաշվելով ներփակագծային արտահայտությունը։",
-    "Օգտագործել բազմապատկման բաշխական օրենքը՝ արագ և հարմար հաշվարկների համար։"
+    "Նույն կարգի գործողությունները կատարել ձախից աջ և բացատրել, թե ինչու չի կարելի թվերը կամայականորեն խմբավորել։",
+    "Բարձր կարգի բազմապատկումն ու բաժանումը կատարել ցածր կարգի գումարումից և հանումից առաջ։",
+    "Փակագծերի ներսի արտահայտությունը հաշվել առաջինը՝ ներսում պահպանելով նույն կարգը, իսկ ներդրված փակագծերի դեպքում՝ ամենաներից սկսելով։",
+    "Համեմատել նույն թվերով փակագծերով և առանց փակագծերի արտահայտությունների արժեքները և բացատրել տարբերության պատճառը։",
+    "Կիրառել բազմապատկման բաշխական օրենքը գումարի և տարբերության նկատմամբ։",
+    "Ընդհանուր արտադրիչը դուրս բերել փակագծերից և ընտրել հարմար եղանակը։",
+    "Կիրառել կարգը կիրառական խնդիրներում, գտնել սխալ քայլը և ճանաչել սխալ հավասարությունը։"
   ],
-  "estimatedMinutes": 25,
+  "estimatedMinutes": 30,
   "theory": [
     {
       "id": "order-and-parentheses",
       "title": "Գործողությունների կատարման կարգը և փակագծերը",
       "paragraphs": [
-        "Երբ թվային արտահայտությունը պարունակում է միայն գումարման և հանման գործողություններ (կամ միայն բազմապատկման և բաժանման), գործողությունները կատարում ենք ձախից աջ՝ գրված հերթականությամբ։",
-        "Եթե արտահայտության մեջ կան և՛ գումարում/հանում, և՛ բազմապատկում/բաժանում, ապա նախ կատարում ենք բազմապատկումն ու բաժանումը (ձախից աջ), ապա՝ գումարումն ու հանումը (ձախից աջ)։ Իսկ փակագծերի առկայության դեպքում նախ հաշվում ենք փակագծերում գրված արտահայտության արժեքը։"
+        "Նույն արտահայտությունը գրելիս բոլորը պետք է ստանան նույն պատասխանը, ուստի գործողությունները կատարում ենք նախապես պայմանավորված կարգով։ Թվերը կամայականորեն խմբավորելը կարող է փոխել արդյունքը, հատկապես հանման և բաժանման դեպքում։",
+        "Եթե կան միայն գումարում և հանում, կամ միայն բազմապատկում և բաժանում, գործողությունները կատարում ենք ձախից աջ։ Օրինակ՝ 50 − 18 − 12 արտահայտությունում նախ կատարում ենք 50 − 18 = 32, ապա 32 − 12 = 20։ Չի կարելի սկսել երկրորդ հանումից կամ փակագծով խմբավորել 18 − 12-ը, որովհետև կստացվի 50 − (18 − 12) = 44՝ այլ արժեք։",
+        "Եթե միասին կան բարձր և ցածր կարգի գործողություններ, նախ կատարում ենք բազմապատկումը և բաժանումը ձախից աջ, ապա՝ գումարումն ու հանումը ձախից աջ։ Օրինակ՝ 20 − 6 · 2-ում նախ 6 · 2 = 12 է, ապա 20 − 12 = 8։",
+        "Փակագծերը ցույց են տալիս, որ ներսի գործողությունները պետք է կատարվեն առաջ։ Փակագծերի ներսում կարգը նույնն է՝ նախ բարձր կարգի, ապա ցածր կարգի գործողությունները։ Եթե կան մի քանի խումբ փակագծեր, սկսում ենք ամենաներից․ ((8 + 4) · 3 − 6) : 2 արտահայտությունում նախ հաշվում ենք 8 + 4 = 12-ը, ապա՝ 12 · 3 − 6 = 30-ը, և վերջում 30 : 2 = 15-ը։"
       ],
       "bullets": [
-        "Բազմապատկումն ու բաժանումը բարձր կարգի գործողություններ են, գումարումն ու հանումը՝ ցածր կարգի։",
-        "Նույն կարգի գործողությունները կատարում ենք ձախից աջ։",
-        "Փակագծերը փոխում են սովորական հերթականությունը՝ ցույց տալով, թե ինչը պետք է հաշվել առաջինը։"
+        "Բարձր կարգ՝ բազմապատկում (·) և բաժանում (:)։ Ցածր կարգ՝ գումարում (+) և հանում (−)։",
+        "Նույն կարգի գործողությունները կատարում ենք ձախից աջ՝ թվերը չխմբավորելով։",
+        "Փակագծերը կարող են փոխել արժեքը․ (6 + 4) · 3 = 30, մինչդեռ 6 + 4 · 3 = 18։"
       ],
-      "rule": "Նախ՝ փակագծերը, ապա՝ բազմապատկումը և բաժանումը (ձախից աջ), վերջում՝ գումարումը և հանումը (ձախից աջ)։",
+      "rule": "Նախ՝ ամենաների փակագծերը, ապա՝ բազմապատկումը և բաժանումը (ձախից աջ), վերջում՝ գումարումը և հանումը (ձախից աջ)։ Փակագծերի ներսում կարգը նույնն է։",
       "callout": {
         "kind": "pitfall",
         "title": "Մի՛ շփոթիր",
-        "text": "20 − 6 · 2 արտահայտությունում նախ պետք է կատարել 6 · 2 = 12 բազմապատկումը, և միայն հետո հանել՝ 20 − 12 = 8։ Չի կարելի նախ հանել 20 − 6։"
+        "text": "20 − 6 · 2 արտահայտությունում նախ պետք է կատարել 6 · 2 = 12 բազմապատկումը, և միայն հետո հանել՝ 20 − 12 = 8։ Չի կարելի նախ հանել 20 − 6, որովհետև արտահայտությունում փակագծեր չկան, որոնք կփոխեին կարգը։"
       },
       "workedExample": {
         "title": "Քայլ առ քայլ հաշվենք խառը գործողություններով արտահայտությունը",
         "problem": "Հաշվիր (12 + 8) · 3 − 15 արտահայտության արժեքը։",
         "steps": [
           {
-            "label": "Քայլ 1",
-            "text": "Նախ հաշվում ենք փակագծի ներսում․ 12 + 8 = 20։ Արտահայտությունը դառնում է 20 · 3 − 15։"
+            "label": "Քայլ 1 · Փակագծերը",
+            "text": "Փակագծերը ցույց են տալիս, որ դրանց ներսի գումարումը պետք է կատարվի առաջինը․ 12 + 8 = 20։ Արտահայտությունը դառնում է 20 · 3 − 15։"
           },
           {
-            "label": "Քայլ 2",
-            "text": "Այժմ կատարում ենք բազմապատկումը՝ 20 · 3 = 60, և ապա հանումը՝ 60 − 15 = 45։"
+            "label": "Քայլ 2 · Բազմապատկումը",
+            "text": "Բազմապատկումը բարձր կարգի գործողություն է, ուստի այն կատարվում է հանումից առաջ․ 20 · 3 = 60։ Արտահայտությունը դառնում է 60 − 15։"
+          },
+          {
+            "label": "Քայլ 3 · Հանումը",
+            "text": "Մնում է ցածր կարգի հանումը․ 60 − 15 = 45։"
           }
         ],
-        "conclusion": "Արտահայտության արժեքը 45 է։"
+        "conclusion": "Արտահայտության արժեքը 45 է։ Փակագծերը հեռացնելիս կստացվեր 12 + 8 · 3 − 15 = 21, ուստի փակագծերը փոխում են կարգը և արդյունքը։"
       },
       "checkIn": {
         "prompt": "Ինչի՞ց պետք է սկսել 30 + 18 : 3 արտահայտության հաշվումը։",
@@ -51,13 +61,19 @@
             "id": "a",
             "text": "18 : 3 բաժանումից",
             "correct": true,
-            "feedback": "Ճիշտ է․ բաժանումը գումարումից առաջ է կատարվում (18 : 3 = 6, ապա 30 + 6 = 36)։"
+            "feedback": "Ճիշտ է․ բաժանումը բարձր կարգի է և կատարվում է գումարումից առաջ (18 : 3 = 6, ապա 30 + 6 = 36)։"
           },
           {
             "id": "b",
             "text": "30 + 18 գումարումից",
             "correct": false,
-            "feedback": "Գումարումը չի կատարվում բաժանումից առաջ։ Փորձիր նորից։"
+            "feedback": "Գումարումը ցածր կարգի է և չի կատարվում բաժանումից առաջ։"
+          },
+          {
+            "id": "c",
+            "text": "Կարևոր չէ, թե որն առաջինը կատարենք",
+            "correct": false,
+            "feedback": "Կարգը կարևոր է․ սխալ կարգով կստացվեր (30 + 18) : 3 = 16, մինչդեռ ճիշտ արժեքը 36 է։"
           }
         ]
       },
@@ -66,7 +82,7 @@
           "type": "inline-svg",
           "ariaLabel": "Գործողությունների կատարման առաջնահերթության սխեման",
           "caption": "Քայլ առ քայլ հաջորդականությունը՝ փակագծերից դեպի բազմապատկում/բաժանում և գումարում/հանում։",
-          "svg": "<svg viewBox='0 0 600 150' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='580' height='130' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='28' y='34' width='156' height='68' rx='10' fill='#eef2ff' stroke='#4f46e5' stroke-width='2'/><text x='106' y='62' text-anchor='middle' font-size='13' font-weight='bold' fill='#312e81'>1. Փակագծեր (...)</text><text x='106' y='84' text-anchor='middle' font-size='12' fill='#4338ca'>Առաջինը ներսում</text><polygon points='196,68 212,60 212,76' transform='rotate(180 204 68)' fill='#64748b'/><rect x='220' y='34' width='172' height='68' rx='10' fill='#ecfdf5' stroke='#0f766e' stroke-width='2'/><text x='306' y='62' text-anchor='middle' font-size='13' font-weight='bold' fill='#065f46'>2. · և : (ձախից աջ)</text><text x='306' y='84' text-anchor='middle' font-size='12' fill='#047857'>Բարձր կարգ</text><polygon points='404,68 420,60 420,76' transform='rotate(180 412 68)' fill='#64748b'/><rect x='428' y='34' width='144' height='68' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2'/><text x='500' y='62' text-anchor='middle' font-size='13' font-weight='bold' fill='#92400e'>3. + և − (ձախից աջ)</text><text x='500' y='84' text-anchor='middle' font-size='12' fill='#b45309'>Ցածր կարգ</text></svg>"
+          "svg": "<svg viewBox='0 0 600 150' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='580' height='130' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='28' y='34' width='156' height='68' rx='10' fill='#eef2ff' stroke='#4f46e5' stroke-width='2'/><text x='106' y='62' text-anchor='middle' font-size='10.4' font-weight='bold' fill='#312e81'>1. Փակագծեր (...)</text><text x='106' y='84' text-anchor='middle' font-size='9.6' fill='#4338ca'>Առաջինը ներսում</text><polygon points='196,68 212,60 212,76' transform='rotate(180 204 68)' fill='#64748b'/><rect x='220' y='34' width='172' height='68' rx='10' fill='#ecfdf5' stroke='#0f766e' stroke-width='2'/><text x='306' y='62' text-anchor='middle' font-size='10.4' font-weight='bold' fill='#065f46'>2. · և : (ձախից աջ)</text><text x='306' y='84' text-anchor='middle' font-size='9.6' fill='#047857'>Բարձր կարգ</text><polygon points='404,68 420,60 420,76' transform='rotate(180 412 68)' fill='#64748b'/><rect x='428' y='34' width='144' height='68' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2'/><text x='500' y='62' text-anchor='middle' font-size='10.4' font-weight='bold' fill='#92400e'>3. + և − (ձախից աջ)</text><text x='500' y='84' text-anchor='middle' font-size='9.6' fill='#b45309'>Ցածր կարգ</text></svg>"
         }
       ]
     },
@@ -74,19 +90,63 @@
       "id": "distributive-law",
       "title": "Բազմապատկման բաշխական օրենքը",
       "paragraphs": [
-        "Թիվը գումարով բազմապատկելու համար կարելի է այդ թվով բազմապատկել յուրաքանչյուր գումարելին և գումարել ստացված արտադրյալները․ a · (b + c) = a · b + a · c։",
-        "Նույն կերպ՝ թիվը տարբերությամբ բազմապատկելու համար կարելի է այդ թվով բազմապատկել նվազելին և հանելին և առաջին արտադրյալից հանել երկրորդը․ a · (b − c) = a · b − a · c։ Այս հատկությունը հաճախ օգնում է ավելի հեշտ ու արագ հաշվել։"
+        "Պատկերացրու a խումբ, որոնցից յուրաքանչյուրում b + c առարկա կա։ Ընդհանուրը a · (b + c) է։ Յուրաքանչյուր խմբում առանձին կան b և c առարկաներ, ուստի նույն ընդհանուրը կարող ենք հաշվել նաև որպես a · b + a · c։ Այս հավասարությունն է բաշխական օրենքը․ a · (b + c) = a · b + a · c։",
+        "Նույն պատճառով՝ a · (b − c) = a · b − a · c։ a խմբից յուրաքանչյուրում c առարկա հանելիս ընդհանուր հանվում է a · c առարկա։ Բնական թվերի դեպքում b-ն պետք է փոքր չլինի c-ից, որպեսզի տարբերությունը ոչ բացասական լինի։",
+        "Օրենքը կարելի է կիրառել նաև հակառակ ուղղությամբ․ երբ երկու արտադրյալներն ունեն նույն արտադրիչը, այն դուրս ենք բերում փակագծերից։ Օրինակ՝ 6 · 5 + 6 · 4 = 6 · (5 + 4) = 54։ Երբեմն թիվը բաժանում ենք հարմար գումարի, օրինակ՝ 4 · 102 = 4 · (100 + 2) = 400 + 8 = 408։"
       ],
       "bullets": [
         "a · (b + c) = a · b + a · c (գումարման նկատմամբ բաշխականություն)։",
         "a · (b − c) = a · b − a · c (հանման նկատմամբ բաշխականություն)։",
-        "Ընդհանուր արտադրիչը կարելի է նաև դուրս բերել փակագծերից՝ հակառակ ուղղությամբ։"
+        "a · b + a · c = a · (b + c)․ ընդհանուր արտադրիչը դուրս է բերվում փակագծերից։",
+        "Բաշխական օրենքը չի փոխում արժեքը, այն միայն տալիս է այլ, երբեմն ավելի հարմար եղանակ։"
       ],
-      "rule": "Գումարը կամ տարբերությունը թվով բազմապատկելիս կարելի է բազմապատկել յուրաքանչյուր բաղադրիչն առանձին, ապա գումարել կամ հանել արդյունքները։",
+      "rule": "Գումարը կամ տարբերությունը թվով բազմապատկելիս բազմապատկում ենք յուրաքանչյուր բաղադրիչն առանձին, ապա գումարում կամ հանում ենք արդյունքները։ Հակառակ ուղղությամբ ընդհանուր արտադրիչը կարելի է դուրս բերել փակագծերից։",
       "callout": {
-        "kind": "tip",
-        "title": "Հաշվման հնարք",
-        "text": "4 · 102 հաշվելիս 102-ը ներկայացրու որպես 100 + 2․ 4 · (100 + 2) = 4 · 100 + 4 · 2 = 400 + 8 = 408։"
+        "kind": "pitfall",
+        "title": "Մի՛ բազմապատկիր միայն առաջին գումարելին",
+        "text": "6 · (10 + 3) = 6 · 10 + 3 գրելը սխալ է, որովհետև 6-ով պետք է բազմապատկել երկու գումարելիներն էլ․ 6 · 10 + 6 · 3 = 60 + 18 = 78, ոչ թե 63։"
+      },
+      "workedExample": {
+        "title": "Հաշվենք փակագծերով և ստուգենք բաշխական օրենքով",
+        "problem": "Հաշվիր 7 · (20 + 3) արտահայտության արժեքը և ստուգիր բաշխական եղանակով։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Փակագծերի ներսը",
+            "text": "Նախ գումարում ենք փակագծերի ներսում․ 20 + 3 = 23։ Փակագծերը նշանակում են, որ այս գումարը պետք է ստացվի նախքան բազմապատկումը, ուստի արտահայտությունը դառնում է 7 · 23։"
+          },
+          {
+            "label": "Քայլ 2 · Բազմապատկումը",
+            "text": "Բազմապատկում ենք՝ 7 · 23 = 161։"
+          },
+          {
+            "label": "Քայլ 3 · Ստուգում բաշխական օրենքով",
+            "text": "7-ը բազմապատկում ենք յուրաքանչյուր գումարելիով․ 7 · 20 = 140 և 7 · 3 = 21։ Ապա գումարում ենք՝ 140 + 21 = 161։"
+          }
+        ],
+        "conclusion": "7 · (20 + 3) = 161։ Երկու եղանակները տալիս են նույն արժեքը, ուստի բաշխական օրենքի կիրառումը ճիշտ է։"
+      },
+      "checkIn": {
+        "prompt": "Ո՞ր արտահայտությունն է հավասար 8 · (20 + 5)-ին՝ ըստ բաշխական օրենքի։",
+        "options": [
+          {
+            "id": "a",
+            "text": "8 · 20 + 5",
+            "correct": false,
+            "feedback": "Այստեղ 8-ով բազմապատկված է միայն 20-ը․ այդ արտահայտությունը 165 է, մինչդեռ 8 · (20 + 5) = 200։"
+          },
+          {
+            "id": "b",
+            "text": "8 · 20 + 8 · 5",
+            "correct": true,
+            "feedback": "Ճիշտ է․ ըստ բաշխական օրենքի՝ 8 · (20 + 5) = 160 + 40 = 200։"
+          },
+          {
+            "id": "c",
+            "text": "(8 + 20) · 5",
+            "correct": false,
+            "feedback": "Այստեղ փոխված է թվերի խմբավորումը․ (8 + 20) · 5 = 140, ոչ թե 200։"
+          }
+        ]
       },
       "diagrams": [
         {
@@ -109,24 +169,54 @@
   "lab": {
     "type": "order-of-operations",
     "title": "Գործողությունների կարգի կոնստրուկտոր",
-    "description": "Փոխիր գործողություններն ու փակագծերը և ստացիր նպատակային արդյունքը։",
+    "description": "Փոխիր գործողությունների նշանները և փակագծերի տիրույթը՝ ստանալով նպատակային արդյունքը։ Համեմատիր, թե ինչպես են փակագծերը փոխում արժեքը։",
     "missions": [
       {
         "id": "make-45-with-parentheses",
-        "prompt": "Ստացիր 45 և օգտագործիր փակագծեր։",
-        "hint": "Փորձիր (12 + 8) · 3 − 15 արտահայտությունը։",
+        "prompt": "Ստացիր 45՝ նախ գումարելով փակագծերի մեջ, ապա բազմապատկելով և հանելով։",
+        "hint": "Փակագծերի մեջ 12 + 8 = 20-ն է։ Ապա բազմապատկիր 3-ով և հանիր 15։",
         "checks": [
           { "type": "resultEquals", "target": 45 },
-          { "type": "hasParentheses", "value": true }
+          { "type": "hasParentheses", "value": true },
+          { "type": "operatorAt", "index": 0, "operator": "+" },
+          { "type": "operatorAt", "index": 1, "operator": "*" },
+          { "type": "operatorAt", "index": 2, "operator": "-" }
         ]
       },
       {
         "id": "make-51-without-parentheses",
-        "prompt": "Ստացիր 51 առանց փակագծերի։",
-        "hint": "Նախ հաշվիր 12 · 8-ը և 3 · 15-ը, ապա հանիր։",
+        "prompt": "Ստացիր 51՝ երկու բազմապատկումներից հանումով և առանց փակագծերի։",
+        "hint": "Բարձր կարգի գործողությունները կատարվում են առաջինը․ 12 · 8 = 96 և 3 · 15 = 45։ Ապա հանիր։",
         "checks": [
           { "type": "resultEquals", "target": 51 },
-          { "type": "hasParentheses", "value": false }
+          { "type": "hasParentheses", "value": false },
+          { "type": "operatorAt", "index": 0, "operator": "*" },
+          { "type": "operatorAt", "index": 1, "operator": "-" },
+          { "type": "operatorAt", "index": 2, "operator": "*" }
+        ]
+      },
+      {
+        "id": "make-4-with-division",
+        "prompt": "Ստացիր 4՝ օգտագործելով փակագծեր, գումարում, բազմապատկում և վերջին բաժանում։",
+        "hint": "Նախ ստացիր 12 + 8 = 20, ապա 20 · 3 = 60, և վերջում՝ 60 : 15։",
+        "checks": [
+          { "type": "resultEquals", "target": 4 },
+          { "type": "hasParentheses", "value": true },
+          { "type": "operatorAt", "index": 0, "operator": "+" },
+          { "type": "operatorAt", "index": 1, "operator": "*" },
+          { "type": "operatorAt", "index": 2, "operator": "/" }
+        ]
+      },
+      {
+        "id": "make-75-middle-parentheses",
+        "prompt": "Ստացիր 75՝ միջին երկու թվերի շուրջ փակագծերով։",
+        "hint": "Նախ հաշվիր 8 − 3 = 5, ապա 12 · 5 = 60, և գումարիր 15։",
+        "checks": [
+          { "type": "resultEquals", "target": 75 },
+          { "type": "hasParentheses", "value": true },
+          { "type": "operatorAt", "index": 0, "operator": "*" },
+          { "type": "operatorAt", "index": 1, "operator": "-" },
+          { "type": "operatorAt", "index": 2, "operator": "+" }
         ]
       }
     ],
@@ -143,12 +233,27 @@
         "label": "12 · 8 − 3 · 15",
         "values": [12, 8, 3, 15],
         "operators": ["*", "-", "*"]
+      },
+      {
+        "id": "preset-4",
+        "label": "(12 + 8) · 3 : 15",
+        "values": [12, 8, 3, 15],
+        "operators": ["+", "*", "/"],
+        "parentheses": [0, 1]
+      },
+      {
+        "id": "preset-75",
+        "label": "12 · (8 − 3) + 15",
+        "values": [12, 8, 3, 15],
+        "operators": ["*", "-", "+"],
+        "parentheses": [1, 2]
       }
     ],
     "config": {
       "numbers": [12, 8, 3, 15],
       "operations": ["+", "-", "*", "/"],
       "initialOperators": ["+", "+", "+"],
+      "initialParentheses": null,
       "target": 45,
       "unit": ""
     }
@@ -156,41 +261,43 @@
   "generator": {
     "templates": [
       {
-        "id": "add-then-multiply",
-        "label": "Փակագծերով գումարում և բազմապատկում",
-        "description": "Հաշվիր (a + b) · k արտահայտության արժեքը։",
+        "id": "same-order-subtractions",
+        "label": "Նույն կարգի հանումները՝ ձախից աջ",
+        "description": "Հաշվիր երկու հանում պարունակող արտահայտությունը։",
         "variables": {
-          "a": { "type": "int", "min": 2, "max": 15, "step": 1 },
-          "b": { "type": "int", "min": 2, "max": 15, "step": 1 },
-          "k": { "type": "int", "min": 2, "max": 9, "step": 1 },
-          "sumInside": { "type": "derived", "expression": "{{a}} + {{b}}" },
-          "result": { "type": "derived", "expression": "({{a}} + {{b}}) * {{k}}" }
+          "afterSecond": { "type": "int", "min": 1, "max": 40 },
+          "secondSub": { "type": "int", "min": 2, "max": 30 },
+          "afterFirst": { "type": "derived", "expression": "{{afterSecond}} + {{secondSub}}" },
+          "firstSub": { "type": "int", "min": 2, "max": 30 },
+          "start": { "type": "derived", "expression": "{{afterFirst}} + {{firstSub}}" },
+          "result": { "type": "derived", "expression": "{{start}} - {{firstSub}} - {{secondSub}}" }
         },
         "constraints": {
           "integer": ["{{result}}"],
           "positive": ["{{result}}"],
           "maxAttempts": 50
         },
-        "prompt": "Հաշվի՛ր ({{a}} + {{b}}) · {{k}} արտահայտության արժեքը։",
+        "prompt": "Հաշվի՛ր {{start}} − {{firstSub}} − {{secondSub}} արտահայտության արժեքը։",
         "answer": "{{result}}",
         "answerType": "number",
         "hints": [
-          "Նախ հաշվի՛ր փակագծի ներսում գտնվող {{a}} + {{b}} գումարը։",
-          "Ստացված գումարը բազմապատկի՛ր {{k}}-ով։"
+          "Նույն կարգի գործողությունները կատարվում են ձախից աջ։ Ո՞ր հանումն է առաջինը։",
+          "Նախ հաշվի՛ր {{start}} − {{firstSub}} = {{afterFirst}}, ապա {{afterFirst}} − {{secondSub}}։"
         ],
         "solutionSteps": [
-          "Նախ հաշվենք փակագծում․ {{a}} + {{b}} = {{sumInside}}։",
-          "Ապա բազմապատկենք {{k}}-ով․ {{sumInside}} · {{k}} = {{result}}։"
+          "Նույն կարգի հանումները կատարում ենք ձախից աջ, թվերը չխմբավորելով։",
+          "Նախ հանում ենք՝ {{start}} − {{firstSub}} = {{afterFirst}}։",
+          "Ապա հանում ենք՝ {{afterFirst}} − {{secondSub}} = {{result}}։"
         ]
       },
       {
-        "id": "base-plus-product",
-        "label": "Գումարում և բազմապատկում (առանց փակագծերի)",
-        "description": "Հաշվիր base + x · y արտահայտության արժեքը՝ պահպանելով կարգը։",
+        "id": "product-before-addition",
+        "label": "Բազմապատկումը՝ գումարումից առաջ",
+        "description": "Հաշվիր գումարում և բազմապատկում պարունակող արտահայտության արժեքը՝ պահպանելով կարգը։",
         "variables": {
-          "base": { "type": "int", "min": 10, "max": 80, "step": 5 },
-          "x": { "type": "int", "min": 2, "max": 12, "step": 1 },
-          "y": { "type": "int", "min": 2, "max": 9, "step": 1 },
+          "base": { "type": "int", "min": 3, "max": 90 },
+          "x": { "type": "int", "min": 2, "max": 12 },
+          "y": { "type": "int", "min": 2, "max": 9 },
           "prod": { "type": "derived", "expression": "{{x}} * {{y}}" },
           "totalVal": { "type": "derived", "expression": "{{base}} + {{x}} * {{y}}" }
         },
@@ -203,39 +310,328 @@
         "answer": "{{totalVal}}",
         "answerType": "number",
         "hints": [
-          "Ո՞ր գործողությունն է կատարվում առաջինը՝ գումարո՞ւմը, թե՞ բազմապատկումը։",
-          "Նախ հաշվի՛ր {{x}} · {{y}}, ապա արդյունքին գումարիր {{base}}-ը։"
+          "Բազմապատկումը բարձր կարգի գործողություն է, գումարումը՝ ցածր։ Ո՞րն է կատարվում առաջինը։",
+          "Նախ հաշվի՛ր {{x}} · {{y}} = {{prod}}, ապա արդյունքին գումարիր {{base}}-ը։"
         ],
         "solutionSteps": [
-          "Նախ կատարենք բազմապատկումը․ {{x}} · {{y}} = {{prod}}։",
-          "Ապա կատարենք գումարումը․ {{base}} + {{prod}} = {{totalVal}}։"
+          "Նախ կատարում ենք բարձր կարգի բազմապատկումը․ {{x}} · {{y}} = {{prod}}։ Խմբավորելը ({{base}} + {{x}}) · {{y}} կփոխեր արժեքը։",
+          "Ապա կատարում ենք գումարումը․ {{base}} + {{prod}} = {{totalVal}}։"
         ]
       },
       {
-        "id": "missing-addend",
-        "label": "Անհայտ գումարելին հավասարման մեջ",
-        "description": "Գտիր անհայտ թիվը տրված գումարումից։",
+        "id": "division-before-subtraction",
+        "label": "Բաժանումը՝ հանումից առաջ",
+        "description": "Հաշվիր արտահայտություն, որտեղ բաժանումը կատարվում է առաջինը։",
         "variables": {
-          "known": { "type": "int", "min": 15, "max": 90, "step": 5 },
-          "missing": { "type": "int", "min": 10, "max": 75, "step": 5 },
-          "sumGoal": { "type": "derived", "expression": "{{known}} + {{missing}}" }
+          "quotient": { "type": "int", "min": 2, "max": 12 },
+          "divisor": { "type": "int", "min": 2, "max": 9 },
+          "dividend": { "type": "derived", "expression": "{{divisor}} * {{quotient}}" },
+          "remainder": { "type": "int", "min": 1, "max": 60 },
+          "base": { "type": "derived", "expression": "{{quotient}} + {{remainder}}" },
+          "result": { "type": "derived", "expression": "{{base}} - {{dividend}} / {{divisor}}" }
         },
         "constraints": {
-          "integer": ["{{missing}}"],
-          "positive": ["{{missing}}"],
+          "integer": ["{{result}}"],
+          "positive": ["{{result}}"],
           "maxAttempts": 50
         },
-        "prompt": "Գտի՛ր անհայտ թիվը, որպեսզի հավասարությունը ճիշտ լինի։",
-        "equation": "{{known}} + ? = {{sumGoal}}",
-        "answer": "{{missing}}",
+        "prompt": "Հաշվի՛ր {{base}} − {{dividend}} : {{divisor}} արտահայտության արժեքը։",
+        "answer": "{{result}}",
         "answerType": "number",
         "hints": [
-          "Ինչպե՞ս են գտնում անհայտ գումարելին՝ երբ հայտնի են գումարն ու մյուս գումարելին։",
-          "Ընդհանուր գումարից՝ {{sumGoal}}-ից, հանի՛ր հայտնի գումարելին՝ {{known}}-ը։"
+          "Բաժանումը բարձր կարգի գործողություն է։ Կարելի՞ է սկսել {{base}} − {{dividend}} հանումից։",
+          "Նախ հաշվի՛ր {{dividend}} : {{divisor}} = {{quotient}}, ապա {{base}} − {{quotient}}։"
         ],
         "solutionSteps": [
-          "Անհայտ գումարելին գտնելու համար գումարից հանում ենք հայտնի գումարելին․ {{sumGoal}} − {{known}} = {{missing}}։",
-          "Անհայտ թիվը {{missing}} է։"
+          "Նախ կատարում ենք բարձր կարգի բաժանումը․ {{dividend}} : {{divisor}} = {{quotient}}։",
+          "Ապա կատարում ենք հանումը․ {{base}} − {{quotient}} = {{result}}։"
+        ]
+      },
+      {
+        "id": "parentheses-first",
+        "label": "Փակագծերի ներսը՝ առաջինը",
+        "description": "Հաշվիր (a + b) · k արտահայտության արժեքը։",
+        "variables": {
+          "a": { "type": "int", "min": 1, "max": 20 },
+          "b": { "type": "int", "min": 1, "max": 20 },
+          "k": { "type": "int", "min": 2, "max": 9 },
+          "sumInside": { "type": "derived", "expression": "{{a}} + {{b}}" },
+          "result": { "type": "derived", "expression": "{{sumInside}} * {{k}}" }
+        },
+        "constraints": {
+          "integer": ["{{result}}"],
+          "positive": ["{{result}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "Հաշվի՛ր ({{a}} + {{b}}) · {{k}} արտահայտության արժեքը։",
+        "answer": "{{result}}",
+        "answerType": "number",
+        "hints": [
+          "Փակագծերը ցույց են տալիս, որ ներսի գումարը պետք է հաշվվի առաջինը։",
+          "Ստացված գումարը բազմապատկի՛ր {{k}}-ով։"
+        ],
+        "solutionSteps": [
+          "Նախ հաշվում ենք փակագծերի ներսը․ {{a}} + {{b}} = {{sumInside}}։ Առանց փակագծերի նախ կկատարվեր բազմապատկումը։",
+          "Ապա բազմապատկում ենք {{k}}-ով․ {{sumInside}} · {{k}} = {{result}}։"
+        ]
+      },
+      {
+        "id": "complex-parentheses-expression",
+        "label": "Փակագծեր, բազմապատկում, հանում",
+        "description": "Հաշվիր երեք քայլանոց արտահայտությունը՝ պահպանելով կարգը։",
+        "variables": {
+          "a": { "type": "int", "min": 5, "max": 20 },
+          "b": { "type": "int", "min": 5, "max": 20 },
+          "k": { "type": "int", "min": 3, "max": 9 },
+          "sumInside": { "type": "derived", "expression": "{{a}} + {{b}}" },
+          "product": { "type": "derived", "expression": "{{sumInside}} * {{k}}" },
+          "finalVal": { "type": "int", "min": 1, "max": 25 },
+          "subtractPart": { "type": "derived", "expression": "{{product}} - {{finalVal}}" },
+          "result": { "type": "derived", "expression": "{{product}} - {{subtractPart}}" }
+        },
+        "constraints": {
+          "integer": ["{{result}}"],
+          "positive": ["{{result}}", "{{subtractPart}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "Հաշվի՛ր ({{a}} + {{b}}) · {{k}} − {{subtractPart}} արտահայտության արժեքը։",
+        "answer": "{{result}}",
+        "answerType": "number",
+        "hints": [
+          "Սկսի՛ր փակագծերի ներսից, ապա հիշի՛ր, որ բազմապատկումը կատարվում է հանումից առաջ։",
+          "Նախ հաշվի՛ր {{a}} + {{b}} = {{sumInside}}, հետո {{sumInside}} · {{k}} = {{product}}։"
+        ],
+        "solutionSteps": [
+          "Նախ փակագծերի ներսը․ {{a}} + {{b}} = {{sumInside}}։",
+          "Ապա բարձր կարգի բազմապատկումը․ {{sumInside}} · {{k}} = {{product}}։",
+          "Վերջում հանումը․ {{product}} − {{subtractPart}} = {{result}}։"
+        ]
+      },
+      {
+        "id": "distributive-over-sum",
+        "label": "Բաշխական օրենքը գումարի վրա",
+        "description": "Հաշվիր a · (b + c)՝ ստուգելով բաշխական եղանակով։",
+        "variables": {
+          "factor": { "type": "int", "min": 2, "max": 9 },
+          "addendB": { "type": "int", "min": 2, "max": 20 },
+          "addendC": { "type": "int", "min": 2, "max": 20 },
+          "sumInside": { "type": "derived", "expression": "{{addendB}} + {{addendC}}" },
+          "firstProduct": { "type": "derived", "expression": "{{factor}} * {{addendB}}" },
+          "secondProduct": { "type": "derived", "expression": "{{factor}} * {{addendC}}" },
+          "result": { "type": "derived", "expression": "{{firstProduct}} + {{secondProduct}}" }
+        },
+        "constraints": {
+          "integer": ["{{result}}"],
+          "positive": ["{{result}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "Հաշվի՛ր {{factor}} · ({{addendB}} + {{addendC}}) արտահայտության արժեքը։",
+        "answer": "{{result}}",
+        "answerType": "number",
+        "hints": [
+          "Փակագծերի եղանակով նախ հաշվի՛ր {{addendB}} + {{addendC}}։",
+          "Բաշխական եղանակով {{factor}}-ը բազմապատկի՛ր յուրաքանչյուր գումարելիով առանձին։"
+        ],
+        "solutionSteps": [
+          "Փակագծերի եղանակով՝ {{addendB}} + {{addendC}} = {{sumInside}}, և {{factor}} · {{sumInside}} = {{result}}։",
+          "Բաշխական եղանակով՝ {{factor}} · {{addendB}} = {{firstProduct}} և {{factor}} · {{addendC}} = {{secondProduct}}։",
+          "Գումարում ենք՝ {{firstProduct}} + {{secondProduct}} = {{result}}։ Երկու եղանակները տալիս են նույն արժեքը։"
+        ]
+      },
+      {
+        "id": "distributive-over-difference",
+        "label": "Բաշխական օրենքը տարբերության վրա",
+        "description": "Հաշվիր a · (b − c)՝ ստուգելով բաշխական եղանակով։",
+        "variables": {
+          "factor": { "type": "int", "min": 2, "max": 9 },
+          "difference": { "type": "int", "min": 1, "max": 20 },
+          "subtrahend": { "type": "int", "min": 1, "max": 20 },
+          "minuend": { "type": "derived", "expression": "{{difference}} + {{subtrahend}}" },
+          "firstProduct": { "type": "derived", "expression": "{{factor}} * {{minuend}}" },
+          "secondProduct": { "type": "derived", "expression": "{{factor}} * {{subtrahend}}" },
+          "result": { "type": "derived", "expression": "{{firstProduct}} - {{secondProduct}}" }
+        },
+        "constraints": {
+          "integer": ["{{result}}"],
+          "positive": ["{{result}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "Հաշվի՛ր {{factor}} · ({{minuend}} − {{subtrahend}}) արտահայտության արժեքը։",
+        "answer": "{{result}}",
+        "answerType": "number",
+        "hints": [
+          "Նախ հաշվի՛ր փակագծերի ներսի տարբերությունը։",
+          "Բաշխական եղանակով {{factor}}-ը բազմապատկի՛ր {{minuend}}-ով և առանձին՝ {{subtrahend}}-ով, ապա հանի՛ր։"
+        ],
+        "solutionSteps": [
+          "Փակագծերի եղանակով՝ {{minuend}} − {{subtrahend}} = {{difference}}, և {{factor}} · {{difference}} = {{result}}։",
+          "Բաշխական եղանակով՝ {{factor}} · {{minuend}} = {{firstProduct}} և {{factor}} · {{subtrahend}} = {{secondProduct}}։",
+          "Հանում ենք՝ {{firstProduct}} − {{secondProduct}} = {{result}}։ Երկու եղանակները տալիս են նույն արժեքը։"
+        ]
+      },
+      {
+        "id": "applied-notebook-cost",
+        "label": "Կիրառական խնդիր՝ գնումներ",
+        "description": "Գտիր տետրերի և գրիչի ընդհանուր գինը։",
+        "variables": {
+          "name": { "type": "pick", "values": ["Անին", "Արամը", "Մարին", "Տիգրանը"] },
+          "notebooks": { "type": "int", "min": 2, "max": 9 },
+          "notebookPrice": { "type": "int", "min": 50, "max": 300, "step": 10 },
+          "penPrice": { "type": "int", "min": 100, "max": 800, "step": 50 },
+          "notebookTotal": { "type": "derived", "expression": "{{notebooks}} * {{notebookPrice}}" },
+          "totalVal": { "type": "derived", "expression": "{{notebookTotal}} + {{penPrice}}" }
+        },
+        "constraints": {
+          "integer": ["{{totalVal}}"],
+          "positive": ["{{totalVal}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "{{name}} գնեց {{notebooks}} տետր՝ յուրաքանչյուրը {{notebookPrice}} դրամով, և մեկ գրիչ՝ {{penPrice}} դրամով։ Որքա՞ն վճարեց նա ընդհանուր։",
+        "answer": "{{totalVal}}",
+        "answerType": "number",
+        "unit": "դրամ",
+        "hints": [
+          "Տետրերի ընդհանուր գինը ստացվում է բազմապատկումով, որովհետև նույն գինը կրկնվում է {{notebooks}} անգամ։",
+          "Նախ հաշվի՛ր տետրերի գինը, ապա գումարի՛ր գրիչի գինը։"
+        ],
+        "solutionSteps": [
+          "Տետրերի գինը՝ {{notebooks}} · {{notebookPrice}} = {{notebookTotal}} դրամ։",
+          "Գրիչի հետ միասին՝ {{notebookTotal}} + {{penPrice}} = {{totalVal}} դրամ։"
+        ]
+      },
+      {
+        "id": "why-parentheses-change-value",
+        "kind": "choice",
+        "label": "Ինչո՞ւ են փակագծերը փոխում արժեքը",
+        "description": "Համեմատիր երկու արտահայտությունները և բացատրիր տարբերությունը։",
+        "variables": {
+          "a": { "type": "int", "min": 2, "max": 20 },
+          "b": { "type": "int", "min": 2, "max": 20 },
+          "k": { "type": "int", "min": 2, "max": 9 },
+          "sumInside": { "type": "derived", "expression": "{{a}} + {{b}}" },
+          "prod": { "type": "derived", "expression": "{{b}} * {{k}}" },
+          "withParen": { "type": "derived", "expression": "{{sumInside}} * {{k}}" },
+          "withoutParen": { "type": "derived", "expression": "{{a}} + {{prod}}" }
+        },
+        "prompt": "Համեմատիր ({{a}} + {{b}}) · {{k}} = {{withParen}} և {{a}} + {{b}} · {{k}} = {{withoutParen}} արտահայտությունները։ Ինչո՞ւ են դրանց արժեքները տարբեր։",
+        "choices": [
+          {
+            "id": "parentheses-first",
+            "text": "Փակագծերը ստիպում են նախ կատարել {{a}} + {{b}} = {{sumInside}}, իսկ առանց փակագծերի նախ կատարվում է {{b}} · {{k}} = {{prod}}",
+            "correct": true,
+            "feedback": "Ճիշտ է․ փակագծերը փոխում են կարգը, և ստացվում են տարբեր արժեքները՝ {{withParen}} և {{withoutParen}}։"
+          },
+          {
+            "id": "addition-always-first",
+            "text": "Որովհետև գումարումը միշտ կատարվում է բազմապատկումից առաջ",
+            "correct": false,
+            "feedback": "Սխալ է․ առանց փակագծերի նախ կատարվում է բազմապատկումը՝ {{b}} · {{k}} = {{prod}}։"
+          },
+          {
+            "id": "order-never-matters",
+            "text": "Որովհետև գործողությունների կարգը երբեք չի ազդում արդյունքի վրա",
+            "correct": false,
+            "feedback": "Սխալ է․ այստեղ արժեքները տարբեր են՝ {{withParen}} և {{withoutParen}}, հենց կարգի պատճառով։"
+          }
+        ],
+        "hints": [
+          "Առանձին հաշվի՛ր երկու արտահայտությունները և համեմատի՛ր առաջին գործողությունները։",
+          "Մի արտահայտությունում առաջինը գումարումն է, մյուսում՝ բազմապատկումը։ Ի՞նչն է դրանք տարբերում։"
+        ],
+        "solutionSteps": [
+          "Փակագծերով արտահայտությունում նախ՝ {{a}} + {{b}} = {{sumInside}}, ապա {{sumInside}} · {{k}} = {{withParen}}։",
+          "Առանց փակագծերի նախ՝ {{b}} · {{k}} = {{prod}}, ապա {{a}} + {{prod}} = {{withoutParen}}։",
+          "Փակագծերն ուստի փոխում են կարգը և արդյունքը։"
+        ]
+      },
+      {
+        "id": "find-wrong-order-solution",
+        "kind": "choice",
+        "label": "Գտիր սխալը լուծման մեջ",
+        "description": "Բացահայտիր սխալ հերթականությամբ կատարված լուծման սխալը։",
+        "variables": {
+          "name": { "type": "pick", "values": ["Անին", "Արամը", "Մարին", "Տիգրանը"] },
+          "firstFactor": { "type": "int", "min": 2, "max": 9 },
+          "secondFactor": { "type": "int", "min": 2, "max": 9 },
+          "prod": { "type": "derived", "expression": "{{firstFactor}} * {{secondFactor}}" },
+          "correctResult": { "type": "int", "min": 2, "max": 40 },
+          "base": { "type": "derived", "expression": "{{prod}} + {{correctResult}}" },
+          "wrongFirst": { "type": "derived", "expression": "{{base}} - {{firstFactor}}" },
+          "wrongResult": { "type": "derived", "expression": "{{wrongFirst}} * {{secondFactor}}" }
+        },
+        "prompt": "{{name}} հաշվեց այսպես՝ {{base}} − {{firstFactor}} · {{secondFactor}} = {{wrongFirst}} · {{secondFactor}} = {{wrongResult}}։ Որտե՞ղ է նրա սխալը։",
+        "choices": [
+          {
+            "id": "wrong-first-step",
+            "text": "Առաջին քայլում է․ նախ պետք է կատարել {{firstFactor}} · {{secondFactor}} = {{prod}}, ապա {{base}} − {{prod}} = {{correctResult}}",
+            "correct": true,
+            "feedback": "Ճիշտ է․ բազմապատկումը բարձր կարգի է, ուստի այն պետք է կատարվեր հանումից առաջ։ Ճիշտ արժեքը {{correctResult}} է, ոչ թե {{wrongResult}}։"
+          },
+          {
+            "id": "no-error",
+            "text": "Սխալ չկա, պատասխանը ճիշտ է",
+            "correct": false,
+            "feedback": "Սխալ կա․ ճիշտ հաշվարկը տալիս է {{correctResult}}, այլ ոչ թե {{wrongResult}}։"
+          },
+          {
+            "id": "only-last-step",
+            "text": "Սխալը միայն վերջին քայլում է, իսկ առաջին քայլը ճիշտ է",
+            "correct": false,
+            "feedback": "Առաջին քայլն էլ սխալ է․ նախ պետք է կատարել բազմապատկումը, ոչ թե հանումը։"
+          }
+        ],
+        "hints": [
+          "Ո՞ր գործողությունն է այստեղ բարձր կարգի՝ հանումը, թե՞ բազմապատկումը։",
+          "Նախ հաշվի՛ր {{firstFactor}} · {{secondFactor}}։ Ի՞նչ կստացվի, եթե այդ արդյունքը հանես {{base}}-ից։"
+        ],
+        "solutionSteps": [
+          "Ճիշտ կարգով նախ կատարվում է բազմապատկումը․ {{firstFactor}} · {{secondFactor}} = {{prod}}։",
+          "Ապա հանումը․ {{base}} − {{prod}} = {{correctResult}}։",
+          "Լուծման առաջին քայլն է սխալը, ուստի պատասխանը {{wrongResult}} չէ։"
+        ]
+      },
+      {
+        "id": "false-distributive-claim",
+        "kind": "choice",
+        "label": "Ճանաչիր սխալ բաշխական հավասարությունը",
+        "description": "Ընտրիր այն հավասարությունը, որը սխալ է։",
+        "variables": {
+          "factor": { "type": "int", "min": 2, "max": 9 },
+          "addendB": { "type": "int", "min": 2, "max": 20 },
+          "addendC": { "type": "int", "min": 2, "max": 20 },
+          "firstProduct": { "type": "derived", "expression": "{{factor}} * {{addendB}}" },
+          "secondProduct": { "type": "derived", "expression": "{{factor}} * {{addendC}}" },
+          "result": { "type": "derived", "expression": "{{factor}} * ({{addendB}} + {{addendC}})" },
+          "wrongSum": { "type": "derived", "expression": "{{firstProduct}} + {{addendC}}" }
+        },
+        "prompt": "Ո՞ր հավասարությունն է սխալ։",
+        "choices": [
+          {
+            "id": "partial-distribution",
+            "text": "{{factor}} · ({{addendB}} + {{addendC}}) = {{factor}} · {{addendB}} + {{addendC}}",
+            "correct": true,
+            "feedback": "Սա սխալ է․ երկրորդ գումարելին էլ պետք է բազմապատկել {{factor}}-ով։ Ձախ մասը {{result}} է, իսկ աջ մասը՝ {{wrongSum}}։"
+          },
+          {
+            "id": "true-parentheses",
+            "text": "{{factor}} · ({{addendB}} + {{addendC}}) = {{result}}",
+            "correct": false,
+            "feedback": "Այս հավասարությունը ճիշտ է, ուստի սխալը չէ։"
+          },
+          {
+            "id": "true-distribution",
+            "text": "{{factor}} · ({{addendB}} + {{addendC}}) = {{firstProduct}} + {{secondProduct}}",
+            "correct": false,
+            "feedback": "Այս հավասարությունը ճիշտ է, ուստի սխալը չէ․ երկու գումարելիներն էլ բազմապատկված են {{factor}}-ով։"
+          }
+        ],
+        "hints": [
+          "Բաշխական օրենքի դեպքում արտադրիչը բազմապատկվում է յուրաքանչյուր գումարելիով։",
+          "Ստուգի՛ր, թե որ հավասարությունում է երկրորդ գումարելին մնացել առանց բազմապատկման։"
+        ],
+        "solutionSteps": [
+          "Ճիշտ բաշխումը․ {{factor}} · {{addendB}} = {{firstProduct}} և {{factor}} · {{addendC}} = {{secondProduct}}, որոնց գումարը {{result}} է։",
+          "Մասամբ բաժանված արտահայտությունը տալիս է {{wrongSum}}, որը {{result}}-ից տարբեր է, ուստի այն հավասարությունը սխալ է։"
         ]
       }
     ]
@@ -243,6 +639,31 @@
   "test": [
     {
       "id": "ops-q1",
+      "prompt": "Ո՞րն է 50 − 18 − 12 արտահայտության արժեքը։",
+      "hint": "Նույն կարգի գործողությունները կատարվում են ձախից աջ։",
+      "options": [
+        {
+          "id": "a",
+          "text": "20",
+          "correct": true,
+          "explanation": "Ճիշտ է․ նախ 50 − 18 = 32, ապա 32 − 12 = 20։"
+        },
+        {
+          "id": "b",
+          "text": "44",
+          "correct": false,
+          "explanation": "44 կստացվեր 50 − (18 − 12)-ից։ Այստեղ փակագծեր չկան, ուստի հանումները կատարվում են ձախից աջ։"
+        },
+        {
+          "id": "c",
+          "text": "38",
+          "correct": false,
+          "explanation": "38 կստացվեր միայն երկրորդ հանումը կատարելով՝ 50 − 12։ Առաջինը պետք է հանել 18-ը։"
+        }
+      ]
+    },
+    {
+      "id": "ops-q2",
       "prompt": "Ո՞րն է 15 + 5 · 4 արտահայտության արժեքը։",
       "hint": "Նախ կատարիր բազմապատկումը։",
       "options": [
@@ -250,7 +671,7 @@
           "id": "a",
           "text": "80",
           "correct": false,
-          "explanation": "80 կստացվեր, եթե նախ գումարեիր 15 + 5 = 20, ապա բազմապատկեիր 4-ով։ Բայց բազմապատկումը կատարվում է գումարումից առաջ։"
+          "explanation": "80 կստացվեր, եթե նախ գումարեիր 15 + 5 = 20, ապա բազմապատկեիր 4-ով։ Բազմապատկումը կատարվում է գումարումից առաջ։"
         },
         {
           "id": "b",
@@ -260,34 +681,209 @@
         },
         {
           "id": "c",
-          "text": "24",
+          "text": "20",
           "correct": false,
-          "explanation": "Ստուգիր հաշվարկը․ 5 · 4 = 20, և 15 + 20 = 35։"
+          "explanation": "20-ը միայն 5 · 4 արտադրյալն է։ Մի՛ մոռացիր գումարել նաև 15-ը։"
         }
       ]
     },
     {
-      "id": "ops-q2",
-      "prompt": "Ո՞ր արտահայտությունն է հավասար 6 · (10 + 3)-ին՝ ըստ բաշխական օրենքի։",
-      "hint": "Բազմապատկիր 6-ը փակագծի յուրաքանչյուր գումարելիով։",
+      "id": "ops-q3",
+      "prompt": "Ո՞րն է 36 − 24 : 4 արտահայտության արժեքը։",
+      "hint": "Բաժանումը բարձր կարգի է։",
       "options": [
         {
           "id": "a",
-          "text": "6 · 10 + 3",
+          "text": "3",
           "correct": false,
-          "explanation": "Այստեղ 6-ով բազմապատկված է միայն 10-ը, իսկ 3-ը բազմապատկված չէ։"
+          "explanation": "3 կստացվեր, եթե նախ հանեիր 36 − 24 = 12, ապա բաժանեիր 4-ի։ Բայց բաժանումը կատարվում է հանումից առաջ։"
         },
         {
           "id": "b",
-          "text": "6 · 10 + 6 · 3",
+          "text": "30",
           "correct": true,
-          "explanation": "Ճիշտ է․ ըստ բաշխական օրենքի՝ 6 · (10 + 3) = 6 · 10 + 6 · 3 = 60 + 18 = 78։"
+          "explanation": "Ճիշտ է․ նախ 24 : 4 = 6, ապա 36 − 6 = 30։"
         },
         {
           "id": "c",
-          "text": "6 + 10 · 3",
+          "text": "6",
           "correct": false,
-          "explanation": "Սա այլ արտահայտություն է և չի համապատասխանում 6 · (10 + 3)-ին։"
+          "explanation": "6-ը միայն 24 : 4 բաժանման արդյունքն է։ Մի՛ մոռացիր կատարել նաև հանումը։"
+        }
+      ]
+    },
+    {
+      "id": "ops-q4",
+      "prompt": "Ո՞րն է (12 + 8) · 3 − 15 արտահայտության արժեքը։",
+      "hint": "Սկսիր փակագծերի ներսից։",
+      "options": [
+        {
+          "id": "a",
+          "text": "45",
+          "correct": true,
+          "explanation": "Ճիշտ է․ նախ 12 + 8 = 20, ապա 20 · 3 = 60, և վերջում 60 − 15 = 45։"
+        },
+        {
+          "id": "b",
+          "text": "21",
+          "correct": false,
+          "explanation": "21 կստացվեր առանց փակագծերի՝ 12 + 24 − 15։ Այստեղ փակագծերը պահանջում են նախ գումարել 12 + 8-ը։"
+        },
+        {
+          "id": "c",
+          "text": "75",
+          "correct": false,
+          "explanation": "75 կստացվեր 60 + 15-ից։ Վերջին գործողությունը հանում է, այլ ոչ թե գումարում։"
+        }
+      ]
+    },
+    {
+      "id": "ops-q5",
+      "prompt": "Ինչո՞ւ են (6 + 4) · 3 = 30 և 6 + 4 · 3 = 18 արտահայտությունների արժեքները տարբեր։",
+      "hint": "Համեմատիր, թե որ գործողությունն է կատարվում առաջինը յուրաքանչյուրում։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Որովհետև գումարումը միշտ կատարվում է բազմապատկումից առաջ",
+          "correct": false,
+          "explanation": "Առանց փակագծերի նախ կատարվում է բազմապատկումը՝ 4 · 3։ Գումարումը առաջ է միայն փակագծերի պատճառով։"
+        },
+        {
+          "id": "b",
+          "text": "Որովհետև փակագծերը ստիպում են նախ կատարել 6 + 4-ը, իսկ առանց դրանց նախ կատարվում է 4 · 3-ը",
+          "correct": true,
+          "explanation": "Ճիշտ է․ (6 + 4) · 3-ում նախ 10 · 3 = 30 է, մինչդեռ 6 + 4 · 3-ում նախ 4 · 3 = 12 է, ապա 6 + 12 = 18։"
+        },
+        {
+          "id": "c",
+          "text": "Որովհետև բազմապատկումը միշտ կատարվում է գումարումից առաջ, նաև փակագծերի ներսում",
+          "correct": false,
+          "explanation": "Փակագծերի ներսի գործողությունը կատարվում է առաջինը։ Այստեղ փակագծերի ներսում միայն գումարում կա։"
+        }
+      ]
+    },
+    {
+      "id": "ops-q6",
+      "prompt": "Ո՞ր արտահայտությունն է հավասար 8 · (20 + 5)-ին՝ ըստ բաշխական օրենքի։",
+      "hint": "Բազմապատկիր 8-ը փակագծի յուրաքանչյուր գումարելիով։",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 · 20 + 5",
+          "correct": false,
+          "explanation": "Այստեղ 8-ով բազմապատկված է միայն 20-ը, իսկ 5-ը բազմապատկված չէ։"
+        },
+        {
+          "id": "b",
+          "text": "8 · 20 + 8 · 5",
+          "correct": true,
+          "explanation": "Ճիշտ է․ ըստ բաշխական օրենքի՝ 8 · (20 + 5) = 160 + 40 = 200։"
+        },
+        {
+          "id": "c",
+          "text": "(8 + 20) · 5",
+          "correct": false,
+          "explanation": "Սա (8 + 20) · 5 = 140 է, այլ խմբավորում։ Բաշխական օրենքը պահում է 8-ը որպես ընդհանուր արտադրիչ։"
+        }
+      ]
+    },
+    {
+      "id": "ops-q7",
+      "prompt": "Ո՞րն է 7 · (30 − 2) արտահայտության արժեքը։",
+      "hint": "Կարող ես նախ հաշվել փակագծերի ներսը կամ կիրառել բաշխական օրենքը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "208",
+          "correct": false,
+          "explanation": "208 կստացվեր 7 · 30 − 2-ից։ Բաշխական օրենքով պետք է հանել 7 · 2 = 14-ը, ոչ թե միայն 2-ը։"
+        },
+        {
+          "id": "b",
+          "text": "196",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 30 − 2 = 28, և 7 · 28 = 196։ Բաշխական եղանակով՝ 7 · 30 − 7 · 2 = 210 − 14 = 196։"
+        },
+        {
+          "id": "c",
+          "text": "224",
+          "correct": false,
+          "explanation": "224-ը 7 · (30 + 2)-ի արժեքն է։ Այստեղ փակագծերի ներսում հանում է, այլ ոչ թե գումարում։"
+        }
+      ]
+    },
+    {
+      "id": "ops-q8",
+      "prompt": "Ո՞ր պնդումն է սխալ։",
+      "hint": "Ստուգիր յուրաքանչյուր հավասարություն՝ նախ հաշվելով բարձր կարգի կամ փակագծերի ներսի գործողությունը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 − 6 · 2 = 8",
+          "correct": false,
+          "explanation": "Այս պնդումը ճիշտ է․ նախ 6 · 2 = 12, ապա 20 − 12 = 8։"
+        },
+        {
+          "id": "b",
+          "text": "(20 − 6) · 2 = 28",
+          "correct": false,
+          "explanation": "Այս պնդումը ճիշտ է․ նախ 20 − 6 = 14, ապա 14 · 2 = 28։"
+        },
+        {
+          "id": "c",
+          "text": "20 − 6 · 2 = 28",
+          "correct": true,
+          "explanation": "Սա սխալ է․ առանց փակագծերի նախ կատարվում է 6 · 2 = 12 բազմապատկումը, և ստացվում է 8։ 28 կստացվեր միայն փակագծերով՝ (20 − 6) · 2։"
+        }
+      ]
+    },
+    {
+      "id": "ops-q9",
+      "prompt": "Արամը գրեց՝ 40 − 5 · 3 = 35 · 3 = 105։ Որտե՞ղ է նրա սխալը։",
+      "hint": "Համեմատիր ճիշտ կարգը նրա առաջին քայլի հետ։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Առաջին քայլում է․ նախ պետք է կատարել 5 · 3 = 15-ը, ապա 40 − 15 = 25-ը",
+          "correct": true,
+          "explanation": "Ճիշտ է․ բազմապատկումը բարձր կարգի է, ուստի այն պետք է կատարվեր հանումից առաջ։ Ճիշտ արժեքը 25 է, ոչ թե 105։"
+        },
+        {
+          "id": "b",
+          "text": "Սխալ չկա, պատասխանը ճիշտ է",
+          "correct": false,
+          "explanation": "Սխալ կա․ ճիշտ հաշվարկ՝ 40 − 5 · 3 = 40 − 15 = 25, այլ ոչ թե 105։"
+        },
+        {
+          "id": "c",
+          "text": "Միայն վերջին քայլում է, իսկ առաջին քայլը ճիշտ է",
+          "correct": false,
+          "explanation": "Առաջին քայլն էլ սխալ է․ 40 − 5-ը չի կարելի կատարել 5 · 3-ից առաջ, երբ փակագծեր չկան։"
+        }
+      ]
+    },
+    {
+      "id": "ops-q10",
+      "prompt": "Մանեն գնեց 6 տետր՝ յուրաքանչյուրը 250 դրամով, և մեկ գրիչ՝ 400 դրամով։ Որքա՞ն վճարեց նա ընդհանուր։",
+      "hint": "Նախ հաշվիր 6 տետրերի գինը, ապա գումարիր գրիչի գինը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "1900 դրամ",
+          "correct": true,
+          "explanation": "Ճիշտ է․ տետրերի գինը՝ 6 · 250 = 1500 դրամ, գումարված գրիչը՝ 1500 + 400 = 1900 դրամ։"
+        },
+        {
+          "id": "b",
+          "text": "3900 դրամ",
+          "correct": false,
+          "explanation": "3900 կստացվեր (250 + 400) · 6-ից։ Գրիչը գնված է միայն մեկը, այլ ոչ թե վեց հատ։"
+        },
+        {
+          "id": "c",
+          "text": "1500 դրամ",
+          "correct": false,
+          "explanation": "1500-ը միայն տետրերի գինն է։ Մի՛ մոռացիր գումարել նաև գրիչի 400 դրամը։"
         }
       ]
     }

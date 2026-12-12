@@ -5,25 +5,27 @@
   "title": "Երկարության միավորներ և փոխարկում",
   "description": "Սովորում ենք մետրի, դեցիմետրի և սանտիմետրի կապը, փոխարկել երկարության միավորները և համեմատել նույն մեծությունը տարբեր միավորներով։",
   "objectives": [
-    "Իմանալ մետրի, դեցիմետրի և սանտիմետրի հարաբերությունը։",
-    "Փոխարկել երկարությունը մի միավորից մյուսը։",
-    "Համեմատել նույն երկարությունը՝ արտահայտված տարբեր միավորներով։"
+    "Իմանալ՝ 1 մ = 10 դմ = 100 սմ և 1 դմ = 10 սմ։",
+    "Մետրը և դեցիմետրը սանտիմետրերի փոխարկել բազմապատկելով։",
+    "Սանտիմետրերը մետրերի և դեցիմետրերի փոխարկել բաժանելով։",
+    "Երկարությունը գրել երկու միավորով (օրինակ՝ 250 սմ = 2 մ 50 սմ)։",
+    "Կիրառել փոխարկումը խնդիրների մեջ և համեմատել տարբեր միավորներով տրված երկարությունները։"
   ],
-  "estimatedMinutes": 20,
+  "estimatedMinutes": 25,
   "theory": [
     {
       "id": "length-units",
       "title": "Երկարության հիմնական միավորները",
       "paragraphs": [
-        "Երկարությունը չափելու համար օգտագործում ենք տարբեր միավորներ։ Հիմնական միավորը մետրն է (մ)։ Ավելի փոքր երկարություններ չափելու համար օգտագործում ենք դեցիմետր (դմ) և սանտիմետր (սմ)։",
-        "1 մետրը հավասար է 10 դեցիմետրի, իսկ 1 դեցիմետրը՝ 10 սանտիմետրի։ Ուստի 1 մետրը հավասար է 100 սանտիմետրի։"
+        "Երկարությունը չափում ենք տարբեր միավորներով։ Հիմնական միավորը մետրն է (մ)։ Փոքր երկարությունները հարմար է չափել դեցիմետրով (դմ) և սանտիմետրով (սմ)։",
+        "1 մետրը հավասար է 10 դեցիմետրի, իսկ 1 դեցիմետրը՝ 10 սանտիմետրի։ Ուստի 1 մետրում կա 10 · 10 = 100 սանտիմետր։"
       ],
       "bullets": [
         "1 մ = 10 դմ",
         "1 դմ = 10 սմ",
         "1 մ = 100 սմ"
       ],
-      "rule": "Մեծ միավորից փոքր միավորի անցնելիս բազմապատկում ենք, իսկ փոքրից մեծի անցնելիս՝ բաժանում։",
+      "rule": "Մեկ մետրը 100 սանտիմետր է։ Ուստի մետրերը սանտիմետրերի փոխարկելիս թիվը 100 անգամ է մեծանում։",
       "callout": {
         "kind": "tip",
         "title": "Փոխարկման հնարք",
@@ -60,21 +62,54 @@
             "feedback": "10-ը դեցիմետրերի քանակն է, ոչ թե սանտիմետրերի։ 1 մ = 100 սմ։"
           }
         ]
-      }
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "1 մետրը 10 դեցիմետրի բաժանված գծագիր",
+          "caption": "1 մետրը բաղկացած է 10 դեցիմետրից, իսկ յուրաքանչյուր դեցիմետր՝ 10 սանտիմետրից։",
+          "svg": "<svg viewBox='0 0 600 120' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><line x1='30' y1='22' x2='570' y2='22' stroke='#334155' stroke-width='2'/><line x1='30' y1='16' x2='30' y2='28' stroke='#334155' stroke-width='2'/><line x1='570' y1='16' x2='570' y2='28' stroke='#334155' stroke-width='2'/><text x='300' y='15' text-anchor='middle' font-size='11.2' font-weight='bold' fill='#1e293b'>1 մետր</text><rect x='30' y='34' width='54' height='44' fill='#e0e7ff' stroke='#64748b'/><text x='57' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><rect x='84' y='34' width='54' height='44' fill='#dcfce7' stroke='#64748b'/><text x='111' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><rect x='138' y='34' width='54' height='44' fill='#e0e7ff' stroke='#64748b'/><text x='165' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><rect x='192' y='34' width='54' height='44' fill='#dcfce7' stroke='#64748b'/><text x='219' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><rect x='246' y='34' width='54' height='44' fill='#e0e7ff' stroke='#64748b'/><text x='273' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><rect x='300' y='34' width='54' height='44' fill='#dcfce7' stroke='#64748b'/><text x='327' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><rect x='354' y='34' width='54' height='44' fill='#e0e7ff' stroke='#64748b'/><text x='381' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><rect x='408' y='34' width='54' height='44' fill='#dcfce7' stroke='#64748b'/><text x='435' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><rect x='462' y='34' width='54' height='44' fill='#e0e7ff' stroke='#64748b'/><text x='489' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><rect x='516' y='34' width='54' height='44' fill='#dcfce7' stroke='#64748b'/><text x='543' y='61' text-anchor='middle' font-size='9.6' fill='#1e293b'>1 դմ</text><text x='300' y='102' text-anchor='middle' font-size='10.4' fill='#475569'>1 դեցիմետրը 10 սանտիմետր է</text></svg>"
+        }
+      ]
     },
     {
       "id": "conversion-strategy",
       "title": "Ինչպես փոխարկել միավորները",
       "paragraphs": [
-        "Փոխարկումը հարմար է կատարել՝ որոշելով, թե քանի անգամ է նոր միավորը մեծ կամ փոքր հին միավորից։ Եթե անցնում ենք ավելի փոքր միավորի, ապա թիվը մեծանում է, իսկ եթե ավելի մեծ միավորի՝ թիվը փոքրանում է։",
-        "Օրինակ՝ 50 դեցիմետրը սանտիմետրերով արտահայտելիս բազմապատկում ենք 10-ով, որովհետև յուրաքանչյուր դեցիմետրում 10 սանտիմետր կա․ 50 · 10 = 500 սմ։"
+        "Փոխարկելիս նախ պետք է որոշել, թե ո՞ր միավորից ո՞ր միավորին ենք անցնում։ Եթե անցնում ենք ավելի փոքր միավորի (օրինակ՝ մ → սմ), թիվը մեծանում է, և օգտագործում ենք բազմապատկում։ Եթե անցնում ենք ավելի մեծ միավորի (օրինակ՝ սմ → մ), թիվը փոքրանում է, և օգտագործում ենք բաժանում։",
+        "Օրինակ՝ 50 դմ-ը սանտիմետրերով արտահայտելիս բազմապատկում ենք 10-ով, քանի որ յուրաքանչյուր դեցիմետրում 10 սանտիմետր կա․ 50 · 10 = 500 սմ։",
+        "Եթե սանտիմետրերի թիվը չի բաժանվում 100-ի, արդյունքը գրում ենք մետրերով և սանտիմետրերով միասին։ Օրինակ՝ 250 սմ = 2 մ 50 սմ, որովհետև 250 : 100 = 2, իսկ մնացած 50 սմ-ը մնում է սանտիմետրերով։"
       ],
       "bullets": [
         "Նախ որոշիր՝ անցնում ես ավելի փոքր, թե ավելի մեծ միավորի։",
         "Մեծից փոքր անցնելիս օգտագործիր բազմապատկում։",
         "Փոքրից մեծ անցնելիս օգտագործիր բաժանում։"
       ],
-      "rule": "Փոխարկելիս համոզվիր, որ արդյունքի թվային արժեքը համապատասխանում է նոր միավորի չափին։",
+      "rule": "Մեծից փոքր միավորի անցնելիս բազմապատկիր, փոքրից մեծի անցնելիս՝ բաժանիր։ Արդյունքը ստուգիր՝ հակառակ գործողությամբ։",
+      "callout": {
+        "kind": "pitfall",
+        "title": "Մի՛ շփոթիր",
+        "text": "5 դմ-ը և 5 սմ-ը նույն երկարությունը չեն։ 5 դմ = 50 սմ, իսկ 5 սմ-ը 10 անգամ փոքր է։"
+      },
+      "workedExample": {
+        "title": "Սանտիմետրերը մետրերի փոխարկենք",
+        "problem": "Գրքի երկարությունը 300 սանտիմետր է։ Քանի՞ մետր է այն։",
+        "steps": [
+          {
+            "label": "Քայլ 1",
+            "text": "Գիտենք, որ 1 մ = 100 սմ, ուստի 1 մետրում 100 սմ կա։"
+          },
+          {
+            "label": "Քայլ 2",
+            "text": "Քանի՞ 100 սմ կա 300 սմ-ում։ Բաժանում ենք՝ 300 : 100 = 3։"
+          },
+          {
+            "label": "Քայլ 3",
+            "text": "Ստուգում՝ 3 · 100 = 300։ Ուրեմն պատասխանը ճիշտ է։"
+          }
+        ],
+        "conclusion": "Պատասխան՝ 300 սմ = 3 մ։"
+      },
       "checkIn": {
         "prompt": "5 դեցիմետրը քանի՞ սանտիմետր է։",
         "options": [
@@ -102,7 +137,7 @@
       {
         "id": "two-meters-to-centimeters",
         "prompt": "Փոխարկիր 2 մետրը սանտիմետրերի և ստացիր 200։",
-        "hint": "Ից միավոր ընտրիր մետրը, դեպի միավոր՝ սանտիմետրը, ապա արժեքը դարձրու 2։",
+        "hint": "Սկզբնական միավորը՝ մետր, նպատակայինը՝ սանտիմետր։ Արժեքը դիր 2-ը․ 1 մ = 100 սմ, ուստի 2 · 100 = 200։",
         "checks": [
           { "type": "unitSelected", "role": "from", "unit": "m" },
           { "type": "unitSelected", "role": "to", "unit": "cm" },
@@ -122,21 +157,22 @@
         ]
       },
       {
-        "id": "three-meters-to-decimeters",
-        "prompt": "3 մետրը արտահայտիր դեցիմետրերով։",
-        "hint": "1 մետրը 10 դեցիմետր է, ուստի 3 · 10 = 30։",
+        "id": "three-hundred-centimeters-to-meters",
+        "prompt": "Փոխարկիր 300 սանտիմետրը մետրերի։",
+        "hint": "1 մետրը 100 սանտիմետր է։ 300 սմ-ում քանի՞ 100 կա՝ այնքան մետր է։ 300 : 100 = 3։",
         "checks": [
-          { "type": "unitSelected", "role": "from", "unit": "m" },
-          { "type": "unitSelected", "role": "to", "unit": "dm" },
-          { "type": "valueEquals", "index": 0, "target": 3 },
-          { "type": "convertedEquals", "target": 30 }
+          { "type": "unitSelected", "role": "from", "unit": "cm" },
+          { "type": "unitSelected", "role": "to", "unit": "m" },
+          { "type": "valueEquals", "index": 0, "target": 300 },
+          { "type": "convertedEquals", "target": 3 }
         ]
       }
     ],
     "presets": [
       { "id": "preset-2m-cm", "label": "2 մ → սմ", "values": [2], "units": ["m", "cm"] },
       { "id": "preset-5dm-cm", "label": "5 դմ → սմ", "values": [5], "units": ["dm", "cm"] },
-      { "id": "preset-3m-dm", "label": "3 մ → դմ", "values": [3], "units": ["m", "dm"] }
+      { "id": "preset-3m-dm", "label": "3 մ → դմ", "values": [3], "units": ["m", "dm"] },
+      { "id": "preset-300cm-m", "label": "300 սմ → մ", "values": [300], "units": ["cm", "m"] }
     ],
     "config": {
       "units": [
@@ -145,7 +181,7 @@
         { "id": "cm", "label": "սանտիմետր (սմ)", "factor": 0.01 }
       ],
       "min": 1,
-      "max": 20,
+      "max": 300,
       "step": 1,
       "initialValue": 1,
       "initialFrom": "m",
@@ -162,7 +198,7 @@
         "label": "Մետրերից սանտիմետրեր",
         "description": "Փոխարկիր մետրերը սանտիմետրերի։",
         "variables": {
-          "value": { "type": "int", "min": 1, "max": 9 },
+          "value": { "type": "int", "min": 1, "max": 20 },
           "result": { "type": "derived", "expression": "{{value}} * 100" }
         },
         "constraints": {
@@ -188,7 +224,7 @@
         "label": "Դեցիմետրերից սանտիմետրեր",
         "description": "Փոխարկիր դեցիմետրերը սանտիմետրերի։",
         "variables": {
-          "value": { "type": "int", "min": 2, "max": 12 },
+          "value": { "type": "int", "min": 1, "max": 20 },
           "result": { "type": "derived", "expression": "{{value}} * 10" }
         },
         "constraints": {
@@ -207,6 +243,286 @@
         "solutionSteps": [
           "1 դմ = 10 սմ։",
           "{{value}} · 10 = {{result}} սմ։"
+        ]
+      },
+      {
+        "id": "meters-to-decimeters",
+        "label": "Մետրերից դեցիմետրեր",
+        "description": "Փոխարկիր մետրերը դեցիմետրերի։",
+        "variables": {
+          "value": { "type": "int", "min": 1, "max": 20 },
+          "result": { "type": "derived", "expression": "{{value}} * 10" }
+        },
+        "constraints": {
+          "integer": ["{{result}}"],
+          "positive": ["{{result}}"],
+          "maxAttempts": 20
+        },
+        "prompt": "{{value}} մետրը քանի՞ դեցիմետր է։",
+        "answer": "{{result}}",
+        "answerType": "number",
+        "unit": "դմ",
+        "hints": [
+          "1 մետրը հավասար է 10 դեցիմետրի։",
+          "Մետրերի թիվը բազմապատկիր 10-ով։"
+        ],
+        "solutionSteps": [
+          "1 մ = 10 դմ։",
+          "{{value}} · 10 = {{result}} դմ։"
+        ]
+      },
+      {
+        "id": "centimeters-to-meters",
+        "label": "Սանտիմետրերից մետրեր",
+        "description": "Փոխարկիր սանտիմետրերը մետրերի՝ բաժանելով 100-ի։",
+        "variables": {
+          "meters": { "type": "int", "min": 1, "max": 20 },
+          "centimeters": { "type": "derived", "expression": "{{meters}} * 100" }
+        },
+        "constraints": {
+          "integer": ["{{centimeters}} / 100"],
+          "positive": ["{{centimeters}} / 100"],
+          "maxAttempts": 20
+        },
+        "prompt": "{{centimeters}} սանտիմետրը քանի՞ մետր է։",
+        "answer": "{{centimeters}} / 100",
+        "answerType": "number",
+        "unit": "մ",
+        "hints": [
+          "1 մետրը 100 սանտիմետր է։",
+          "Սանտիմետրերի թիվը բաժանիր 100-ի։"
+        ],
+        "solutionSteps": [
+          "{{centimeters}} սմ : 100 = {{meters}} մ։",
+          "Պատասխան՝ {{meters}} մ։"
+        ]
+      },
+      {
+        "id": "centimeters-to-decimeters",
+        "label": "Սանտիմետրերից դեցիմետրեր",
+        "description": "Փոխարկիր սանտիմետրերը դեցիմետրերի՝ բաժանելով 10-ի։",
+        "variables": {
+          "decimeters": { "type": "int", "min": 1, "max": 30 },
+          "centimeters": { "type": "derived", "expression": "{{decimeters}} * 10" }
+        },
+        "constraints": {
+          "integer": ["{{centimeters}} / 10"],
+          "positive": ["{{centimeters}} / 10"],
+          "maxAttempts": 20
+        },
+        "prompt": "{{centimeters}} սանտիմետրը քանի՞ դեցիմետր է։",
+        "answer": "{{centimeters}} / 10",
+        "answerType": "number",
+        "unit": "դմ",
+        "hints": [
+          "1 դեցիմետրը 10 սանտիմետր է։",
+          "Սանտիմետրերի թիվը բաժանիր 10-ի։"
+        ],
+        "solutionSteps": [
+          "{{centimeters}} սմ : 10 = {{decimeters}} դմ։",
+          "Պատասխան՝ {{decimeters}} դմ։"
+        ]
+      },
+      {
+        "id": "meters-and-centimeters-sum",
+        "label": "Մետրերն ու սանտիմետրերը միասին",
+        "description": "Գտիր երկու երկարության գումարը սանտիմետրերով։",
+        "variables": {
+          "meters": { "type": "int", "min": 1, "max": 9 },
+          "rest": { "type": "int", "min": 1, "max": 99 },
+          "meterCm": { "type": "derived", "expression": "{{meters}} * 100" },
+          "total": { "type": "derived", "expression": "{{meterCm}} + {{rest}}" }
+        },
+        "constraints": {
+          "integer": ["{{total}}"],
+          "positive": ["{{total}}"],
+          "maxAttempts": 20
+        },
+        "prompt": "Մի ժապավենը {{meters}} մ է, մյուսը՝ {{rest}} սմ։ Քանի՞ սանտիմետր են երկուսը միասին։",
+        "answer": "{{total}}",
+        "answerType": "number",
+        "unit": "սմ",
+        "hints": [
+          "Մետրը փոխարկիր սանտիմետրերի՝ 1 մ = 100 սմ։",
+          "Գումարիր {{meterCm}} սմ-ն ու {{rest}} սմ-ը։"
+        ],
+        "solutionSteps": [
+          "{{meters}} մ = {{meters}} · 100 = {{meterCm}} սմ։",
+          "{{meterCm}} + {{rest}} = {{total}} սմ։"
+        ]
+      },
+      {
+        "id": "cut-remaining",
+        "label": "Ժապավենից կտրելը",
+        "description": "Գտիր, թե քանի սանտիմետր է մնացել կտրելուց հետո։",
+        "variables": {
+          "meters": { "type": "int", "min": 2, "max": 9 },
+          "cut": { "type": "int", "min": 10, "max": 190, "step": 10 },
+          "total": { "type": "derived", "expression": "{{meters}} * 100" },
+          "remaining": { "type": "derived", "expression": "{{total}} - {{cut}}" }
+        },
+        "constraints": {
+          "integer": ["{{remaining}}"],
+          "positive": ["{{remaining}}"],
+          "maxAttempts": 20
+        },
+        "prompt": "Ժապավենը {{meters}} մետր էր։ Կտրեցին {{cut}} սանտիմետր։ Քանի՞ սանտիմետր ժապավեն մնաց։",
+        "answer": "{{remaining}}",
+        "answerType": "number",
+        "unit": "սմ",
+        "hints": [
+          "Նախ մետրերը փոխարկիր սանտիմետրերի՝ {{meters}} · 100 = {{total}}։",
+          "Մնացածը գտնելու համար հանիր կտրված մասը՝ {{total}} − {{cut}}։"
+        ],
+        "solutionSteps": [
+          "{{meters}} մ = {{total}} սմ։",
+          "{{total}} − {{cut}} = {{remaining}} սմ։"
+        ]
+      },
+      {
+        "id": "compare-lengths",
+        "label": "Համեմատիր երկարությունները",
+        "description": "Համեմատիր մետրերով և սանտիմետրերով տրված երկարությունները։",
+        "kind": "compare",
+        "variables": {
+          "meters": { "type": "int", "min": 1, "max": 9 },
+          "cmValue": { "type": "int", "min": 50, "max": 950, "step": 50 },
+          "leftCm": { "type": "derived", "expression": "{{meters}} * 100" }
+        },
+        "prompt": "Համեմատիր երկու երկարությունները և ընտրիր ճիշտ նշանը (<, = կամ >)։",
+        "compare": {
+          "leftLabel": "{{meters}} մ",
+          "rightLabel": "{{cmValue}} սմ",
+          "leftValue": "{{leftCm}}",
+          "rightValue": "{{cmValue}}"
+        },
+        "hints": [
+          "1 մետրը 100 սանտիմետր է։",
+          "Մետրերը փոխարկիր սանտիմետրերի և համեմատիր թվերը։"
+        ],
+        "solutionSteps": [
+          "{{meters}} մ = {{meters}} · 100 = {{leftCm}} սմ։",
+          "Համեմատիր {{leftCm}} սմ-ը և {{cmValue}} սմ-ը և ընտրիր ճիշտ նշանը։"
+        ]
+      },
+      {
+        "id": "why-multiply-by-100",
+        "label": "Ինչո՞ւ ենք բազմապատկում 100-ով",
+        "description": "Բացատրիր, թե ինչու մետրերը սանտիմետրերի փոխարկելիս բազմապատկում ենք 100-ով։",
+        "kind": "choice",
+        "variables": {
+          "meters": { "type": "int", "min": 2, "max": 9 },
+          "cm": { "type": "derived", "expression": "{{meters}} * 100" },
+          "plusWrong": { "type": "derived", "expression": "{{meters}} + 100" }
+        },
+        "prompt": "{{meters}} մետրը {{cm}} սանտիմետր է։ Ինչո՞ւ մետրերի թիվը բազմապատկում ենք 100-ով։",
+        "choices": [
+          {
+            "id": "correct",
+            "text": "Որովհետև 1 մետրում 100 սանտիմետր կա, ուստի յուրաքանչյուր մետրը տալիս է 100 սմ",
+            "correct": true,
+            "feedback": "Ճիշտ է․ {{meters}} մետրում յուրաքանչյուրը 100 սմ է, ուստի ընդամենը՝ {{meters}} · 100 = {{cm}} սմ։"
+          },
+          {
+            "id": "addition",
+            "text": "Որովհետև 100-ը պետք է գումարել մետրերի թվին",
+            "correct": false,
+            "feedback": "Գումարումը չի տալիս ճիշտ արժեք։ {{meters}} + 100 = {{plusWrong}}, մինչդեռ {{meters}} մետրը {{cm}} սանտիմետր է։"
+          },
+          {
+            "id": "division",
+            "text": "Որովհետև մետրերի թիվը պետք է բաժանել 100-ի",
+            "correct": false,
+            "feedback": "Բաժանումը օգտագործվում է, երբ սանտիմետրից մետրի ենք անցնում, ոչ թե հակառակը։"
+          }
+        ],
+        "hints": [
+          "Հիշիր՝ 1 մետրում քանի՞ սանտիմետր կա։",
+          "Յուրաքանչյուր մետր 100 սանտիմետր է։"
+        ],
+        "solutionSteps": [
+          "1 մ = 100 սմ։",
+          "{{meters}} մ = {{meters}} · 100 = {{cm}} սմ։"
+        ]
+      },
+      {
+        "id": "find-false-statement",
+        "label": "Գտիր սխալ պնդումը",
+        "description": "Ընտրիր այն պնդումը, որը սխալ է։",
+        "kind": "choice",
+        "variables": {
+          "k": { "type": "int", "min": 1, "max": 9 },
+          "tenK": { "type": "derived", "expression": "{{k}} * 10" },
+          "hundredK": { "type": "derived", "expression": "{{k}} * 100" }
+        },
+        "prompt": "Ո՞ր պնդումն է սխալ։",
+        "choices": [
+          {
+            "id": "meter-decimeter",
+            "text": "{{k}} մ = {{tenK}} դմ",
+            "correct": false,
+            "feedback": "Այս պնդումը ճիշտ է․ {{k}} մ = {{k}} · 10 = {{tenK}} դմ։"
+          },
+          {
+            "id": "decimeter-centimeter",
+            "text": "{{k}} դմ = {{tenK}} սմ",
+            "correct": false,
+            "feedback": "Այս պնդումը ճիշտ է․ {{k}} դմ = {{k}} · 10 = {{tenK}} սմ։"
+          },
+          {
+            "id": "meter-centimeter",
+            "text": "{{k}} մ = {{tenK}} սմ",
+            "correct": true,
+            "feedback": "Սխալ է․ 1 մ = 100 սմ, ուստի {{k}} մ = {{hundredK}} սմ։"
+          }
+        ],
+        "hints": [
+          "1 մետրը 10 դեցիմետր է, 1 դեցիմետրը՝ 10 սանտիմետր։",
+          "Մետրից սանտիմետր անցնելիս բազմապատկիր 100-ով։"
+        ],
+        "solutionSteps": [
+          "1 մ = 10 դմ = 100 սմ։",
+          "Սխալ պնդումը՝ {{k}} մ = {{tenK}} սմ, պետք է լիներ {{hundredK}} սմ։"
+        ]
+      },
+      {
+        "id": "find-mistake-conversion",
+        "label": "Գտիր սխալ լուծումը",
+        "description": "Բացահայտիր, թե ինչ սխալ է թույլ տվել աշակերտը մետրերը սանտիմետրերի փոխարկելիս։",
+        "kind": "choice",
+        "variables": {
+          "value": { "type": "int", "min": 2, "max": 9 },
+          "wrong": { "type": "derived", "expression": "{{value}} * 10" },
+          "right": { "type": "derived", "expression": "{{value}} * 100" }
+        },
+        "prompt": "Աշակերտը գրեց՝ {{value}} մ = {{wrong}} սմ։ Ո՞րն է սխալը։",
+        "choices": [
+          {
+            "id": "ten-instead-of-hundred",
+            "text": "Մետրը 100 սմ է, ոչ թե 10 սմ, ուստի ճիշտ է՝ {{value}} մ = {{right}} սմ",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 1 մ = 100 սմ, ուստի {{value}} · 100 = {{right}} սմ։"
+          },
+          {
+            "id": "no-error",
+            "text": "Սխալ չկա, {{value}} · 10 = {{wrong}}",
+            "correct": false,
+            "feedback": "Ոչ։ 1 մ-ը 10 սմ չէ, այլ 100 սմ։"
+          },
+          {
+            "id": "addition-error",
+            "text": "Սխալը գումարման մեջ է, պետք է {{value}}-ին գումարել 100",
+            "correct": false,
+            "feedback": "Մետրերը սանտիմետրերի փոխարկելիս գումարում չենք, այլ բազմապատկում ենք։"
+          }
+        ],
+        "hints": [
+          "Հիշիր՝ 1 մետրը քանի՞ սանտիմետր է։",
+          "Սանտիմետրերի թիվը {{value}} մետրի համար պետք է լինի {{value}} · 100։"
+        ],
+        "solutionSteps": [
+          "1 մ = 100 սմ, ոչ թե 10 սմ։",
+          "{{value}} · 100 = {{right}} սմ։ Աշակերտը բազմապատկել է 10-ով՝ ստանալով {{wrong}} սմ։"
         ]
       }
     ]
@@ -259,6 +575,206 @@
           "text": "12 դմ",
           "correct": false,
           "explanation": "Պետք է բազմապատկել 10-ով, ոչ թե գումարել 10։"
+        }
+      ]
+    },
+    {
+      "id": "measure-q3",
+      "prompt": "Ինչո՞ւ 3 մետրը սանտիմետրերի փոխարկելիս 3-ը բազմապատկում ենք 100-ով։",
+      "hint": "Հիշիր՝ 1 մետրում քանի՞ սանտիմետր կա։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Որովհետև 1 մետրում 100 սանտիմետր կա, ուստի 3 մետրում՝ 3 անգամ 100 սանտիմետր",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 3 · 100 = 300 սմ։ Յուրաքանչյուր մետր 100 սմ է։"
+        },
+        {
+          "id": "b",
+          "text": "Որովհետև 100-ը պետք է գումարել 3-ին",
+          "correct": false,
+          "explanation": "Գումարումը չի տալիս ճիշտ արժեք․ 3 + 100 = 103 սմ, ինչը 3 մետր չէ։"
+        },
+        {
+          "id": "c",
+          "text": "Որովհետև 3-ը պետք է բաժանել 100-ի",
+          "correct": false,
+          "explanation": "Բաժանումը օգտագործվում է, երբ սանտիմետրից մետրի ենք անցնում, ոչ թե հակառակը։"
+        }
+      ]
+    },
+    {
+      "id": "measure-q4",
+      "prompt": "Ո՞ր պնդումն է սխալ։",
+      "hint": "Ստուգիր յուրաքանչյուր պնդում՝ 1 մ-ում քանի՞ դմ և քանի՞ սմ կա։",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 մ = 10 դմ",
+          "correct": false,
+          "explanation": "Ճիշտ պնդում է․ 1 մետրը 10 դեցիմետր է։"
+        },
+        {
+          "id": "b",
+          "text": "1 դմ = 10 սմ",
+          "correct": false,
+          "explanation": "Ճիշտ պնդում է․ 1 դեցիմետրը 10 սանտիմետր է։"
+        },
+        {
+          "id": "c",
+          "text": "1 մ = 10 սմ",
+          "correct": true,
+          "explanation": "Սխալ է․ 1 մ = 100 սմ, ոչ թե 10 սմ։"
+        }
+      ]
+    },
+    {
+      "id": "measure-q5",
+      "prompt": "Քանի՞ մետր է 300 սանտիմետրը։",
+      "hint": "Քանի՞ 100 սանտիմետր կա 300-ում։",
+      "options": [
+        {
+          "id": "a",
+          "text": "30 մ",
+          "correct": false,
+          "explanation": "30-ը կստացվեր, եթե 300-ը բաժանեիր 10-ի։ Բայց 1 մ = 100 սմ։"
+        },
+        {
+          "id": "b",
+          "text": "3 մ",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 300 : 100 = 3 մ։"
+        },
+        {
+          "id": "c",
+          "text": "300 մ",
+          "correct": false,
+          "explanation": "300 մ կլիներ, եթե սանտիմետրը մետրից մեծ լիներ։ Բայց սանտիմետրը մետրից 100 անգամ փոքր է։"
+        }
+      ]
+    },
+    {
+      "id": "measure-q6",
+      "prompt": "Ինչո՞վ է հավասար 250 սանտիմետրը՝ մետրերով և սանտիմետրերով միասին։",
+      "hint": "250-ում քանի՞ 100 կա։",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 մ 50 սմ",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 2 · 100 + 50 = 250 սմ։"
+        },
+        {
+          "id": "b",
+          "text": "25 մ",
+          "correct": false,
+          "explanation": "25 մ = 2500 սմ, ոչ թե 250 սմ։ 1 մ = 100 սմ։"
+        },
+        {
+          "id": "c",
+          "text": "2 մ 5 սմ",
+          "correct": false,
+          "explanation": "2 մ 5 սմ = 205 սմ, ոչ թե 250 սմ։"
+        }
+      ]
+    },
+    {
+      "id": "measure-q7",
+      "prompt": "Աշակերտը գրեց՝ 5 մ = 50 սմ։ Ո՞րն է սխալը։",
+      "hint": "1 մետրում քանի՞ սանտիմետր կա։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Սխալ չկա",
+          "correct": false,
+          "explanation": "Սխալ կա․ 1 մ = 100 սմ, ուստի 5 մ = 500 սմ։"
+        },
+        {
+          "id": "b",
+          "text": "Աշակերտը մետրը համարել է 10 սանտիմետր, իսկ ճիշտն է՝ 100 սանտիմետր",
+          "correct": true,
+          "explanation": "Ճիշտ է։ 5 · 100 = 500 սմ։"
+        },
+        {
+          "id": "c",
+          "text": "Պետք էր 5-ը գումարել 50-ին",
+          "correct": false,
+          "explanation": "Գումարում չենք, քանի որ մետրը սանտիմետրի փոխարկում ենք բազմապատկումով։"
+        }
+      ]
+    },
+    {
+      "id": "measure-q8",
+      "prompt": "Ժապավենը 3 մ էր։ Կտրեցին 80 սմ։ Քանի՞ սանտիմետր ժապավեն մնաց։",
+      "hint": "Նախ 3 մ-ը փոխարկիր սանտիմետրերի։",
+      "options": [
+        {
+          "id": "a",
+          "text": "380 սմ",
+          "correct": false,
+          "explanation": "380-ը ստացվում է, եթե 80-ը գումարես 300-ին։ Կտրվածը հանում ենք, չենք գումարում։"
+        },
+        {
+          "id": "b",
+          "text": "220 սմ",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 3 մ = 300 սմ, 300 − 80 = 220 սմ։"
+        },
+        {
+          "id": "c",
+          "text": "280 սմ",
+          "correct": false,
+          "explanation": "280-ը կստացվեր, եթե 300-ից հանեիր 20 սմ։ Բայց կտրվել է 80 սմ։"
+        }
+      ]
+    },
+    {
+      "id": "measure-q9",
+      "prompt": "Ո՞րն է ամենամեծ երկարությունը՝ 2 մ, 150 սմ, թե 1 դմ։",
+      "hint": "Բոլորը փոխարկիր սանտիմետրերի։",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 դմ",
+          "correct": false,
+          "explanation": "1 դմ = 10 սմ, ամենափոքրն է, ոչ թե ամենամեծը։"
+        },
+        {
+          "id": "b",
+          "text": "150 սմ",
+          "correct": false,
+          "explanation": "150 սմ = 1 մ 50 սմ, ավելի փոքր է 2 մետրից։"
+        },
+        {
+          "id": "c",
+          "text": "2 մ",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 2 մ = 200 սմ, ամենամեծն է։"
+        }
+      ]
+    },
+    {
+      "id": "measure-q10",
+      "prompt": "Ինչո՞ւ 5 դմ-ը և 5 սմ-ը տարբեր երկարություններ են։",
+      "hint": "Նայիր՝ 1 դմ քանի՞ սմ է։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Որովհետև 1 դմ = 10 սմ, ուստի 5 դմ = 50 սմ, իսկ 5 սմ-ը 10 անգամ փոքր է",
+          "correct": true,
+          "explanation": "Ճիշտ է։ Դեցիմետրը սանտիմետրից 10 անգամ մեծ է։"
+        },
+        {
+          "id": "b",
+          "text": "Որովհետև դմ-ը և սմ-ը նույն երկարությունն են",
+          "correct": false,
+          "explanation": "Ոչ․ 1 դմ = 10 սմ, ուստի դրանք տարբեր են։"
+        },
+        {
+          "id": "c",
+          "text": "Որովհետև 5 դմ-ը 5 սմ-ից փոքր է",
+          "correct": false,
+          "explanation": "Ոչ․ 5 դմ = 50 սմ, իսկ 50-ը 5-ից մեծ է, ուստի 5 դմ-ը ավելի երկար է։"
         }
       ]
     }
