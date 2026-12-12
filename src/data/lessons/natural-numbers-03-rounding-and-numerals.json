@@ -9,7 +9,8 @@
     "Կիրառել կլորացման կանոնը՝ ըստ հաջորդ կարգի թվանշանի (0–4 կամ 5–9)։",
     "Բացատրել, թե ինչու է 5-ի դեպքում ընդունված կլորացնել դեպի վերև։",
     "Գտնել կլորացման սխալը և բացատրել, թե որ կարգին պետք էր նայել։",
-    "Տարբերել տասական դիրքային համակարգը հռոմեական և հայկական թվանշաններից։"
+    "Տարբերել տասական դիրքային համակարգը հռոմեական և հայկական թվանշաններից։",
+    "Գտնել օրինաչափության քայլը և լրացնել հաջորդ կամ բաց թողնված թիվը։"
   ],
   "estimatedMinutes": 30,
   "theory": [
@@ -136,6 +137,66 @@
       }
     },
     {
+      "id": "number-patterns",
+      "title": "Օրինաչափություններ թվերում",
+      "paragraphs": [
+        "Օրինաչափությունը թվերի այն շարքն է, որում յուրաքանչյուր հաջորդ թիվը ստացվում է նախորդից միևնույն քայլով՝ միշտ նույն թվով մեծանալով կամ փոքրանալով։",
+        "Օրինակ՝ 10, 20, 30, 40, … շարքում քայլը 10 է։ Ամեն թիվը նախորդից 10-ով մեծ է, ուստի հաջորդը 40 + 10 = 50 է։"
+      ],
+      "bullets": [
+        "Քայլը գտնելու համար վերցրու երկու հարևան թիվ և հանիր՝ հաջորդը − նախորդը։",
+        "Եթե թվերը մեծանում են, քայլը գումարում ես․ եթե փոքրանում են՝ հանում ես։",
+        "Բաց թողնված թիվը գտնելու համար վերցրու նրա նախորդը կամ հաջորդը և կիրառիր քայլը։"
+      ],
+      "rule": "Օրինաչափություն = նույն քայլով աճող կամ նվազող շարք․ քայլ = հաջորդ թիվ − նախորդ թիվ։",
+      "workedExample": {
+        "title": "Շարքի հաջորդ թիվը",
+        "problem": "Շարքում գրված են 12, 17, 22, … Ո՞րն է հաջորդ թիվը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Գտնում ենք քայլը",
+            "text": "17 − 12 = 5, իսկ 22 − 17 = 5։ Քայլը 5 է, և այն նույնն է ամբողջ շարքում։"
+          },
+          {
+            "label": "Քայլ 2 · Գումարում ենք քայլը",
+            "text": "22 + 5 = 27։"
+          }
+        ],
+        "conclusion": "Հաջորդ թիվը 27 է։ Ստուգում՝ 27 − 22 = 5, ինչպես նախորդ քայլերում։"
+      },
+      "checkIn": {
+        "prompt": "Ո՞ր թիվն է հաջորդը շարքում՝ 40, 50, 60, …",
+        "options": [
+          {
+            "id": "a",
+            "text": "70",
+            "correct": true,
+            "feedback": "Ճիշտ է․ քայլը 10 է, իսկ 60 + 10 = 70։"
+          },
+          {
+            "id": "b",
+            "text": "61",
+            "correct": false,
+            "feedback": "61-ը 60-ից 1-ով է մեծ, բայց շարքի քայլը 10 է։"
+          },
+          {
+            "id": "c",
+            "text": "100",
+            "correct": false,
+            "feedback": "100-ը 60-ից 40-ով է մեծ։ Քայլը 40 չէ, այլ 10։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Թվային ուղղի վրա 0, 10, 20, 30, 40 կետերը՝ 10-ական քայլով",
+          "caption": "Թվային ուղղի վրա յուրաքանչյուր հաջորդ կետը 10-ով աջ է նախորդից։",
+          "svg": "<svg viewBox='0 0 600 110' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><line x1='30' y1='60' x2='570' y2='60' stroke='#334155' stroke-width='2'/><circle cx='30.0' cy='60' r='5' fill='#4f46e5'/><text x='30.0' y='85' text-anchor='middle' font-size='9.6' fill='#334155'>0</text><circle cx='165.0' cy='60' r='5' fill='#4f46e5'/><text x='165.0' y='85' text-anchor='middle' font-size='9.6' fill='#334155'>10</text><circle cx='300.0' cy='60' r='5' fill='#4f46e5'/><text x='300.0' y='85' text-anchor='middle' font-size='9.6' fill='#334155'>20</text><circle cx='435.0' cy='60' r='5' fill='#4f46e5'/><text x='435.0' y='85' text-anchor='middle' font-size='9.6' fill='#334155'>30</text><circle cx='570.0' cy='60' r='5' fill='#4f46e5'/><text x='570.0' y='85' text-anchor='middle' font-size='9.6' fill='#334155'>40</text><text x='97.5' y='45' text-anchor='middle' font-size='9.6' font-weight='bold' fill='#0f766e'>+10</text><text x='232.5' y='45' text-anchor='middle' font-size='9.6' font-weight='bold' fill='#0f766e'>+10</text><text x='367.5' y='45' text-anchor='middle' font-size='9.6' font-weight='bold' fill='#0f766e'>+10</text><text x='502.5' y='45' text-anchor='middle' font-size='9.6' font-weight='bold' fill='#0f766e'>+10</text></svg>"
+        }
+      ]
+    },
+    {
       "id": "roman-and-armenian-numerals",
       "title": "Հռոմեական և հայկական թվագրության համակարգեր",
       "paragraphs": [
@@ -181,12 +242,25 @@
           "type": "segment-model",
           "label": "Հռոմեական նշանների գումարային կազմությունը (XV = 15)",
           "values": [
-            { "id": "x-val", "label": "X (10)", "value": 10, "tone": "a" },
-            { "id": "v-val", "label": "V (5)", "value": 5, "tone": "b" }
+            {
+              "id": "x-val",
+              "label": "X (10)",
+              "value": 10,
+              "tone": "a"
+            },
+            {
+              "id": "v-val",
+              "label": "V (5)",
+              "value": 5,
+              "tone": "b"
+            }
           ],
           "showTotal": true,
           "totalLabel": "XV (15)",
-          "highlights": ["x-val", "v-val"],
+          "highlights": [
+            "x-val",
+            "v-val"
+          ],
           "highlightNote": "X (10) + V (5) = 15 (XV)։",
           "unit": "",
           "caption": "Հռոմեական XV նշանը համապատասխանում է 15 թվին։"
@@ -204,8 +278,16 @@
         "prompt": "Գտիր մի թիվ, որը մինչև հարյուրյակը կլորացվում է 200-ի (օրինակ՝ 240)։",
         "hint": "150-ից մինչև 249 թվերը կլորացվում են 200-ի։ 250-ից սկսած թվերը արդեն 300 են։",
         "checks": [
-          { "type": "valueAtLeast", "index": 0, "target": 150 },
-          { "type": "valueAtMost", "index": 0, "target": 249 }
+          {
+            "type": "valueAtLeast",
+            "index": 0,
+            "target": 150
+          },
+          {
+            "type": "valueAtMost",
+            "index": 0,
+            "target": 249
+          }
         ]
       },
       {
@@ -213,8 +295,16 @@
         "prompt": "Գտիր թիվ, որը մինչև հարյուրյակը կլորացվում է 300-ի։ Նկատիր՝ 250-ը 200-ի և 300-ի մեջտեղում է։",
         "hint": "Մեջտեղի 250-ը կլորացվում է դեպի վերև՝ 300։ 349-ը նույնպես 300 է։",
         "checks": [
-          { "type": "valueAtLeast", "index": 0, "target": 250 },
-          { "type": "valueAtMost", "index": 0, "target": 349 }
+          {
+            "type": "valueAtLeast",
+            "index": 0,
+            "target": 250
+          },
+          {
+            "type": "valueAtMost",
+            "index": 0,
+            "target": 349
+          }
         ]
       },
       {
@@ -222,15 +312,41 @@
         "prompt": "Գտիր թիվ, որը մինչև հարյուրյակը կլորացվում է 400-ի։",
         "hint": "350-ից մինչև 449 թվերը կլորացվում են 400-ի։",
         "checks": [
-          { "type": "valueAtLeast", "index": 0, "target": 350 },
-          { "type": "valueAtMost", "index": 0, "target": 449 }
+          {
+            "type": "valueAtLeast",
+            "index": 0,
+            "target": 350
+          },
+          {
+            "type": "valueAtMost",
+            "index": 0,
+            "target": 449
+          }
         ]
       }
     ],
     "presets": [
-      { "id": "round-240", "label": "240", "values": [240] },
-      { "id": "round-250", "label": "250", "values": [250] },
-      { "id": "round-410", "label": "410", "values": [410] }
+      {
+        "id": "round-240",
+        "label": "240",
+        "values": [
+          240
+        ]
+      },
+      {
+        "id": "round-250",
+        "label": "250",
+        "values": [
+          250
+        ]
+      },
+      {
+        "id": "round-410",
+        "label": "410",
+        "values": [
+          410
+        ]
+      }
     ],
     "config": {
       "min": 100,
@@ -249,17 +365,34 @@
         "label": "Կլորացում մինչև տասնյակը",
         "description": "Կլորացրու թիվը մինչև մոտակա տասնյակը։",
         "variables": {
-          "baseTens": { "type": "int", "min": 1, "max": 99, "step": 1 },
-          "onesDigit": { "type": "int", "min": 0, "max": 9, "step": 1 },
-          "originalNum": { "type": "derived", "expression": "{{baseTens}} * 10 + {{onesDigit}}" },
+          "baseTens": {
+            "type": "int",
+            "min": 1,
+            "max": 99,
+            "step": 1
+          },
+          "onesDigit": {
+            "type": "int",
+            "min": 0,
+            "max": 9,
+            "step": 1
+          },
+          "originalNum": {
+            "type": "derived",
+            "expression": "{{baseTens}} * 10 + {{onesDigit}}"
+          },
           "roundedTen": {
             "type": "derived",
             "expression": "({{originalNum}} + 5) - (({{originalNum}} + 5) % 10)"
           }
         },
         "constraints": {
-          "integer": ["{{roundedTen}}"],
-          "positive": ["{{roundedTen}}"],
+          "integer": [
+            "{{roundedTen}}"
+          ],
+          "positive": [
+            "{{roundedTen}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Կլորացրո՛ւ {{originalNum}} թիվը մինչև տասնյակը։",
@@ -279,18 +412,40 @@
         "label": "Կլորացում մինչև հարյուրյակը",
         "description": "Կլորացրու եռանիշ թիվը մինչև մոտակա հարյուրյակը։",
         "variables": {
-          "h": { "type": "int", "min": 1, "max": 9, "step": 1 },
-          "t": { "type": "int", "min": 0, "max": 9, "step": 1 },
-          "o": { "type": "int", "min": 0, "max": 9, "step": 1 },
-          "num": { "type": "derived", "expression": "{{h}} * 100 + {{t}} * 10 + {{o}}" },
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "t": {
+            "type": "int",
+            "min": 0,
+            "max": 9,
+            "step": 1
+          },
+          "o": {
+            "type": "int",
+            "min": 0,
+            "max": 9,
+            "step": 1
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{h}} * 100 + {{t}} * 10 + {{o}}"
+          },
           "rounded": {
             "type": "derived",
             "expression": "({{num}} + 50) - (({{num}} + 50) % 100)"
           }
         },
         "constraints": {
-          "integer": ["{{rounded}}"],
-          "positive": ["{{rounded}}"],
+          "integer": [
+            "{{rounded}}"
+          ],
+          "positive": [
+            "{{rounded}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Կլորացրո՛ւ {{num}} թիվը մինչև հարյուրյակը։",
@@ -310,15 +465,37 @@
         "label": "Կլորացում մինչև հազարյակը",
         "description": "Կլորացրու քառանիշ թիվը մինչև մոտակա հազարյակը։",
         "variables": {
-          "th": { "type": "int", "min": 1, "max": 9 },
-          "h": { "type": "int", "min": 0, "max": 9 },
-          "rest": { "type": "int", "min": 0, "max": 99 },
-          "num": { "type": "derived", "expression": "{{th}} * 1000 + {{h}} * 100 + {{rest}}" },
-          "rounded": { "type": "derived", "expression": "({{num}} + 500) - (({{num}} + 500) % 1000)" }
+          "th": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "h": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "rest": {
+            "type": "int",
+            "min": 0,
+            "max": 99
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{th}} * 1000 + {{h}} * 100 + {{rest}}"
+          },
+          "rounded": {
+            "type": "derived",
+            "expression": "({{num}} + 500) - (({{num}} + 500) % 1000)"
+          }
         },
         "constraints": {
-          "integer": ["{{rounded}}"],
-          "positive": ["{{rounded}}"],
+          "integer": [
+            "{{rounded}}"
+          ],
+          "positive": [
+            "{{rounded}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Կլորացրո՛ւ {{num}} թիվը մինչև հազարյակը։",
@@ -338,16 +515,41 @@
         "label": "Կիրառական խնդիր՝ հազարների քանակով",
         "description": "Մոտավոր թիվը գրիր հազարների քանակով։",
         "variables": {
-          "th": { "type": "int", "min": 1, "max": 9 },
-          "h": { "type": "int", "min": 0, "max": 9 },
-          "rest": { "type": "int", "min": 0, "max": 99 },
-          "num": { "type": "derived", "expression": "{{th}} * 1000 + {{h}} * 100 + {{rest}}" },
-          "rounded": { "type": "derived", "expression": "({{num}} + 500) - (({{num}} + 500) % 1000)" },
-          "thousands": { "type": "derived", "expression": "{{rounded}} / 1000" }
+          "th": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "h": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "rest": {
+            "type": "int",
+            "min": 0,
+            "max": 99
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{th}} * 1000 + {{h}} * 100 + {{rest}}"
+          },
+          "rounded": {
+            "type": "derived",
+            "expression": "({{num}} + 500) - (({{num}} + 500) % 1000)"
+          },
+          "thousands": {
+            "type": "derived",
+            "expression": "{{rounded}} / 1000"
+          }
         },
         "constraints": {
-          "integer": ["{{thousands}}"],
-          "positive": ["{{thousands}}"],
+          "integer": [
+            "{{thousands}}"
+          ],
+          "positive": [
+            "{{thousands}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Մարզադաշտում {{num}} հանդիսատես էր։ Մոտավորապես քանի՞ հազար հանդիսատես կար, եթե թիվը կլորացնենք մինչև հազարյակը։",
@@ -368,12 +570,33 @@
         "description": "Համեմատիր նույն թվի տասնյակի և հարյուրյակի կլորացումները։",
         "kind": "compare",
         "variables": {
-          "h": { "type": "int", "min": 1, "max": 9 },
-          "t": { "type": "int", "min": 0, "max": 9 },
-          "o": { "type": "int", "min": 0, "max": 9 },
-          "num": { "type": "derived", "expression": "{{h}} * 100 + {{t}} * 10 + {{o}}" },
-          "rTen": { "type": "derived", "expression": "({{num}} + 5) - (({{num}} + 5) % 10)" },
-          "rHundred": { "type": "derived", "expression": "({{num}} + 50) - (({{num}} + 50) % 100)" }
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "t": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "o": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{h}} * 100 + {{t}} * 10 + {{o}}"
+          },
+          "rTen": {
+            "type": "derived",
+            "expression": "({{num}} + 5) - (({{num}} + 5) % 10)"
+          },
+          "rHundred": {
+            "type": "derived",
+            "expression": "({{num}} + 50) - (({{num}} + 50) % 100)"
+          }
         },
         "prompt": "Կլորացրու {{num}} թիվը երկու ձևով և համեմատիր արդյունքները։",
         "compare": {
@@ -398,13 +621,42 @@
         "description": "Բացահայտիր կլորացման ընթացքում արված տիպիկ սխալը։",
         "kind": "choice",
         "variables": {
-          "h": { "type": "int", "min": 1, "max": 9 },
-          "t": { "type": "int", "min": 0, "max": 4 },
-          "o": { "type": "int", "min": 5, "max": 9 },
-          "num": { "type": "derived", "expression": "{{h}} * 100 + {{t}} * 10 + {{o}}" },
-          "correctRound": { "type": "derived", "expression": "{{h}} * 100" },
-          "wrongRound": { "type": "derived", "expression": "({{h}} + 1) * 100" },
-          "name": { "type": "pick", "values": ["Արամը", "Սոնան", "Տիգրանը", "Մանեն"] }
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "t": {
+            "type": "int",
+            "min": 0,
+            "max": 4
+          },
+          "o": {
+            "type": "int",
+            "min": 5,
+            "max": 9
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{h}} * 100 + {{t}} * 10 + {{o}}"
+          },
+          "correctRound": {
+            "type": "derived",
+            "expression": "{{h}} * 100"
+          },
+          "wrongRound": {
+            "type": "derived",
+            "expression": "({{h}} + 1) * 100"
+          },
+          "name": {
+            "type": "pick",
+            "values": [
+              "Արամը",
+              "Սոնան",
+              "Տիգրանը",
+              "Մանեն"
+            ]
+          }
         },
         "prompt": "{{name}} {{num}} թիվը կլորացրեց մինչև հարյուրյակը և ստացավ {{wrongRound}}։ Ո՞րն է նրա սխալը։",
         "choices": [
@@ -442,10 +694,23 @@
         "description": "Բացատրիր, թե ինչու է կեսի դեպքում ընդունված վերև կլորացնելը։",
         "kind": "choice",
         "variables": {
-          "tens": { "type": "int", "min": 1, "max": 9 },
-          "n": { "type": "derived", "expression": "{{tens}} * 10 + 5" },
-          "down": { "type": "derived", "expression": "{{tens}} * 10" },
-          "up": { "type": "derived", "expression": "({{tens}} + 1) * 10" }
+          "tens": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "n": {
+            "type": "derived",
+            "expression": "{{tens}} * 10 + 5"
+          },
+          "down": {
+            "type": "derived",
+            "expression": "{{tens}} * 10"
+          },
+          "up": {
+            "type": "derived",
+            "expression": "({{tens}} + 1) * 10"
+          }
         },
         "prompt": "Ինչո՞ւ {{n}} թիվը մինչև տասնյակը կլորացվում է {{up}}-ի, այլ ոչ թե {{down}}-ի։",
         "choices": [
@@ -483,13 +748,37 @@
         "description": "Ընտրիր այն պնդումը, որը սխալ է կլորացման մասին։",
         "kind": "choice",
         "variables": {
-          "h": { "type": "int", "min": 1, "max": 9 },
-          "t": { "type": "int", "min": 0, "max": 9 },
-          "o": { "type": "int", "min": 0, "max": 9 },
-          "num": { "type": "derived", "expression": "{{h}} * 100 + {{t}} * 10 + {{o}}" },
-          "rH": { "type": "derived", "expression": "({{num}} + 50) - (({{num}} + 50) % 100)" },
-          "rT": { "type": "derived", "expression": "({{num}} + 5) - (({{num}} + 5) % 10)" },
-          "wrongH": { "type": "derived", "expression": "{{rH}} + 100" }
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "t": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "o": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{h}} * 100 + {{t}} * 10 + {{o}}"
+          },
+          "rH": {
+            "type": "derived",
+            "expression": "({{num}} + 50) - (({{num}} + 50) % 100)"
+          },
+          "rT": {
+            "type": "derived",
+            "expression": "({{num}} + 5) - (({{num}} + 5) % 10)"
+          },
+          "wrongH": {
+            "type": "derived",
+            "expression": "{{rH}} + 100"
+          }
         },
         "prompt": "Ո՞ր պնդումն է սխալ։",
         "choices": [
@@ -528,7 +817,15 @@
         "description": "Գտիր հռոմեական գրառմանը համապատասխան թիվը։",
         "kind": "choice",
         "variables": {
-          "name": { "type": "pick", "values": ["Արամը", "Անին", "Տիգրանը", "Մանեն"] }
+          "name": {
+            "type": "pick",
+            "values": [
+              "Արամը",
+              "Անին",
+              "Տիգրանը",
+              "Մանեն"
+            ]
+          }
         },
         "prompt": "{{name}}-ը հռոմեական թվանշաններով գրեց XIV։ Ո՞ր թիվն է դա։",
         "choices": [
@@ -566,7 +863,15 @@
         "description": "Գտիր հայկական տառային գրառմանը համապատասխան թիվը։",
         "kind": "choice",
         "variables": {
-          "name": { "type": "pick", "values": ["Արամը", "Անին", "Տիգրանը", "Մանեն"] }
+          "name": {
+            "type": "pick",
+            "values": [
+              "Արամը",
+              "Անին",
+              "Տիգրանը",
+              "Մանեն"
+            ]
+          }
         },
         "prompt": "{{name}}-ը հայկական տառային թվագրությամբ գրեց ԺԵ։ Ո՞ր թիվն է դա։",
         "choices": [
@@ -604,7 +909,15 @@
         "description": "Գտիր IX գրառմանը համապատասխան թիվը։",
         "kind": "choice",
         "variables": {
-          "name": { "type": "pick", "values": ["Արամը", "Անին", "Տիգրանը", "Մանեն"] }
+          "name": {
+            "type": "pick",
+            "values": [
+              "Արամը",
+              "Անին",
+              "Տիգրանը",
+              "Մանեն"
+            ]
+          }
         },
         "prompt": "{{name}}-ը հռոմեական թվանշաններով գրեց IX։ Ո՞ր թիվն է դա։",
         "choices": [
@@ -642,7 +955,15 @@
         "description": "Գտիր Ի տառի թվային արժեքը։",
         "kind": "choice",
         "variables": {
-          "name": { "type": "pick", "values": ["Արամը", "Անին", "Տիգրանը", "Մանեն"] }
+          "name": {
+            "type": "pick",
+            "values": [
+              "Արամը",
+              "Անին",
+              "Տիգրանը",
+              "Մանեն"
+            ]
+          }
         },
         "prompt": "{{name}}-ը հայկական տառային թվագրությամբ գրեց Ի։ Ո՞ր թիվն է դա։",
         "choices": [
@@ -672,6 +993,145 @@
         "solutionSteps": [
           "Հայկական տառային թվագրության մեջ Ի-ն տասնյակների շարքում է՝ Ժ = 10-ից հետո։",
           "Ուստի Ի = 20։"
+        ]
+      },
+      {
+        "id": "pattern-next-term",
+        "label": "Հաջորդ թիվը աճող շարքում",
+        "description": "Գտիր աճող օրինաչափության հաջորդ թիվը։",
+        "variables": {
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 300,
+            "step": 1
+          },
+          "s": {
+            "type": "int",
+            "min": 2,
+            "max": 50,
+            "step": 1
+          },
+          "b": {
+            "type": "derived",
+            "expression": "{{a}} + {{s}}"
+          },
+          "c": {
+            "type": "derived",
+            "expression": "{{b}} + {{s}}"
+          },
+          "d": {
+            "type": "derived",
+            "expression": "{{c}} + {{s}}"
+          },
+          "next": {
+            "type": "derived",
+            "expression": "{{d}} + {{s}}"
+          }
+        },
+        "prompt": "Շարքում հաջորդ թիվը գտիր՝ {{a}}, {{b}}, {{c}}, {{d}}, …",
+        "answer": "{{next}}",
+        "answerType": "number",
+        "hints": [
+          "Գտիր երկու հարևան թվերի տարբերությունը։",
+          "Քայլը գումարիր վերջին թվին՝ {{d}} + {{s}}։"
+        ],
+        "solutionSteps": [
+          "Քայլը՝ {{b}} − {{a}} = {{s}}։",
+          "Հաջորդ թիվը՝ {{d}} + {{s}} = {{next}}։"
+        ]
+      },
+      {
+        "id": "pattern-next-term-decreasing",
+        "label": "Հաջորդ թիվը նվազող շարքում",
+        "description": "Գտիր նվազող օրինաչափության հաջորդ թիվը։",
+        "variables": {
+          "a": {
+            "type": "int",
+            "min": 200,
+            "max": 999,
+            "step": 1
+          },
+          "s": {
+            "type": "int",
+            "min": 2,
+            "max": 40,
+            "step": 1
+          },
+          "b": {
+            "type": "derived",
+            "expression": "{{a}} - {{s}}"
+          },
+          "c": {
+            "type": "derived",
+            "expression": "{{b}} - {{s}}"
+          },
+          "d": {
+            "type": "derived",
+            "expression": "{{c}} - {{s}}"
+          },
+          "next": {
+            "type": "derived",
+            "expression": "{{d}} - {{s}}"
+          }
+        },
+        "prompt": "Շարքում հաջորդ թիվը գտիր՝ {{a}}, {{b}}, {{c}}, {{d}}, …",
+        "answer": "{{next}}",
+        "answerType": "number",
+        "hints": [
+          "Նայիր՝ թվերը մեծանո՞ւմ են, թե՞ փոքրանում։",
+          "Հաջորդը ստանում ես՝ {{d}} − {{s}}։"
+        ],
+        "solutionSteps": [
+          "Քայլը՝ {{a}} − {{b}} = {{s}}։ Թվերը փոքրանում են, ուստի քայլը հանում ենք։",
+          "Հաջորդ թիվը՝ {{d}} − {{s}} = {{next}}։"
+        ]
+      },
+      {
+        "id": "pattern-missing-term",
+        "label": "Բաց թողնված թիվը շարքում",
+        "description": "Գտիր շարքի բաց թողնված թիվը։",
+        "variables": {
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 300,
+            "step": 1
+          },
+          "s": {
+            "type": "int",
+            "min": 2,
+            "max": 50,
+            "step": 1
+          },
+          "b": {
+            "type": "derived",
+            "expression": "{{a}} + {{s}}"
+          },
+          "c": {
+            "type": "derived",
+            "expression": "{{a}} + 2 * {{s}}"
+          },
+          "d": {
+            "type": "derived",
+            "expression": "{{a}} + 3 * {{s}}"
+          },
+          "gap": {
+            "type": "derived",
+            "expression": "{{c}} - {{a}}"
+          }
+        },
+        "prompt": "Շարքում մեկ թիվ բաց է թողնված՝ {{a}}, ?, {{c}}, {{d}}։ Գտիր բաց թողնված թիվը։",
+        "answer": "{{b}}",
+        "answerType": "number",
+        "hints": [
+          "Նայիր՝ {{a}} և {{c}} թվերի միջև քանի՞ քայլ կա։",
+          "{{c}} − {{a}} տարբերությունը երկու քայլ է։ Կիսիր այն և ստացիր մեկ քայլը։"
+        ],
+        "solutionSteps": [
+          "{{c}} − {{a}} = {{gap}}, և այդ տարբերությունը երկու քայլ է։",
+          "Մեկ քայլը՝ {{gap}} : 2 = {{s}}։",
+          "Բաց թողնված թիվը՝ {{a}} + {{s}} = {{b}}։"
         ]
       }
     ]
@@ -924,6 +1384,56 @@
           "text": "Որովհետև 2 384-ը զույգ թիվ է",
           "correct": false,
           "explanation": "Զույգ լինելը կլորացման կանոն չէ։ Որոշիչը միավորի թվանշանն է։"
+        }
+      ]
+    },
+    {
+      "id": "rnd-q11",
+      "prompt": "Ո՞ր թիվն է հաջորդը շարքում՝ 8, 16, 24, 32, …",
+      "hint": "Գտիր երկու հարևան թվերի տարբերությունը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "36",
+          "correct": false,
+          "explanation": "36-ը 32-ից 4-ով է մեծ, բայց շարքի քայլը 8 է։"
+        },
+        {
+          "id": "b",
+          "text": "40",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 16 − 8 = 8, իսկ 32 + 8 = 40։"
+        },
+        {
+          "id": "c",
+          "text": "48",
+          "correct": false,
+          "explanation": "48-ը 32-ից 16-ով է մեծ, մինչդեռ քայլը 8 է։"
+        }
+      ]
+    },
+    {
+      "id": "rnd-q12",
+      "prompt": "Ինչո՞ւ է 45, 40, 35 շարքը օրինաչափություն։",
+      "hint": "Նայիր՝ ինչքանո՞վ է փոխվում յուրաքանչյուր թիվ։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Քանի որ յուրաքանչյուր թիվը նախորդից 5-ով փոքր է",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 40 = 45 − 5, 35 = 40 − 5։ Նույն քայլը պահպանվում է։"
+        },
+        {
+          "id": "b",
+          "text": "Քանի որ բոլոր թվերը կենտ են",
+          "correct": false,
+          "explanation": "40-ը զույգ թիվ է, ուստի սա պատճառ չէ։"
+        },
+        {
+          "id": "c",
+          "text": "Քանի որ թվերը մեծանում են",
+          "correct": false,
+          "explanation": "Թվերը փոքրանում են՝ 45-ից 40, ապա 35։"
         }
       ]
     }
