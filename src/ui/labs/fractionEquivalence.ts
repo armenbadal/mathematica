@@ -2,6 +2,7 @@ import type { FractionEquivalenceLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
 import { createMissionController } from './missionController';
 import { clamp, createCounter, createPresetBar, makeResultCard } from './shared';
+import { setMathText } from '../math';
 
 export function renderFractionEquivalence(lab: FractionEquivalenceLab): HTMLElement {
   const { config } = lab;
@@ -56,7 +57,7 @@ export function renderFractionEquivalence(lab: FractionEquivalenceLab): HTMLElem
       bar.append(slice);
     }
     visual.replaceChildren(bar);
-    fractionCard.value.textContent = `${numerator}/${denominator}`;
+    setMathText(fractionCard.value, `${numerator}/${denominator}`);
     percentCard.value.textContent = `${Math.round((numerator / denominator) * 100)}%`;
     targetCard.value.textContent =
       config.targetNumerator !== undefined && config.targetDenominator !== undefined

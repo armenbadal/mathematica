@@ -1,3 +1,5 @@
+import { appendMathText } from './math';
+
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   className?: string,
@@ -8,7 +10,7 @@ export function el<K extends keyof HTMLElementTagNameMap>(
     node.className = className;
   }
   if (text !== undefined) {
-    node.textContent = text;
+    appendMathText(node, text);
   }
   return node;
 }

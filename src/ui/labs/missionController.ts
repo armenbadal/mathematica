@@ -1,5 +1,6 @@
 import type { LabMission } from '../../types/schema';
 import { el, svgIcon } from '../dom';
+import { setMathText } from '../math';
 import { matchesRule, type LabSnapshot } from './missionRules';
 
 export interface MissionController {
@@ -56,7 +57,7 @@ export function createMissionController(missions?: LabMission[]): MissionControl
     card.classList.toggle('is-complete', isDone);
     titleBadge.textContent = `Առաջադրանք ${currentIndex + 1} / ${missions.length}`;
     countLabel.textContent = `Կատարված՝ ${completedIds.size} / ${missions.length}`;
-    promptEl.textContent = mission.prompt;
+    setMathText(promptEl, mission.prompt);
 
     if (mission.hint) {
       hintBtn.hidden = false;

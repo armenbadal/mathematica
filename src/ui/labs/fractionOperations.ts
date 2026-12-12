@@ -2,6 +2,7 @@ import type { FractionOperationsLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
 import { createMissionController } from './missionController';
 import { clamp, createCounter, createPresetBar, makeResultCard } from './shared';
+import { setMathText } from '../math';
 
 function gcd(a: number, b: number): number {
   let x = Math.abs(a);
@@ -87,9 +88,12 @@ export function renderFractionOperations(lab: FractionOperationsLab): HTMLElemen
     rows.append(el('strong', 'fraction-term is-result', rawNumerator < 0 ? '—' : `${resultNum}/${resultDen}`));
     visual.replaceChildren(rows);
 
-    expressionCard.value.textContent = `${firstNum}/${firstDen} ${operation} ${secondNum}/${secondDen}`;
+    setMathText(expressionCard.value, `${firstNum}/${firstDen} ${operation} ${secondNum}/${secondDen}`);
     commonCard.value.textContent = String(commonDenominator);
-    resultCard.value.textContent = rawNumerator < 0 ? 'Բացասական արդյունք' : `${resultNum}/${resultDen}`;
+    setMathText(
+      resultCard.value,
+      rawNumerator < 0 ? 'Բացասական արդյունք' : `${resultNum}/${resultDen}`,
+    );
     missionCtrl.evaluate({ values: [firstNum, firstDen, secondNum, secondDen], fraction: rawNumerator < 0 ? undefined : { numerator: resultNum, denominator: resultDen }, result: rawNumerator < 0 ? undefined : (rawNumerator / commonDenominator) });
   }
 

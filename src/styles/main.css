@@ -216,6 +216,25 @@
   box-sizing: border-box;
 }
 
+.math-inline {
+  display: inline;
+  white-space: nowrap;
+}
+
+.math-display {
+  display: block;
+  width: 100%;
+  margin: 0.55rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.katex {
+  direction: ltr;
+  font-size: 1.08em;
+}
+
 html {
   scroll-behavior: smooth;
 }

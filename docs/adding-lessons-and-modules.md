@@ -196,6 +196,22 @@ src/data/
 
 `tone` հնարավոր արժեքներն են՝ `a`, `b`, `c`, `diff`, `total`։ Եթե `tone` չնշվի, գույնը կընտրվի ավտոմատ։ `highlights`-ում նշվում են `values[].id`-ները։ `values[].hideValue: true` կամ `hideTotal: true` դրոշակները թաքցնում են արժեքը՝ ցուցադրելով `?`։
 
+## Մաթեմատիկական բանաձևեր
+
+Տեսության, վարժությունների և լաբորատորիայի տեքստերում կարելի է օգտագործել KaTeX-ը՝ TeX ձևաչափով։
+
+- Ներքին բանաձևերի համար օգտագործիր մեկ `$` զույգ՝ `$\frac{3}{5}$`։
+- Առանձին ընդգծված բանաձևի համար օգտագործիր երկու `$$`՝ `$$\frac{a}{b}=\frac{a\cdot k}{b\cdot k}$$`։
+- Խառը թիվ գրիր՝ `$2\frac{3}{4}$`։
+
+Օրինակ JSON տեքստում.
+
+```json
+"rule": "Խառը թիվը անկանոն կոտորակի դարձնելու կանոն՝ $$a\\frac{b}{c}=\\frac{a\\times c+b}{c}$$"
+```
+
+Կիրառումը չի օգտագործում `innerHTML` JSON-ի բովանդակության համար և թույլ չի տալիս կամայական JavaScript կամ HTML:
+
 ## Քայլ 4․ Լաբորատորիա
 
 Աջակցվում են տասնյոթ տեսակ՝ `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder`, `area-grid`, `order-of-operations`, `unit-converter`, `error-spotter`, `fraction-equivalence`, `mixed-number`, `angle-builder`, `geometry-builder`, `circle-builder`, `data-graph`, `clock-time` և `fraction-operations`։ Բոլոր լաբորատորիաները կարող են ունենալ ոչ պարտադիր `missions` և `presets` զանգվածներ։

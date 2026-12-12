@@ -2,6 +2,7 @@ import type { LabPreset, MixedNumberLab } from '../../types/schema';
 import { el } from '../dom';
 import { createMissionController } from './missionController';
 import { clamp, createCounter, createPresetBar, makeResultCard } from './shared';
+import { setMathText } from '../math';
 
 export function renderMixedNumber(lab: MixedNumberLab): HTMLElement {
   const { config } = lab;
@@ -59,9 +60,9 @@ export function renderMixedNumber(lab: MixedNumberLab): HTMLElement {
     pieces.append(el('span', 'mixed-fraction-text', `${numerator}/${denominator}`));
     visual.replaceChildren(pieces);
     const improper = whole * denominator + numerator;
-    mixedCard.value.textContent = `${whole} ${numerator}/${denominator}`;
-    improperCard.value.textContent = `${improper}/${denominator}`;
-    totalCard.value.textContent = `${whole}+${numerator}/${denominator}`;
+    setMathText(mixedCard.value, `${whole} ${numerator}/${denominator}`);
+    setMathText(improperCard.value, `${improper}/${denominator}`);
+    setMathText(totalCard.value, `${whole}+${numerator}/${denominator}`);
     missionCtrl.evaluate({ values: [whole, numerator, denominator], fraction: { numerator: improper, denominator }, composed: whole, result: improper });
   }
 
