@@ -92,23 +92,23 @@
         "text": "5 դմ-ը և 5 սմ-ը նույն երկարությունը չեն։ 5 դմ = 50 սմ, իսկ 5 սմ-ը 10 անգամ փոքր է։"
       },
       "workedExample": {
-        "title": "Սանտիմետրերը մետրերի փոխարկենք",
-        "problem": "Գրքի երկարությունը 300 սանտիմետր է։ Քանի՞ մետր է այն։",
+        "title": "Սանտիմետրերը գրենք մետրերով և սանտիմետրերով",
+        "problem": "Ժապավենի երկարությունը 250 սմ է։ Գրիր այդ երկարությունը մետրերով և սանտիմետրերով։",
         "steps": [
           {
-            "label": "Քայլ 1",
-            "text": "Գիտենք, որ 1 մ = 100 սմ, ուստի 1 մետրում 100 սմ կա։"
+            "label": "Քայլ 1 · Գտնում ենք ամբողջ մետրերը",
+            "text": "1 մ = 100 սմ։ 250 սմ-ը 100-ի բաժանելիս քանորդը 2 է, մնացորդը՝ 50․ այսինքն՝ ունենք 2 ամբողջ մետր։"
           },
           {
-            "label": "Քայլ 2",
-            "text": "Քանի՞ 100 սմ կա 300 սմ-ում։ Բաժանում ենք՝ 300 : 100 = 3։"
+            "label": "Քայլ 2 · Գտնում ենք մնացորդը",
+            "text": "2 մետրը 200 սմ է։ 250 − 200 = 50 սմ է մնում։ Սա փոքր է 100 սմ-ից, ուստի ևս մեկ ամբողջ մետր չկա։"
           },
           {
-            "label": "Քայլ 3",
-            "text": "Ստուգում՝ 3 · 100 = 300։ Ուրեմն պատասխանը ճիշտ է։"
+            "label": "Քայլ 3 · Ստուգում ենք ամբողջ երկարությունը",
+            "text": "2 մ 50 սմ = 2 · 100 սմ + 50 սմ = 250 սմ։"
           }
         ],
-        "conclusion": "Պատասխան՝ 300 սմ = 3 մ։"
+        "conclusion": "250 սմ = 2 մ 50 սմ։"
       },
       "checkIn": {
         "prompt": "5 դեցիմետրը քանի՞ սանտիմետր է։",
@@ -126,7 +126,15 @@
             "feedback": "5 դեցիմետրը ավելի մեծ է, քան 5 սանտիմետրը։ 5 · 10 = 50 սմ։"
           }
         ]
-      }
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Երկարության միավորների սանդուղք՝ մետր, դեցիմետր և սանտիմետր",
+          "caption": "Մեծ միավորից դեպի փոքր միավոր յուրաքանչյուր քայլում բազմապատկում ենք 10-ով, իսկ հակառակ ուղղությամբ՝ բաժանում 10-ի։",
+          "svg": "<svg viewBox='0 0 540 170' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='30' y='46' width='130' height='62' rx='10' fill='#eef2ff' stroke='#4f46e5' stroke-width='2'/><rect x='205' y='46' width='130' height='62' rx='10' fill='#ecfdf5' stroke='#16a34a' stroke-width='2'/><rect x='380' y='46' width='130' height='62' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='95' y='84' text-anchor='middle' font-size='20' font-weight='bold' fill='#312e81'>մետր (մ)</text><text x='270' y='84' text-anchor='middle' font-size='20' font-weight='bold' fill='#166534'>դեցիմետր (դմ)</text><text x='445' y='84' text-anchor='middle' font-size='20' font-weight='bold' fill='#9a3412'>սանտիմետր (սմ)</text><path d='M165 60 H196' stroke='#334155' stroke-width='2'/><path d='M196 60 l-8 -5 v10 z' fill='#334155'/><text x='180' y='42' text-anchor='middle' font-size='13' fill='#334155'>× 10</text><path d='M340 60 H371' stroke='#334155' stroke-width='2'/><path d='M371 60 l-8 -5 v10 z' fill='#334155'/><text x='355' y='42' text-anchor='middle' font-size='13' fill='#334155'>× 10</text><path d='M196 126 H165' stroke='#64748b' stroke-width='2'/><path d='M165 126 l8 -5 v10 z' fill='#64748b'/><text x='180' y='150' text-anchor='middle' font-size='13' fill='#475569'>: 10</text><path d='M371 126 H340' stroke='#64748b' stroke-width='2'/><path d='M340 126 l8 -5 v10 z' fill='#64748b'/><text x='355' y='150' text-anchor='middle' font-size='13' fill='#475569'>: 10</text></svg>"
+        }
+      ]
     }
   ],
   "lab": {
@@ -349,6 +357,33 @@
         "solutionSteps": [
           "{{meters}} մ = {{meters}} · 100 = {{meterCm}} սմ։",
           "{{meterCm}} + {{rest}} = {{total}} սմ։"
+        ]
+      },
+      {
+        "id": "centimeters-to-meters-and-centimeters",
+        "label": "Սանտիմետրերը գրիր մետրերով և սանտիմետրերով",
+        "description": "Բաժանիր սանտիմետրերը 100-ականների և գրիր ամբողջ մետրերն ու մնացորդը։",
+        "variables": {
+          "meters": { "type": "int", "min": 1, "max": 9 },
+          "rest": { "type": "int", "min": 1, "max": 99 },
+          "meterValue": { "type": "derived", "expression": "{{meters}} * 100" },
+          "total": { "type": "derived", "expression": "{{meterValue}} + {{rest}}" }
+        },
+        "constraints": {
+          "integer": ["{{total}}"],
+          "positive": ["{{total}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "{{total}} սմ երկարությունը գրիր մետրերով և սանտիմետրերով։ Պատասխանում նշիր երկու միավորն էլ, օրինակ՝ «2 մ 50 սմ»։",
+        "answer": "{{meters}} մ {{rest}} սմ",
+        "answerType": "text",
+        "hints": [
+          "1 մ = 100 սմ։ Գտիր, թե {{total}} սմ-ում քանի ամբողջ 100 սմ կա։",
+          "Ամբողջ մետրերը հանելուց հետո մնացած սանտիմետրերը գրիր մետրերի կողքին։"
+        ],
+        "solutionSteps": [
+          "{{meters}} ամբողջ մետրը {{meterValue}} սմ է, և մնում է {{total}} − {{meterValue}} = {{rest}} սմ։",
+          "{{total}} սմ = {{meters}} մ {{rest}} սմ։"
         ]
       },
       {
