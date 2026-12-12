@@ -212,58 +212,12 @@
     }
   ],
   "lab": {
-    "type": "path-builder",
-    "title": "Կառուցիր եռանկյան կողմերի երկարությունները և գտիր պարագիծը",
-    "description": "Փոխիր եռանկյան երեք կողմերի երկարությունները և հետևիր պարագծին։",
+    "type": "geometry-explorer",
+    "title": "Դիտիր և համեմատիր պատկերները",
+    "description": "Ընտրիր բեկյալը, տարբեր տեսակի եռանկյունները, բազմանկյունը կամ շրջանագիծը։ Շրջանագծի վրա գտիր կենտրոնը, շառավիղն ու տրամագիծը։",
     "config": {
-      "min": 2,
-      "max": 30,
-      "step": 1,
-      "initial": [4, 5, 6],
-      "segments": [
-        { "key": "side-1", "label": "1-ին կողմ", "tone": "a" },
-        { "key": "side-2", "label": "2-րդ կողմ", "tone": "b" },
-        { "key": "side-3", "label": "3-րդ կողմ", "tone": "c" }
-      ],
-      "totalLabel": "Եռանկյան պարագիծը",
       "unit": "սմ"
-    },
-    "presets": [
-      { "id": "equilateral-10", "label": "Հավասարակողմ (10, 10, 10)", "values": [10, 10, 10] },
-      { "id": "isosceles-8-8-4", "label": "Հավասարասրուն (8, 8, 4)", "values": [8, 8, 4] },
-      { "id": "p-24", "label": "Պարագիծ 24 (6, 8, 10)", "values": [6, 8, 10] }
-    ],
-    "missions": [
-      {
-        "id": "equilateral-perimeter-30",
-        "prompt": "Կազմիր հավասարակողմ եռանկյուն, որի պարագիծը 30 սմ է։",
-        "hint": "Բաժանիր 30-ը երեքի վրա՝ գտնելու համար մեկ կողմը։",
-        "checks": [
-          { "type": "allEqual" },
-          { "type": "totalEquals", "target": 30 }
-        ]
-      },
-      {
-        "id": "isosceles-perimeter-20",
-        "prompt": "Կազմիր հավասարասրուն եռանկյուն՝ առաջին և երկրորդ կողմերը 8 սմ-ական, իսկ պարագիծը 20 սմ։",
-        "hint": "Գտիր երրորդ կողմը՝ 20 − 8 − 8։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 8 },
-          { "type": "valueEquals", "index": 1, "target": 8 },
-          { "type": "totalEquals", "target": 20 }
-        ]
-      },
-      {
-        "id": "perimeter-24-with-6-and-8",
-        "prompt": "Կազմիր եռանկյուն, որի պարագիծը 24 սմ է, իսկ առաջին և երկրորդ կողմերը՝ 6 սմ և 8 սմ։",
-        "hint": "Գտիր երրորդ կողմը՝ 24 − 6 − 8։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 6 },
-          { "type": "valueEquals", "index": 1, "target": 8 },
-          { "type": "totalEquals", "target": 24 }
-        ]
-      }
-    ]
+    }
   },
   "generator": {
     "templates": [

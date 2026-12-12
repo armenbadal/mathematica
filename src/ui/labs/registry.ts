@@ -13,6 +13,7 @@ import { renderMixedNumber } from './mixedNumber';
 import { renderAngleBuilder } from './angleBuilder';
 import { renderGeometryBuilder } from './geometryBuilder';
 import { renderCircleBuilder } from './circleBuilder';
+import { renderGeometryExplorer } from './geometryExplorer';
 import { renderDataGraph } from './dataGraph';
 import { renderClockTime } from './clockTime';
 import { renderFractionOperations } from './fractionOperations';
@@ -62,6 +63,9 @@ export function renderLabInto(lab: LabConfig, container: HTMLElement): void {
       return;
     case 'circle-builder':
       container.replaceChildren(renderCircleBuilder(lab));
+      return;
+    case 'geometry-explorer':
+      container.replaceChildren(renderGeometryExplorer(lab));
       return;
     case 'data-graph':
       container.replaceChildren(renderDataGraph(lab));

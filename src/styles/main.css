@@ -106,6 +106,41 @@
 .geometry-triangle { width: min(360px, 90%); max-height: 260px; }
 .triangle-polygon { fill: rgba(47, 95, 168, 0.16); stroke: var(--primary); stroke-width: 3; }
 
+.geometry-explorer-choices { margin-bottom: 0.75rem; }
+.geometry-explorer-choices .btn { font-size: 0.9rem; }
+.geometry-explorer-stage {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 20%, rgba(47, 95, 168, 0.07), transparent 45%),
+    var(--surface);
+  padding: 1rem;
+}
+.geometry-explorer-svg { display: block; width: min(420px, 100%); max-height: 300px; }
+.geometry-explorer-polygon {
+  fill: rgba(47, 95, 168, 0.16);
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.geometry-explorer-line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.geometry-explorer-vertex { fill: var(--star); stroke: var(--surface); stroke-width: 2; }
+.geometry-explorer-label { fill: var(--text); font-size: 14px; font-weight: 700; }
+.geometry-explorer-angle { fill: none; stroke: var(--danger); stroke-width: 3; }
+.geometry-explorer-circle { fill: none; stroke: var(--primary); stroke-width: 4; }
+.geometry-explorer-radius { stroke: var(--success); stroke-width: 4; stroke-linecap: round; }
+.geometry-explorer-diameter { stroke: var(--danger); stroke-width: 3; stroke-dasharray: 8 5; }
+.geometry-explorer-summary { margin: 0.75rem 0 0; text-align: center; font-weight: 700; }
+
 .circle-shape {
   position: relative;
   max-width: 280px;

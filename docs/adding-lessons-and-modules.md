@@ -216,7 +216,7 @@ src/data/
 
 ## Քայլ 4․ Լաբորատորիա
 
-Աջակցվում են տասնյոթ տեսակ՝ `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder`, `area-grid`, `order-of-operations`, `unit-converter`, `error-spotter`, `fraction-equivalence`, `mixed-number`, `angle-builder`, `geometry-builder`, `circle-builder`, `data-graph`, `clock-time` և `fraction-operations`։ Բոլոր լաբորատորիաները կարող են ունենալ ոչ պարտադիր `missions` և `presets` զանգվածներ։
+Աջակցվում են տասնութ տեսակ՝ `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder`, `area-grid`, `order-of-operations`, `unit-converter`, `error-spotter`, `fraction-equivalence`, `mixed-number`, `angle-builder`, `geometry-builder`, `circle-builder`, `geometry-explorer`, `data-graph`, `clock-time` և `fraction-operations`։ `geometry-explorer`-ը տեսողականորեն ներկայացնում է բաց բեկյալը, բազմանկյունները, եռանկյունների տեսակները և շրջանագծի շառավիղն ու տրամագիծը։ Բոլոր լաբորատորիաները կարող են ունենալ ոչ պարտադիր `missions` և `presets` զանգվածներ։
 
 Լաբորատորիաների ռեժիսորները բաժանված են `src/ui/labs/` պանակում․ `registry.ts`-ը միացնում է `type` դաշտը համապատասխան մոդուլին։ Կոդը չի պարունակում դասերի ցանկ կամ դասին հատուկ տեքստ․ ամեն ինչ գալիս է JSON-ից։
 

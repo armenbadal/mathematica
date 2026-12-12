@@ -329,6 +329,13 @@ export interface CircleBuilderLab extends LabBase {
   };
 }
 
+export interface GeometryExplorerLab extends LabBase {
+  type: 'geometry-explorer';
+  config: {
+    unit?: string;
+  };
+}
+
 export interface DataGraphLab extends LabBase {
   type: 'data-graph';
   config: {
@@ -372,6 +379,7 @@ export type LabConfig =
   | AngleBuilderLab
   | GeometryBuilderLab
   | CircleBuilderLab
+  | GeometryExplorerLab
   | DataGraphLab
   | ClockTimeLab
   | FractionOperationsLab;
@@ -1524,6 +1532,17 @@ function parseLab(raw: unknown, path: string): LabConfig {
     return {
       type, title, description, missions, presets,
       config: { maxRadius, initialRadius, unit: optionalString(config, 'unit', `${path}.config`) },
+    };
+  }
+
+  if (type === 'geometry-explorer') {
+    return {
+      type,
+      title,
+      description,
+      missions,
+      presets,
+      config: { unit: optionalString(config, 'unit', `${path}.config`) },
     };
   }
 
