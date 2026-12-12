@@ -1,0 +1,1044 @@
+{
+  "id": "part-whole-04-parts-half-and-whole",
+  "moduleId": "part-whole-modeling",
+  "order": 4,
+  "title": "Մասեր, կես և ամբողջ",
+  "description": "Սովորում ենք ամբողջը բաժանել հավասար մասերի, գտնել կեսը, քառորդը և այլ մասեր, մասից վերականգնել ամբողջը և համեմատել կոտորակները կեսի հետ։",
+  "objectives": [
+    "Ամբողջը բաժանել հավասար մասերի և հասկանալ 1/n մասի իմաստը։",
+    "Գտնել թվի կեսը և քառորդը։",
+    "Գտնել թվի մի քանի հավասար մասը՝ առանց մնացորդի։",
+    "Մասի արժեքով վերականգնել ամբողջը։",
+    "Համեմատել կոտորակը 1/2-ի հետ։"
+  ],
+  "estimatedMinutes": 25,
+  "theory": [
+    {
+      "id": "equal-parts",
+      "title": "Հավասար մասեր",
+      "paragraphs": [
+        "Երբ ամբողջը բաժանում ենք հավասար մասերի, յուրաքանչյուր մասը ամբողջի մի բաժինն է։ Օրինակ՝ տորթը կտրում ենք 4 հավասար կտորի, և յուրաքանչյուր կտորը տորթի 1/4-ն է։",
+        "Կոտորակի ներքևի թիվը՝ հայտարարը, ցույց է տալիս, թե ամբողջը քանի՞ հավասար մասի է բաժանված։ Վերևի թիվը՝ համարիչը, ցույց է տալիս, թե այդ մասերից քանիսն ենք վերցրել։"
+      ],
+      "bullets": [
+        "4 հավասար մասի բաժանված ամբողջի մեկ մասը 1/4 է։",
+        "Երկու մասը՝ 2/4, երեք մասը՝ 3/4, բոլոր չորս մասը՝ 4/4, այսինքն՝ ամբողջը։",
+        "Մասերը պետք է լինեն հավասար, այլապես դրանք ամբողջի հավասար բաժիններ չեն։"
+      ],
+      "rule": "Ամբողջը n հավասար մասի բաժանելիս յուրաքանչյուր մասը 1/n-ն է։",
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Շերտ բաժանված չորս հավասար մասի, առաջին մասը ներկված է",
+          "caption": "Չորս հավասար մասից մեկը ներկված է․ դա ամբողջի 1/4-ն է։",
+          "svg": "<svg viewBox='0 0 600 176' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'>[\"<text x='300' y='22' text-anchor='middle' font-size='15' font-weight='normal' fill='#475569'>Ամբողջը՝ 4 հավասար մաս</text>\", \"<rect x='90.0' y='40' width='105.0' height='84' fill='#dbeafe' stroke='#2563eb' stroke-width='1.6'/>\", \"<text x='142.5' y='92' text-anchor='middle' font-size='18' font-weight='bold' fill='#1e3a8a'>1/4</text>\", \"<rect x='195.0' y='40' width='105.0' height='84' fill='#ffffff' stroke='#2563eb' stroke-width='1.6'/>\", \"<text x='247.5' y='92' text-anchor='middle' font-size='18' font-weight='bold' fill='#475569'>1/4</text>\", \"<rect x='300.0' y='40' width='105.0' height='84' fill='#ffffff' stroke='#2563eb' stroke-width='1.6'/>\", \"<text x='352.5' y='92' text-anchor='middle' font-size='18' font-weight='bold' fill='#475569'>1/4</text>\", \"<rect x='405.0' y='40' width='105.0' height='84' fill='#ffffff' stroke='#2563eb' stroke-width='1.6'/>\", \"<text x='457.5' y='92' text-anchor='middle' font-size='18' font-weight='bold' fill='#475569'>1/4</text>\", \"<text x='300' y='158' text-anchor='middle' font-size='17' font-weight='bold' fill='#15803d'>Մեկ մասը ամբողջի 1/4-ն է</text>\"]</svg>"
+        }
+      ],
+      "checkIn": {
+        "prompt": "Տորթը բաժանեցին 8 հավասար մասի։ Ինչի՞ է հավասար մեկ մասը։",
+        "options": [
+          {
+            "id": "eighth",
+            "text": "1/8",
+            "correct": true,
+            "feedback": "Ճիշտ է․ ամբողջը բաժանված է 8 հավասար մասի, ուստի մեկ մասը 1/8-ն է։"
+          },
+          {
+            "id": "eight",
+            "text": "8",
+            "correct": false,
+            "feedback": "8-ը մասերի թիվն է։ Մեկ մասը ամբողջի 1/8-ն է։"
+          },
+          {
+            "id": "seventh",
+            "text": "1/7",
+            "correct": false,
+            "feedback": "Հայտարարը պետք է ցույց տա մասերի իրական թիվը՝ 8, ոչ թե 7։"
+          }
+        ]
+      }
+    },
+    {
+      "id": "half",
+      "title": "Կեսը",
+      "paragraphs": [
+        "Կեսը ամբողջի երկու հավասար մասերից մեկն է։ Այն գրում ենք 1/2։ Կեսը գտնելու համար ամբողջը բաժանում ենք 2-ի։",
+        "Օրինակ՝ 36-ի կեսը 18 է, որովհետև 36 ÷ 2 = 18։ Ստուգում ենք՝ 18 + 18 = 36, ուստի երկու կեսը միասին տալիս են ամբողջը։"
+      ],
+      "bullets": [
+        "Կեսը միշտ ստացվում է ամբողջը 2-ի բաժանելով։",
+        "Երկու կեսը միասին կազմում են ամբողջը։",
+        "Կեսից փոքր մաս են 1/3-ը, 1/4-ը, 1/5-ը և այլն։"
+      ],
+      "rule": "Թվի կեսը = թիվ ÷ 2։",
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Շրջան բաժանված երկու հավասար կեսի, մեկ կեսը ներկված է",
+          "caption": "Երկու հավասար մաս, յուրաքանչյուրը՝ 1/2։ Կեսը գտնում ենք 2-ի բաժանելով։",
+          "svg": "<svg viewBox='0 0 600 210' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'>[\"<path d='M160,100 L160,24 A76,76 0 0 0 160,176 Z' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/>\", \"<path d='M160,100 L160,24 A76,76 0 0 1 160,176 Z' fill='#ffffff' stroke='#2563eb' stroke-width='2'/>\", \"<text x='122' y='106' text-anchor='middle' font-size='20' font-weight='bold' fill='#1e3a8a'>1/2</text>\", \"<text x='198' y='106' text-anchor='middle' font-size='20' font-weight='bold' fill='#475569'>1/2</text>\", \"<text x='160' y='200' text-anchor='middle' font-size='13' font-weight='normal' fill='#475569'>Երկու հավասար մաս</text>\", \"<text x='360' y='52' text-anchor='start' font-size='15' font-weight='bold' fill='#0f172a'>Կեսը = ամբողջի 1/2-ը</text>\", \"<text x='360' y='84' text-anchor='start' font-size='15' font-weight='bold' fill='#15803d'>36 ÷ 2 = 18</text>\", \"<text x='360' y='112' text-anchor='start' font-size='15' font-weight='bold' fill='#15803d'>48 ÷ 2 = 24</text>\", \"<text x='360' y='140' text-anchor='start' font-size='13' font-weight='normal' fill='#475569'>Կեսը ստանալու համար</text>\", \"<text x='360' y='160' text-anchor='start' font-size='13' font-weight='normal' fill='#475569'>ամբողջը բաժանում ենք 2-ի։</text>\"]</svg>"
+        }
+      ],
+      "workedExample": {
+        "title": "36-ի կեսը",
+        "problem": "Գտիր 36 թվի կեսը։",
+        "steps": [
+          {
+            "label": "Քայլ 1",
+            "text": "Կեսը նշանակում է ամբողջը բաժանել 2 հավասար մասի։"
+          },
+          {
+            "label": "Քայլ 2",
+            "text": "36 ÷ 2 = 18։"
+          },
+          {
+            "label": "Քայլ 3",
+            "text": "Ստուգում՝ 18 + 18 = 36։"
+          }
+        ],
+        "conclusion": "36-ի կեսը 18 է։"
+      },
+      "checkIn": {
+        "prompt": "48-ի կեսը քանի՞սն է։",
+        "options": [
+          {
+            "id": "twenty-four",
+            "text": "24",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 48 ÷ 2 = 24, և 24 + 24 = 48։"
+          },
+          {
+            "id": "ninety-six",
+            "text": "96",
+            "correct": false,
+            "feedback": "96-ը 48 · 2-ն է՝ կրկնապատիկը։ Կեսը գտնելու համար պետք է բաժանել 2-ի։"
+          },
+          {
+            "id": "forty-six",
+            "text": "46",
+            "correct": false,
+            "feedback": "46-ը 48 − 2-ն է։ Կեսը հանում չէ, այլ բաժանում 2-ի։"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quarter",
+      "title": "Քառորդը և մի քանի մասը",
+      "paragraphs": [
+        "Քառորդը ամբողջի չորս հավասար մասերից մեկն է՝ 1/4։ Քառորդը գտնելու համար ամբողջը բաժանում ենք 4-ի։",
+        "Եթե վերցնում ենք մի քանի մաս, օրինակ՝ 3/4, ապա նախ գտնում ենք մեկ մասը, ապա այն բազմապատկում վերցրած մասերի թվով։ 40-ի 3/4-ը գտնելու համար՝ 40 ÷ 4 = 10, ապա 10 · 3 = 30։"
+      ],
+      "bullets": [
+        "1/4-ը ամբողջի չորս հավասար մասերից մեկն է։",
+        "3/4-ը՝ չորս մասից երեքը։",
+        "Մաս գտնելու կարգը՝ բաժանիր հայտարարի վրա, ապա բազմապատկիր համարիչով։"
+      ],
+      "rule": "Թվի m/n մասը = (թիվ ÷ n) · m։",
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Շերտ բաժանված չորս հավասար մասի, երեք մասը ներկված է",
+          "caption": "Ներկված է չորս հավասար մասից երեքը՝ 3/4-ը։",
+          "svg": "<svg viewBox='0 0 600 176' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'>[\"<text x='300' y='22' text-anchor='middle' font-size='14' font-weight='normal' fill='#475569'>Չորս հավասար մասերից ներկված է երեքը</text>\", \"<rect x='90.0' y='40' width='105.0' height='84' fill='#fef3c7' stroke='#b45309' stroke-width='1.6'/>\", \"<text x='142.5' y='92' text-anchor='middle' font-size='18' font-weight='bold' fill='#92400e'>1/4</text>\", \"<rect x='195.0' y='40' width='105.0' height='84' fill='#fef3c7' stroke='#b45309' stroke-width='1.6'/>\", \"<text x='247.5' y='92' text-anchor='middle' font-size='18' font-weight='bold' fill='#92400e'>1/4</text>\", \"<rect x='300.0' y='40' width='105.0' height='84' fill='#fef3c7' stroke='#b45309' stroke-width='1.6'/>\", \"<text x='352.5' y='92' text-anchor='middle' font-size='18' font-weight='bold' fill='#92400e'>1/4</text>\", \"<rect x='405.0' y='40' width='105.0' height='84' fill='#ffffff' stroke='#b45309' stroke-width='1.6'/>\", \"<text x='457.5' y='92' text-anchor='middle' font-size='18' font-weight='bold' fill='#475569'>1/4</text>\", \"<text x='300' y='158' text-anchor='middle' font-size='17' font-weight='bold' fill='#15803d'>3/4 = 1/4 + 1/4 + 1/4</text>\"]</svg>"
+        }
+      ],
+      "workedExample": {
+        "title": "40-ի 3/4-ը",
+        "problem": "Գտիր 40 թվի 3/4-ը։",
+        "steps": [
+          {
+            "label": "Քայլ 1",
+            "text": "Նախ գտնենք ամբողջի 1/4-ը՝ 40 ÷ 4 = 10։"
+          },
+          {
+            "label": "Քայլ 2",
+            "text": "Վերցված է 3 այդպիսի մաս՝ 10 · 3 = 30։"
+          },
+          {
+            "label": "Քայլ 3",
+            "text": "Ստուգում՝ 10 + 10 + 10 = 30, իսկ չորս մասը՝ 40։"
+          }
+        ],
+        "conclusion": "40-ի 3/4-ը 30 է։"
+      },
+      "checkIn": {
+        "prompt": "60-ի 1/4-ը քանի՞սն է։",
+        "options": [
+          {
+            "id": "fifteen",
+            "text": "15",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 60 ÷ 4 = 15։"
+          },
+          {
+            "id": "thirty",
+            "text": "30",
+            "correct": false,
+            "feedback": "30-ը 60-ի կեսն է։ Քառորդի համար պետք է բաժանել 4-ի։"
+          },
+          {
+            "id": "two-forty",
+            "text": "240",
+            "correct": false,
+            "feedback": "240-ը 60 · 4-ն է։ Մաս գտնելու համար պետք է բաժանել, ոչ թե բազմապատկել։"
+          }
+        ]
+      }
+    },
+    {
+      "id": "part-and-whole",
+      "title": "Մասը և ամբողջը",
+      "paragraphs": [
+        "Եթե գիտենք ամբողջը, մասը գտնում ենք բաժանումով։ Իսկ եթե գիտենք մասը և պետք է գտնենք ամբողջը, ապա մասը բազմապատկում ենք մասերի թվով։",
+        "Օրինակ՝ թվի 1/5-ը 8 է։ Ամբողջը գտնելու համար 8-ը բազմապատկում ենք 5-ով՝ 8 · 5 = 40։ Ստուգում ենք՝ 40 ÷ 5 = 8։"
+      ],
+      "bullets": [
+        "Ամբողջից մաս՝ բաժանում ենք մասերի թվի վրա։",
+        "Մասից ամբողջ՝ մասը բազմապատկում ենք մասերի թվով։",
+        "Պատասխանը միշտ ստուգում ենք հակառակ գործողությամբ։"
+      ],
+      "rule": "Եթե ամբողջի 1/n-ը հավասար է p-ի, ապա ամբողջը p · n է։",
+      "workedExample": {
+        "title": "Թվի 1/5-ը 8 է",
+        "problem": "Գտիր այն թիվը, որի 1/5-ը 8 է։",
+        "steps": [
+          {
+            "label": "Քայլ 1",
+            "text": "Ամբողջը բաղկացած է 5 հավասար մասից։"
+          },
+          {
+            "label": "Քայլ 2",
+            "text": "Մեկ մասը 8 է, ուստի ամբողջը 8 · 5 = 40 է։"
+          },
+          {
+            "label": "Քայլ 3",
+            "text": "Ստուգում՝ 40 ÷ 5 = 8։"
+          }
+        ],
+        "conclusion": "Անհայտ թիվը 40-ն է։"
+      },
+      "checkIn": {
+        "prompt": "Թվի 1/6-ը 7 է։ Գտիր այդ թիվը։",
+        "options": [
+          {
+            "id": "forty-two",
+            "text": "42",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 7 · 6 = 42, և 42 ÷ 6 = 7։"
+          },
+          {
+            "id": "thirteen",
+            "text": "13",
+            "correct": false,
+            "feedback": "13-ը 7 + 6-ն է։ Ամբողջը գտնելու համար պետք է բազմապատկել։"
+          },
+          {
+            "id": "one",
+            "text": "1",
+            "correct": false,
+            "feedback": "1-ը 7 − 6-ն է։ Ստուգիր՝ 1 ÷ 6 = 7 չէ։"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-with-half",
+      "title": "Մասը կեսի հետ",
+      "paragraphs": [
+        "Կոտորակը կեսի հետ համեմատելու համար բավական է համեմատել համարիչի կրկնապատիկը հայտարարի հետ։ Եթե 2 · համարիչը մեծ է հայտարարից, կոտորակը մեծ է 1/2-ից։",
+        "Օրինակ՝ 3/5-ը մեծ է 1/2-ից, որովհետև 2 · 3 = 6, իսկ 6 > 5։ 2/5-ը փոքր է 1/2-ից, որովհետև 2 · 2 = 4, իսկ 4 < 5։ Իսկ 4/8-ը հենց հավասար է 1/2-ին, որովհետև 2 · 4 = 8։"
+      ],
+      "bullets": [
+        "2 · համարիչ > հայտարար → կոտորակը մեծ է 1/2-ից։",
+        "2 · համարիչ < հայտարար → կոտորակը փոքր է 1/2-ից։",
+        "2 · համարիչ = հայտարար → կոտորակը հավասար է 1/2-ին։"
+      ],
+      "rule": "a/b > 1/2, եթե 2a > b։",
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Երեք կոտորակների համեմատումը կեսի հետ՝ 3/5, 2/5 և 4/8",
+          "caption": "Համարիչի կրկնապատիկը ցույց է տալիս՝ կոտորակը կեսից մեծ է, փոքր, թե հավասար։",
+          "svg": "<svg viewBox='0 0 600 212' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'>[\"<rect x='24' y='14' width='552' height='52' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.5'/>\", \"<text x='92' y='47' text-anchor='middle' font-size='19' font-weight='bold' fill='#0f172a'>3/5</text>\", \"<text x='182' y='48' text-anchor='middle' font-size='20' font-weight='bold' fill='#15803d'>></text>\", \"<text x='255' y='47' text-anchor='middle' font-size='19' font-weight='bold' fill='#0f172a'>1/2</text>\", \"<text x='370' y='47' text-anchor='start' font-size='14' font-weight='bold' fill='#15803d'>2 · 3 = 6 > 5</text>\", \"<rect x='24' y='76' width='552' height='52' rx='10' fill='#eef2ff' stroke='#cbd5e1' stroke-width='1.5'/>\", \"<text x='92' y='109' text-anchor='middle' font-size='19' font-weight='bold' fill='#0f172a'>2/5</text>\", \"<text x='182' y='110' text-anchor='middle' font-size='20' font-weight='bold' fill='#b91c1c'><</text>\", \"<text x='255' y='109' text-anchor='middle' font-size='19' font-weight='bold' fill='#0f172a'>1/2</text>\", \"<text x='370' y='109' text-anchor='start' font-size='14' font-weight='bold' fill='#b91c1c'>2 · 2 = 4 < 5</text>\", \"<rect x='24' y='138' width='552' height='52' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.5'/>\", \"<text x='92' y='171' text-anchor='middle' font-size='19' font-weight='bold' fill='#0f172a'>4/8</text>\", \"<text x='182' y='172' text-anchor='middle' font-size='20' font-weight='bold' fill='#b45309'>=</text>\", \"<text x='255' y='171' text-anchor='middle' font-size='19' font-weight='bold' fill='#0f172a'>1/2</text>\", \"<text x='370' y='171' text-anchor='start' font-size='14' font-weight='bold' fill='#b45309'>2 · 4 = 8 = 8</text>\"]</svg>"
+        }
+      ],
+      "checkIn": {
+        "prompt": "Ո՞ր կոտորակն է մեծ 1/2-ից։",
+        "options": [
+          {
+            "id": "five-eighths",
+            "text": "5/8",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 2 · 5 = 10 > 8, ուստի 5/8 > 1/2։"
+          },
+          {
+            "id": "three-eighths",
+            "text": "3/8",
+            "correct": false,
+            "feedback": "2 · 3 = 6 < 8, ուստի 3/8-ը փոքր է 1/2-ից։"
+          },
+          {
+            "id": "four-eighths",
+            "text": "4/8",
+            "correct": false,
+            "feedback": "2 · 4 = 8, ուստի 4/8-ը հավասար է 1/2-ին, ոչ թե մեծ։"
+          }
+        ]
+      }
+    }
+  ],
+  "lab": {
+    "type": "fraction-builder",
+    "title": "Կառուցիր մասը",
+    "description": "Փոխիր հայտարարը և ներկիր մասերը։ Փորձիր ստանալ կեսը, քառորդը և այլ մասեր։",
+    "config": {
+      "maxDenominator": 12,
+      "initialNumerator": 1,
+      "initialDenominator": 3,
+      "shape": "bar",
+      "unitLabel": "մաս"
+    },
+    "missions": [
+      {
+        "id": "build-half",
+        "prompt": "Ցույց տուր ամբողջի կեսը՝ 1/2-ը։",
+        "hint": "Հայտարարը դարձրու 2, ապա ներկիր 1 մաս։",
+        "checks": [
+          {
+            "type": "fractionEquals",
+            "numerator": 1,
+            "denominator": 2
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 1
+          },
+          {
+            "type": "valueEquals",
+            "index": 1,
+            "target": 2
+          }
+        ]
+      },
+      {
+        "id": "build-three-quarters",
+        "prompt": "Ցույց տուր ամբողջի 3/4-ը։",
+        "hint": "Հայտարարը դարձրու 4, ապա ներկիր 3 մաս։",
+        "checks": [
+          {
+            "type": "fractionEquals",
+            "numerator": 3,
+            "denominator": 4
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 3
+          },
+          {
+            "type": "valueEquals",
+            "index": 1,
+            "target": 4
+          }
+        ]
+      },
+      {
+        "id": "build-five-eighths",
+        "prompt": "Ցույց տուր 5/8-ը և ստուգիր, որ այն մեծ է կեսից։",
+        "hint": "Հայտարարը դարձրու 8, ապա ներկիր 5 մաս։ Կեսը 4/8-ն է։",
+        "checks": [
+          {
+            "type": "fractionEquals",
+            "numerator": 5,
+            "denominator": 8
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 5
+          },
+          {
+            "type": "valueEquals",
+            "index": 1,
+            "target": 8
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "preset-half",
+        "label": "1/2",
+        "values": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "preset-three-quarters",
+        "label": "3/4",
+        "values": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": "preset-five-eighths",
+        "label": "5/8",
+        "values": [
+          5,
+          8
+        ]
+      },
+      {
+        "id": "preset-two-thirds",
+        "label": "2/3",
+        "values": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "generator": {
+    "intro": "Ընտրիր վարժությունը։ Գրիր միայն թիվը, իսկ հուշումները բացիր հերթականությամբ։",
+    "templates": [
+      {
+        "id": "share-equally",
+        "label": "Հավասար մասեր",
+        "description": "Ամբողջը հավասար բաժանիր մասերի և գտիր մեկ մասը։",
+        "kind": "input",
+        "variables": {
+          "n": {
+            "type": "int",
+            "min": 3,
+            "max": 8,
+            "step": 1
+          },
+          "per": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{n}} * {{per}}"
+          }
+        },
+        "prompt": "{{total}} կտոր թուղթը հավասար բաժանեցին {{n}} աշակերտի։ Քանի՞ կտոր ստացավ յուրաքանչյուրը։",
+        "answer": "{{per}}",
+        "answerType": "number",
+        "hints": [
+          "Հավասար մասերի բաժանելը նշանակում է բաժանել նույն չափի մասերի։",
+          "Յուրաքանչյուր աշակերտ ստացավ ամբողջի 1/{{n}}-ը։ Հաշվիր {{total}} ÷ {{n}}։"
+        ],
+        "solutionSteps": [
+          "{{total}} ÷ {{n}} = {{per}}",
+          "Յուրաքանչյուր մասը ամբողջի 1/{{n}}-ն է՝ {{per}} կտոր։"
+        ]
+      },
+      {
+        "id": "half-of-number",
+        "label": "Գտիր կեսը",
+        "description": "Գտիր թվի կեսը։",
+        "kind": "input",
+        "variables": {
+          "total": {
+            "type": "int",
+            "min": 12,
+            "max": 98,
+            "step": 2
+          },
+          "half": {
+            "type": "derived",
+            "expression": "{{total}} / 2"
+          }
+        },
+        "prompt": "Գտիր {{total}}-ի կեսը։",
+        "answer": "{{half}}",
+        "answerType": "number",
+        "hints": [
+          "Կեսը ամբողջի երկու հավասար մասերից մեկն է։",
+          "Կեսը գտնելու համար ամբողջը բաժանիր 2-ի։"
+        ],
+        "solutionSteps": [
+          "{{total}} ÷ 2 = {{half}}",
+          "Պատասխան՝ {{half}}։"
+        ]
+      },
+      {
+        "id": "quarter-of-number",
+        "label": "Գտիր քառորդը",
+        "description": "Գտիր թվի 1/4-ը։",
+        "kind": "input",
+        "variables": {
+          "total": {
+            "type": "int",
+            "min": 20,
+            "max": 96,
+            "step": 4
+          },
+          "quarter": {
+            "type": "derived",
+            "expression": "{{total}} / 4"
+          }
+        },
+        "prompt": "Գտիր {{total}}-ի 1/4-ը։",
+        "answer": "{{quarter}}",
+        "answerType": "number",
+        "hints": [
+          "Քառորդը ամբողջի չորս հավասար մասերից մեկն է։",
+          "Բաժանիր ամբողջը 4-ի։"
+        ],
+        "solutionSteps": [
+          "{{total}} ÷ 4 = {{quarter}}",
+          "Պատասխան՝ {{quarter}}։"
+        ]
+      },
+      {
+        "id": "unit-fraction",
+        "label": "Մեկ մասը",
+        "description": "Գտիր թվի 1/n մասը։",
+        "kind": "input",
+        "variables": {
+          "n": {
+            "type": "pick",
+            "values": [
+              3,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "per": {
+            "type": "int",
+            "min": 2,
+            "max": 12,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{n}} * {{per}}"
+          }
+        },
+        "prompt": "Գտիր {{total}}-ի 1/{{n}}-ը։",
+        "answer": "{{per}}",
+        "answerType": "number",
+        "hints": [
+          "1/{{n}} նշանակում է ամբողջը բաժանել {{n}} հավասար մասի։",
+          "Վերցրու այդ մասերից մեկը՝ {{total}} ÷ {{n}}։"
+        ],
+        "solutionSteps": [
+          "{{total}} ÷ {{n}} = {{per}}",
+          "Ամբողջի 1/{{n}}-ը {{per}} է։"
+        ]
+      },
+      {
+        "id": "several-parts",
+        "label": "Մի քանի մասը",
+        "description": "Գտիր թվի m/n մասը։",
+        "kind": "input",
+        "variables": {
+          "m": {
+            "type": "pick",
+            "values": [
+              2,
+              3
+            ]
+          },
+          "n": {
+            "type": "pick",
+            "values": [
+              5,
+              7
+            ]
+          },
+          "k": {
+            "type": "int",
+            "min": 4,
+            "max": 10,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{n}} * {{k}}"
+          },
+          "part": {
+            "type": "derived",
+            "expression": "{{k}} * {{m}}"
+          }
+        },
+        "prompt": "Գտիր {{total}}-ի {{m}}/{{n}}-ը։",
+        "answer": "{{part}}",
+        "answerType": "number",
+        "hints": [
+          "Սկզբում գտիր ամբողջի 1/{{n}} մասը։",
+          "Ապա այդ մասը բազմապատկիր {{m}}-ով։"
+        ],
+        "solutionSteps": [
+          "{{total}} ÷ {{n}} = {{k}}",
+          "{{k}} · {{m}} = {{part}}",
+          "Պատասխան՝ {{part}}։"
+        ]
+      },
+      {
+        "id": "whole-from-part",
+        "label": "Գտիր ամբողջը",
+        "description": "Մասի արժեքով գտիր ամբողջ թիվը։",
+        "kind": "input",
+        "variables": {
+          "n": {
+            "type": "pick",
+            "values": [
+              3,
+              4,
+              5,
+              6,
+              8
+            ]
+          },
+          "per": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "whole": {
+            "type": "derived",
+            "expression": "{{per}} * {{n}}"
+          }
+        },
+        "prompt": "Թվի 1/{{n}}-ը {{per}} է։ Գտիր այդ թիվը։",
+        "answer": "{{whole}}",
+        "answerType": "number",
+        "hints": [
+          "Մասը ամբողջի մի հատվածն է։",
+          "Եթե 1/{{n}}-ը {{per}} է, ապա ամբողջը {{n}} անգամ մեծ է։"
+        ],
+        "solutionSteps": [
+          "{{per}} · {{n}} = {{whole}}",
+          "Ստուգում՝ {{whole}} ÷ {{n}} = {{per}}։"
+        ]
+      },
+      {
+        "id": "shaded-fraction",
+        "label": "Ո՞ր կոտորակն է ներկված",
+        "description": "Ընտրիր ներկված մասը ցույց տվող կոտորակը։",
+        "kind": "choice",
+        "variables": {
+          "t": {
+            "type": "pick",
+            "values": [
+              8,
+              10,
+              12
+            ]
+          },
+          "s": {
+            "type": "pick",
+            "values": [
+              1,
+              2,
+              3
+            ]
+          },
+          "rest": {
+            "type": "derived",
+            "expression": "{{t}} - {{s}}"
+          }
+        },
+        "prompt": "Շերտը բաժանված է {{t}} հավասար մասի, և {{s}} մասը ներկված է։ Ո՞ր կոտորակն է ցույց տալիս ներկված մասը։",
+        "choices": [
+          {
+            "id": "correct",
+            "text": "{{s}}/{{t}}",
+            "correct": true,
+            "feedback": "Ճիշտ է․ ներկված է {{s}} մաս {{t}}-ից, ուստի կոտորակը {{s}}/{{t}} է։"
+          },
+          {
+            "id": "swapped",
+            "text": "{{t}}/{{s}}",
+            "correct": false,
+            "feedback": "Համարիչն ու հայտարարը տեղերով փոխված են։ Ներկված մասերի թիվը {{s}} է, ընդամենը՝ {{t}}։"
+          },
+          {
+            "id": "rest",
+            "text": "{{rest}}/{{t}}",
+            "correct": false,
+            "feedback": "{{rest}}/{{t}}-ը ցույց է տալիս չներկված մասը, իսկ մեզ պետք է ներկվածը։"
+          }
+        ],
+        "hints": [
+          "Համարիչը ցույց է տալիս ներկված մասերի թիվը։",
+          "Հայտարարը ցույց է տալիս, թե ընդամենը քանի՞ հավասար մասի է բաժանված շերտը։"
+        ],
+        "solutionSteps": [
+          "Ներկված է {{s}} մաս {{t}}-ից, ուստի կոտորակը {{s}}/{{t}} է։"
+        ]
+      },
+      {
+        "id": "compare-half",
+        "label": "Մեծ է կեսից",
+        "description": "Ընտրիր այն կոտորակը, որը մեծ է 1/2-ից։",
+        "kind": "choice",
+        "variables": {
+          "b": {
+            "type": "pick",
+            "values": [
+              6,
+              8,
+              10
+            ]
+          },
+          "half": {
+            "type": "derived",
+            "expression": "{{b}} / 2"
+          },
+          "a": {
+            "type": "derived",
+            "expression": "{{half}} + 1"
+          },
+          "c": {
+            "type": "derived",
+            "expression": "{{half}} - 1"
+          },
+          "aDouble": {
+            "type": "derived",
+            "expression": "2 * {{a}}"
+          },
+          "cDouble": {
+            "type": "derived",
+            "expression": "2 * {{c}}"
+          }
+        },
+        "prompt": "Ո՞ր կոտորակն է մեծ 1/2-ից։",
+        "choices": [
+          {
+            "id": "above",
+            "text": "{{a}}/{{b}}",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 2 · {{a}} = {{aDouble}} > {{b}}, ուստի {{a}}/{{b}} > 1/2։"
+          },
+          {
+            "id": "equal",
+            "text": "{{half}}/{{b}}",
+            "correct": false,
+            "feedback": "{{half}}/{{b}}-ը հենց 1/2-ն է, ոչ թե մեծ։"
+          },
+          {
+            "id": "below",
+            "text": "{{c}}/{{b}}",
+            "correct": false,
+            "feedback": "2 · {{c}} = {{cDouble}} < {{b}}, ուստի {{c}}/{{b}}-ը փոքր է 1/2-ից։"
+          }
+        ],
+        "hints": [
+          "Համեմատիր կոտորակը 1/2-ի հետ։",
+          "Եթե համարիչի կրկնապատիկը մեծ է հայտարարից, կոտորակը մեծ է 1/2-ից։"
+        ],
+        "solutionSteps": [
+          "2 · {{a}} = {{aDouble}} > {{b}}, ուստի {{a}}/{{b}} > 1/2։"
+        ]
+      },
+      {
+        "id": "remaining-pages",
+        "label": "Մնացած մասը",
+        "description": "Գտիր ամբողջի մասը վերցնելուց հետո մնացածը։",
+        "kind": "input",
+        "variables": {
+          "n": {
+            "type": "pick",
+            "values": [
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "k": {
+            "type": "int",
+            "min": 4,
+            "max": 12,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{n}} * {{k}}"
+          },
+          "left": {
+            "type": "derived",
+            "expression": "{{total}} - {{k}}"
+          }
+        },
+        "prompt": "{{total}} էջանոց գրքից կարդացին ամբողջի 1/{{n}}-ը։ Քանի՞ էջ մնաց կարդալու։",
+        "answer": "{{left}}",
+        "answerType": "number",
+        "hints": [
+          "Նախ գտիր կարդացած էջերի թիվը՝ ամբողջի 1/{{n}}-ը։",
+          "Մնացած էջերը գտնելու համար կարդացածը հանիր ընդհանուրից։"
+        ],
+        "solutionSteps": [
+          "{{total}} ÷ {{n}} = {{k}} էջ կարդացին։",
+          "{{total}} − {{k}} = {{left}} էջ մնաց։"
+        ]
+      }
+    ]
+  },
+  "test": [
+    {
+      "id": "q1",
+      "prompt": "38-ի կեսը քանի՞սն է։",
+      "hint": "Կեսը գտնելու համար բաժանիր 2-ի։",
+      "options": [
+        {
+          "id": "a",
+          "text": "19",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 38 ÷ 2 = 19, և 19 + 19 = 38։"
+        },
+        {
+          "id": "b",
+          "text": "76",
+          "correct": false,
+          "explanation": "76-ը 38 · 2-ն է՝ կրկնապատիկը։ Կեսը պետք է ստանալ բաժանելով։"
+        },
+        {
+          "id": "c",
+          "text": "36",
+          "correct": false,
+          "explanation": "36-ը 38 − 2-ն է։ Կեսը հանում չէ, այլ բաժանում 2-ի։"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "prompt": "32-ի 1/4-ը քանի՞սն է։",
+      "hint": "Քառորդը գտնելու համար բաժանիր 4-ի։",
+      "options": [
+        {
+          "id": "a",
+          "text": "8",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 32 ÷ 4 = 8։"
+        },
+        {
+          "id": "b",
+          "text": "28",
+          "correct": false,
+          "explanation": "28-ը 32 − 4-ն է։ Քառորդը բաժանումով է գտնվում։"
+        },
+        {
+          "id": "c",
+          "text": "128",
+          "correct": false,
+          "explanation": "128-ը 32 · 4-ն է։ Մաս գտնելու համար պետք է բաժանել 4-ի։"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "prompt": "40-ի 3/4-ը քանի՞սն է։",
+      "hint": "Նախ գտիր 1/4-ը, ապա բազմապատկիր 3-ով։",
+      "options": [
+        {
+          "id": "a",
+          "text": "30",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 40 ÷ 4 = 10, 10 · 3 = 30։"
+        },
+        {
+          "id": "b",
+          "text": "10",
+          "correct": false,
+          "explanation": "10-ը 40-ի 1/4-ն է։ Մեզ պետք է երեք այդպիսի մաս։"
+        },
+        {
+          "id": "c",
+          "text": "120",
+          "correct": false,
+          "explanation": "120-ը 40 · 3-ն է՝ առանց 4-ի բաժանելու։ Պետք է սկսել 40 ÷ 4-ից։"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "prompt": "Թվի 1/5-ը 9 է։ Գտիր այդ թիվը։",
+      "hint": "Մասից ամբողջը գտնելու համար բազմապատկիր մասերի թվով։",
+      "options": [
+        {
+          "id": "a",
+          "text": "45",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 9 · 5 = 45, և 45 ÷ 5 = 9։"
+        },
+        {
+          "id": "b",
+          "text": "14",
+          "correct": false,
+          "explanation": "14-ը 9 + 5-ն է։ Ամբողջը գտնելու համար պետք է բազմապատկել։"
+        },
+        {
+          "id": "c",
+          "text": "4",
+          "correct": false,
+          "explanation": "4-ը 9 − 5-ն է։ Ստուգիր՝ 4 ÷ 5 = 9 չէ։"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "prompt": "Ո՞ր կոտորակն է մեծ 1/2-ից։",
+      "hint": "Համեմատիր համարիչի կրկնապատիկը հայտարարի հետ։",
+      "options": [
+        {
+          "id": "a",
+          "text": "5/8",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 2 · 5 = 10 > 8, ուստի 5/8 > 1/2։"
+        },
+        {
+          "id": "b",
+          "text": "3/8",
+          "correct": false,
+          "explanation": "2 · 3 = 6 < 8, ուստի 3/8-ը փոքր է 1/2-ից։"
+        },
+        {
+          "id": "c",
+          "text": "4/8",
+          "correct": false,
+          "explanation": "2 · 4 = 8, ուստի 4/8-ը հավասար է 1/2-ին։"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "prompt": "Շերտը բաժանված է 8 հավասար մասի, և 5 մասը ներկված է։ Ո՞ր կոտորակն է ներկված։",
+      "hint": "Համարիչը ներկված մասերի թիվն է, հայտարարը՝ ընդամենը մասերի թիվը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "5/8",
+          "correct": true,
+          "explanation": "Ճիշտ է․ ներկված է 8 մասից 5-ը՝ 5/8։"
+        },
+        {
+          "id": "b",
+          "text": "8/5",
+          "correct": false,
+          "explanation": "Այստեղ համարիչն ու հայտարարը տեղերով փոխված են։ Ընդամենը մասերի թիվը 8 է։"
+        },
+        {
+          "id": "c",
+          "text": "3/8",
+          "correct": false,
+          "explanation": "3/8-ը կլիներ չներկված մասը՝ 8 − 5 = 3։"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "prompt": "Տորթը բաժանեցին 6 հավասար մասի։ Ինչի՞ է հավասար մեկ մասը։",
+      "hint": "Մեկ մասը ամբողջի 1/6-ն է։",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/6",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 6 հավասար մասից մեկը ամբողջի 1/6-ն է։"
+        },
+        {
+          "id": "b",
+          "text": "6",
+          "correct": false,
+          "explanation": "6-ը մասերի թիվն է, ոչ թե մեկ մասի չափը։"
+        },
+        {
+          "id": "c",
+          "text": "1/5",
+          "correct": false,
+          "explanation": "1/5 կլիներ, եթե տորթը բաժանեին 5 մասի։ Այստեղ մասերը 6-ն են։"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "prompt": "48-ի 1/3-ը քանի՞սն է։",
+      "hint": "Բաժանիր 3-ի։",
+      "options": [
+        {
+          "id": "a",
+          "text": "16",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 48 ÷ 3 = 16, և 16 · 3 = 48։"
+        },
+        {
+          "id": "b",
+          "text": "24",
+          "correct": false,
+          "explanation": "24-ը 48-ի կեսն է։ Մեզ պետք է երրորդ մասը՝ 48 ÷ 3։"
+        },
+        {
+          "id": "c",
+          "text": "45",
+          "correct": false,
+          "explanation": "45-ը 48 − 3-ն է։ Մասը բաժանումով է գտնվում։"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "prompt": "2/5 կոտորակը 1/2-ի համեմատ՝",
+      "hint": "Համեմատիր 2 · 2-ը և 5-ը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "փոքր է",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 2 · 2 = 4 < 5, ուստի 2/5 < 1/2։"
+        },
+        {
+          "id": "b",
+          "text": "հավասար է",
+          "correct": false,
+          "explanation": "Հավասար կլիներ, եթե 2 · 2 = 5։ Բայց 4-ը փոքր է 5-ից։"
+        },
+        {
+          "id": "c",
+          "text": "մեծ է",
+          "correct": false,
+          "explanation": "Մեծ լինելու համար պետք է 2 · 2 > 5, բայց 4 < 5։"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "60 կոնֆետից 1/4-ը տվեցին ընկերներին։ Քանի՞ կոնֆետ մնաց։",
+      "hint": "Նախ գտիր տրված կոնֆետների թիվը, ապա հանիր։",
+      "options": [
+        {
+          "id": "a",
+          "text": "45",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 60 ÷ 4 = 15-ը տվեցին, 60 − 15 = 45-ը մնաց։"
+        },
+        {
+          "id": "b",
+          "text": "15",
+          "correct": false,
+          "explanation": "15-ը տրված կոնֆետների թիվն է։ Հարցը մնացած կոնֆետների մասին է։"
+        },
+        {
+          "id": "c",
+          "text": "56",
+          "correct": false,
+          "explanation": "56-ը 60 − 4-ն է։ Պետք է հանել ամբողջի 1/4-ը՝ 15-ը։"
+        }
+      ]
+    }
+  ]
+}
