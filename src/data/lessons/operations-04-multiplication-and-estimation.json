@@ -1,0 +1,1202 @@
+{
+  "id": "operations-04-multiplication-and-estimation",
+  "moduleId": "operations",
+  "order": 4,
+  "title": "Բազմապատկում և գնահատում",
+  "description": "Բազմապատկումը ներկայացնում ենք հավասար խմբերով և ուղղանկյունով, հաշվում սյունակով ու կլոր թվերով, ապա սովորում գնահատել արդյունքը։",
+  "objectives": [
+    "Բազմապատկումը բացատրել հավասար խմբերով և ուղղանկյուն մոդելով։",
+    "Հաշվել արտադրյալներ կլոր թվերով՝ 10-ի, 100-ի կիրառմամբ։",
+    "Կատարել բազմապատկում սյունակով՝ հիշելով փոխանցվող թվանշանները։",
+    "Գնահատել արդյունքը՝ արտադրիչը կլորացնելով մինչև տասնյակ։",
+    "Ստուգել պատասխանի հավանականությունը գնահատմամբ։"
+  ],
+  "estimatedMinutes": 30,
+  "theory": [
+    {
+      "id": "multiplication-groups",
+      "title": "Բազմապատկումը՝ հավասար խմբեր",
+      "paragraphs": [
+        "Երբ մի քանի հավասար խումբ ունենք, դրանց ընդհանուր քանակը հաշվելու համար գումարումը կրկնելու փոխարեն օգտվում ենք բազմապատկումից։",
+        "Օրինակ՝ երեք տուփ կա, յուրաքանչյուրում՝ 4 գնդիկ։ Կարող ենք գրել 4 + 4 + 4 = 12, կամ՝ 3 · 4 = 12։ Երկու գրառումն էլ նույն բանն է ասում։"
+      ],
+      "bullets": [
+        "Առաջին արտադրիչը ցույց է տալիս խմբերի թիվը։",
+        "Երկրորդ արտադրիչը՝ յուրաքանչյուր խմբում եղած առարկաների թիվը։"
+      ],
+      "rule": "a · b նշանակում է a խումբ՝ յուրաքանչյուրում b առարկա։",
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Երեք տուփ, յուրաքանչյուրում չորս գնդիկ, ընդամենը տասներկու գնդիկ",
+          "caption": "3 խումբ՝ յուրաքանչյուրում 4 գնդիկ, ընդամենը 3 · 4 = 12 գնդիկ։",
+          "svg": "<svg viewBox='0 0 600 165' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='90' y='40' width='120' height='60' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><circle cx='114' cy='70' r='8' fill='#2563eb'/><circle cx='138' cy='70' r='8' fill='#2563eb'/><circle cx='162' cy='70' r='8' fill='#2563eb'/><circle cx='186' cy='70' r='8' fill='#2563eb'/><rect x='240' y='40' width='120' height='60' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><circle cx='264' cy='70' r='8' fill='#2563eb'/><circle cx='288' cy='70' r='8' fill='#2563eb'/><circle cx='312' cy='70' r='8' fill='#2563eb'/><circle cx='336' cy='70' r='8' fill='#2563eb'/><rect x='390' y='40' width='120' height='60' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><circle cx='414' cy='70' r='8' fill='#2563eb'/><circle cx='438' cy='70' r='8' fill='#2563eb'/><circle cx='462' cy='70' r='8' fill='#2563eb'/><circle cx='486' cy='70' r='8' fill='#2563eb'/><text x='300' y='140' text-anchor='middle' font-size='19' font-weight='bold' fill='#15803d'>3 · 4 = 12</text></svg>"
+        }
+      ],
+      "checkIn": {
+        "prompt": "Յուրաքանչյուր դարակում 7 գիրք կա, իսկ դարակները 6-ն են։ Քանի՞ գիրք կա։",
+        "options": [
+          {
+            "id": "forty-two",
+            "text": "42",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 6 դարակ՝ յուրաքանչյուրում 7 գիրք, ուստի 6 · 7 = 42։"
+          },
+          {
+            "id": "thirteen",
+            "text": "13",
+            "correct": false,
+            "feedback": "13-ը 6 + 7 գումարն է։ Այստեղ պետք է բազմապատկել, որովհետև խմբերը հավասար են։"
+          },
+          {
+            "id": "thirty-six",
+            "text": "36",
+            "correct": false,
+            "feedback": "36-ը 6 · 6-ն է։ Յուրաքանչյուր դարակում 7 գիրք է, ոչ թե 6։"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-model",
+      "title": "Ուղղանկյուն մոդելը",
+      "paragraphs": [
+        "Բազմապատկումը կարելի է ցույց տալ նաև վանդակավոր ուղղանկյունով։ Եթե ուղղանկյան լայնությունը 6 վանդակ է, իսկ բարձրությունը՝ 4, ապա ներսում եղած վանդակների թիվը 6 · 4 = 24 է։",
+        "Այս պատկերը հարմար է նրանով, որ ամեն շարքում նույն թվով վանդակ կա։ Կարող ենք հաշվել շարքերով, կամ՝ սյուներով․ արդյունքը նույնն է։"
+      ],
+      "rule": "Ուղղանկյան վանդակների թիվը = լայնություն · բարձրություն։",
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Վեց վանդակ լայնությամբ և չորս վանդակ բարձրությամբ ուղղանկյուն, ընդամենը քսանչորս վանդակ",
+          "caption": "6 · 4 = 24։ Չորս շարք՝ յուրաքանչյուրում վեց վանդակ։",
+          "svg": "<svg viewBox='0 0 600 195' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><text x='240' y='30' text-anchor='middle' font-size='15' font-weight='bold' fill='#1e3a8a'>6 վանդակ</text><text x='128' y='106' text-anchor='middle' font-size='15' font-weight='bold' fill='#1e3a8a'>4</text><rect x='150' y='40' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='180' y='40' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='210' y='40' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='240' y='40' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='270' y='40' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='300' y='40' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='150' y='70' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='180' y='70' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='210' y='70' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='240' y='70' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='270' y='70' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='300' y='70' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='150' y='100' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='180' y='100' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='210' y='100' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='240' y='100' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='270' y='100' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='300' y='100' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='150' y='130' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='180' y='130' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='210' y='130' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='240' y='130' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='270' y='130' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><rect x='300' y='130' width='28' height='28' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><text x='430' y='78' text-anchor='middle' font-size='15' font-weight='bold' fill='#334155'>4 շարք</text><text x='430' y='104' text-anchor='middle' font-size='15' font-weight='bold' fill='#334155'>յուրաքանչյուրում՝ 6</text><text x='430' y='132' text-anchor='middle' font-size='16' font-weight='bold' fill='#15803d'>ընդամենը՝ 24</text></svg>"
+        }
+      ],
+      "checkIn": {
+        "prompt": "Ցանցը լայնությամբ 8 վանդակ է, բարձրությամբ՝ 5։ Քանի՞ վանդակ կա ցանցում։",
+        "options": [
+          {
+            "id": "forty",
+            "text": "40",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 8 · 5 = 40։ Հինգ շարք՝ յուրաքանչյուրում ութ վանդակ։"
+          },
+          {
+            "id": "thirteen",
+            "text": "13",
+            "correct": false,
+            "feedback": "13-ը 8 + 5 գումարն է։ Վանդակների թիվը գտնում ենք բազմապատկելով։"
+          },
+          {
+            "id": "thirty-two",
+            "text": "32",
+            "correct": false,
+            "feedback": "32-ը 8 · 4-ն է։ Բարձրությունը 5 վանդակ է, ոչ թե 4։"
+          }
+        ]
+      }
+    },
+    {
+      "id": "round-factors",
+      "title": "Կլոր թվերի բազմապատկումը",
+      "paragraphs": [
+        "Զրոյով վերջացող թվերը բազմապատկվում են հեշտ։ Սկզբում բազմապատկում ենք զրոներից առաջ եղած թվերը, ապա արդյունքին ավելացնում ենք զրոները։",
+        "Օրինակ՝ 30 · 40։ Մենք գիտենք, որ 3 · 4 = 12։ Երկու արտադրիչում էլ մեկ զրո կա, ուստի արդյունքին ավելացնում ենք երկու զրո՝ 1 200։"
+      ],
+      "rule": "Կլոր թվերը բազմապատկելիս նախ բազմապատկիր առանց զրոների, ապա ավելացրու բոլոր զրոները։",
+      "callout": {
+        "kind": "tip",
+        "title": "Զրոների հաշիվը",
+        "text": "Քանի զրո կա երկու արտադրիչներում միասին, այնքան զրո էլ կլինի արտադրյալում․ 300 · 20 → 3 · 2 = 6, ապա երեք զրո՝ 6 000։"
+      },
+      "workedExample": {
+        "title": "30 · 40",
+        "problem": "Հաշվիր 30 · 40 արտադրյալը։",
+        "steps": [
+          {
+            "label": "Քայլ 1",
+            "text": "Զրոները առայժմ մի կողմ դնենք․ 3 · 4 = 12։"
+          },
+          {
+            "label": "Քայլ 2",
+            "text": "30-ում մեկ զրո կա, 40-ում՝ մեկ։ Միասին երկու զրո։"
+          },
+          {
+            "label": "Քայլ 3",
+            "text": "12-ին ավելացնենք երկու զրո՝ 1 200։"
+          }
+        ],
+        "conclusion": "30 · 40 = 1 200։"
+      },
+      "checkIn": {
+        "prompt": "Ինչպե՞ս հաշվել 50 · 70 արտադրյալը։",
+        "options": [
+          {
+            "id": "five-seven",
+            "text": "5 · 7 = 35, ապա ավելացնել երկու զրո՝ 3 500",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 5 · 7 = 35, երկու զրո՝ 3 500։"
+          },
+          {
+            "id": "add-zeros",
+            "text": "5 · 7 = 35, ապա ավելացնել մեկ զրո՝ 350",
+            "correct": false,
+            "feedback": "Երկու արտադրիչներում միասին երկու զրո կա, ուստի պետք է երկու զրո ավելացնել։"
+          },
+          {
+            "id": "sum",
+            "text": "50 + 70 = 120",
+            "correct": false,
+            "feedback": "Այստեղ գումարում է։ Մեզ պետք է բազմապատկում՝ 50 · 70։"
+          }
+        ]
+      }
+    },
+    {
+      "id": "column-multiplication",
+      "title": "Բազմապատկումը սյունակով",
+      "paragraphs": [
+        "Մեծ թվերը բազմապատկելիս թվանշանները գրում ենք իրար տակ և սկսում միավորներից։ Յուրաքանչյուր քայլում ստացված տասնյակը հիշում ենք և գումարում հաջորդ արտադրյալին։",
+        "Օրինակ՝ 236 · 4։ Միավորներում՝ 6 · 4 = 24, գրում ենք 4, հիշում 2։ Տասնյակներում՝ 3 · 4 = 12, գումարում ենք հիշած 2-ը՝ 14, գրում ենք 4, հիշում 1։ Հարյուրյակներում՝ 2 · 4 = 8, գումարում ենք 1-ը՝ 9։ Ստացվում է 944։"
+      ],
+      "bullets": [
+        "Հիշած թիվը գրիր արտադրիչի վերևում՝ հաջորդ կարգի վրա։",
+        "Միավորներից սկսիր և շարժվիր դեպի ձախ։",
+        "Վերջում ստուգիր արդյունքը գնահատմամբ։"
+      ],
+      "rule": "Սյունակով բազմապատկելիս յուրաքանչյուր կարգի արդյունքին գումարում ենք նախորդ կարգից հիշած թիվը։",
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "236-ը բազմապատկած 4-ով սյունակով, արդյունքը՝ 944",
+          "caption": "236 · 4 = 944։ Վերևի փոքր թվերը հիշած տասնյակներն են։",
+          "svg": "<svg viewBox='0 0 142 146' width='100%' height='146' preserveAspectRatio='xMidYMid meet' role='img' xmlns='http://www.w3.org/2000/svg'><text x='88' y='30' text-anchor='middle' font-size='11' font-weight='bold' fill='#b91c1c'>2</text><text x='70' y='30' text-anchor='middle' font-size='11' font-weight='bold' fill='#b91c1c'>1</text><text x='70' y='60' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>2</text><text x='88' y='60' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>3</text><text x='106' y='60' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>6</text><text x='88' y='90' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>×</text><text x='106' y='90' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>4</text><line x1='60' y1='101' x2='118' y2='101' stroke='#334155' stroke-width='1.5'/><text x='70' y='130' text-anchor='middle' font-size='22' font-weight='bold' fill='#15803d'>9</text><text x='88' y='130' text-anchor='middle' font-size='22' font-weight='bold' fill='#15803d'>4</text><text x='106' y='130' text-anchor='middle' font-size='22' font-weight='bold' fill='#15803d'>4</text></svg>"
+        }
+      ],
+      "workedExample": {
+        "title": "236 · 4",
+        "problem": "Հաշվիր 236 · 4 արտադրյալը սյունակով։",
+        "steps": [
+          {
+            "label": "Քայլ 1",
+            "text": "Միավորներ՝ 6 · 4 = 24։ Գրում ենք 4, հիշում 2։"
+          },
+          {
+            "label": "Քայլ 2",
+            "text": "Տասնյակներ՝ 3 · 4 = 12, 12 + 2 = 14։ Գրում ենք 4, հիշում 1։"
+          },
+          {
+            "label": "Քայլ 3",
+            "text": "Հարյուրյակներ՝ 2 · 4 = 8, 8 + 1 = 9։"
+          },
+          {
+            "label": "Քայլ 4",
+            "text": "Ստուգում գնահատմամբ՝ 200 · 4 = 800, արդյունքը մոտ 800-900 է։"
+          }
+        ],
+        "conclusion": "236 · 4 = 944։"
+      },
+      "checkIn": {
+        "prompt": "Հաշվիր 47 · 6-ը սյունակով։ Ո՞րն է ճիշտ արդյունքը։",
+        "options": [
+          {
+            "id": "correct",
+            "text": "282",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 7 · 6 = 42 (գրում ենք 2, հիշում 4), 4 · 6 = 24, 24 + 4 = 28։ Ստացվում է 282։"
+          },
+          {
+            "id": "no-carry",
+            "text": "242",
+            "correct": false,
+            "feedback": "Այստեղ մոռացվել է հիշած 4-ը․ 4 · 6 = 24, իսկ 24 + 4 = 28 տասնյակ։"
+          },
+          {
+            "id": "wrong-ones",
+            "text": "272",
+            "correct": false,
+            "feedback": "Միավորներում 7 · 6 = 42 է, ուստի վերջին թվանշանը 2 է, իսկ հիշածը՝ 4։ Ստուգիր տասնյակները։"
+          }
+        ]
+      }
+    },
+    {
+      "id": "estimation",
+      "title": "Գնահատումը",
+      "paragraphs": [
+        "Մինչ ճշգրիտ հաշվելը կարելի է մոտավոր պատասխան ստանալ։ Դրա համար արտադրիչներից մեկը կլորացնում ենք մինչև տասնյակ և բազմապատկում։",
+        "Օրինակ՝ 39 · 7։ 39-ը մոտ է 40-ին, ուստի 39 · 7 ≈ 40 · 7 = 280։ Ճշգրիտ արժեքը 273 է, որը իսկապես մոտ է 280-ին։"
+      ],
+      "bullets": [
+        "Գնահատականը ճշգրիտ պատասխան չէ, այլ մոտավոր արժեք։",
+        "Եթե պատասխանը շատ հեռու է գնահատականից, ուրեմն սխալ կա։",
+        "Գնահատելիս ընտրիր այն արտադրիչը, որը հեշտ է կլորացնել։"
+      ],
+      "rule": "Գնահատելու համար արտադրիչը կլորացրու մինչև տասնյակ և բազմապատկիր։",
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "39 · 7 ճշգրիտ արժեքը 273 է, իսկ գնահատականը՝ 280",
+          "caption": "39 · 7 = 273, իսկ 40 · 7 = 280։ Գնահատականը միայն յոթով է տարբերվում ճշգրիտ արժեքից։",
+          "svg": "<svg viewBox='0 0 600 150' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='60' y='24' width='180' height='44' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='150' y='54' text-anchor='middle' font-size='18' font-weight='bold' fill='#1e3a8a'>39 · 7</text><text x='262' y='54' text-anchor='start' font-size='18' font-weight='bold' fill='#15803d'>= 273</text><rect x='60' y='88' width='180' height='44' rx='10' fill='#fef3c7' stroke='#b45309' stroke-width='2'/><text x='150' y='118' text-anchor='middle' font-size='18' font-weight='bold' fill='#92400e'>40 · 7</text><text x='262' y='118' text-anchor='start' font-size='18' font-weight='bold' fill='#92400e'>≈ 280</text><text x='400' y='58' text-anchor='start' font-size='13' font-weight='normal' fill='#64748b'>ճշգրիտ</text><text x='400' y='122' text-anchor='start' font-size='13' font-weight='normal' fill='#64748b'>գնահատական</text></svg>"
+        }
+      ],
+      "callout": {
+        "kind": "pitfall",
+        "title": "Ուշադիր եղիր",
+        "text": "Գնահատականը չի փոխարինում ճշգրիտ պատասխանին։ Եթե պահանջվում է ճշգրիտ արժեք, ապա պետք է հաշվել մինչև վերջ․ 39 · 7 = 273։"
+      },
+      "workedExample": {
+        "title": "39 · 7",
+        "problem": "Գնահատիր 39 · 7 արտադրյալը, ապա հաշվիր ճշգրիտ արժեքը։",
+        "steps": [
+          {
+            "label": "Քայլ 1",
+            "text": "39-ը կլորացնենք մինչև տասնյակ՝ 40։"
+          },
+          {
+            "label": "Քայլ 2",
+            "text": "40 · 7 = 280, ուստի 39 · 7 ≈ 280։"
+          },
+          {
+            "label": "Քայլ 3",
+            "text": "Ճշգրիտ հաշվենք՝ 30 · 7 = 210, 9 · 7 = 63, 210 + 63 = 273։"
+          }
+        ],
+        "conclusion": "39 · 7 = 273։ Գնահատականը 280-ն էր, այսինքն՝ արդյունքը մոտ է նրան։"
+      },
+      "checkIn": {
+        "prompt": "Գնահատիր 58 · 4 արտադրյալը՝ 58-ը կլորացնելով մինչև տասնյակ։",
+        "options": [
+          {
+            "id": "estimate-240",
+            "text": "≈ 240",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 58 ≈ 60, 60 · 4 = 240։ Ճշգրիտ արժեքը 232 է։"
+          },
+          {
+            "id": "estimate-200",
+            "text": "≈ 200",
+            "correct": false,
+            "feedback": "58-ը մոտ է 60-ին, ոչ թե 50-ին․ 60 · 4 = 240։"
+          },
+          {
+            "id": "estimate-580",
+            "text": "≈ 580",
+            "correct": false,
+            "feedback": "580-ը 58 · 10-ն է։ Մենք բազմապատկում ենք 4-ով, ոչ թե 10-ով։"
+          }
+        ]
+      }
+    }
+  ],
+  "lab": {
+    "type": "area-grid",
+    "title": "Ուղղանկյունը որպես արտադրյալ",
+    "description": "Սեղմիր վանդակների վրա և փոխիր ուղղանկյան կողմերը։ Ներքևում անմիջապես երևում են մակերեսն ու պարագիծը։",
+    "config": {
+      "maxWidth": 12,
+      "maxHeight": 9,
+      "initialWidth": 6,
+      "initialHeight": 4,
+      "unit": "վանդակ"
+    },
+    "missions": [
+      {
+        "id": "area-20-perimeter-18",
+        "prompt": "Դարձրու ուղղանկյունը 20 վանդակով, իսկ պարագիծը՝ 18 վանդակ։",
+        "hint": "Փորձիր կողմերը դարձնել 4 և 5։",
+        "checks": [
+          {
+            "type": "rectMeasures",
+            "area": 20,
+            "perimeter": 18
+          }
+        ]
+      },
+      {
+        "id": "area-36-perimeter-26",
+        "prompt": "Դարձրու ուղղանկյունը 36 վանդակով, իսկ պարագիծը՝ 26 վանդակ։",
+        "hint": "Կողմերի գումարը պետք է լինի 13, իսկ արտադրյալը՝ 36։",
+        "checks": [
+          {
+            "type": "rectMeasures",
+            "area": 36,
+            "perimeter": 26
+          }
+        ]
+      },
+      {
+        "id": "square-49",
+        "prompt": "Ստացիր քառակուսի՝ 49 վանդակ մակերեսով և 28 վանդակ պարագծով։",
+        "hint": "Քառակուսու բոլոր կողմերը հավասար են։",
+        "checks": [
+          {
+            "type": "rectMeasures",
+            "area": 49,
+            "perimeter": 28
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "preset-6-4",
+        "label": "6 և 4",
+        "values": [
+          6,
+          4
+        ]
+      },
+      {
+        "id": "preset-8-5",
+        "label": "8 և 5",
+        "values": [
+          8,
+          5
+        ]
+      },
+      {
+        "id": "preset-7-7",
+        "label": "7 և 7",
+        "values": [
+          7,
+          7
+        ]
+      }
+    ]
+  },
+  "generator": {
+    "intro": "Ընտրիր վարժությունը։ Պատասխանը գրիր թվով, իսկ հուշումները կարող ես բացել հերթականությամբ։",
+    "templates": [
+      {
+        "id": "groups-product",
+        "label": "Տուփեր և գնդիկներ",
+        "description": "Հավասար խմբերով բազմապատկում՝ առօրյա պատմությամբ։",
+        "kind": "input",
+        "variables": {
+          "a": {
+            "type": "int",
+            "min": 3,
+            "max": 9,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 4,
+            "max": 9,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
+        },
+        "prompt": "Յուրաքանչյուր տուփում կա {{b}} գնդիկ։ Քանի՞ գնդիկ կա {{a}} տուփում։",
+        "answer": "{{total}}",
+        "answerType": "number",
+        "hints": [
+          "Բազմապատկումը հավասար խմբերի կարճ գրառումն է․ {{a}} խումբ՝ յուրաքանչյուրում {{b}}։",
+          "Հաշվիր {{a}} · {{b}}։"
+        ],
+        "solutionSteps": [
+          "{{a}} · {{b}} = {{total}}",
+          "Պատասխան՝ {{total}} գնդիկ։"
+        ]
+      },
+      {
+        "id": "rectangle-area",
+        "label": "Ցանցի վանդակները",
+        "description": "Ուղղանկյուն մոդելով մակերեսի հաշվում։",
+        "kind": "input",
+        "variables": {
+          "w": {
+            "type": "int",
+            "min": 4,
+            "max": 12,
+            "step": 1
+          },
+          "h": {
+            "type": "int",
+            "min": 3,
+            "max": 9,
+            "step": 1
+          },
+          "area": {
+            "type": "derived",
+            "expression": "{{w}} * {{h}}"
+          }
+        },
+        "prompt": "Ցանցի լայնությունը {{w}} վանդակ է, բարձրությունը՝ {{h}}։ Քանի՞ վանդակ կա ցանցում։",
+        "answer": "{{area}}",
+        "answerType": "number",
+        "hints": [
+          "Վանդակների թիվը հաշվում ենք լայնությունը բազմապատկելով բարձրությամբ։",
+          "Յուրաքանչյուր շարքում {{w}} վանդակ կա, իսկ շարքերը {{h}}-ն են։"
+        ],
+        "solutionSteps": [
+          "{{w}} · {{h}} = {{area}}",
+          "Պատասխան՝ {{area}} վանդակ։"
+        ]
+      },
+      {
+        "id": "round-tens-product",
+        "label": "Կլոր տասնյակներ",
+        "description": "Երկնիշ կլոր թվերի բազմապատկում՝ զրոյի կանոնով։",
+        "kind": "input",
+        "variables": {
+          "a": {
+            "type": "pick",
+            "values": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "b": {
+            "type": "pick",
+            "values": [
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90
+            ]
+          },
+          "t": {
+            "type": "derived",
+            "expression": "{{b}} / 10"
+          },
+          "part": {
+            "type": "derived",
+            "expression": "{{a}} * {{t}}"
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{part}} * 10"
+          }
+        },
+        "prompt": "Հաշվիր՝ {{a}} · {{b}}։",
+        "answer": "{{total}}",
+        "answerType": "number",
+        "hints": [
+          "Նախ բազմապատկիր {{a}}-ը {{b}}-ի առաջին թվանշանով՝ {{t}}-ով։",
+          "Ստացված արդյունքին ավելացրու մեկ զրո։"
+        ],
+        "solutionSteps": [
+          "{{a}} · {{t}} = {{part}}",
+          "{{part}}-ին ավելացնում ենք մեկ զրո՝ {{total}}։"
+        ]
+      },
+      {
+        "id": "round-hundreds-product",
+        "label": "Կլոր հարյուրյակներ",
+        "description": "Եռանիշ կլոր թվերի բազմապատկում՝ երկու զրոյի կանոնով։",
+        "kind": "input",
+        "variables": {
+          "a": {
+            "type": "pick",
+            "values": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "b": {
+            "type": "pick",
+            "values": [
+              100,
+              200,
+              300,
+              400,
+              500,
+              600,
+              700,
+              800,
+              900
+            ]
+          },
+          "h": {
+            "type": "derived",
+            "expression": "{{b}} / 100"
+          },
+          "part": {
+            "type": "derived",
+            "expression": "{{a}} * {{h}}"
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{part}} * 100"
+          }
+        },
+        "prompt": "Հաշվիր՝ {{a}} · {{b}}։",
+        "answer": "{{total}}",
+        "answerType": "number",
+        "hints": [
+          "Կլոր հարյուրյակը գրիր որպես {{h}} հարյուրյակ․ {{b}} = {{h}} · 100։",
+          "Նախ հաշվիր {{a}} · {{h}} = {{part}}, ապա ավելացրու երկու զրո։"
+        ],
+        "solutionSteps": [
+          "{{a}} · {{h}} = {{part}}",
+          "Ավելացնում ենք երկու զրո՝ {{total}}։"
+        ]
+      },
+      {
+        "id": "column-two-by-one",
+        "label": "Սյունակ՝ երկնիշը միանիշով",
+        "description": "Երկնիշ թիվը բազմապատկիր միանիշով՝ փոխանցումով։",
+        "kind": "input",
+        "variables": {
+          "t": {
+            "type": "pick",
+            "values": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "u": {
+            "type": "pick",
+            "values": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "b": {
+            "type": "pick",
+            "values": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "a": {
+            "type": "derived",
+            "expression": "{{t}} * 10 + {{u}}"
+          },
+          "onesProd": {
+            "type": "derived",
+            "expression": "{{u}} * {{b}}"
+          },
+          "onesDigit": {
+            "type": "derived",
+            "expression": "{{onesProd}} % 10"
+          },
+          "carry": {
+            "type": "derived",
+            "expression": "({{onesProd}} - {{onesDigit}}) / 10"
+          },
+          "tensProd": {
+            "type": "derived",
+            "expression": "{{t}} * {{b}} + {{carry}}"
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{tensProd}} * 10 + {{onesDigit}}"
+          }
+        },
+        "prompt": "Հաշվիր սյունակով՝ {{a}} · {{b}}։",
+        "answer": "{{total}}",
+        "answerType": "number",
+        "hints": [
+          "Սկսիր միավորներից․ {{u}} · {{b}} = {{onesProd}}։",
+          "Գրիր {{onesDigit}}-ը, իսկ {{carry}} տասնյակը հիշիր և գումարիր տասնյակների արտադրյալին։"
+        ],
+        "solutionSteps": [
+          "Միավորներ՝ {{u}} · {{b}} = {{onesProd}}։ Գրում ենք {{onesDigit}}, հիշում {{carry}}։",
+          "Տասնյակներ՝ {{t}} · {{b}} + {{carry}} = {{tensProd}}։",
+          "Պատասխան՝ {{total}}։"
+        ]
+      },
+      {
+        "id": "column-three-by-one",
+        "label": "Սյունակ՝ եռանիշը միանիշով",
+        "description": "Եռանիշ թիվը բազմապատկիր միանիշով՝ երկու փոխանցումով։",
+        "kind": "input",
+        "variables": {
+          "h": {
+            "type": "pick",
+            "values": [
+              1
+            ]
+          },
+          "t": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "u": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "b": {
+            "type": "pick",
+            "values": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "a": {
+            "type": "derived",
+            "expression": "{{h}} * 100 + {{t}} * 10 + {{u}}"
+          },
+          "onesProd": {
+            "type": "derived",
+            "expression": "{{u}} * {{b}}"
+          },
+          "onesDigit": {
+            "type": "derived",
+            "expression": "{{onesProd}} % 10"
+          },
+          "c1": {
+            "type": "derived",
+            "expression": "({{onesProd}} - {{onesDigit}}) / 10"
+          },
+          "tensBase": {
+            "type": "derived",
+            "expression": "{{t}} * {{b}}"
+          },
+          "tensProd": {
+            "type": "derived",
+            "expression": "{{t}} * {{b}} + {{c1}}"
+          },
+          "tensDigit": {
+            "type": "derived",
+            "expression": "{{tensProd}} % 10"
+          },
+          "c2": {
+            "type": "derived",
+            "expression": "({{tensProd}} - {{tensDigit}}) / 10"
+          },
+          "hundProd": {
+            "type": "derived",
+            "expression": "{{h}} * {{b}} + {{c2}}"
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{hundProd}} * 100 + {{tensDigit}} * 10 + {{onesDigit}}"
+          }
+        },
+        "prompt": "Հաշվիր սյունակով՝ {{a}} · {{b}}։",
+        "answer": "{{total}}",
+        "answerType": "number",
+        "hints": [
+          "Սկսիր միավորներից․ {{u}} · {{b}} = {{onesProd}}, գրիր {{onesDigit}}-ը և հիշիր {{c1}}։",
+          "Տասնյակներում՝ {{t}} · {{b}} = {{tensBase}}։"
+        ],
+        "solutionSteps": [
+          "Միավորներ՝ {{u}} · {{b}} = {{onesProd}}։ Գրում ենք {{onesDigit}}, հիշում {{c1}}։",
+          "Տասնյակներ՝ {{t}} · {{b}} + {{c1}} = {{tensProd}}։ Գրում ենք {{tensDigit}}, հիշում {{c2}}։",
+          "Հարյուրյակներ՝ {{h}} · {{b}} + {{c2}} = {{hundProd}}։",
+          "Պատասխան՝ {{total}}։"
+        ]
+      },
+      {
+        "id": "estimate-first-factor",
+        "label": "Գնահատիր արտադրյալը",
+        "description": "Կլորացրու առաջին արտադրիչը մինչև տասնյակ և ստացիր մոտավոր արժեք։",
+        "kind": "input",
+        "variables": {
+          "r": {
+            "type": "pick",
+            "values": [
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90
+            ]
+          },
+          "d": {
+            "type": "pick",
+            "values": [
+              -4,
+              -3,
+              -2,
+              -1,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "a": {
+            "type": "derived",
+            "expression": "{{r}} + {{d}}"
+          },
+          "b": {
+            "type": "int",
+            "min": 3,
+            "max": 9,
+            "step": 1
+          },
+          "est": {
+            "type": "derived",
+            "expression": "{{r}} * {{b}}"
+          },
+          "exact": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
+        },
+        "prompt": "Կլորացրու առաջին արտադրիչը մինչև տասնյակ և գնահատիր արտադրյալը՝ {{a}} · {{b}}։",
+        "answer": "{{est}}",
+        "answerType": "number",
+        "hints": [
+          "{{a}}-ը մոտ է {{r}}-ին։",
+          "Փոխարինիր {{a}}-ը {{r}}-ով և հաշվիր {{r}} · {{b}}։"
+        ],
+        "solutionSteps": [
+          "{{a}} ≈ {{r}}",
+          "{{r}} · {{b}} = {{est}}",
+          "Ճշգրիտ արժեքը {{exact}} է, գնահատականը մոտ է նրան։"
+        ]
+      },
+      {
+        "id": "exact-after-estimate",
+        "label": "Գնահատականից՝ ճշգրիտ",
+        "description": "Տրված գնահատականով հաշվիր ճշգրիտ արտադրյալը։",
+        "kind": "input",
+        "variables": {
+          "r": {
+            "type": "pick",
+            "values": [
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90
+            ]
+          },
+          "d": {
+            "type": "pick",
+            "values": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "a": {
+            "type": "derived",
+            "expression": "{{r}} + {{d}}"
+          },
+          "b": {
+            "type": "int",
+            "min": 3,
+            "max": 9,
+            "step": 1
+          },
+          "est": {
+            "type": "derived",
+            "expression": "{{r}} * {{b}}"
+          },
+          "exact": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          },
+          "diff": {
+            "type": "derived",
+            "expression": "{{exact}} - {{est}}"
+          }
+        },
+        "prompt": "Գնահատմամբ ստացանք {{est}}։ Հաշվիր ճշգրիտ արժեքը՝ {{a}} · {{b}}։",
+        "answer": "{{exact}}",
+        "answerType": "number",
+        "hints": [
+          "Գնահատականը միայն ցույց է տալիս, թե ինչ մեծության թիվ է սպասվում։",
+          "Հաշվիր ըստ կարգերի՝ {{a}}-ը ներկայացրու որպես {{r}} + {{d}}։"
+        ],
+        "solutionSteps": [
+          "{{a}} · {{b}} = {{exact}}",
+          "Գնահատականը՝ {{est}}, տարբերությունը՝ {{diff}}։"
+        ]
+      },
+      {
+        "id": "spot-multiplication-error",
+        "label": "Գտիր սխալը",
+        "description": "Ստուգիր աշակերտի պատասխանը գնահատմամբ և գտիր ճիշտ արժեքը։",
+        "kind": "choice",
+        "variables": {
+          "t": {
+            "type": "pick",
+            "values": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "u": {
+            "type": "pick",
+            "values": [
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "b": {
+            "type": "pick",
+            "values": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "k": {
+            "type": "pick",
+            "values": [
+              1,
+              2,
+              3
+            ]
+          },
+          "a": {
+            "type": "derived",
+            "expression": "{{t}} * 10 + {{u}}"
+          },
+          "exact": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          },
+          "wrong": {
+            "type": "derived",
+            "expression": "{{exact}} - {{k}} * 10"
+          },
+          "other": {
+            "type": "derived",
+            "expression": "{{exact}} + {{k}} * 10"
+          },
+          "uProd": {
+            "type": "derived",
+            "expression": "{{u}} * {{b}}"
+          },
+          "uDigit": {
+            "type": "derived",
+            "expression": "{{uProd}} % 10"
+          }
+        },
+        "prompt": "Աշակերտը հաշվեց {{a}} · {{b}} = {{wrong}}։ Ո՞ր պնդումն է ճիշտ։",
+        "choices": [
+          {
+            "id": "wrong-exact",
+            "text": "Սխալ է․ ճիշտ պատասխանը {{exact}} է",
+            "correct": true,
+            "feedback": "Ճիշտ է․ {{a}} · {{b}} = {{exact}}։ Գնահատականը նույնպես մոտ է այս թվին։"
+          },
+          {
+            "id": "right",
+            "text": "Ճիշտ է",
+            "correct": false,
+            "feedback": "Ստուգենք գնահատմամբ․ {{a}}-ը մոտ է կլոր թվի, ուստի {{wrong}} պատասխանը հեռու է իրական արժեքից։"
+          },
+          {
+            "id": "wrong-other",
+            "text": "Սխալ է․ ճիշտ պատասխանը {{other}} է",
+            "correct": false,
+            "feedback": "Ոչ, {{other}}-ը նույնպես սխալ է։ Ճիշտ պատասխանը {{exact}} է։"
+          }
+        ],
+        "hints": [
+          "Նախ գնահատիր՝ {{a}}-ը կլորացրու մինչև տասնյակ և բազմապատկիր {{b}}-ով։",
+          "Ստուգիր միավորների կարգը․ {{u}} · {{b}} = {{uProd}}, ուստի պատասխանի վերջին թվանշանը {{uDigit}}-ն է։"
+        ],
+        "solutionSteps": [
+          "{{a}} · {{b}} = {{exact}}",
+          "Աշակերտի պատասխանը {{wrong}}-ն է, որը չի համընկնում գնահատականի հետ։"
+        ]
+      }
+    ]
+  },
+  "test": [
+    {
+      "id": "q1",
+      "prompt": "Յուրաքանչյուր տուփում կա 6 գնդիկ։ Քանի՞ գնդիկ կա 4 տուփում։",
+      "hint": "Սա հավասար խմբերի պատմություն է։",
+      "options": [
+        {
+          "id": "a",
+          "text": "24",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 4 խումբ՝ յուրաքանչյուրում 6, ուստի 4 · 6 = 24։"
+        },
+        {
+          "id": "b",
+          "text": "10",
+          "correct": false,
+          "explanation": "10-ը 4 + 6 գումարն է։ Խմբերը հավասար են, ուստի պետք է բազմապատկել։"
+        },
+        {
+          "id": "c",
+          "text": "18",
+          "correct": false,
+          "explanation": "18-ը կլիներ 3 տուփի համար (3 · 6)։ Մեզ պետք է 4 տուփ։"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "prompt": "Ցանցը լայնությամբ 7 վանդակ է, բարձրությամբ՝ 8։ Քանի՞ վանդակ կա ցանցում։",
+      "hint": "Ուղղանկյան վանդակների թիվը լայնություն · բարձրություն է։",
+      "options": [
+        {
+          "id": "a",
+          "text": "56",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 7 · 8 = 56։ Ութ շարք՝ յուրաքանչյուրում յոթ վանդակ։"
+        },
+        {
+          "id": "b",
+          "text": "15",
+          "correct": false,
+          "explanation": "15-ը 7 + 8 գումարն է։ Վանդակների թիվը գտնելու համար պետք է բազմապատկել։"
+        },
+        {
+          "id": "c",
+          "text": "48",
+          "correct": false,
+          "explanation": "48-ը 6 · 8-ն է։ Լայնությունը 7 վանդակ է, ոչ թե 6։"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "prompt": "Հաշվիր՝ 30 · 40։",
+      "hint": "Նախ բազմապատկիր 3-ը 4-ով, ապա հաշվիր զրոները։",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 200",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 3 · 4 = 12, երկու արտադրիչներում միասին երկու զրո, ուստի 1 200։"
+        },
+        {
+          "id": "b",
+          "text": "120",
+          "correct": false,
+          "explanation": "120-ը ստացվում է մեկ զրոյով։ Երկու արտադրիչներում միասին երկու զրո կա։"
+        },
+        {
+          "id": "c",
+          "text": "12 000",
+          "correct": false,
+          "explanation": "12 000-ը չափից շատ զրո ունի․ 12-ին պետք է ավելացնել ընդամենը երկու զրո։"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "prompt": "Հաշվիր՝ 300 · 20։",
+      "hint": "Երեք զրո և մեկ զրո՝ միասին չորս զրո։",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 000",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 3 · 2 = 6, ապա չորս զրո՝ 6 000։"
+        },
+        {
+          "id": "b",
+          "text": "600",
+          "correct": false,
+          "explanation": "600-ը ստացվում է երկու զրոյով։ 300-ում երեք զրո կա, 20-ում՝ մեկ։"
+        },
+        {
+          "id": "c",
+          "text": "60 000",
+          "correct": false,
+          "explanation": "60 000-ը հինգ զրո ունի, իսկ մեզ պետք է չորսը։"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "prompt": "Հաշվիր սյունակով՝ 47 · 6։",
+      "hint": "Միավորներում 7 · 6 = 42․ հիշիր 4 տասնյակը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "282",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 7 · 6 = 42 (գրում ենք 2, հիշում 4), 4 · 6 = 24, 24 + 4 = 28։ Ստացվում է 282։"
+        },
+        {
+          "id": "b",
+          "text": "242",
+          "correct": false,
+          "explanation": "Այստեղ մոռացվել է հիշած 4-ը․ 4 · 6 = 24, 24 + 4 = 28 տասնյակ։"
+        },
+        {
+          "id": "c",
+          "text": "252",
+          "correct": false,
+          "explanation": "Ստուգիր տասնյակները․ 4 · 6 = 24, ապա ավելացրու հիշած 4-ը՝ 28։ Արդյունքը 282 է։"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "prompt": "Հաշվիր սյունակով՝ 236 · 4։",
+      "hint": "Սկսիր միավորներից և ամեն քայլին գումարիր հիշած թիվը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "944",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 6 · 4 = 24 (4, հիշում 2), 3 · 4 + 2 = 14 (4, հիշում 1), 2 · 4 + 1 = 9։ Ստացվում է 944։"
+        },
+        {
+          "id": "b",
+          "text": "824",
+          "correct": false,
+          "explanation": "Այստեղ փոխանցումները հաշվի չեն առնվել․ պետք է գումարել հիշած 2-ը և 1-ը։"
+        },
+        {
+          "id": "c",
+          "text": "1 044",
+          "correct": false,
+          "explanation": "Ստուգիր գնահատմամբ․ 200 · 4 = 800, ուստի արդյունքը մոտ 900 է, ոչ թե 1 000-ից ավելի։"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "prompt": "Գնահատիր 39 · 7 արտադրյալը՝ 39-ը կլորացնելով մինչև տասնյակ։",
+      "hint": "39-ը մոտ է 40-ին։",
+      "options": [
+        {
+          "id": "a",
+          "text": "280",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 39 ≈ 40, 40 · 7 = 280։ Ճշգրիտ արժեքը 273 է։"
+        },
+        {
+          "id": "b",
+          "text": "273",
+          "correct": false,
+          "explanation": "273-ը ճշգրիտ արժեքն է, իսկ գնահատելիս պատասխանը կլորացնում ենք՝ 280։"
+        },
+        {
+          "id": "c",
+          "text": "210",
+          "correct": false,
+          "explanation": "210-ը 30 · 7-ն է։ 39-ը մոտ է 40-ին, ոչ թե 30-ին։"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "prompt": "Գնահատմամբ ստացանք 300 · 4 = 1 200։ Ո՞րն է 297 · 4 ճշգրիտ արժեքը։",
+      "hint": "297-ը 300-ից փոքր է 3-ով։",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 188",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 297 = 300 − 3, ուստի 300 · 4 − 3 · 4 = 1 200 − 12 = 1 188։"
+        },
+        {
+          "id": "b",
+          "text": "1 200",
+          "correct": false,
+          "explanation": "1 200-ը գնահատականն է։ Քանի որ 297-ը 300-ից փոքր է, ճշգրիտ արժեքը պակաս է։"
+        },
+        {
+          "id": "c",
+          "text": "1 288",
+          "correct": false,
+          "explanation": "297-ը 300-ից մեծ չէ, ուստի արդյունքը չի կարող 1 200-ից մեծ լինել։"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "prompt": "Աշակերտը հաշվեց 57 · 6 = 322։ Ո՞ր պնդումն է ճիշտ։",
+      "hint": "Ստուգիր գնահատմամբ՝ 57-ը մոտ է 60-ին։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Սխալ է․ ճիշտ պատասխանը 342 է",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 50 · 6 = 300, 7 · 6 = 42, ուստի 57 · 6 = 342։"
+        },
+        {
+          "id": "b",
+          "text": "Ճիշտ է",
+          "correct": false,
+          "explanation": "Ստուգենք գնահատմամբ․ 60 · 6 = 360, ուստի 322-ը շատ փոքր է։ Ճիշտը 342 է։"
+        },
+        {
+          "id": "c",
+          "text": "Սխալ է․ ճիշտ պատասխանը 312 է",
+          "correct": false,
+          "explanation": "312-ը նույնպես սխալ է․ 57 · 6 = 342։"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "Ի՞նչ է նշանակում 5 · 8 արտադրյալը։",
+      "hint": "Հիշիր հավասար խմբերի մոդելը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 խումբ՝ յուրաքանչյուրում 8 առարկա",
+          "correct": true,
+          "explanation": "Ճիշտ է․ առաջին արտադրիչը խմբերի թիվն է, երկրորդը՝ յուրաքանչյուր խմբի քանակը։"
+        },
+        {
+          "id": "b",
+          "text": "5-ին գումարած 8",
+          "correct": false,
+          "explanation": "5 + 8 = 13 է, իսկ 5 · 8 = 40։ Բազմապատկումը գումարում չէ։"
+        },
+        {
+          "id": "c",
+          "text": "8-ից հանած 5",
+          "correct": false,
+          "explanation": "8 − 5 = 3 է։ Բազմապատկումը հանում չէ։"
+        }
+      ]
+    }
+  ]
+}
