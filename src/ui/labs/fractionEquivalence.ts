@@ -57,7 +57,7 @@ export function renderFractionEquivalence(lab: FractionEquivalenceLab): HTMLElem
       bar.append(slice);
     }
     visual.replaceChildren(bar);
-    setMathText(fractionCard.value, `${numerator}/${denominator}`);
+    setMathText(fractionCard.value, `$\\frac{${numerator}}{${denominator}}$`);
     percentCard.value.textContent = `${Math.round((numerator / denominator) * 100)}%`;
     targetCard.value.textContent =
       config.targetNumerator !== undefined && config.targetDenominator !== undefined

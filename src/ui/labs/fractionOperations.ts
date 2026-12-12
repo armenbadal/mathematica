@@ -88,11 +88,14 @@ export function renderFractionOperations(lab: FractionOperationsLab): HTMLElemen
     rows.append(el('strong', 'fraction-term is-result', rawNumerator < 0 ? '—' : `${resultNum}/${resultDen}`));
     visual.replaceChildren(rows);
 
-    setMathText(expressionCard.value, `${firstNum}/${firstDen} ${operation} ${secondNum}/${secondDen}`);
+    setMathText(
+      expressionCard.value,
+      `$\\frac{${firstNum}}{${firstDen}} ${operation} \\frac{${secondNum}}{${secondDen}}$`,
+    );
     commonCard.value.textContent = String(commonDenominator);
     setMathText(
       resultCard.value,
-      rawNumerator < 0 ? 'Բացասական արդյունք' : `${resultNum}/${resultDen}`,
+      rawNumerator < 0 ? 'Բացասական արդյունք' : `$\\frac{${resultNum}}{${resultDen}}$`,
     );
     missionCtrl.evaluate({ values: [firstNum, firstDen, secondNum, secondDen], fraction: rawNumerator < 0 ? undefined : { numerator: resultNum, denominator: resultDen }, result: rawNumerator < 0 ? undefined : (rawNumerator / commonDenominator) });
   }

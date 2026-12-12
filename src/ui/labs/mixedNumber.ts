@@ -60,9 +60,9 @@ export function renderMixedNumber(lab: MixedNumberLab): HTMLElement {
     pieces.append(el('span', 'mixed-fraction-text', `${numerator}/${denominator}`));
     visual.replaceChildren(pieces);
     const improper = whole * denominator + numerator;
-    setMathText(mixedCard.value, `${whole} ${numerator}/${denominator}`);
-    setMathText(improperCard.value, `${improper}/${denominator}`);
-    setMathText(totalCard.value, `${whole}+${numerator}/${denominator}`);
+    setMathText(mixedCard.value, `${whole}$\\frac{${numerator}}{${denominator}}$`);
+    setMathText(improperCard.value, `$\\frac{${improper}}{${denominator}}$`);
+    setMathText(totalCard.value, `$${whole}+\\frac{${numerator}}{${denominator}}$`);
     missionCtrl.evaluate({ values: [whole, numerator, denominator], fraction: { numerator: improper, denominator }, composed: whole, result: improper });
   }
 

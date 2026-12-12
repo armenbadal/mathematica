@@ -149,8 +149,8 @@ export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
 
     visualHost.replaceChildren(shape === 'circle' ? renderCirclePieces() : renderBarPieces());
 
-    setMathText(fractionCard.value, `${numerator}/${denominator}`);
-    setMathText(remainingCard.value, `${denominator - numerator}/${denominator}`);
+    setMathText(fractionCard.value, `$\\frac{${numerator}}{${denominator}}$`);
+    setMathText(remainingCard.value, `$\\frac{${denominator - numerator}}{${denominator}}$`);
     const doubleNum = numerator * 2;
     halfCompareCard.value.textContent =
       doubleNum === denominator ? '= 1/2 (ուղիղ կեսը)' : doubleNum < denominator ? '< 1/2' : '> 1/2';
