@@ -246,14 +246,7 @@ function createLessonsSection(
   const section = el('section', 'lessons-section');
   section.id = 'lessons-section';
   const head = el('div', 'section-head');
-  head.append(el('h2', 'section-title', 'Հասանելի դասեր'));
-  head.append(
-    el(
-      'p',
-      'section-subtitle',
-      'Ընտրիր դասը և սկսիր սովորել քայլ առ քայլ՝ տեսությամբ, փորձերով, վարժություններով և ինքնաստուգմամբ։',
-    ),
-  );
+  head.append(el('h2', 'section-title', 'Դասեր'));
   section.append(head);
 
   if (entries.length === 0) {
@@ -297,13 +290,10 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
     totals.attempts > 0
       ? Math.min(100, Math.round((totals.correct / totals.attempts) * 100))
       : 0;
-  const firstLesson = entries[0]?.lesson;
-
   const page = el('main', 'hub');
 
   const hero = el('section', 'hero');
   const heroCopy = el('div', 'hero-copy');
-  heroCopy.append(el('span', 'eyebrow', '5-րդ դասարան · Ինքնուրույն ուսուցում'));
   const heading = el('h1', 'hero-title');
   heading.append(document.createTextNode('Մաթեմատիկա '), el('span', 'hero-number', '5'));
   heroCopy.append(heading);
@@ -314,24 +304,8 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
       'Ինտերակտիվ ինքնուսույց՝ հստակ տեսությամբ, տեսողական փորձերով, անսահման վարժություններով և ինքնաստուգմամբ։ Սովորիր քո տեմպով և վայելիր մաթեմատիկան։',
     ),
   );
-  const heroActions = el('div', 'hero-actions');
-  const startButton = el('button', 'btn btn-primary btn-large');
-  startButton.type = 'button';
-  startButton.append(
-    el('span', undefined, firstLesson ? 'Սկսել առաջին դասը' : 'Դասերը պատրաստվում են'),
-    svgIcon('arrow', 'button-icon'),
-  );
-  if (firstLesson) {
-    startButton.addEventListener('click', () => options.onOpenLesson(firstLesson.id));
-  } else {
-    startButton.disabled = true;
-  }
-  heroActions.append(startButton, el('span', 'hero-note', 'Առաջընթացը պահվում է քո սարքում։'));
-  heroCopy.append(heroActions);
-
   const heroVisual = el('div', 'hero-visual');
   const board = el('div', 'hero-board');
-  board.append(el('span', 'hero-board-label', 'Մոդելի օրինակ'));
   board.append(el('div', 'hero-equation', '14 + 9 = 23'));
   const boardBar = el('div', 'hero-board-bar');
   boardBar.append(
@@ -411,14 +385,7 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
 
   const modulesSection = el('section', 'modules-section');
   const modulesHead = el('div', 'section-head');
-  modulesHead.append(el('h2', 'section-title', 'Ուսումնական թեմաներ'));
-  modulesHead.append(
-    el(
-      'p',
-      'section-subtitle',
-      'Թեմաները բացվում են աստիճանաբար։ Յուրաքանչյուր դաս ունի տեսություն, փորձեր, վարժություններ և ինքնաստուգում։',
-    ),
-  );
+  modulesHead.append(el('h2', 'section-title', 'Թեմաներ'));
   const grid = el('div', 'modules-grid');
   for (const module of library.modules) {
     grid.append(

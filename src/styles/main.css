@@ -4250,10 +4250,10 @@ right: 8px;
 }
 
 .hub .hero {
-  grid-template-columns: 1.18fr 0.82fr;
-  gap: 2.4rem;
-  padding: clamp(1.9rem, 4vw, 3.1rem) clamp(1.4rem, 3vw, 2.6rem)
-    clamp(1.9rem, 4vw, 3.1rem) 3.4rem;
+grid-template-columns: 1.18fr 0.82fr;
+ gap: 2.4rem;
+ padding: clamp(1.35rem, 2.5vw, 2rem) clamp(1.4rem, 3vw, 2.6rem)
+   clamp(1.35rem, 2.5vw, 2rem) 3.4rem;
   color: var(--text);
   background:
     linear-gradient(
