@@ -98,6 +98,7 @@ export interface TheoryCheckInOption {
 export interface TheoryCheckIn {
   prompt: string;
   options: TheoryCheckInOption[];
+  mascot?: MascotConfig;
 }
 
 export interface TheorySection {
@@ -139,6 +140,7 @@ export interface LabMission {
   prompt: string;
   hint?: string;
   checks: LabMissionRule[];
+  mascot?: MascotConfig;
 }
 
 export interface LabPreset {
@@ -459,6 +461,7 @@ export interface GeneratorTemplate {
   id: string;
   label: string;
   description?: string;
+  mascot?: MascotConfig;
   kind?: ExerciseKind;
   variables: Record<string, VariableSpec>;
   constraints?: GeneratorConstraints;
@@ -518,6 +521,7 @@ export interface GeneratedExercise {
   id: string;
   templateId: string;
   templateLabel: string;
+  mascot?: MascotConfig;
   kind: ExerciseKind;
   prompt: string;
   equation?: string;
@@ -914,6 +918,7 @@ function parseTheoryCheckIn(raw: unknown, path: string): TheoryCheckIn | undefin
   return {
     prompt: requireString(record, 'prompt', path),
     options,
+    mascot: parseMascot(record.mascot, `${path}.mascot`),
   };
 }
 
@@ -1042,6 +1047,7 @@ function parseLabMissions(raw: unknown, path: string): LabMission[] | undefined 
       checks: checksRaw.map((rule, ruleIndex) =>
         parseMissionRule(rule, `${itemPath}.checks[${ruleIndex}]`),
       ),
+      mascot: parseMascot(record.mascot, `${itemPath}.mascot`),
     };
   });
   assertUnique(
@@ -1985,6 +1991,7 @@ function parseTemplate(raw: unknown, path: string): GeneratorTemplate {
     id: requireId(record, 'id', path),
     label: requireString(record, 'label', path),
     description: optionalString(record, 'description', path),
+    mascot: parseMascot(record.mascot, `${path}.mascot`),
     kind: kindRaw,
     variables,
     constraints: parseConstraints(record.constraints, `${path}.constraints`),

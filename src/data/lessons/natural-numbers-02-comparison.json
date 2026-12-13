@@ -194,6 +194,19 @@
           { "type": "valueAtLeast", "index": 0, "target": 151 },
           { "type": "valueAtMost", "index": 0, "target": 199 }
         ]
+      },
+      {
+        "id": "tatos-number-line-direction",
+        "prompt": "Թաթոսը կարծում է, որ 180-ը թվային ուղղի վրա 150-ից ձախ է։ Ընտրիր 180-ը և ստուգիր՝ արդյոք նա ճիշտ է։",
+        "hint": "Նայիր՝ ընտրված թիվը 150-ից ձա՞խ է, թե՞ աջ։",
+        "checks": [
+          { "type": "valueEquals", "index": 0, "target": 180 }
+        ],
+        "mascot": {
+          "character": "tatos",
+          "pose": "numbers",
+          "size": "small"
+        }
       }
     ],
     "presets": [
@@ -527,6 +540,11 @@
         "id": "find-mistake-compare",
         "label": "Գտիր սխալը համեմատության մեջ",
         "description": "Բացահայտիր, թե ինչ սխալ է թույլ տվել աշակերտը։",
+        "mascot": {
+          "character": "tatos",
+          "pose": "numbers",
+          "size": "small"
+        },
         "kind": "choice",
         "variables": {
           "sl": { "type": "int", "min": 2, "max": 9 },
@@ -540,7 +558,7 @@
           "positive": ["{{sl}} - {{bl}}"],
           "maxAttempts": 100
         },
-        "prompt": "Աշակերտը գրեց՝ {{small}} > {{big}}, որովհետև {{sl}} > {{bl}}։ Ո՞րն է նրա սխալը։",
+        "prompt": "Թաթոսը գրեց՝ {{small}} > {{big}}, որովհետև {{sl}} > {{bl}}։ Ո՞րն է նրա սխալը։",
         "choices": [
           {
             "id": "ignores-digit-count",

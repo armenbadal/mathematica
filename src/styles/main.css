@@ -2410,6 +2410,25 @@ svg {
   height: 5.25rem;
 }
 
+.theory-checkin-prompt-row,
+.lab-mission-prompt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theory-checkin-prompt-row .mascot,
+.lab-mission-prompt-row .mascot {
+  max-width: 5.25rem;
+}
+
+.theory-checkin-prompt-row .mascot-image,
+.lab-mission-prompt-row .mascot-image {
+  width: 5.25rem;
+  height: 5.25rem;
+}
+
 .answer-form {
   display: flex;
   align-items: stretch;
@@ -3625,6 +3644,7 @@ svg {
 }
 
 .theory-checkin-prompt {
+  margin: 0;
   font-size: 0.94rem;
   font-weight: 600;
   color: var(--text);
@@ -6506,6 +6526,17 @@ h4 {
 }
 
 @media (max-width: 520px) {
+  .exercise-problem-row,
+  .theory-checkin-prompt-row,
+  .lab-mission-prompt-row {
+    grid-template-columns: 1fr;
+  }
+
+  .theory-checkin-prompt-row .mascot,
+  .lab-mission-prompt-row .mascot {
+    justify-self: end;
+  }
+
   .module-page .tabs {
     top: 0.4rem;
     gap: 0.15rem;

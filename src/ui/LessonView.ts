@@ -144,10 +144,12 @@ function renderWorkedExample(example: WorkedExample): HTMLElement {
 
 function renderTheoryCheckIn(checkIn: TheoryCheckIn): HTMLElement {
   const box = el('div', 'theory-checkin');
-  box.append(
-    el('span', 'theory-checkin-label', 'Մինի-ստուգում'),
-    el('p', 'theory-checkin-prompt', checkIn.prompt),
-  );
+  const promptRow = el('div', 'theory-checkin-prompt-row');
+  promptRow.append(el('p', 'theory-checkin-prompt', checkIn.prompt));
+  if (checkIn.mascot) {
+    promptRow.append(renderMascot(checkIn.mascot));
+  }
+  box.append(el('span', 'theory-checkin-label', 'Մինի-ստուգում'), promptRow);
   const optionsRow = el('div', 'theory-checkin-options');
   const feedback = el('div', 'theory-checkin-feedback');
   feedback.hidden = true;
@@ -518,7 +520,9 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
     const problemRow = el('div', 'exercise-problem-row');
     problemRow.append(
       el('p', 'exercise-prompt', exercise.prompt),
-      renderContextMascot('pencil-thinking', 'small'),
+      exercise.mascot
+        ? renderMascot(exercise.mascot)
+        : renderContextMascot('pencil-thinking', 'small'),
     );
     card.append(head, problemRow);
 

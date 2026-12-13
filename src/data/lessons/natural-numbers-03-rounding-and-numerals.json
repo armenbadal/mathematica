@@ -624,6 +624,11 @@
         "id": "find-mistake-rounding",
         "label": "Գտիր կլորացման սխալը",
         "description": "Բացահայտիր կլորացման ընթացքում արված տիպիկ սխալը։",
+        "mascot": {
+          "character": "tatos",
+          "pose": "numbers",
+          "size": "small"
+        },
         "kind": "choice",
         "variables": {
           "h": {
@@ -652,18 +657,9 @@
           "wrongRound": {
             "type": "derived",
             "expression": "({{h}} + 1) * 100"
-          },
-          "name": {
-            "type": "pick",
-            "values": [
-              "Արամը",
-              "Սոնան",
-              "Տիգրանը",
-              "Մանեն"
-            ]
           }
         },
-        "prompt": "{{name}} {{num}} թիվը կլորացրեց մինչև հարյուրյակը և ստացավ {{wrongRound}}։ Ո՞րն է նրա սխալը։",
+        "prompt": "Թաթոսը {{num}} թիվը կլորացրեց մինչև հարյուրյակը և ստացավ {{wrongRound}}։ Ո՞րն է նրա սխալը։",
         "choices": [
           {
             "id": "looked-at-ones",
