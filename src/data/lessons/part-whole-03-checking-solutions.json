@@ -12,6 +12,11 @@
     "Ստուգել պատասխանի իմաստը՝ արդյոք մասը կարող է լինել ամբողջից մեծ կամ բացասական։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "choose-operation",

@@ -12,6 +12,11 @@
     "Կիրառել փոխարկումը խնդիրների մեջ և համեմատել տարբեր միավորներով տրված երկարությունները։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "length-units",

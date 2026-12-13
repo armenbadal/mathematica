@@ -12,6 +12,11 @@
     "Ներկայացնել գումարումն ու հանումը թվային ճառագայթի վրա։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "addition-column",

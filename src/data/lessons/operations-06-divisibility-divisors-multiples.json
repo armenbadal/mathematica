@@ -12,6 +12,11 @@
     "Գտնել երկու թվերի ընդհանուր բազմապատիկը և ամենափոքրը (ԱՓԲ)։"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "divisibility-rules",

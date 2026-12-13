@@ -12,6 +12,11 @@
     "Լուծել տեքստային խնդիրներ՝ առանձնացնելով տրվածը և պահանջվածը, և ստուգել պատասխանը խնդրի պայմանով։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "part-and-whole",

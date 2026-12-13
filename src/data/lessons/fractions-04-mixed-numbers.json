@@ -12,6 +12,11 @@
     "Ստուգել փոխակերպման պատասխանը:"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "proper-and-improper",

@@ -12,6 +12,11 @@
     "Տարբերել կրճատումը և հավասար կոտորակների ընդլայնումը։"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "equivalent-meaning",

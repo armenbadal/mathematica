@@ -11,6 +11,11 @@
     "Ամբողջը բաժանել հավասար մասերի և գտնել մեկ մասի երկարությունը՝ առանց մնացորդի։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "times-relation",

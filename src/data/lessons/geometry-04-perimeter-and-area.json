@@ -12,6 +12,11 @@
     "Կառուցել ուղղանկյուններ վանդակավոր ցանցի վրա՝ ըստ տրված մակերեսի և պարագծի։"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "perimeter-meaning",

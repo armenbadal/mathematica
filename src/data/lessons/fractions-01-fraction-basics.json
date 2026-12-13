@@ -11,6 +11,11 @@
     "Համեմատել տարբեր հայտարարներով կոտորակները՝ բերելով ընդհանուր հայտարարի։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "what-is-a-fraction",

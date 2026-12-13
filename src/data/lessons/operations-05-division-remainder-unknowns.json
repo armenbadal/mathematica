@@ -12,6 +12,11 @@
     "Լուծել հավասար բաշխման և մնացորդի վերաբերյալ խնդիրներ։"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "division-sharing",
