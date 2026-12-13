@@ -1,5 +1,6 @@
 import type { ErrorSpotterLab, ErrorSpotterScenario, LabPreset } from '../../types/schema';
 import { el, svgIcon } from '../dom';
+import { renderMascot } from '../Mascot';
 import { createMissionController } from './missionController';
 import { createPresetBar, makeResultCard } from './shared';
 
@@ -31,6 +32,11 @@ export function renderErrorSpotter(lab: ErrorSpotterLab): HTMLElement {
   const scenarioTitle = el('h3', 'es-scenario-title');
   const scenarioCount = el('span', 'es-scenario-count');
   scenarioTop.append(scenarioTitle, scenarioCount);
+  if (lab.mascot) {
+    const mascot = renderMascot({ ...lab.mascot, size: 'small' });
+    mascot.classList.add('es-mascot');
+    scenarioTop.append(mascot);
+  }
   const scenarioProblem = el('p', 'es-problem');
   const scenarioQuestion = el('p', 'es-question');
   scenarioHeader.append(scenarioTop, scenarioProblem, scenarioQuestion);

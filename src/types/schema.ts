@@ -62,7 +62,12 @@ export type MascotPose =
   | 'ruler'
   | 'checklist'
   | 'pencil-thinking'
-  | 'geometry';
+  | 'geometry'
+  | 'balance'
+  | 'fractions'
+  | 'measurements'
+  | 'numbers'
+  | 'operations';
 export type MascotSize = 'small' | 'medium' | 'large';
 
 export interface MascotConfig {
@@ -286,6 +291,7 @@ export interface ErrorSpotterScenario {
 
 export interface ErrorSpotterLab extends LabBase {
   type: 'error-spotter';
+  mascot?: MascotConfig;
   config: {
     scenarios: ErrorSpotterScenario[];
     initialScenario?: string;
@@ -819,7 +825,7 @@ function parseMascot(raw: unknown, path: string): MascotConfig | undefined {
     fail(`${path}.character`, 'պետք է լինի «mathos» կամ «tatos»');
   }
   const pose = requireString(record, 'pose', path);
-  const poses: MascotPose[] = [
+  const mathosPoses: MascotPose[] = [
     'book',
     'lightbulb',
     'ruler',
@@ -827,8 +833,17 @@ function parseMascot(raw: unknown, path: string): MascotConfig | undefined {
     'pencil-thinking',
     'geometry',
   ];
-  if (!poses.includes(pose as MascotPose)) {
-    fail(`${path}.pose`, `անհայտ Մաթոսի դիրք՝ ${pose}`);
+  const tatosPoses: MascotPose[] = [
+    'balance',
+    'fractions',
+    'geometry',
+    'measurements',
+    'numbers',
+    'operations',
+  ];
+  const allowedPoses = character === 'mathos' ? mathosPoses : tatosPoses;
+  if (!allowedPoses.includes(pose as MascotPose)) {
+    fail(`${path}.pose`, `կերպարի համար անհայտ դիրք՝ ${pose}`);
   }
   const size = optionalString(record, 'size', path);
   if (size !== undefined && size !== 'small' && size !== 'medium' && size !== 'large') {
@@ -1642,6 +1657,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
   }
 
   if (type === 'error-spotter') {
+    const mascot = parseMascot(record.mascot, `${path}.mascot`);
     const scenariosRaw = requireArray(config, 'scenarios', `${path}.config`);
     if (scenariosRaw.length === 0) {
       fail(`${path}.config.scenarios`, 'առնվազն մեկ սցենար է պահանջվում');
@@ -1700,6 +1716,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
       description,
       missions,
       presets,
+      mascot,
       config: {
         scenarios,
         initialScenario,

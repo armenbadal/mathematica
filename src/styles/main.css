@@ -5157,6 +5157,15 @@ svg {
   color: var(--text-faint);
 }
 
+.es-mascot {
+  margin-inline-start: auto;
+}
+
+.es-mascot .mascot-image {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
 .es-problem {
   font-size: 0.92rem;
   line-height: 1.6;
