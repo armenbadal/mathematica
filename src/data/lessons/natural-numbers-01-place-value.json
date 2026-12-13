@@ -14,6 +14,11 @@
     "Կարդալ բազմանիշ թվերը և բացատրել դրանց կառուցվածքը։"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "place-value-intro",

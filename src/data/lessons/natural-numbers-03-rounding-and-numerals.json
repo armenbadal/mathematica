@@ -13,6 +13,11 @@
     "Գտնել օրինաչափության քայլը և լրացնել հաջորդ կամ բաց թողնված թիվը։"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "rounding-rules",

@@ -55,6 +55,22 @@ export interface TheoryCallout {
   text: string;
 }
 
+export type MascotCharacter = 'mathos' | 'tatos';
+export type MascotPose =
+  | 'book'
+  | 'lightbulb'
+  | 'ruler'
+  | 'checklist'
+  | 'pencil-thinking'
+  | 'geometry';
+export type MascotSize = 'small' | 'medium' | 'large';
+
+export interface MascotConfig {
+  character: MascotCharacter;
+  pose: MascotPose;
+  size?: MascotSize;
+}
+
 export interface WorkedExampleStep {
   label?: string;
   text: string;
@@ -479,6 +495,7 @@ export interface LessonData {
   description: string;
   objectives?: string[];
   estimatedMinutes?: number;
+  mascot?: MascotConfig;
   theory: TheorySection[];
   lab: LabConfig;
   generator: GeneratorConfig;
@@ -789,6 +806,38 @@ function parseTheoryCallout(raw: unknown, path: string): TheoryCallout | undefin
     kind,
     title: optionalString(record, 'title', path),
     text: requireString(record, 'text', path),
+  };
+}
+
+function parseMascot(raw: unknown, path: string): MascotConfig | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+  const record = requireRecord(raw, path);
+  const character = requireString(record, 'character', path);
+  if (character !== 'mathos' && character !== 'tatos') {
+    fail(`${path}.character`, 'պետք է լինի «mathos» կամ «tatos»');
+  }
+  const pose = requireString(record, 'pose', path);
+  const poses: MascotPose[] = [
+    'book',
+    'lightbulb',
+    'ruler',
+    'checklist',
+    'pencil-thinking',
+    'geometry',
+  ];
+  if (!poses.includes(pose as MascotPose)) {
+    fail(`${path}.pose`, `անհայտ Մաթոսի դիրք՝ ${pose}`);
+  }
+  const size = optionalString(record, 'size', path);
+  if (size !== undefined && size !== 'small' && size !== 'medium' && size !== 'large') {
+    fail(`${path}.size`, 'պետք է լինի «small», «medium» կամ «large»');
+  }
+  return {
+    character,
+    pose: pose as MascotPose,
+    size: size as MascotSize | undefined,
   };
 }
 
@@ -2049,6 +2098,7 @@ export function parseLesson(raw: unknown, source: string): LessonData {
       integer: true,
       min: 1,
     }),
+    mascot: parseMascot(record.mascot, `${source}.mascot`),
     theory: requireArray(record, 'theory', source).map((section, index) =>
       parseTheorySection(section, `${source}.theory[${index}]`),
     ),

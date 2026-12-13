@@ -12,6 +12,11 @@
     "Գտնել, թե մի թիվը մյուսից որքանով է մեծ կամ փոքր։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "comparison-rules",
