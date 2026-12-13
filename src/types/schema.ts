@@ -55,6 +55,27 @@ export interface TheoryCallout {
   text: string;
 }
 
+export type MascotCharacter = 'mathos' | 'tatos';
+export type MascotPose =
+  | 'book'
+  | 'lightbulb'
+  | 'ruler'
+  | 'checklist'
+  | 'pencil-thinking'
+  | 'geometry'
+  | 'balance'
+  | 'fractions'
+  | 'measurements'
+  | 'numbers'
+  | 'operations';
+export type MascotSize = 'small' | 'medium' | 'large';
+
+export interface MascotConfig {
+  character: MascotCharacter;
+  pose: MascotPose;
+  size?: MascotSize;
+}
+
 export interface WorkedExampleStep {
   label?: string;
   text: string;
@@ -77,6 +98,7 @@ export interface TheoryCheckInOption {
 export interface TheoryCheckIn {
   prompt: string;
   options: TheoryCheckInOption[];
+  mascot?: MascotConfig;
 }
 
 export interface TheorySection {
@@ -118,6 +140,7 @@ export interface LabMission {
   prompt: string;
   hint?: string;
   checks: LabMissionRule[];
+  mascot?: MascotConfig;
 }
 
 export interface LabPreset {
@@ -270,6 +293,7 @@ export interface ErrorSpotterScenario {
 
 export interface ErrorSpotterLab extends LabBase {
   type: 'error-spotter';
+  mascot?: MascotConfig;
   config: {
     scenarios: ErrorSpotterScenario[];
     initialScenario?: string;
@@ -437,6 +461,7 @@ export interface GeneratorTemplate {
   id: string;
   label: string;
   description?: string;
+  mascot?: MascotConfig;
   kind?: ExerciseKind;
   variables: Record<string, VariableSpec>;
   constraints?: GeneratorConstraints;
@@ -479,6 +504,7 @@ export interface LessonData {
   description: string;
   objectives?: string[];
   estimatedMinutes?: number;
+  mascot?: MascotConfig;
   theory: TheorySection[];
   lab: LabConfig;
   generator: GeneratorConfig;
@@ -495,6 +521,7 @@ export interface GeneratedExercise {
   id: string;
   templateId: string;
   templateLabel: string;
+  mascot?: MascotConfig;
   kind: ExerciseKind;
   prompt: string;
   equation?: string;
@@ -792,6 +819,47 @@ function parseTheoryCallout(raw: unknown, path: string): TheoryCallout | undefin
   };
 }
 
+function parseMascot(raw: unknown, path: string): MascotConfig | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+  const record = requireRecord(raw, path);
+  const character = requireString(record, 'character', path);
+  if (character !== 'mathos' && character !== 'tatos') {
+    fail(`${path}.character`, 'պետք է լինի «mathos» կամ «tatos»');
+  }
+  const pose = requireString(record, 'pose', path);
+  const mathosPoses: MascotPose[] = [
+    'book',
+    'lightbulb',
+    'ruler',
+    'checklist',
+    'pencil-thinking',
+    'geometry',
+  ];
+  const tatosPoses: MascotPose[] = [
+    'balance',
+    'fractions',
+    'geometry',
+    'measurements',
+    'numbers',
+    'operations',
+  ];
+  const allowedPoses = character === 'mathos' ? mathosPoses : tatosPoses;
+  if (!allowedPoses.includes(pose as MascotPose)) {
+    fail(`${path}.pose`, `կերպարի համար անհայտ դիրք՝ ${pose}`);
+  }
+  const size = optionalString(record, 'size', path);
+  if (size !== undefined && size !== 'small' && size !== 'medium' && size !== 'large') {
+    fail(`${path}.size`, 'պետք է լինի «small», «medium» կամ «large»');
+  }
+  return {
+    character,
+    pose: pose as MascotPose,
+    size: size as MascotSize | undefined,
+  };
+}
+
 function parseWorkedExample(raw: unknown, path: string): WorkedExample | undefined {
   if (raw === undefined || raw === null) {
     return undefined;
@@ -850,6 +918,7 @@ function parseTheoryCheckIn(raw: unknown, path: string): TheoryCheckIn | undefin
   return {
     prompt: requireString(record, 'prompt', path),
     options,
+    mascot: parseMascot(record.mascot, `${path}.mascot`),
   };
 }
 
@@ -978,6 +1047,7 @@ function parseLabMissions(raw: unknown, path: string): LabMission[] | undefined 
       checks: checksRaw.map((rule, ruleIndex) =>
         parseMissionRule(rule, `${itemPath}.checks[${ruleIndex}]`),
       ),
+      mascot: parseMascot(record.mascot, `${itemPath}.mascot`),
     };
   });
   assertUnique(
@@ -1593,6 +1663,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
   }
 
   if (type === 'error-spotter') {
+    const mascot = parseMascot(record.mascot, `${path}.mascot`);
     const scenariosRaw = requireArray(config, 'scenarios', `${path}.config`);
     if (scenariosRaw.length === 0) {
       fail(`${path}.config.scenarios`, 'առնվազն մեկ սցենար է պահանջվում');
@@ -1651,6 +1722,7 @@ function parseLab(raw: unknown, path: string): LabConfig {
       description,
       missions,
       presets,
+      mascot,
       config: {
         scenarios,
         initialScenario,
@@ -1919,6 +1991,7 @@ function parseTemplate(raw: unknown, path: string): GeneratorTemplate {
     id: requireId(record, 'id', path),
     label: requireString(record, 'label', path),
     description: optionalString(record, 'description', path),
+    mascot: parseMascot(record.mascot, `${path}.mascot`),
     kind: kindRaw,
     variables,
     constraints: parseConstraints(record.constraints, `${path}.constraints`),
@@ -2049,6 +2122,7 @@ export function parseLesson(raw: unknown, source: string): LessonData {
       integer: true,
       min: 1,
     }),
+    mascot: parseMascot(record.mascot, `${source}.mascot`),
     theory: requireArray(record, 'theory', source).map((section, index) =>
       parseTheorySection(section, `${source}.theory[${index}]`),
     ),

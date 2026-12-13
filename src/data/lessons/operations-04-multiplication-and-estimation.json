@@ -12,6 +12,11 @@
     "Ստուգել պատասխանի հավանականությունը գնահատմամբ։"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "multiplication-groups",

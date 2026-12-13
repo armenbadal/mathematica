@@ -12,6 +12,11 @@
     "Համեմատել կոտորակը 1/2-ի հետ։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "equal-parts",

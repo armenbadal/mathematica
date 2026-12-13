@@ -20,6 +20,7 @@ import {
 } from '../types/schema';
 import { renderDiagram } from './DiagramRenderer';
 import { renderLab } from './LabRenderer';
+import { renderMascot } from './Mascot';
 import { el, starIcon, svgIcon, type IconName } from './dom';
 
 export interface LessonViewOptions {
@@ -54,6 +55,17 @@ function renderTheoryCallout(callout: TheoryCallout): HTMLElement {
     el('p', 'theory-callout-text', callout.text),
   );
   return box;
+}
+
+function renderContextMascot(
+  pose: 'book' | 'lightbulb' | 'ruler' | 'checklist' | 'pencil-thinking',
+  size: 'small' | 'medium' = 'small',
+): HTMLElement {
+  return renderMascot({
+    character: 'mathos',
+    pose,
+    size,
+  });
 }
 
 function renderWorkedExample(example: WorkedExample): HTMLElement {
@@ -132,10 +144,12 @@ function renderWorkedExample(example: WorkedExample): HTMLElement {
 
 function renderTheoryCheckIn(checkIn: TheoryCheckIn): HTMLElement {
   const box = el('div', 'theory-checkin');
-  box.append(
-    el('span', 'theory-checkin-label', 'Մինի-ստուգում'),
-    el('p', 'theory-checkin-prompt', checkIn.prompt),
-  );
+  const promptRow = el('div', 'theory-checkin-prompt-row');
+  promptRow.append(el('p', 'theory-checkin-prompt', checkIn.prompt));
+  if (checkIn.mascot) {
+    promptRow.append(renderMascot(checkIn.mascot));
+  }
+  box.append(el('span', 'theory-checkin-label', 'Մինի-ստուգում'), promptRow);
   const optionsRow = el('div', 'theory-checkin-options');
   const feedback = el('div', 'theory-checkin-feedback');
   feedback.hidden = true;
@@ -312,13 +326,25 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
 
   const theoryPanel = panels.theory;
   const theoryIntro = el('div', 'panel-intro');
-  theoryIntro.append(el('span', 'eyebrow', 'Քայլ 1 · Տեսություն'));
-  theoryIntro.append(el('h2', 'panel-title', 'Հասկացիր և մոդելավորիր'));
-  theoryIntro.append(
+  const theoryIntroCopy = el('div', 'theory-intro-copy');
+  theoryIntroCopy.append(el('span', 'eyebrow', 'Քայլ 1 · Տեսություն'));
+  theoryIntroCopy.append(el('h2', 'panel-title', 'Հասկացիր և մոդելավորիր'));
+  theoryIntroCopy.append(
     el(
       'p',
       'panel-lead',
       'Կարդա՛ բացատրությունները, նայի՛ր գծագրերին և ուշադրություն դարձրու կանոններին։ Այստեղ շտապել պետք չէ․ հասկանալը ամենակարևոր քայլն է։',
+    ),
+  );
+  theoryIntro.append(theoryIntroCopy);
+  theoryIntro.classList.add('theory-intro-with-mascot');
+  theoryIntro.append(
+    renderMascot(
+      lesson.mascot ?? {
+        character: 'mathos',
+        pose: 'book',
+        size: 'medium',
+      },
     ),
   );
   theoryPanel.append(theoryIntro);
@@ -371,8 +397,10 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
 
     if (section.rule) {
       const rule = el('div', 'rule-callout');
-      rule.append(el('span', 'rule-label', 'Կարևոր կանոն'));
-      rule.append(el('p', 'rule-text', section.rule));
+      const ruleCopy = el('div', 'rule-callout-copy');
+      ruleCopy.append(el('span', 'rule-label', 'Կարևոր կանոն'));
+      ruleCopy.append(el('p', 'rule-text', section.rule));
+      rule.append(renderContextMascot('lightbulb', 'small'), ruleCopy);
       card.append(rule);
     }
 
@@ -397,10 +425,15 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
   theoryPanel.append(nextStep);
 
   const labPanel = panels.lab;
-  const labIntro = el('div', 'panel-intro');
-  labIntro.append(el('span', 'eyebrow', 'Քայլ 2 · Փորձարկիր'));
-  labIntro.append(el('h2', 'panel-title', lesson.lab.title));
-  labIntro.append(el('p', 'panel-lead', lesson.lab.description));
+  const labIntro = el('div', 'panel-intro panel-intro-with-mascot');
+  const labIntroCopy = el('div', 'panel-intro-copy');
+  labIntroCopy.append(el('span', 'eyebrow', 'Քայլ 2 · Փորձարկիր'));
+  labIntroCopy.append(el('h2', 'panel-title', lesson.lab.title));
+  labIntroCopy.append(el('p', 'panel-lead', lesson.lab.description));
+  labIntro.append(
+    labIntroCopy,
+    renderContextMascot('ruler', 'small'),
+  );
   const labHost = el('div', 'lab-host');
   labPanel.append(labIntro, labHost);
   try {
@@ -416,7 +449,7 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
   const generatorIntro = el('div', 'panel-intro generator-intro');
   const generatorIntroText = el('div', 'generator-intro-text');
   generatorIntroText.append(el('span', 'eyebrow', 'Քայլ 3 · Փորձիր ինքդ'));
-  generatorIntroText.append(el('h2', 'panel-title', 'Անսահման վարժություններ'));
+  generatorIntroText.append(el('h2', 'panel-title', 'Վարժություններ'));
   generatorIntroText.append(
     el(
       'p',
@@ -484,8 +517,14 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
       el('span', 'exercise-level', '5-րդ դասարան'),
     );
 
-    const prompt = el('p', 'exercise-prompt', exercise.prompt);
-    card.append(head, prompt);
+    const problemRow = el('div', 'exercise-problem-row');
+    problemRow.append(
+      el('p', 'exercise-prompt', exercise.prompt),
+      exercise.mascot
+        ? renderMascot(exercise.mascot)
+        : renderContextMascot('pencil-thinking', 'small'),
+    );
+    card.append(head, problemRow);
 
     if (exercise.diagram) {
       const diagramHost = el('div', 'exercise-diagram-host');
@@ -840,15 +879,20 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
   newExerciseButton.addEventListener('click', startExercise);
 
   const testPanel = panels.test;
-  const testIntro = el('div', 'panel-intro');
-  testIntro.append(el('span', 'eyebrow', 'Քայլ 4 · Ինքնաստուգում'));
-  testIntro.append(el('h2', 'panel-title', 'Ստուգիր ինքդ քեզ'));
-  testIntro.append(
+  const testIntro = el('div', 'panel-intro panel-intro-with-mascot');
+  const testIntroCopy = el('div', 'panel-intro-copy');
+  testIntroCopy.append(el('span', 'eyebrow', 'Քայլ 4 · Ինքնաստուգում'));
+  testIntroCopy.append(el('h2', 'panel-title', 'Ստուգիր ինքդ քեզ'));
+  testIntroCopy.append(
     el(
       'p',
       'panel-lead',
       'Պատասխանիր հարցերին և անմիջապես տես բացատրությունը։ Թեստը կարող ես անցնել նորից․ լավագույն արդյունքը պահվում է։',
     ),
+  );
+  testIntro.append(
+    testIntroCopy,
+    renderContextMascot('checklist', 'small'),
   );
 
   const testSummary = el('div', 'test-summary');

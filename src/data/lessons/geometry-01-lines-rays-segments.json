@@ -12,6 +12,11 @@
     "Գտնել կետի նոր կոորդինատը ճառագայթով աջ կամ ձախ շարժվելիս։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "lines-segments-rays",

@@ -12,6 +12,11 @@
     "Տարբերել շրջանագծի կենտրոնը, շառավիղը և տրամագիծը, և գտնել տրամագիծը՝ ըստ շառավղի, ինչպես նաև շառավիղը՝ ըստ տրամագծի։"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "polygons-and-triangles",

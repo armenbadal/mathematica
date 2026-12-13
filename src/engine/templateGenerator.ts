@@ -344,6 +344,7 @@ export function generateExercise(lesson: LessonData, templateId: string): Genera
       .slice(2, 7)}`,
     templateId: template.id,
     templateLabel: template.label,
+    mascot: template.mascot,
     kind,
     prompt: renderTemplate(template.prompt, variables),
     equation: template.equation ? renderTemplate(template.equation, variables) : undefined,

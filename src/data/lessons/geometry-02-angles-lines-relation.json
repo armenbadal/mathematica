@@ -11,6 +11,11 @@
     "Գտնել սխալ պնդումը կամ սխալ եզրակացությունը երկրաչափական դատողության մեջ։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "angles-basics",

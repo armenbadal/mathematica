@@ -12,6 +12,11 @@
     "Հաշվել գումարներ և արտադրյալներ հարմար խմբավորմամբ։"
   ],
   "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "commutative-addition",

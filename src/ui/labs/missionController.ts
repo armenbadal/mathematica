@@ -1,6 +1,7 @@
 import type { LabMission } from '../../types/schema';
 import { el, svgIcon } from '../dom';
 import { setMathText } from '../math';
+import { renderMascot } from '../Mascot';
 import { matchesRule, type LabSnapshot } from './missionRules';
 
 export interface MissionController {
@@ -25,6 +26,8 @@ export function createMissionController(missions?: LabMission[]): MissionControl
   top.append(titleBadge, dots, countLabel);
 
   const promptEl = el('p', 'lab-mission-prompt');
+  const promptRow = el('div', 'lab-mission-prompt-row');
+  promptRow.append(promptEl);
   const statusRow = el('div', 'lab-mission-status');
   const hintBox = el('p', 'lab-mission-hint');
   hintBox.hidden = true;
@@ -39,7 +42,7 @@ export function createMissionController(missions?: LabMission[]): MissionControl
   nextBtn.type = 'button';
   nav.append(hintBtn, prevBtn, nextBtn);
 
-  card.append(top, promptEl, statusRow, hintBox, nav);
+  card.append(top, promptRow, statusRow, hintBox, nav);
 
   const renderMissionUI = (): void => {
     const mission = missions[currentIndex];
@@ -58,6 +61,10 @@ export function createMissionController(missions?: LabMission[]): MissionControl
     titleBadge.textContent = `Առաջադրանք ${currentIndex + 1} / ${missions.length}`;
     countLabel.textContent = `Կատարված՝ ${completedIds.size} / ${missions.length}`;
     setMathText(promptEl, mission.prompt);
+    promptRow.replaceChildren(promptEl);
+    if (mission.mascot) {
+      promptRow.append(renderMascot(mission.mascot));
+    }
 
     if (mission.hint) {
       hintBtn.hidden = false;

@@ -14,6 +14,11 @@
     "Կիրառել կարգը կիրառական խնդիրներում, գտնել սխալ քայլը և ճանաչել սխալ հավասարությունը։"
   ],
   "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
   "theory": [
     {
       "id": "order-and-parentheses",
