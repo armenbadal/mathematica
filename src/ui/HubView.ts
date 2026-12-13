@@ -9,6 +9,8 @@ import {
   type ProgressState,
 } from '../types/schema';
 import { el, starIcon, svgIcon, type IconName } from './dom';
+import mathosMain from '../assets/mathos/mathos-main.png';
+import thathosMain from '../assets/thathos/thathos-main.png';
 
 export interface HubViewOptions {
   library: LibraryData;
@@ -343,6 +345,28 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
   heroVisual.append(board);
   hero.append(heroCopy, heroVisual);
 
+  const companions = el('section', 'hero-companions');
+
+  const mathosCompanion = el('article', 'companion companion-mathos');
+  const mathosBubble = el('div', 'companion-bubble', 'Ողջո՜ւյն։ Ես Մաթոսն եմ։ Արի իրար հետ մաթեմատիկա սովորենք։');
+  const mathos = document.createElement('img');
+  mathos.className = 'companion-image';
+  mathos.src = mathosMain;
+  mathos.alt = 'Մաթոս';
+  mathos.loading = 'eager';
+  mathosCompanion.append(mathosBubble, mathos);
+
+  const thathosCompanion = el('article', 'companion companion-thathos');
+  const thathosBubble = el('div', 'companion-bubble', 'Բարև։ Ես Թաթոսն եմ։ Ես էլ քեզ կօգնեմ սովորել (բայց մեկ֊մեկ էլ կխանգարեմ)։');
+  const thathos = document.createElement('img');
+  thathos.className = 'companion-image';
+  thathos.src = thathosMain;
+  thathos.alt = 'Թաթոս';
+  thathos.loading = 'eager';
+  thathosCompanion.append(thathos, thathosBubble);
+
+  companions.append(mathosCompanion, thathosCompanion);
+
   const stats = el('section', 'stats-grid');
   stats.append(
     createStatCard(
@@ -414,6 +438,6 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
     el('p', undefined, '© Արմեն Բադալյան, 2026'),
   );
 
-  page.append(hero, stats, modulesSection, lessonsSection, footer);
+  page.append(hero, companions, stats, modulesSection, lessonsSection, footer);
   root.replaceChildren(page);
 }

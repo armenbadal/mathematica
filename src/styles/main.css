@@ -636,6 +636,54 @@ svg {
   align-items: center;
 }
 
+.hero-mascot-stage {
+ position: relative;
+ display: flex;
+ width: min(100%, 430px);
+ min-height: 330px;
+ align-items: flex-end;
+ justify-content: center;
+overflow: hidden;
+padding: 1.15rem;
+border: 1.5px solid var(--text);
+border-radius: 18px;
+background:
+  radial-gradient(circle at 50% 100%, rgba(251, 191, 36, 0.24), transparent 48%),
+  repeating-linear-gradient(0deg, rgba(47, 95, 168, 0.04) 0, rgba(47, 95, 168, 0.04) 1px, transparent 1px, transparent 24px),
+  var(--surface);
+box-shadow: 5px 5px 0 var(--primary-soft);
+}
+
+.hero-mascot-stage .hero-board {
+ position: relative;
+ z-index: 2;
+width: 210px;
+ margin: 0 auto 18px;
+}
+
+.hero-mascot {
+ position: absolute;
+ z-index: 3;
+bottom: -4px;
+width: 155px;
+height: 235px;
+ object-fit: contain;
+ object-position: bottom;
+ filter: drop-shadow(0 10px 12px rgba(34, 48, 58, 0.14));
+ pointer-events: none;
+ user-select: none;
+}
+
+.hero-mascot-mathos {
+left: 8px;
+ transform: rotate(-2deg);
+}
+
+.hero-mascot-thathos {
+right: 8px;
+ transform: rotate(2deg);
+}
+
 .hero-board {
   width: min(100%, 330px);
   padding: 1.35rem;
@@ -4302,8 +4350,12 @@ svg {
   font-style: italic;
 }
 
+.hub .hero-mascot-stage .hero-board {
+ width: 240px;
+}
+
 .hub .hero-board {
-  width: min(100%, 330px);
+ width: min(100%, 330px);
   padding: 1.25rem;
   border: 1.5px solid var(--text);
   border-radius: 6px;
@@ -4379,6 +4431,88 @@ svg {
   color: var(--text-faint);
   font-size: 0.74rem;
   font-style: italic;
+}
+
+.hub .hero-companions {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 1.25rem;
+ margin: 1.25rem 0 0;
+}
+
+.hub .companion {
+ position: relative;
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) 150px;
+ align-items: center;
+ min-height: 190px;
+ overflow: hidden;
+ padding: 1.15rem 0.8rem 0.35rem 1.35rem;
+ border: 1.5px solid var(--text);
+ border-radius: 7px;
+ background:
+   linear-gradient(135deg, rgba(47, 95, 168, 0.07), transparent 55%),
+   var(--surface);
+ box-shadow: 4px 4px 0 var(--primary-soft);
+}
+
+.hub .companion-thathos {
+ grid-template-columns: 165px minmax(0, 1fr);
+ background:
+   linear-gradient(135deg, rgba(201, 138, 46, 0.09), transparent 55%),
+   var(--surface);
+ box-shadow: 4px 4px 0 rgba(201, 138, 46, 0.22);
+}
+
+.hub .companion-bubble {
+ position: relative;
+ z-index: 2;
+ margin: 0.15rem 0 0.7rem;
+ padding: 0.85rem 1rem;
+ border: 1.5px solid var(--text);
+ border-radius: 18px;
+ background: #fffdf6;
+ color: var(--text);
+ font-family: var(--font-display);
+ font-size: 0.92rem;
+ font-weight: 400;
+ line-height: 1.45;
+ box-shadow: 3px 3px 0 rgba(34, 48, 58, 0.12);
+}
+
+.hub .companion-bubble::after {
+ content: '';
+ position: absolute;
+ right: -10px;
+ bottom: 18px;
+ width: 16px;
+ height: 16px;
+ border-right: 1.5px solid var(--text);
+ border-bottom: 1.5px solid var(--text);
+ background: #fffdf6;
+ transform: rotate(-45deg);
+}
+
+.hub .companion-thathos .companion-bubble::after {
+ right: auto;
+ left: -10px;
+ transform: rotate(135deg);
+}
+
+.hub .companion-image {
+ width: 150px;
+ height: 175px;
+ align-self: end;
+ object-fit: contain;
+ object-position: bottom;
+ filter: drop-shadow(0 8px 8px rgba(34, 48, 58, 0.12));
+ pointer-events: none;
+ user-select: none;
+}
+
+.hub .companion-thathos .companion-image {
+ width: 165px;
+ height: 180px;
 }
 
 /* --- Summary strip --- */
@@ -4828,8 +4962,16 @@ svg {
     margin-top: 0.4rem;
   }
 
+  .hub .hero-mascot-stage {
+    width: min(100%, 430px);
+  }
+
   .hub .hero-board {
     width: min(100%, 360px);
+  }
+
+  .hub .hero-mascot-stage .hero-board {
+    width: 240px;
   }
 
   .hub .stats-grid {
@@ -4920,7 +5062,54 @@ svg {
   }
 
   .hub .hero-visual {
-    display: none;
+    display: flex;
+  }
+
+  .hub .hero-mascot-stage {
+    width: 100%;
+    min-height: 250px;
+    padding: 0.75rem;
+  }
+
+  .hub .hero-mascot-stage .hero-board {
+    width: min(58%, 210px);
+    margin-bottom: 12px;
+  }
+
+  .hub .hero-mascot {
+    width: 145px;
+    height: 210px;
+  }
+
+  .hub .hero-mascot-mathos {
+    left: 2px;
+  }
+
+  .hub .hero-mascot-thathos {
+    right: 2px;
+  }
+
+  .hub .hero-companions {
+    grid-template-columns: 1fr;
+  }
+
+  .hub .companion {
+    grid-template-columns: minmax(0, 1fr) 125px;
+    min-height: 155px;
+  }
+
+  .hub .companion-image {
+    width: 125px;
+    height: 145px;
+  }
+
+  .hub .companion-thathos {
+    grid-template-columns: 135px minmax(0, 1fr);
+  }
+
+  .hub .companion-thathos .companion-image {
+    width: 135px;
+    height: 150px;
   }
 
   .hub .hero-actions {
