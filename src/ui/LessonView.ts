@@ -142,7 +142,13 @@ function renderTheoryCheckIn(checkIn: TheoryCheckIn): HTMLElement {
   feedback.setAttribute('aria-live', 'polite');
 
   const buttons: HTMLButtonElement[] = [];
-  checkIn.options.forEach((option) => {
+  const options = [...checkIn.options];
+  for (let index = options.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [options[index], options[swapIndex]] = [options[swapIndex]!, options[index]!];
+  }
+
+  options.forEach((option) => {
     const button = el('button', 'checkin-option', option.text);
     button.type = 'button';
     button.addEventListener('click', () => {

@@ -35,7 +35,7 @@ export function createMissionController(missions?: LabMission[]): MissionControl
   hintBtn.append(svgIcon('hint', 'button-icon'), el('span', undefined, 'Հուշում'));
   const prevBtn = el('button', 'btn btn-ghost', 'Նախորդ');
   prevBtn.type = 'button';
-  const nextBtn = el('button', 'btn btn-outline', 'Հաջորդ առաջադրանքը');
+  const nextBtn = el('button', 'btn btn-outline', 'Հաջորդ');
   nextBtn.type = 'button';
   nav.append(hintBtn, prevBtn, nextBtn);
 

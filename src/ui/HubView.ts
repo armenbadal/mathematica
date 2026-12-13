@@ -410,12 +410,8 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
 
   const footer = el('footer', 'site-footer');
   footer.append(
-    el('p', undefined, 'Մաթեմատիկա 5 · Ինտերակտիվ ինքնուսույց'),
-    el(
-      'p',
-      undefined,
-      'Նյութերը նախատեսված են ինքնուրույն ուսուցման համար։ Ուսուցիչը միշտ կարող է օգնել, բայց առաջին քայլը դու ես անում։',
-    ),
+    el('p', undefined, 'Նյութերը նախատեսված են ինքնուրույն ուսուցման համար։ Ուսուցիչը միշտ կարող է օգնել, բայց առաջին քայլը դու ես անում։'),
+    el('p', undefined, '© Արմեն Բադալյան, 2026'),
   );
 
   page.append(hero, stats, modulesSection, lessonsSection, footer);
