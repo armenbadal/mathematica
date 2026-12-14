@@ -159,14 +159,18 @@
   ],
   "lab": {
     "type": "fraction-builder",
-    "title": "Կոտորակային մասի հատվածային մոդել",
-    "description": "Կառուցի՛ր կոտորակը և ներկիր մասերը՝ ամբողջի կոտորակային մասը և մասից ամբողջը գտնելու մոդելները պատկերելու համար։",
+    "title": "Ամբողջի և կոտորակային մասի մոդել",
+    "description": "Փոխի՛ր ամբողջի արժեքը, համարիչն ու հայտարարը կամ անցիր «Հայտնի է մասը» ռեժիմին և տե՛ս, թե ինչպես է փոխվում ամբողջը։",
     "missions": [
       {
-        "id": "build-three-fifths",
-        "prompt": "Ցո՛ւյց տուր $\\frac{3}{5}$ մասը՝ որպես $40$-ի $\\frac{3}{5}$-ը գտնելու մոդել։",
-        "hint": "Հայտարարը դարձրու $5$, ապա ներկիր $3$ մաս։",
+        "id": "part-24-from-whole-40",
+        "prompt": "Ստացի՛ր $24$ արժեք ունեցող մաս՝ ընտրելով $40$ ամբողջը և $\\frac{3}{5}$ կոտորակը։",
+        "hint": "Ընտրի՛ր «Հայտնի է ամբողջը» ռեժիմը, դիր ամբողջը $40$, համարիչը՝ $3$, հայտարարը՝ $5$։",
         "checks": [
+          {
+            "type": "modeEquals",
+            "mode": "whole-known"
+          },
           {
             "type": "fractionEquals",
             "numerator": 3,
@@ -181,36 +185,28 @@
             "type": "valueEquals",
             "index": 1,
             "target": 5
+          },
+          {
+            "type": "valueEquals",
+            "index": 2,
+            "target": 40
+          },
+          {
+            "type": "valueEquals",
+            "index": 3,
+            "target": 24
           }
         ]
       },
       {
-        "id": "build-five-eighths",
-        "prompt": "Ցո՛ւյց տուր $\\frac{5}{8}$ մասը՝ $120$ էջից կարդացած $75$ էջը ներկայացնելու համար։",
-        "hint": "Հայտարարը դարձրու $8$, ապա ներկիր $5$ մաս։",
+        "id": "whole-60-from-part-45",
+        "prompt": "Անցի՛ր «Հայտնի է մասը» ռեժիմին, ընտրի՛ր $\\frac{3}{4}$ մասը և սահիչով սահմանիր մասը $45$, որ ամբողջը դառնա $60$։",
+        "hint": "«Հայտնի է մասը» ռեժիմում մասը $45$ սահմանելիս ամբողջը հաշվվում է $45 : 3 \\cdot 4 = 60$։",
         "checks": [
           {
-            "type": "fractionEquals",
-            "numerator": 5,
-            "denominator": 8
+            "type": "modeEquals",
+            "mode": "part-known"
           },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 5
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 8
-          }
-        ]
-      },
-      {
-        "id": "build-three-quarters",
-        "prompt": "Ցո՛ւյց տուր $\\frac{3}{4}$ մասը, երբ ամբողջը $60$ է, իսկ մասը՝ $45$։",
-        "hint": "Հայտարարը դարձրու $4$, ապա ներկիր $3$ մաս։",
-        "checks": [
           {
             "type": "fractionEquals",
             "numerator": 3,
@@ -225,50 +221,104 @@
             "type": "valueEquals",
             "index": 1,
             "target": 4
+          },
+          {
+            "type": "valueEquals",
+            "index": 2,
+            "target": 60
+          },
+          {
+            "type": "valueEquals",
+            "index": 3,
+            "target": 45
+          }
+        ]
+      },
+      {
+        "id": "part-75-from-whole-120",
+        "prompt": "Վերադարձի՛ր «Հայտնի է ամբողջը» ռեժիմ, ընտրի՛ր $\\frac{5}{8}$ կոտորակը և ամբողջը դարձրու $120$։ Ստացի՛ր $75$ մասը։",
+        "hint": "$120$-ը բաժանիր $8$-ի ($15$) և բազմապատկիր $5$-ով ($75$)։",
+        "checks": [
+          {
+            "type": "modeEquals",
+            "mode": "whole-known"
+          },
+          {
+            "type": "fractionEquals",
+            "numerator": 5,
+            "denominator": 8
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 5
+          },
+          {
+            "type": "valueEquals",
+            "index": 1,
+            "target": 8
+          },
+          {
+            "type": "valueEquals",
+            "index": 2,
+            "target": 120
+          },
+          {
+            "type": "valueEquals",
+            "index": 3,
+            "target": 75
           }
         ]
       }
     ],
     "presets": [
       {
-        "id": "preset-three-fifths",
-        "label": "3/5",
+        "id": "preset-three-fifths-40",
+        "label": "3/5-ը 40-ից",
         "values": [
           3,
-          5
+          5,
+          40
         ]
       },
       {
-        "id": "preset-five-eighths",
-        "label": "5/8",
+        "id": "preset-five-eighths-120",
+        "label": "5/8-ը 120-ից",
         "values": [
           5,
-          8
+          8,
+          120
         ]
       },
       {
-        "id": "preset-three-quarters",
-        "label": "3/4",
+        "id": "preset-three-quarters-60",
+        "label": "3/4-ը 60-ից",
         "values": [
           3,
-          4
+          4,
+          60
         ]
       },
       {
-        "id": "preset-two-fifths",
-        "label": "2/5",
+        "id": "preset-two-fifths-100",
+        "label": "2/5-ը 100-ից",
         "values": [
           2,
-          5
+          5,
+          100
         ]
       }
     ],
     "config": {
       "maxDenominator": 12,
       "initialNumerator": 3,
-      "initialDenominator": 4,
+      "initialDenominator": 5,
       "shape": "bar",
-      "unitLabel": "մաս"
+      "unitLabel": "միավոր",
+      "maxWhole": 200,
+      "initialWhole": 120,
+      "initialMode": "whole-known",
+      "valueStep": 1
     }
   },
   "generator": {

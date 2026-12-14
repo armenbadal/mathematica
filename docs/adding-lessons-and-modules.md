@@ -273,8 +273,10 @@ src/data/
 | `rectMeasures` | Ուղղանկյան `area?` և/կամ `perimeter?` հավասար են տրվածներին։ |
 | `resultEquals` | Արտահայտության արդյունքը հավասար է `target`-ի (`order-of-operations`)։ |
 | `hasParentheses` | Փակագծերն օգտագործված են (`value: true`) կամ չեն օգտագործված (`value: false`)։ |
-| `operatorAt` | `index` դիրքի գործողությունը հավասար է `operator`-ին (`+`, `-`, `*`, `/`)։ |
+| `operatorAt` | `index` դիրքի գործողությունը հավասար է `operator`-ին (`+`, `-`, `*`, `/`)։ `fraction-operations`-ում index `0`-ն ընթացիկ գործողությունն է։ |
 | `convertedEquals` | Փոխարկված արժեքը հավասար է `target`-ի (`unit-converter`)։ |
+| `scaleStepEquals` | Սանդղակի ընթացիկ քայլը հավասար է `target`-ի (`data-graph`)։ |
+| `modeEquals` | Ցուցադրման ռեժիմը `whole-known` կամ `part-known` է (`fraction-builder`)։ |
 | `unitSelected` | `from` կամ `to` միավորը հավասար է `unit` id-ին։ |
 | `errorStepEquals` | Ընտրված սխալ քայլի id-ն հավասար է `stepId`-ին (`error-spotter`)։ |
 | `scenarioSelected` | Ընթացիկ սցենարի ինդեքսը հավասար է `index`-ին։ |
@@ -300,9 +302,9 @@ src/data/
 
 | Դաշտ | Նշանակություն |
 | --- | --- |
-| `values` | Թվային վիճակ․ սահիչների արժեքներ, թվանշաններ, կոտորակի համարիչ/հայտարար, ուղղանկյան կողմեր կամ փոխարկվող արժեք։ |
+| `values` | Թվային վիճակ․ սահիչների արժեքներ, թվանշաններ, կոտորակի համարիչ/հայտարար, ուղղանկյան կողմեր կամ փոխարկվող արժեք։ `fraction-builder`-ում արժեքային ռեժիմի դեպքում երրորդ արժեքը կարող է լինել ամբողջը։ |
 | `units` | Երկու միավորի id՝ `[from, to]` (`unit-converter`)։ |
-| `operators` | Գործողությունների ցանկ (`order-of-operations`)։ |
+| `operators` | Գործողությունների ցանկ (`order-of-operations`) կամ մեկ գործողություն (`fraction-operations`, օրինակ՝ `["*"]`)։ |
 | `parentheses` | Փակագծերի տիրույթը՝ `[սկիզբ, վերջ]` թվերի ինդեքսներով։ |
 | `scenarioId` | Սցենարի id (`error-spotter`)։ |
 
@@ -403,6 +405,93 @@ src/data/
 ### fraction-builder
 
 Կոտորակների կառուցիչ՝ շերտի և շրջանի տեսքով (`shape`: `bar` կամ `circle`), սեղմվող մասերով (`maxDenominator`: 2–16)։
+
+Ոչ պարտադիր արժեքային ռեժիմը (`maxWhole`) ավելացնում է ամբողջի արժեքը փոխելու սահիչ և «Հայտնի է ամբողջը» / «Հայտնի է մասը» ռեժիմների փոխարկում․
+
+- `maxWhole`՝ ամբողջի առավելագույն արժեքը (1–1000)։
+- `initialWhole`՝ սկզբնական ամբողջը (ոչ պարտադիր, լռելյայն՝ `min(100, maxWhole)`)։
+- `initialMode`՝ `"whole-known"` (լռելյայն) կամ `"part-known"`։
+- `valueStep`՝ սահիչի քայլը (լռելյայն՝ `1`)։
+
+Երբ `maxWhole`-ը նշված է, mission-ների ստուգման համար `values`-ը ունի չորս դիրք՝ `[համարիչ, հայտարար, ամբողջ, մաս]`։ Հակառակ դեպքում՝ `[համարիչ, հայտարար]`։ Օրինակ՝
+
+```json
+{
+  "type": "fraction-builder",
+  "title": "Ամբողջի և կոտորակային մասի մոդել",
+  "description": "Փոխի՛ր ամբողջը կամ մասը և դիտիր արդյունքը։",
+  "config": {
+    "maxDenominator": 12,
+    "initialNumerator": 3,
+    "initialDenominator": 5,
+    "shape": "bar",
+    "maxWhole": 200,
+    "initialWhole": 120,
+    "initialMode": "whole-known",
+    "valueStep": 1
+  }
+}
+```
+
+### fraction-operations
+
+Երկու կոտորակների գումարման, հանման, բազմապատկման և բաժանման լաբորատորիա։ Աջակցում է ուղղանկյուն մոդել բազմապատկման համար, կրճատում և հակադարձ կոտորակով բաժանման փոխարկում։
+
+```json
+{
+  "type": "fraction-operations",
+  "title": "Կոտորակների գործողությունների լաբորատորիա",
+  "description": "Կառուցի՛ր երկու կոտորակ և ընտրի՛ր գործողությունը։",
+  "config": {
+    "maxDenominator": 16,
+    "maxNumerator": 16,
+    "allowImproper": true,
+    "operations": ["+", "-", "*", "/"],
+    "initialOperation": "*",
+    "initialFirstNumerator": 3,
+    "initialFirstDenominator": 4,
+    "initialSecondNumerator": 1,
+    "initialSecondDenominator": 3
+  }
+}
+```
+
+- `operations`՝ թույլատրելի գործողությունների ցանկ, լռելյայն՝ `["+", "-"]`։
+- `initialOperation`՝ ոչ պարտադիր, պետք է լինի `operations`-ում։
+- `allowImproper`՝ `true`-ի դեպքում համարիչը կարող է մեծ լինել հայտարարից (լռելյայն՝ `false`)։
+- `maxNumerator`՝ համարիչի առավելագույն արժեքը `allowImproper` ռեժիմում (2–48, լռելյայն՝ `maxDenominator`)։
+- Mission-ների համար `values`-ը՝ `[առաջին համարիչ, առաջին հայտարար, երկրորդ համարիչ, երկրորդ հայտարար]`, `operators`-ը՝ `[ընթացիկ գործողություն]`, իսկ `fractionEquals`-ը ստուգում է կրճատված արդյունքը։
+
+### data-graph
+
+Տվյալների աղյուսակ, սյունակային դիագրամ և (ըստ ցանկության) շրջանային դիագրամ։ Աջակցում է սանդղակի քայլի ընտրություն, պատահական փորձի սիմուլյացիա և արժեքների փոխարկում։
+
+```json
+{
+  "type": "data-graph",
+  "title": "Տվյալների և դիագրամների լաբորատորիա",
+  "description": "Փոխի՛ր արժեքները, սանդղակի քայլը և դիտի՛ր դիագրամները։",
+  "config": {
+    "labels": ["Երկ", "Երք", "Չրք", "Հնգ"],
+    "initialValues": [15, 30, 10, 25],
+    "maxValue": 50,
+    "scaleBase": 5,
+    "scaleMultipliers": [1, 2, 5, 10],
+    "initialScaleMultiplier": 2,
+    "showPie": true,
+    "simulation": {
+      "buttonLabel": "Նետել 20 անգամ",
+      "times": 20
+    }
+  }
+}
+```
+
+- `labels`՝ 2–8 կատեգորիա, `initialValues`՝ նույն երկարության 0–`maxValue` ամբողջ թվեր, `maxValue`՝ 1–100։
+- `scaleBase` / `scaleMultipliers` / `initialScaleMultiplier`՝ սանդղակի ընթացիկ քայլը հավասար է `scaleBase × multiplier`-ի։ Բոլորը ոչ պարտադիր են․ եթե նշված է `scaleBase`, լռելյայն բազմապատկիչներն են `[1, 2, 5, 10]`։
+- `showPie: true`՝ ավելացնում է «Շրջանային դիագրամ» ներդիրը։
+- `simulation`՝ ոչ պարտադիր կոճակ, որը `times` անգամ պատահական կատեգորիային ավելացնում է 1 (մինչև `maxValue`)։ Օգտակար է զառի/մետաղադրամի փորձերի նմանակման համար։
+- Mission-ների `values`-ը կատեգորիաների ընթացիկ արժեքներն են, իսկ `scaleStepEquals`-ը ստուգում է սանդղակի ընթացիկ քայլը։
 
 ### area-grid
 

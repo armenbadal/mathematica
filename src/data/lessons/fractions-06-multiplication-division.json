@@ -229,125 +229,191 @@
     }
   ],
   "lab": {
-    "type": "fraction-builder",
-    "title": "Կոտորակների բազմապատկման և բաժանման արդյունքի կառուցիչ",
-    "description": "Կառուցի՛ր կոտորակը, որը ստացվում է բազմապատկման, բաժանման կամ հակադարձ թվերի արտադրյալի արդյունքում։",
+    "type": "fraction-operations",
+    "title": "Կոտորակների բազմապատկման և բաժանման լաբորատորիա",
+    "description": "Կառուցի՛ր երկու կոտորակ, ընտրի՛ր գործողությունը և դիտի՛ր ուղղանկյուն մոդելը, կրճատումը կամ բաժանման փոխարկումը։",
     "missions": [
       {
-        "id": "build-product-quarter",
-        "prompt": "Կառուցի՛ր $\\frac{1}{2} \\cdot \\frac{1}{2}$ արտադրյալին հավասար կոտորակը։",
-        "hint": "Համարիչները բազմապատկի՛ր իրար ($1 \\cdot 1$), հայտարարները՝ իրար ($2 \\cdot 2$)։",
+        "id": "multiply-to-quarter",
+        "prompt": "Կառուցի՛ր $\\frac{3}{4} \\cdot \\frac{1}{3}$ արտադրյալը և ստացիր $\\frac{1}{4}$։",
+        "hint": "Ընտրի՛ր «× Բազմապատկում» և դիր համարիչներն ու հայտարարները՝ $3, 4, 1, 3$։",
         "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 1,
-            "denominator": 4
-          },
           {
             "type": "valueEquals",
             "index": 0,
-            "target": 1
+            "target": 3
           },
           {
             "type": "valueEquals",
             "index": 1,
             "target": 4
-          }
-        ]
-      },
-      {
-        "id": "build-product-half",
-        "prompt": "Կառուցի՛ր $\\frac{3}{4} \\cdot \\frac{2}{3}$ արտադրյալին հավասար կոտորակը։",
-        "hint": "$3$-երը կրճատի՛ր՝ կստանաս $\\frac{2}{4}$, ապա կրճատի՛ր $\\frac{1}{2}$-ի։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 1,
-            "denominator": 2
           },
           {
             "type": "valueEquals",
-            "index": 0,
+            "index": 2,
             "target": 1
           },
           {
             "type": "valueEquals",
-            "index": 1,
-            "target": 2
+            "index": 3,
+            "target": 3
+          },
+          {
+            "type": "operatorAt",
+            "index": 0,
+            "operator": "*"
+          },
+          {
+            "type": "fractionEquals",
+            "numerator": 1,
+            "denominator": 4
           }
         ]
       },
       {
-        "id": "build-quotient-two-thirds",
-        "prompt": "Կառուցի՛ր $\\frac{3}{4} : \\frac{9}{8}$ քանորդին հավասար կոտորակը։",
-        "hint": "Բաժանումը փոխարինի՛ր $\\frac{3}{4} \\cdot \\frac{8}{9}$-ով և կրճատի՛ր․ կստանաս $\\frac{2}{3}$։",
+        "id": "reciprocal-pair",
+        "prompt": "Կառուցի՛ր $\\frac{3}{8}$ և $\\frac{8}{3}$ փոխադարձաբար հակադարձ թվերի զույգը և ընտրի՛ր բազմապատկում։",
+        "hint": "Բազմապատկման արդյունքը պետք է լինի $1$․ $\\frac{3}{8} \\cdot \\frac{8}{3} = 1$։",
         "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 2,
-            "denominator": 3
-          },
           {
             "type": "valueEquals",
             "index": 0,
-            "target": 2
+            "target": 3
           },
           {
             "type": "valueEquals",
             "index": 1,
+            "target": 8
+          },
+          {
+            "type": "valueEquals",
+            "index": 2,
+            "target": 8
+          },
+          {
+            "type": "valueEquals",
+            "index": 3,
             "target": 3
+          },
+          {
+            "type": "operatorAt",
+            "index": 0,
+            "operator": "*"
+          },
+          {
+            "type": "fractionEquals",
+            "numerator": 1,
+            "denominator": 1
+          }
+        ]
+      },
+      {
+        "id": "divide-to-four-ninths",
+        "prompt": "Կատարի՛ր $\\frac{5}{12} : \\frac{15}{16}$ բաժանումը և ստացիր $\\frac{4}{9}$։",
+        "hint": "Բաժանումը փոխարինի՛ր $\\frac{5}{12} \\cdot \\frac{16}{15}$-ով և կրճատի՛ր։",
+        "checks": [
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 5
+          },
+          {
+            "type": "valueEquals",
+            "index": 1,
+            "target": 12
+          },
+          {
+            "type": "valueEquals",
+            "index": 2,
+            "target": 15
+          },
+          {
+            "type": "valueEquals",
+            "index": 3,
+            "target": 16
+          },
+          {
+            "type": "operatorAt",
+            "index": 0,
+            "operator": "/"
+          },
+          {
+            "type": "fractionEquals",
+            "numerator": 4,
+            "denominator": 9
           }
         ]
       }
     ],
     "presets": [
       {
-        "id": "preset-half",
-        "label": "1/2",
-        "values": [
-          1,
-          2
-        ]
-      },
-      {
-        "id": "preset-three-quarters",
-        "label": "3/4",
+        "id": "preset-multiply-quarter",
+        "label": "3/4 · 1/3",
         "values": [
           3,
-          4
+          4,
+          1,
+          3
+        ],
+        "operators": [
+          "*"
         ]
       },
       {
-        "id": "preset-two-thirds",
-        "label": "2/3",
+        "id": "preset-reciprocal",
+        "label": "3/8 · 8/3",
+        "values": [
+          3,
+          8,
+          8,
+          3
+        ],
+        "operators": [
+          "*"
+        ]
+      },
+      {
+        "id": "preset-divide-four-ninths",
+        "label": "5/12 : 15/16",
+        "values": [
+          5,
+          12,
+          15,
+          16
+        ],
+        "operators": [
+          "/"
+        ]
+      },
+      {
+        "id": "preset-multiply-half",
+        "label": "2/5 · 5/8",
         "values": [
           2,
-          3
-        ]
-      },
-      {
-        "id": "preset-quarter",
-        "label": "1/4",
-        "values": [
-          1,
-          4
-        ]
-      },
-      {
-        "id": "preset-whole",
-        "label": "4/4",
-        "values": [
-          4,
-          4
+          5,
+          5,
+          8
+        ],
+        "operators": [
+          "*"
         ]
       }
     ],
     "config": {
-      "maxDenominator": 12,
-      "initialNumerator": 1,
-      "initialDenominator": 2,
-      "shape": "bar",
-      "unitLabel": "մաս"
+      "maxDenominator": 16,
+      "maxNumerator": 16,
+      "allowImproper": true,
+      "operations": [
+        "+",
+        "-",
+        "*",
+        "/"
+      ],
+      "initialOperation": "*",
+      "initialFirstNumerator": 3,
+      "initialFirstDenominator": 4,
+      "initialSecondNumerator": 1,
+      "initialSecondDenominator": 3
     }
   },
   "generator": {

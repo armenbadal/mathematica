@@ -131,6 +131,8 @@ export type LabMissionRule =
   | { type: 'hasParentheses'; value: boolean }
   | { type: 'operatorAt'; index: number; operator: ArithmeticOperator }
   | { type: 'convertedEquals'; target: number }
+  | { type: 'scaleStepEquals'; target: number }
+  | { type: 'modeEquals'; mode: 'whole-known' | 'part-known' }
   | { type: 'unitSelected'; role: 'from' | 'to'; unit: string }
   | { type: 'errorStepEquals'; stepId: string }
   | { type: 'scenarioSelected'; index: number };
@@ -229,6 +231,10 @@ export interface FractionBuilderLab extends LabBase {
     initialDenominator: number;
     shape?: 'bar' | 'circle';
     unitLabel?: string;
+    maxWhole?: number;
+    initialWhole?: number;
+    initialMode?: 'whole-known' | 'part-known';
+    valueStep?: number;
   };
 }
 
@@ -366,6 +372,14 @@ export interface DataGraphLab extends LabBase {
     labels: string[];
     initialValues: number[];
     maxValue: number;
+    scaleBase?: number;
+    scaleMultipliers?: number[];
+    initialScaleMultiplier?: number;
+    showPie?: boolean;
+    simulation?: {
+      buttonLabel: string;
+      times: number;
+    };
   };
 }
 
@@ -385,6 +399,10 @@ export interface FractionOperationsLab extends LabBase {
     initialFirstDenominator: number;
     initialSecondNumerator: number;
     initialSecondDenominator: number;
+    operations?: ArithmeticOperator[];
+    initialOperation?: ArithmeticOperator;
+    allowImproper?: boolean;
+    maxNumerator?: number;
   };
 }
 
@@ -959,6 +977,7 @@ function parseMissionRule(raw: unknown, path: string): LabMissionRule {
     case 'composedEquals':
     case 'resultEquals':
     case 'convertedEquals':
+    case 'scaleStepEquals':
       return { type, target: requireNumber(record, 'target', path) };
     case 'allEqual':
     case 'strictlyIncreasing':
@@ -1020,6 +1039,13 @@ function parseMissionRule(raw: unknown, path: string): LabMissionRule {
       return { type, stepId: requireId(record, 'stepId', path) };
     case 'scenarioSelected':
       return { type, index: requireNumber(record, 'index', path, { integer: true, min: 0 }) };
+    case 'modeEquals': {
+      const mode = requireString(record, 'mode', path);
+      if (mode !== 'whole-known' && mode !== 'part-known') {
+        fail(`${path}.mode`, 'պետք է լինի «whole-known» կամ «part-known»');
+      }
+      return { type, mode };
+    }
     default:
       return fail(`${path}.type`, `անհայտ առաջադրանքի կանոն՝ ${type}`);
   }
@@ -1330,6 +1356,28 @@ function parseLab(raw: unknown, path: string): LabConfig {
     if (shapeRaw !== 'bar' && shapeRaw !== 'circle') {
       fail(`${path}.config.shape`, 'պետք է լինի «bar» կամ «circle»');
     }
+    const maxWhole = optionalNumber(config, 'maxWhole', `${path}.config`, {
+      integer: true,
+      min: 1,
+      max: 1000,
+    });
+    const initialWhole = optionalNumber(config, 'initialWhole', `${path}.config`, {
+      integer: true,
+      min: 0,
+      max: maxWhole ?? 1000,
+    });
+    const initialModeRaw = optionalString(config, 'initialMode', `${path}.config`);
+    if (initialModeRaw !== undefined && initialModeRaw !== 'whole-known' && initialModeRaw !== 'part-known') {
+      fail(`${path}.config.initialMode`, 'պետք է լինի «whole-known» կամ «part-known»');
+    }
+    const valueStep = optionalNumber(config, 'valueStep', `${path}.config`, {
+      integer: true,
+      min: 1,
+      max: maxWhole ?? 1000,
+    });
+    if ((initialWhole !== undefined || initialModeRaw !== undefined || valueStep !== undefined) && maxWhole === undefined) {
+      fail(`${path}.config.maxWhole`, 'արժեքային ռեժիմի համար պահանջվում է maxWhole');
+    }
     return {
       type,
       title,
@@ -1342,6 +1390,10 @@ function parseLab(raw: unknown, path: string): LabConfig {
         initialDenominator,
         shape: shapeRaw,
         unitLabel: optionalString(config, 'unitLabel', `${path}.config`),
+        maxWhole,
+        initialWhole,
+        initialMode: initialModeRaw as 'whole-known' | 'part-known' | undefined,
+        valueStep,
       },
     };
   }
@@ -1629,9 +1681,74 @@ function parseLab(raw: unknown, path: string): LabConfig {
     if ((initialValuesRaw as number[]).some((value) => value < 0 || value > maxValue)) {
       fail(`${path}.config.initialValues`, `արժեքները պետք է լինեն 0–${maxValue} սահմաններում`);
     }
+    const scaleBase = optionalNumber(config, 'scaleBase', `${path}.config`, {
+      integer: true,
+      min: 1,
+      max: maxValue,
+    });
+    const scaleMultipliersRaw = optionalArray(config, 'scaleMultipliers', `${path}.config`);
+    let scaleMultipliers: number[] | undefined;
+    if (scaleMultipliersRaw) {
+      if (scaleMultipliersRaw.length === 0) {
+        fail(`${path}.config.scaleMultipliers`, 'առնվազն մեկ բազմապատկիչ է պահանջվում');
+      }
+      scaleMultipliers = scaleMultipliersRaw.map((value, index) => {
+        if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) {
+          fail(`${path}.config.scaleMultipliers[${index}]`, 'դրական ամբողջ թիվ է պահանջվում');
+        }
+        return value;
+      });
+      assertUnique(
+        scaleMultipliers.map((value) => String(value)),
+        `${path}.config.scaleMultipliers`,
+      );
+    }
+    const initialScaleMultiplierRaw = optionalNumber(
+      config,
+      'initialScaleMultiplier',
+      `${path}.config`,
+      { integer: true, min: 1 },
+    );
+    const hasScale = scaleBase !== undefined || scaleMultipliers !== undefined || initialScaleMultiplierRaw !== undefined;
+    let effectiveScaleBase: number | undefined;
+    let effectiveScaleMultipliers: number[] | undefined;
+    let initialScaleMultiplier: number | undefined;
+    if (hasScale) {
+      effectiveScaleBase = scaleBase ?? 1;
+      effectiveScaleMultipliers = scaleMultipliers ?? [1, 2, 5, 10];
+      initialScaleMultiplier = initialScaleMultiplierRaw ?? effectiveScaleMultipliers[0];
+      if (!effectiveScaleMultipliers.includes(initialScaleMultiplier as number)) {
+        fail(
+          `${path}.config.initialScaleMultiplier`,
+          'պետք է լինի scaleMultipliers ցանկից',
+        );
+      }
+    }
+    const showPie = optionalBoolean(config, 'showPie', `${path}.config`);
+    let simulation: { buttonLabel: string; times: number } | undefined;
+    if (config.simulation !== undefined && config.simulation !== null) {
+      const simulationRecord = requireRecord(config.simulation, `${path}.config.simulation`);
+      simulation = {
+        buttonLabel: requireString(simulationRecord, 'buttonLabel', `${path}.config.simulation`),
+        times: requireNumber(simulationRecord, 'times', `${path}.config.simulation`, {
+          integer: true,
+          min: 1,
+          max: 100,
+        }),
+      };
+    }
     return {
       type, title, description, missions, presets,
-      config: { labels, initialValues: initialValuesRaw as number[], maxValue },
+      config: {
+        labels,
+        initialValues: initialValuesRaw as number[],
+        maxValue,
+        scaleBase: effectiveScaleBase,
+        scaleMultipliers: effectiveScaleMultipliers,
+        initialScaleMultiplier,
+        showPie,
+        simulation,
+      },
     };
   }
 
@@ -1646,10 +1763,38 @@ function parseLab(raw: unknown, path: string): LabConfig {
 
   if (type === 'fraction-operations') {
     const maxDenominator = requireNumber(config, 'maxDenominator', `${path}.config`, { integer: true, min: 2, max: 16 });
+    const allowImproper = optionalBoolean(config, 'allowImproper', `${path}.config`) ?? false;
+    const maxNumeratorRaw = optionalNumber(config, 'maxNumerator', `${path}.config`, {
+      integer: true,
+      min: 2,
+      max: 48,
+    });
+    const numeratorLimit = allowImproper ? (maxNumeratorRaw ?? maxDenominator) : maxDenominator;
+    const operationsRaw = optionalArray(config, 'operations', `${path}.config`);
+    let operations: ArithmeticOperator[] = ['+', '-'];
+    if (operationsRaw) {
+      if (operationsRaw.length === 0) {
+        fail(`${path}.config.operations`, 'առնվազն մեկ գործողություն է պահանջվում');
+      }
+      operations = operationsRaw.map((operator, index) =>
+        parseArithmeticOperator(operator, `${path}.config.operations[${index}]`),
+      );
+      assertUnique(operations, `${path}.config.operations`);
+    }
+    const initialOperationRaw = config.initialOperation;
+    let initialOperation: ArithmeticOperator | undefined;
+    if (initialOperationRaw !== undefined) {
+      initialOperation = parseArithmeticOperator(initialOperationRaw, `${path}.config.initialOperation`);
+      if (!operations.includes(initialOperation)) {
+        fail(`${path}.config.initialOperation`, 'գործողությունը ներառված չէ operations ցանկում');
+      }
+    }
     const initialFirstDenominator = requireNumber(config, 'initialFirstDenominator', `${path}.config`, { integer: true, min: 2, max: maxDenominator });
     const initialSecondDenominator = requireNumber(config, 'initialSecondDenominator', `${path}.config`, { integer: true, min: 2, max: maxDenominator });
-    const initialFirstNumerator = requireNumber(config, 'initialFirstNumerator', `${path}.config`, { integer: true, min: 0, max: initialFirstDenominator });
-    const initialSecondNumerator = requireNumber(config, 'initialSecondNumerator', `${path}.config`, { integer: true, min: 0, max: initialSecondDenominator });
+    const firstNumeratorMax = allowImproper ? numeratorLimit : initialFirstDenominator;
+    const secondNumeratorMax = allowImproper ? numeratorLimit : initialSecondDenominator;
+    const initialFirstNumerator = requireNumber(config, 'initialFirstNumerator', `${path}.config`, { integer: true, min: 0, max: firstNumeratorMax });
+    const initialSecondNumerator = requireNumber(config, 'initialSecondNumerator', `${path}.config`, { integer: true, min: 0, max: secondNumeratorMax });
     return {
       type, title, description, missions, presets,
       config: {
@@ -1658,6 +1803,10 @@ function parseLab(raw: unknown, path: string): LabConfig {
         initialFirstDenominator,
         initialSecondNumerator,
         initialSecondDenominator,
+        operations,
+        initialOperation,
+        allowImproper,
+        maxNumerator: maxNumeratorRaw,
       },
     };
   }
