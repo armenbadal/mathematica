@@ -1,0 +1,688 @@
+{
+  "id": "fractions-05-addition-subtraction",
+  "moduleId": "fractions",
+  "order": 5,
+  "title": "Կոտորակների գումարում և հանում",
+  "description": "Սովորում ենք գումարել և հանել նույն և տարբեր հայտարարներով կոտորակները, բերել ընդհանուր հայտարարի, կրճատել և ստուգել պատասխանը։",
+  "objectives": [
+    "Գումարել և հանել նույն հայտարարով կոտորակները՝ պահելով հայտարարը։",
+    "Ամբողջ թիվը գրել կոտորակի տեսքով և հանել կոտորակը 1-ից։",
+    "Տարբեր հայտարարով կոտորակները բերել ընդհանուր հայտարարի և կատարել գործողությունը։",
+    "Կրճատել ստացված կոտորակը և ստուգել պատասխանը հակադարձ գործողությամբ։"
+  ],
+  "estimatedMinutes": 30,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
+  "theory": [
+    {
+      "id": "add-same-denominators",
+      "title": "Նույն հայտարարով կոտորակների գումարում",
+      "paragraphs": [
+        "Երբ կոտորակների հայտարարները նույնն են, ամբողջը բաժանված է նույն չափի հավասար մասերի։ Օրինակ՝ $\\frac{2}{7}$-ը և $\\frac{3}{7}$-ը կազմված են յոթերորդական մասերից։",
+        "Գումարելիս միավորում ենք այդ մասերը․ գումարում ենք համարիչները, իսկ հայտարարը մնում է նույնը։ $\\frac{2}{7}+\\frac{3}{7}=\\frac{2+3}{7}=\\frac{5}{7}$։",
+        "Ինչու՞ է հայտարարը մնում նույնը․ մասերի չափը չի փոխվում, պարզապես ավելանում է դրանց քանակը։"
+      ],
+      "bullets": [
+        "Գումարի՛ր միայն համարիչները։",
+        "Հայտարարը թող նույնը։",
+        "Համոզվի՛ր, որ պատասխանի հայտարարը նույնն է, ինչ գումարելիներինը։"
+      ],
+      "rule": "Նույն հայտարարով կոտորակների գումարը՝ $$\\frac{a}{c}+\\frac{b}{c}=\\frac{a+b}{c}$$",
+      "callout": {
+        "kind": "pitfall",
+        "title": "Մի՛ գումարիր հայտարարները",
+        "text": "$\\frac{2}{7}+\\frac{3}{7}\\neq\\frac{5}{14}$։ Հայտարարը ցույց է տալիս մասի չափը, ոչ թե մասերի քանակը։"
+      },
+      "workedExample": {
+        "title": "Գումարենք հավասար հայտարարներով կոտորակները",
+        "problem": "Հաշվի՛ր $\\frac{3}{8}+\\frac{2}{8}$-ը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Ստուգում ենք հայտարարները",
+            "text": "Երկու հայտարարն էլ 8 է, ուստի գործ ունենք նույն չափի ութերորդական մասերի հետ։"
+          },
+          {
+            "label": "Քայլ 2 · Գումարում ենք համարիչները",
+            "text": "3 + 2 = 5։ Այսինքն՝ երեք ութերորդականին ավելացրինք ևս երկու ութերորդական։"
+          },
+          {
+            "label": "Քայլ 3 · Գրում ենք պատասխանը",
+            "text": "Հայտարարը մնում է 8, ուստի ստանում ենք $\\frac{5}{8}$։"
+          }
+        ],
+        "conclusion": "Պատասխան՝ $\\frac{5}{8}$։ Ստուգում՝ հինգ ութերորդականը հենց երեքն ու երկուսն են միասին։"
+      },
+      "checkIn": {
+        "prompt": "$\\frac{1}{5}+\\frac{2}{5}$-ը ինչի՞ է հավասար։",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{3}{5}$",
+            "correct": true,
+            "feedback": "Ճիշտ է․ համարիչները գումարվում են՝ 1 + 2 = 3, իսկ հայտարարը մնում է 5։"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{3}{10}$",
+            "correct": false,
+            "feedback": "Սխալ է․ հայտարարները չեն գումարվում։ Հայտարարը մնում է 5։"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{2}{5}$",
+            "correct": false,
+            "feedback": "Կարծես մոռացար առաջին կոտորակի համարիչը։ 1 + 2 = 3։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Ութ հավասար մասից երեքը և ևս երկուսը ներկված են, միասին հինգը",
+          "caption": "Առաջին գույնով ներկված է 3 մաս, երկրորդով՝ 2 մաս։ Միասին ներկված է 5 ութերորդական մաս, իսկ հայտարարը մնում է 8։",
+          "svg": "<svg viewBox='0 0 470 130' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><g stroke='#334155' stroke-width='1.5'><rect x='35' y='25' width='50' height='46' fill='#4f46e5'/><rect x='85' y='25' width='50' height='46' fill='#4f46e5'/><rect x='135' y='25' width='50' height='46' fill='#4f46e5'/><rect x='185' y='25' width='50' height='46' fill='#a855f7'/><rect x='235' y='25' width='50' height='46' fill='#a855f7'/><rect x='285' y='25' width='50' height='46' fill='#f1f5f9'/><rect x='335' y='25' width='50' height='46' fill='#f1f5f9'/><rect x='385' y='25' width='50' height='46' fill='#f1f5f9'/></g><text x='235' y='100' text-anchor='middle' font-size='16' fill='#475569'>3/8 + 2/8 = 5/8</text><text x='235' y='120' text-anchor='middle' font-size='13' fill='#64748b'>ներկված է 5 ութերորդական մաս</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "subtract-same-denominators",
+      "title": "Նույն հայտարարով կոտորակների հանում",
+      "paragraphs": [
+        "Նույն հայտարարով կոտորակները հանելիս նույնպես աշխատում ենք նույն չափի մասերի հետ։ Համարիչների տարբերությունը ցույց է տալիս, թե քանի մաս է մնում, իսկ հայտարարը մնում է նույնը։",
+        "$\\frac{5}{8}-\\frac{2}{8}=\\frac{5-2}{8}=\\frac{3}{8}$։ Ստուգենք գումարումով՝ $\\frac{3}{8}+\\frac{2}{8}=\\frac{5}{8}$։",
+        "Ամբողջ թիվը նույնպես կարելի է գրել կոտորակի տեսքով․ $1=\\frac{8}{8}$։ Օրինակ՝ $1-\\frac{3}{8}=\\frac{8}{8}-\\frac{3}{8}=\\frac{5}{8}$։"
+      ],
+      "bullets": [
+        "Հանի՛ր համարիչները։",
+        "Հայտարարը թող նույնը։",
+        "Ստուգի՛ր գումարումով․ տարբերություն + հանելի = նվազելի։"
+      ],
+      "rule": "Նույն հայտարարով կոտորակների տարբերությունը՝ $$\\frac{a}{c}-\\frac{b}{c}=\\frac{a-b}{c}$$",
+      "callout": {
+        "kind": "tip",
+        "title": "Ստուգման հնարք",
+        "text": "Հանումը ստուգելու համար արդյունքին գումարի՛ր հանելին։ Եթե ստացվեց սկզբնական նվազելին, ուրեմն հաշվել ես ճիշտ։"
+      },
+      "workedExample": {
+        "title": "Հանենք կոտորակը 1-ից",
+        "problem": "Հաշվի՛ր $1-\\frac{3}{8}$-ը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Ամբողջը գրում ենք կոտորակի տեսքով",
+            "text": "Քանի որ հայտարարը 8 է, 1-ը գրում ենք $\\frac{8}{8}$ տեսքով։"
+          },
+          {
+            "label": "Քայլ 2 · Հանում ենք համարիչները",
+            "text": "8 − 3 = 5։"
+          },
+          {
+            "label": "Քայլ 3 · Գրում ենք պատասխանը",
+            "text": "Հայտարարը մնում է 8, ուստի ստանում ենք $\\frac{5}{8}$։"
+          }
+        ],
+        "conclusion": "Պատասխան՝ $\\frac{5}{8}$։ Ստուգում՝ $\\frac{5}{8}+\\frac{3}{8}=\\frac{8}{8}=1$։"
+      },
+      "checkIn": {
+        "prompt": "$\\frac{7}{8}-\\frac{4}{8}$-ը ինչի՞ է հավասար։",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{3}{8}$",
+            "correct": true,
+            "feedback": "Ճիշտ է․ համարիչները հանում ենք՝ 7 − 4 = 3, իսկ հայտարարը մնում է 8։"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{3}{0}$",
+            "correct": false,
+            "feedback": "Հայտարարը չի հանվում։ Հայտարարը մնում է 8։"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{4}{8}$",
+            "correct": false,
+            "feedback": "Կարծես հանել ես հակառակ հերթականությամբ։ Պետք է լիներ 7 − 4 = 3։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Յոթ իններորդից հանվում է չորս իններորդ, մնում է երեք իններորդ",
+          "caption": "Վերևի շերտում ներկված է 7 իններորդական մաս, որից հանում ենք 4-ը։ Մնում է 3 իններորդական մասը։",
+          "svg": "<svg viewBox='0 0 470 170' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><text x='36' y='39' text-anchor='middle' font-size='15' font-weight='bold' fill='#334155'>7/9</text><text x='36' y='89' text-anchor='middle' font-size='15' font-weight='bold' fill='#334155'>4/9</text><text x='36' y='139' text-anchor='middle' font-size='15' font-weight='bold' fill='#334155'>3/9</text><g stroke='#334155' stroke-width='1.3'><rect x='75' y='15' width='40' height='36' fill='#4f46e5'/><rect x='115' y='15' width='40' height='36' fill='#4f46e5'/><rect x='155' y='15' width='40' height='36' fill='#4f46e5'/><rect x='195' y='15' width='40' height='36' fill='#4f46e5'/><rect x='235' y='15' width='40' height='36' fill='#4f46e5'/><rect x='275' y='15' width='40' height='36' fill='#4f46e5'/><rect x='315' y='15' width='40' height='36' fill='#4f46e5'/><rect x='355' y='15' width='40' height='36' fill='#f1f5f9'/><rect x='395' y='15' width='40' height='36' fill='#f1f5f9'/><rect x='75' y='65' width='40' height='36' fill='#f59e0b'/><rect x='115' y='65' width='40' height='36' fill='#f59e0b'/><rect x='155' y='65' width='40' height='36' fill='#f59e0b'/><rect x='195' y='65' width='40' height='36' fill='#f59e0b'/><rect x='235' y='65' width='40' height='36' fill='#f1f5f9'/><rect x='275' y='65' width='40' height='36' fill='#f1f5f9'/><rect x='315' y='65' width='40' height='36' fill='#f1f5f9'/><rect x='355' y='65' width='40' height='36' fill='#f1f5f9'/><rect x='395' y='65' width='40' height='36' fill='#f1f5f9'/><rect x='75' y='115' width='40' height='36' fill='#10b981'/><rect x='115' y='115' width='40' height='36' fill='#10b981'/><rect x='155' y='115' width='40' height='36' fill='#10b981'/><rect x='195' y='115' width='40' height='36' fill='#f1f5f9'/><rect x='235' y='115' width='40' height='36' fill='#f1f5f9'/><rect x='275' y='115' width='40' height='36' fill='#f1f5f9'/><rect x='315' y='115' width='40' height='36' fill='#f1f5f9'/><rect x='355' y='115' width='40' height='36' fill='#f1f5f9'/><rect x='395' y='115' width='40' height='36' fill='#f1f5f9'/></g></svg>"
+        }
+      ]
+    },
+    {
+      "id": "common-denominator",
+      "title": "Տարբեր հայտարարով կոտորակներ․ ընդհանուր հայտարար",
+      "paragraphs": [
+        "Երբ հայտարարները տարբեր են, մասերի չափերը տարբեր են, և դրանք ուղղակի գումարել կամ հանել չի կարելի։ Նախ պետք է երկու կոտորակներն էլ արտահայտել նույն չափի մասերով։",
+        "Ընդհանուր հայտարարը այն թիվն է, որը բաժանվում է երկու հայտարարների վրա։ Օրինակ՝ 2-ի և 3-ի համար ընդհանուր հայտարարը 6-ն է, քանի որ 6-ը բաժանվում է և՛ 2-ի, և՛ 3-ի։",
+        "Երբ մի հայտարարը մյուսի բազմապատիկն է, ընդհանուր հայտարարը հենց այդ մեծ թիվն է․ $\\frac{1}{2}+\\frac{1}{4}=\\frac{2}{4}+\\frac{1}{4}=\\frac{3}{4}$։",
+        "Ընդհանուր հայտարարի բերելիս յուրաքանչյուր կոտորակի համարիչն ու հայտարարը բազմապատկում ենք նույն թվով, ուստի կոտորակի արժեքը չի փոխվում։"
+      ],
+      "bullets": [
+        "Գտի՛ր ընդհանուր հայտարարը։",
+        "Յուրաքանչյուր կոտորակ բեր ընդհանուր հայտարարի։",
+        "Գումարի՛ր կամ հանի՛ր համարիչները։",
+        "Պարզեցրու պատասխանը։"
+      ],
+      "rule": "Տարբեր հայտարարների դեպքում նախ կոտորակները բեր ընդհանուր հայտարարի, ապա կատարիր գործողությունը։",
+      "workedExample": {
+        "title": "Ընդհանուր հայտարարով գումարում",
+        "problem": "Հաշվի՛ր $\\frac{2}{3}+\\frac{1}{4}$-ը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Գտնում ենք ընդհանուր հայտարարը",
+            "text": "12-ը բաժանվում է և՛ 3-ի, և՛ 4-ի, ուստի ընդհանուր հայտարարը 12-ն է։"
+          },
+          {
+            "label": "Քայլ 2 · Առաջին կոտորակը բերում ենք 12-ի",
+            "text": "$\\frac{2}{3}=\\frac{2\\cdot4}{3\\cdot4}=\\frac{8}{12}$։"
+          },
+          {
+            "label": "Քայլ 3 · Երկրորդ կոտորակը բերում ենք 12-ի",
+            "text": "$\\frac{1}{4}=\\frac{1\\cdot3}{4\\cdot3}=\\frac{3}{12}$։"
+          },
+          {
+            "label": "Քայլ 4 · Գումարում ենք համարիչները",
+            "text": "$\\frac{8}{12}+\\frac{3}{12}=\\frac{11}{12}$։"
+          }
+        ],
+        "conclusion": "Պատասխան՝ $\\frac{11}{12}$։ 11-ը և 12-ը ընդհանուր բաժանարար չունեն, ուստի կոտորակը կրճատված է։"
+      },
+      "checkIn": {
+        "prompt": "$\\frac{2}{5}+\\frac{1}{10}$-ը ինչի՞ է հավասար։",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{1}{2}$",
+            "correct": true,
+            "feedback": "Ճիշտ է․ $\\frac{2}{5}=\\frac{4}{10}$, ուստի $\\frac{4}{10}+\\frac{1}{10}=\\frac{5}{10}=\\frac{1}{2}$։"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{3}{15}$",
+            "correct": false,
+            "feedback": "Հայտարարները չեն գումարվում։ Պետք է ընդհանուր հայտարարը լինի 10։"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{3}{10}$",
+            "correct": false,
+            "feedback": "Առաջին կոտորակը պետք է բերել տասնորդականների․ $\\frac{2}{5}=\\frac{4}{10}$, և միայն հետո գումարել։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Երկու երրորդը հավասար է ութ տասներկուերորդի, մեկ չորրորդը՝ երեք տասներկուերորդի, միասին տասնմեկ տասներկուերորդ",
+          "caption": "Երկու շերտն էլ բաժանված են 12 հավասար մասի։ $\\frac{2}{3}$-ը դառնում է 8 մաս, $\\frac{1}{4}$-ը՝ 3 մաս, իսկ միասին՝ 11 մաս։",
+          "svg": "<svg viewBox='0 0 470 160' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><text x='85' y='16' font-size='14' fill='#475569'>2/3 = 8/12</text><text x='85' y='76' font-size='14' fill='#475569'>1/4 = 3/12</text><g stroke='#334155' stroke-width='1.2'><rect x='85' y='24' width='30' height='36' fill='#4f46e5'/><rect x='115' y='24' width='30' height='36' fill='#4f46e5'/><rect x='145' y='24' width='30' height='36' fill='#4f46e5'/><rect x='175' y='24' width='30' height='36' fill='#4f46e5'/><rect x='205' y='24' width='30' height='36' fill='#4f46e5'/><rect x='235' y='24' width='30' height='36' fill='#4f46e5'/><rect x='265' y='24' width='30' height='36' fill='#4f46e5'/><rect x='295' y='24' width='30' height='36' fill='#4f46e5'/><rect x='325' y='24' width='30' height='36' fill='#f1f5f9'/><rect x='355' y='24' width='30' height='36' fill='#f1f5f9'/><rect x='385' y='24' width='30' height='36' fill='#f1f5f9'/><rect x='415' y='24' width='30' height='36' fill='#f1f5f9'/><rect x='85' y='84' width='30' height='36' fill='#a855f7'/><rect x='115' y='84' width='30' height='36' fill='#a855f7'/><rect x='145' y='84' width='30' height='36' fill='#a855f7'/><rect x='175' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='205' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='235' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='265' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='295' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='325' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='355' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='385' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='415' y='84' width='30' height='36' fill='#f1f5f9'/></g><text x='235' y='145' text-anchor='middle' font-size='15' fill='#475569'>8/12 + 3/12 = 11/12</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "simplify-and-check",
+      "title": "Պատասխանի կրճատում և ստուգում",
+      "paragraphs": [
+        "Գումարումից կամ հանումից հետո պատասխանը հաճախ կարելի է կրճատել։ Կրճատել նշանակում է համարիչն ու հայտարարը բաժանել նրանց ընդհանուր բաժանարարի վրա։",
+        "Օրինակ՝ $\\frac{4}{10}$-ում և՛ 4-ը, և՛ 10-ը բաժանվում են 2-ի, ուստի $\\frac{4}{10}=\\frac{4:2}{10:2}=\\frac{2}{5}$։",
+        "Եթե արդյունքը 1-ից մեծ է, այն կարելի է գրել խառը թվի տեսքով․ $\\frac{7}{5}=1\\frac{2}{5}$։",
+        "Պատասխանը ստուգելու լավ եղանակ է հակադարձ գործողությունը․ հանման արդյունքը գումարիր հանելիին, իսկ գումարման արդյունքից հանիր մի գումարելին։"
+      ],
+      "bullets": [
+        "Ստուգի՛ր, որ համարիչն ու հայտարարը ընդհանուր բաժանարար չունեն։",
+        "Անհրաժեշտության դեպքում կրճատի՛ր։",
+        "Ստուգի՛ր հակադարձ գործողությամբ։"
+      ],
+      "rule": "Պատասխանը համարվում է ավարտված, երբ այն կրճատված է և ստուգված։",
+      "workedExample": {
+        "title": "Կրճատենք և ստուգենք",
+        "problem": "Հաշվի՛ր $\\frac{7}{10}-\\frac{3}{10}$-ը, կրճատի՛ր պատասխանը և ստուգի՛ր։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Հանում ենք համարիչները",
+            "text": "Հայտարարները նույնն են, ուստի 7 − 3 = 4, և ստանում ենք $\\frac{4}{10}$։"
+          },
+          {
+            "label": "Քայլ 2 · Կրճատում ենք",
+            "text": "4-ը և 10-ը բաժանվում են 2-ի․ $\\frac{4}{10}=\\frac{2}{5}$։"
+          },
+          {
+            "label": "Քայլ 3 · Ստուգում ենք գումարումով",
+            "text": "$\\frac{2}{5}+\\frac{3}{10}=\\frac{4}{10}+\\frac{3}{10}=\\frac{7}{10}$։ Ստացանք սկզբնական նվազելին։"
+          }
+        ],
+        "conclusion": "Պատասխան՝ $\\frac{2}{5}$։ Կրճատումը չի փոխում արժեքը, իսկ ստուգումը հաստատում է ճշտությունը։"
+      },
+      "checkIn": {
+        "prompt": "Ո՞ր պատասխանն է ամբողջությամբ ավարտված $\\frac{3}{12}+\\frac{3}{12}$-ի համար։",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{1}{2}$",
+            "correct": true,
+            "feedback": "Ճիշտ է․ $\\frac{6}{12}$-ը կրճատվում է 6-ի վրա և դառնում $\\frac{1}{2}$։"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{6}{12}$",
+            "correct": false,
+            "feedback": "Արժեքը ճիշտ է, բայց պատասխանը կրճատված չէ․ 6-ը և 12-ը ունեն ընդհանուր բաժանարար։"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{6}{24}$",
+            "correct": false,
+            "feedback": "Հայտարարները չեն գումարվում։ Հայտարարը մնում է 12, ապա արդյունքը կրճատվում է։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Ութ մասից վեցը ներկված է, նույն ներկված մասը չորս մասից երեքն է",
+          "caption": "Վերևի շերտում ներկված է 6 ութերորդական մաս, ներքևում՝ 3 քառորդական մաս։ Ներկված մասերը նույն չափի են, ուստի $\\frac{6}{8}=\\frac{3}{4}$։",
+          "svg": "<svg viewBox='0 0 470 150' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><text x='36' y='45' text-anchor='middle' font-size='15' font-weight='bold' fill='#334155'>6/8</text><text x='36' y='105' text-anchor='middle' font-size='15' font-weight='bold' fill='#334155'>3/4</text><g stroke='#334155' stroke-width='1.4'><rect x='85' y='25' width='40' height='36' fill='#4f46e5'/><rect x='125' y='25' width='40' height='36' fill='#4f46e5'/><rect x='165' y='25' width='40' height='36' fill='#4f46e5'/><rect x='205' y='25' width='40' height='36' fill='#4f46e5'/><rect x='245' y='25' width='40' height='36' fill='#4f46e5'/><rect x='285' y='25' width='40' height='36' fill='#4f46e5'/><rect x='325' y='25' width='40' height='36' fill='#f1f5f9'/><rect x='365' y='25' width='40' height='36' fill='#f1f5f9'/><rect x='85' y='85' width='80' height='36' fill='#10b981'/><rect x='165' y='85' width='80' height='36' fill='#10b981'/><rect x='245' y='85' width='80' height='36' fill='#10b981'/><rect x='325' y='85' width='80' height='36' fill='#f1f5f9'/></g><text x='235' y='142' text-anchor='middle' font-size='14' fill='#475569'>6/8 = 3/4</text></svg>"
+        }
+      ]
+    }
+  ],
+  "lab": {
+    "type": "fraction-operations",
+    "title": "Կոտորակների գումարման և հանման լաբորատորիա",
+    "description": "Կառուցի՛ր երկու կոտորակ, ընտրի՛ր գումարում կամ հանում և տե՛ս ընդհանուր հայտարարն ու կրճատված պատասխանը։",
+    "missions": [
+      {
+        "id": "add-sixths",
+        "prompt": "Կառուցի՛ր $\\frac{2}{6}+\\frac{3}{6}$ արտահայտությունը և ստացի՛ր պատասխանը։",
+        "hint": "Հայտարարները նույնն են․ գումարի՛ր միայն համարիչները։",
+        "checks": [
+          { "type": "valueEquals", "index": 0, "target": 2 },
+          { "type": "valueEquals", "index": 1, "target": 6 },
+          { "type": "valueEquals", "index": 2, "target": 3 },
+          { "type": "valueEquals", "index": 3, "target": 6 },
+          { "type": "fractionEquals", "numerator": 5, "denominator": 6 }
+        ]
+      },
+      {
+        "id": "subtract-eighths",
+        "prompt": "Կառուցի՛ր $\\frac{5}{8}-\\frac{2}{8}$ արտահայտությունը և ստացի՛ր պատասխանը։",
+        "hint": "Ընտրի՛ր հանում և հանի՛ր համարիչները։",
+        "checks": [
+          { "type": "valueEquals", "index": 0, "target": 5 },
+          { "type": "valueEquals", "index": 1, "target": 8 },
+          { "type": "valueEquals", "index": 2, "target": 2 },
+          { "type": "valueEquals", "index": 3, "target": 8 },
+          { "type": "fractionEquals", "numerator": 3, "denominator": 8 }
+        ]
+      },
+      {
+        "id": "add-halves-quarters",
+        "prompt": "Կառուցի՛ր $\\frac{1}{2}+\\frac{1}{4}$ արտահայտությունը և ստացի՛ր պատասխանը։",
+        "hint": "1/2-ը նույնն է, ինչ 2/4-ը։",
+        "checks": [
+          { "type": "valueEquals", "index": 0, "target": 1 },
+          { "type": "valueEquals", "index": 1, "target": 2 },
+          { "type": "valueEquals", "index": 2, "target": 1 },
+          { "type": "valueEquals", "index": 3, "target": 4 },
+          { "type": "fractionEquals", "numerator": 3, "denominator": 4 }
+        ]
+      }
+    ],
+    "presets": [
+      { "id": "preset-add-sixths", "label": "2/6 + 3/6", "values": [2, 6, 3, 6] },
+      { "id": "preset-subtract-eighths", "label": "5/8 − 2/8", "values": [5, 8, 2, 8] },
+      { "id": "preset-add-quarters", "label": "1/2 + 1/4", "values": [1, 2, 1, 4] },
+      { "id": "preset-subtract-sixths", "label": "2/3 − 1/6", "values": [2, 3, 1, 6] },
+      { "id": "preset-add-sixths-different", "label": "1/3 + 1/6", "values": [1, 3, 1, 6] }
+    ],
+    "config": {
+      "maxDenominator": 12,
+      "initialFirstNumerator": 1,
+      "initialFirstDenominator": 2,
+      "initialSecondNumerator": 1,
+      "initialSecondDenominator": 4
+    }
+  },
+  "generator": {
+    "intro": "Սկսի՛ր հավասար հայտարարներից, հետո անցի՛ր ընդհանուր հայտարարի և պատասխանի կրճատմանը։",
+    "templates": [
+      {
+        "id": "add-same-denominators",
+        "label": "Նույն հայտարարով գումարում",
+        "description": "Գումարի՛ր նույն հայտարարով կոտորակները։",
+        "variables": {
+          "d": { "type": "pick", "values": [5, 7, 11] },
+          "a": { "type": "int", "min": 1, "max": 9 },
+          "b": { "type": "int", "min": 1, "max": 9 },
+          "sum": { "type": "derived", "expression": "{{a}} + {{b}}" }
+        },
+        "constraints": {
+          "positive": ["{{d}} - {{sum}}"],
+          "maxAttempts": 200
+        },
+        "prompt": "Հաշվի՛ր՝ $\\frac{{{a}}}{{{d}}} + \\frac{{{b}}}{{{d}}}$։",
+        "answer": "{{sum}}/{{d}}",
+        "answerType": "text",
+        "hints": [
+          "Հայտարարները նույնն են․ գումարի՛ր միայն համարիչները։",
+          "Պահի՛ր նույն հայտարարը և ստուգի՛ր, որ պատասխանը կրճատված է։"
+        ],
+        "solutionSteps": [
+          "Նույն հայտարարով կոտորակները գումարելիս հայտարարը մնում է {{d}}։",
+          "Գումարում ենք համարիչները՝ {{a}} + {{b}} = {{sum}}։",
+          "Պատասխան՝ $\\frac{{{sum}}}{{{d}}}$։"
+        ]
+      },
+      {
+        "id": "subtract-same-denominators",
+        "label": "Նույն հայտարարով հանում",
+        "description": "Հանի՛ր նույն հայտարարով կոտորակները։",
+        "variables": {
+          "d": { "type": "pick", "values": [5, 7, 11] },
+          "a": { "type": "int", "min": 2, "max": 10 },
+          "b": { "type": "int", "min": 1, "max": 9 },
+          "diff": { "type": "derived", "expression": "{{a}} - {{b}}" }
+        },
+        "constraints": {
+          "positive": ["{{a}} - {{b}}", "{{d}} - {{a}}"],
+          "maxAttempts": 200
+        },
+        "prompt": "Հաշվի՛ր՝ $\\frac{{{a}}}{{{d}}} - \\frac{{{b}}}{{{d}}}$։",
+        "answer": "{{diff}}/{{d}}",
+        "answerType": "text",
+        "hints": [
+          "Հայտարարները նույնն են․ հանի՛ր միայն համարիչները։",
+          "Ստուգի՛ր գումարումով՝ պատասխանին գումարի՛ր հանելին։"
+        ],
+        "solutionSteps": [
+          "Հայտարարը մնում է {{d}}։",
+          "Հանում ենք համարիչները՝ {{a}} − {{b}} = {{diff}}։",
+          "Պատասխան՝ $\\frac{{{diff}}}{{{d}}}$։ Ստուգում՝ $\\frac{{{diff}}}{{{d}}}+\\frac{{{b}}}{{{d}}}=\\frac{{{a}}}{{{d}}}$։"
+        ]
+      },
+      {
+        "id": "add-unlike-denominators",
+        "label": "Տարբեր հայտարարով գումարում",
+        "description": "Գումարի՛ր տարբեր հայտարարով կոտորակները՝ ընտրելով ճիշտ ընդհանուր հայտարարը։",
+        "kind": "choice",
+        "variables": {
+          "a": { "type": "int", "min": 1, "max": 5 },
+          "b": { "type": "int", "min": 1, "max": 11 },
+          "scaled": { "type": "derived", "expression": "{{a}} * 2" },
+          "num": { "type": "derived", "expression": "{{scaled}} + {{b}}" },
+          "sumAB": { "type": "derived", "expression": "{{a}} + {{b}}" }
+        },
+        "constraints": {
+          "positive": ["{{num}} % 2", "{{num}} % 3", "12 - {{num}}"],
+          "maxAttempts": 400
+        },
+        "prompt": "Հաշվի՛ր՝ $\\frac{{{a}}}{6} + \\frac{{{b}}}{12}$։",
+        "choices": [
+          {
+            "id": "correct",
+            "text": "$\\frac{{{num}}}{12}$",
+            "correct": true,
+            "feedback": "Ճիշտ է․ $\\frac{{{a}}}{6}=\\frac{{{scaled}}}{12}$, ուստի $\\frac{{{scaled}}}{12}+\\frac{{{b}}}{12}=\\frac{{{num}}}{12}$։"
+          },
+          {
+            "id": "forgot-scale",
+            "text": "$\\frac{{{sumAB}}}{12}$",
+            "correct": false,
+            "feedback": "Առաջին կոտորակը պետք է բերել տասներկուերորդականների․ $\\frac{{{a}}}{6}=\\frac{{{scaled}}}{12}$։"
+          },
+          {
+            "id": "added-denominators",
+            "text": "$\\frac{{{num}}}{18}$",
+            "correct": false,
+            "feedback": "Հայտարարները չեն գումարվում։ Ընդհանուր հայտարարը 12-ն է։"
+          }
+        ],
+        "hints": [
+          "Ընդհանուր հայտարարը 12-ն է։",
+          "Առաջին կոտորակի համարիչն ու հայտարարը բազմապատկի՛ր 2-ով։"
+        ],
+        "solutionSteps": [
+          "$\\frac{{{a}}}{6}=\\frac{{{scaled}}}{12}$։",
+          "Գումարում ենք համարիչները՝ {{scaled}} + {{b}} = {{num}}։",
+          "Պատասխան՝ $\\frac{{{num}}}{12}$։"
+        ]
+      },
+      {
+        "id": "subtract-unlike-denominators",
+        "label": "Տարբեր հայտարարով հանում",
+        "description": "Հանի՛ր տարբեր հայտարարով կոտորակները՝ ընտրելով ճիշտ ընդհանուր հայտարարը։",
+        "kind": "choice",
+        "variables": {
+          "a": { "type": "int", "min": 1, "max": 5 },
+          "b": { "type": "int", "min": 1, "max": 11 },
+          "scaled": { "type": "derived", "expression": "{{a}} * 2" },
+          "num": { "type": "derived", "expression": "{{scaled}} - {{b}}" }
+        },
+        "constraints": {
+          "positive": ["{{num}}", "{{num}} % 2", "{{num}} % 3"],
+          "maxAttempts": 400
+        },
+        "prompt": "Հաշվի՛ր՝ $\\frac{{{a}}}{6} - \\frac{{{b}}}{12}$։",
+        "choices": [
+          {
+            "id": "correct",
+            "text": "$\\frac{{{num}}}{12}$",
+            "correct": true,
+            "feedback": "Ճիշտ է․ $\\frac{{{a}}}{6}=\\frac{{{scaled}}}{12}$, ուստի $\\frac{{{scaled}}}{12}-\\frac{{{b}}}{12}=\\frac{{{num}}}{12}$։"
+          },
+          {
+            "id": "forgot-scale",
+            "text": "$\\frac{{{a}}}{12}$",
+            "correct": false,
+            "feedback": "Առաջին կոտորակը պետք է բերել տասներկուերորդականների․ $\\frac{{{a}}}{6}=\\frac{{{scaled}}}{12}$։"
+          },
+          {
+            "id": "wrong-denominator",
+            "text": "$\\frac{{{num}}}{6}$",
+            "correct": false,
+            "feedback": "Ընդհանուր հայտարարը 12-ն է, ոչ թե 6-ը։"
+          }
+        ],
+        "hints": [
+          "Ընդհանուր հայտարարը 12-ն է։",
+          "Առաջին կոտորակը դարձրու տասներկուերորդական և հետո հանի՛ր։"
+        ],
+        "solutionSteps": [
+          "$\\frac{{{a}}}{6}=\\frac{{{scaled}}}{12}$։",
+          "Հանում ենք համարիչները՝ {{scaled}} − {{b}} = {{num}}։",
+          "Պատասխան՝ $\\frac{{{num}}}{12}$։"
+        ]
+      },
+      {
+        "id": "simplify-result",
+        "label": "Պատասխանի կրճատում",
+        "description": "Կրճատի՛ր կոտորակը՝ համարիչն ու հայտարարը բաժանելով ընդհանուր բաժանարարի։",
+        "variables": {
+          "den": { "type": "pick", "values": [2, 3, 5, 7] },
+          "num": { "type": "int", "min": 1, "max": 6 },
+          "k": { "type": "int", "min": 2, "max": 4 },
+          "bigNum": { "type": "derived", "expression": "{{num}} * {{k}}" },
+          "bigDen": { "type": "derived", "expression": "{{den}} * {{k}}" }
+        },
+        "constraints": {
+          "positive": ["{{den}} - {{num}}"],
+          "maxAttempts": 200
+        },
+        "prompt": "Կրճատի՛ր $\\frac{{{bigNum}}}{{{bigDen}}}$ կոտորակը։",
+        "answer": "{{num}}/{{den}}",
+        "answerType": "text",
+        "hints": [
+          "Գտի՛ր համարիչի և հայտարարի ընդհանուր բաժանարարը։",
+          "Երկուսն էլ բաժանի՛ր {{k}}-ի։"
+        ],
+        "solutionSteps": [
+          "Համարիչն ու հայտարարը բաժանվում են {{k}}-ի։",
+          "{{bigNum}} : {{k}} = {{num}}, {{bigDen}} : {{k}} = {{den}}։",
+          "Պատասխան՝ $\\frac{{{num}}}{{{den}}}$։"
+        ]
+      },
+      {
+        "id": "fraction-word-problem",
+        "label": "Խնդիր կոտորակներով",
+        "description": "Լուծի՛ր գումարման պարզ խնդիր նույն հայտարարով կոտորակներով։",
+        "variables": {
+          "a": { "type": "int", "min": 1, "max": 5 },
+          "b": { "type": "int", "min": 1, "max": 5 },
+          "sum": { "type": "derived", "expression": "{{a}} + {{b}}" }
+        },
+        "constraints": {
+          "positive": ["7 - {{sum}}"],
+          "maxAttempts": 200
+        },
+        "prompt": "Անին կարդաց գրքի $\\frac{{{a}}}{7}$-ը, իսկ Արմանը՝ $\\frac{{{b}}}{7}$-ը։ Գրքի ո՞ր մասը կարդացին նրանք միասին։",
+        "answer": "{{sum}}/7",
+        "answerType": "text",
+        "hints": [
+          "Երկուսն էլ կարդացել են յոթերորդական մասեր։",
+          "Գումարի՛ր համարիչները, հայտարարը թող 7։"
+        ],
+        "solutionSteps": [
+          "Միասին կարդացած մասը՝ $\\frac{{{a}}}{7}+\\frac{{{b}}}{7}$։",
+          "Գումարում ենք համարիչները՝ {{a}} + {{b}} = {{sum}}։",
+          "Պատասխան՝ $\\frac{{{sum}}}{7}$։"
+        ]
+      }
+    ]
+  },
+  "test": [
+    {
+      "id": "add-q1",
+      "prompt": "$\\frac{2}{9}+\\frac{3}{9}$-ը ինչի՞ է հավասար։",
+      "hint": "Հայտարարները նույնն են։",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{5}{9}$",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 2 + 3 = 5, իսկ հայտարարը մնում է 9։"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{5}{18}$",
+          "correct": false,
+          "explanation": "Հայտարարները չեն գումարվում։ Հայտարարը մնում է 9։"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{3}{9}$",
+          "correct": false,
+          "explanation": "Կարծես մոռացար առաջին կոտորակի համարիչը։ 2 + 3 = 5։"
+        }
+      ]
+    },
+    {
+      "id": "add-q2",
+      "prompt": "Ինչի՞ է հավասար $1-\\frac{3}{7}$-ը։",
+      "hint": "1-ը գրի՛ր յոթերորդականների տեսքով։",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{4}{7}$",
+          "correct": true,
+          "explanation": "Ճիշտ է․ $1=\\frac{7}{7}$, ուստի $\\frac{7}{7}-\\frac{3}{7}=\\frac{4}{7}$։"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{3}{7}$",
+          "correct": false,
+          "explanation": "Պետք է հանել 3-ը 7-ից, ոչ թե պատասխանը թողնել նույնը։"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{4}{0}$",
+          "correct": false,
+          "explanation": "Հայտարարը չի հանվում։ Այն մնում է 7։"
+        }
+      ]
+    },
+    {
+      "id": "add-q3",
+      "prompt": "$\\frac{2}{3}+\\frac{1}{6}$-ը ինչի՞ է հավասար։",
+      "hint": "Ընդհանուր հայտարարը 6-ն է։",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{5}{6}$",
+          "correct": true,
+          "explanation": "Ճիշտ է․ $\\frac{2}{3}=\\frac{4}{6}$, ուստի $\\frac{4}{6}+\\frac{1}{6}=\\frac{5}{6}$։"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{3}{9}$",
+          "correct": false,
+          "explanation": "Հայտարարները չեն գումարվում։ Ընդհանուր հայտարարը 6-ն է։"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{2}{6}$",
+          "correct": false,
+          "explanation": "Առաջին կոտորակը պետք է բերել վեցերորդականների․ $\\frac{2}{3}=\\frac{4}{6}$։"
+        }
+      ]
+    },
+    {
+      "id": "add-q4",
+      "prompt": "Կրճատի՛ր $\\frac{8}{12}$ կոտորակը։",
+      "hint": "8-ը և 12-ը բաժանի՛ր 4-ի։",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{2}{3}$",
+          "correct": true,
+          "explanation": "Ճիշտ է․ $\\frac{8}{12}=\\frac{8:4}{12:4}=\\frac{2}{3}$։"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{4}{12}$",
+          "correct": false,
+          "explanation": "Կրճատելիս և՛ համարիչը, և՛ հայտարարը պետք է բաժանել նույն թվի։"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{8}{6}$",
+          "correct": false,
+          "explanation": "Կրճատելուց հետո կոտորակը չի դառնում 1-ից մեծ։ Հայտարարը նույնպես պետք է բաժանվի։"
+        }
+      ]
+    },
+    {
+      "id": "add-q5",
+      "prompt": "Ո՞ր գործողությամբ կարելի է ստուգել $\\frac{7}{8}-\\frac{3}{8}=\\frac{1}{2}$ հանումը։",
+      "hint": "Հանումը ստուգվում է գումարումով։",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{1}{2}+\\frac{3}{8}=\\frac{7}{8}$",
+          "correct": true,
+          "explanation": "Ճիշտ է․ տարբերությանը գումարեցինք հանելին և ստացանք նվազելին։"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{7}{8}+\\frac{3}{8}=\\frac{10}{8}$",
+          "correct": false,
+          "explanation": "Այս գումարումը չի վերականգնում սկզբնական հանումը։ Պետք է գումարել տարբերությունն ու հանելին։"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{7}{8}-\\frac{1}{2}=\\frac{3}{8}$",
+          "correct": false,
+          "explanation": "Սա նույն հանումն է այլ հերթականությամբ, ոչ թե ստուգում։"
+        }
+      ]
+    }
+  ]
+}
