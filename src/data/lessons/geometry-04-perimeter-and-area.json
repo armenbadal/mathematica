@@ -1,7 +1,7 @@
 {
   "id": "geometry-04-perimeter-and-area",
   "moduleId": "geometry",
-  "order": 4,
+  "order": 5,
   "title": "Ուղղանկյան և քառակուսու պարագիծն ու մակերեսը",
   "description": "Սովորում ենք հաշվել ուղղանկյան և քառակուսու պարագիծն ու մակերեսը։ Վանդակավոր ցանցի վրա տեսնում ենք, որ պարագիծը եզրագծի երկարությունն է, իսկ մակերեսը՝ ներսի վանդակների քանակը։",
   "objectives": [
@@ -407,9 +407,30 @@
       "initialHeight": 4
     },
     "presets": [
-      { "id": "rect-6-4", "label": "6 × 4", "values": [6, 4] },
-      { "id": "square-5-5", "label": "Քառակուսի 5 × 5", "values": [5, 5] },
-      { "id": "rect-3-3", "label": "3 × 3", "values": [3, 3] }
+      {
+        "id": "rect-6-4",
+        "label": "6 × 4",
+        "values": [
+          6,
+          4
+        ]
+      },
+      {
+        "id": "square-5-5",
+        "label": "Քառակուսի 5 × 5",
+        "values": [
+          5,
+          5
+        ]
+      },
+      {
+        "id": "rect-3-3",
+        "label": "3 × 3",
+        "values": [
+          3,
+          3
+        ]
+      }
     ],
     "missions": [
       {
@@ -417,7 +438,10 @@
         "prompt": "Կառուցիր այնպիսի ուղղանկյուն, որի մակերեսը 18 է։",
         "hint": "Ընտրիր երկու թիվ, որոնց արտադրյալը 18 է (օրինակ՝ 6 և 3 կամ 9 և 2)։",
         "checks": [
-          { "type": "rectMeasures", "area": 18 }
+          {
+            "type": "rectMeasures",
+            "area": 18
+          }
         ]
       },
       {
@@ -425,7 +449,11 @@
         "prompt": "Կառուցիր ուղղանկյուն, որի պարագիծը 20 է, իսկ մակերեսը՝ 24։",
         "hint": "Կողմերի գումարը 20 ÷ 2 = 10 է։ Ո՞ր երկու թվերն են գումարվում 10-ի և բազմապատկվում՝ 24-ի։",
         "checks": [
-          { "type": "rectMeasures", "area": 24, "perimeter": 20 }
+          {
+            "type": "rectMeasures",
+            "area": 24,
+            "perimeter": 20
+          }
         ]
       },
       {
@@ -433,7 +461,11 @@
         "prompt": "Կառուցիր քառակուսի, որի մակերեսը 16 է, իսկ պարագիծը՝ 16։",
         "hint": "Քառակուսու կողմը a-ն է, ուստի a · a = 16։ Ո՞ր թիվն է, որ ինքն իրենով բազմապատկած՝ 16 է տալիս։",
         "checks": [
-          { "type": "rectMeasures", "area": 16, "perimeter": 16 }
+          {
+            "type": "rectMeasures",
+            "area": 16,
+            "perimeter": 16
+          }
         ]
       },
       {
@@ -441,7 +473,11 @@
         "prompt": "Կառուցիր ուղղանկյուն, որի պարագիծը 12 է, իսկ մակերեսը՝ հնարավորինս մեծ։",
         "hint": "Կողմերի գումարը 6 է։ Համեմատիր 5 × 1, 4 × 2 և 3 × 3 ուղղանկյունների մակերեսները։",
         "checks": [
-          { "type": "rectMeasures", "area": 9, "perimeter": 12 }
+          {
+            "type": "rectMeasures",
+            "area": 9,
+            "perimeter": 12
+          }
         ]
       }
     ]
@@ -453,13 +489,30 @@
         "label": "Ուղղանկյան մակերեսի հաշվում",
         "description": "Գտիր ուղղանկյան մակերեսը՝ տրված կողմերով։",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 12, "step": 1 },
-          "b": { "type": "int", "min": 1, "max": 12, "step": 1 },
-          "area": { "type": "derived", "expression": "{{a}} * {{b}}" }
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 12,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 12,
+            "step": 1
+          },
+          "area": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
         },
         "constraints": {
-          "integer": ["{{area}}"],
-          "positive": ["{{area}}"],
+          "integer": [
+            "{{area}}"
+          ],
+          "positive": [
+            "{{area}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ուղղանկյան կողմերն են {{a}} սմ և {{b}} սմ։ Որքա՞ն է նրա մակերեսը։",
@@ -480,14 +533,34 @@
         "label": "Ուղղանկյան պարագծի հաշվում",
         "description": "Գտիր ուղղանկյան պարագիծը՝ տրված կողմերով։",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 12, "step": 1 },
-          "b": { "type": "int", "min": 1, "max": 12, "step": 1 },
-          "sum": { "type": "derived", "expression": "{{a}} + {{b}}" },
-          "perim": { "type": "derived", "expression": "2 * {{sum}}" }
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 12,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 12,
+            "step": 1
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          },
+          "perim": {
+            "type": "derived",
+            "expression": "2 * {{sum}}"
+          }
         },
         "constraints": {
-          "integer": ["{{perim}}"],
-          "positive": ["{{perim}}"],
+          "integer": [
+            "{{perim}}"
+          ],
+          "positive": [
+            "{{perim}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ուղղանկյան կողմերն են {{a}} սմ և {{b}} սմ։ Որքա՞ն է նրա պարագիծը։",
@@ -508,12 +581,24 @@
         "label": "Քառակուսու պարագծի հաշվում",
         "description": "Գտիր քառակուսու պարագիծը՝ ըստ կողմի երկարության։",
         "variables": {
-          "side": { "type": "int", "min": 1, "max": 20, "step": 1 },
-          "perim": { "type": "derived", "expression": "4 * {{side}}" }
+          "side": {
+            "type": "int",
+            "min": 1,
+            "max": 20,
+            "step": 1
+          },
+          "perim": {
+            "type": "derived",
+            "expression": "4 * {{side}}"
+          }
         },
         "constraints": {
-          "integer": ["{{perim}}"],
-          "positive": ["{{perim}}"],
+          "integer": [
+            "{{perim}}"
+          ],
+          "positive": [
+            "{{perim}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Քառակուսու կողմը {{side}} սմ է։ Ինչի՞ է հավասար նրա պարագիծը։",
@@ -534,12 +619,24 @@
         "label": "Քառակուսու մակերեսի հաշվում",
         "description": "Գտիր քառակուսու մակերեսը՝ ըստ կողմի երկարության։",
         "variables": {
-          "side": { "type": "int", "min": 1, "max": 15, "step": 1 },
-          "area": { "type": "derived", "expression": "{{side}} * {{side}}" }
+          "side": {
+            "type": "int",
+            "min": 1,
+            "max": 15,
+            "step": 1
+          },
+          "area": {
+            "type": "derived",
+            "expression": "{{side}} * {{side}}"
+          }
         },
         "constraints": {
-          "integer": ["{{area}}"],
-          "positive": ["{{area}}"],
+          "integer": [
+            "{{area}}"
+          ],
+          "positive": [
+            "{{area}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Քառակուսու կողմը {{side}} սմ է։ Որքա՞ն է նրա մակերեսը։",
@@ -560,13 +657,31 @@
         "label": "Բաց թողնված կողմը՝ ըստ պարագծի",
         "description": "Գտիր ուղղանկյան մյուս կողմը, երբ հայտնի են պարագիծը և մի կողմը։",
         "variables": {
-          "a": { "type": "int", "min": 2, "max": 12, "step": 1 },
-          "b": { "type": "int", "min": 2, "max": 12, "step": 1 },
-          "perim": { "type": "derived", "expression": "2 * ({{a}} + {{b}})" },
-          "half": { "type": "derived", "expression": "{{perim}} / 2" }
+          "a": {
+            "type": "int",
+            "min": 2,
+            "max": 12,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 12,
+            "step": 1
+          },
+          "perim": {
+            "type": "derived",
+            "expression": "2 * ({{a}} + {{b}})"
+          },
+          "half": {
+            "type": "derived",
+            "expression": "{{perim}} / 2"
+          }
         },
         "constraints": {
-          "integer": ["{{half}}"],
+          "integer": [
+            "{{half}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ուղղանկյան պարագիծը {{perim}} սմ է, իսկ մի կողմը՝ {{a}} սմ։ Գտիր մյուս կողմը։",
@@ -587,12 +702,27 @@
         "label": "Բաց թողնված կողմը՝ ըստ մակերեսի",
         "description": "Գտիր ուղղանկյան մյուս կողմը, երբ հայտնի են մակերեսը և մի կողմը։",
         "variables": {
-          "a": { "type": "int", "min": 2, "max": 12, "step": 1 },
-          "b": { "type": "int", "min": 2, "max": 12, "step": 1 },
-          "area": { "type": "derived", "expression": "{{a}} * {{b}}" }
+          "a": {
+            "type": "int",
+            "min": 2,
+            "max": 12,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 12,
+            "step": 1
+          },
+          "area": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
         },
         "constraints": {
-          "integer": ["{{area}}"],
+          "integer": [
+            "{{area}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ուղղանկյան մակերեսը {{area}} սմ² է, իսկ մի կողմը՝ {{a}} սմ։ Գտիր մյուս կողմը։",
@@ -613,13 +743,30 @@
         "label": "Խնդիր՝ ցանկապատի երկարություն",
         "description": "Կիրառական խնդիր՝ ուղղանկյուն հողամասի շրջապատի մասին։",
         "variables": {
-          "a": { "type": "int", "min": 5, "max": 40, "step": 1 },
-          "b": { "type": "int", "min": 3, "max": 30, "step": 1 },
-          "perim": { "type": "derived", "expression": "2 * ({{a}} + {{b}})" }
+          "a": {
+            "type": "int",
+            "min": 5,
+            "max": 40,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 3,
+            "max": 30,
+            "step": 1
+          },
+          "perim": {
+            "type": "derived",
+            "expression": "2 * ({{a}} + {{b}})"
+          }
         },
         "constraints": {
-          "integer": ["{{perim}}"],
-          "positive": ["{{perim}}"],
+          "integer": [
+            "{{perim}}"
+          ],
+          "positive": [
+            "{{perim}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ուղղանկյուն հողամասի երկարությունը {{a}} մ է, լայնությունը՝ {{b}} մ։ Քանի՞ մետր ցանկապատ է պետք հողամասը ամբողջությամբ շրջապատելու համար։",
@@ -640,13 +787,30 @@
         "label": "Խնդիր՝ սալիկների քանակ",
         "description": "Կիրառական խնդիր՝ ուղղանկյուն հատակի մակերեսի մասին։",
         "variables": {
-          "a": { "type": "int", "min": 2, "max": 10, "step": 1 },
-          "b": { "type": "int", "min": 2, "max": 10, "step": 1 },
-          "area": { "type": "derived", "expression": "{{a}} * {{b}}" }
+          "a": {
+            "type": "int",
+            "min": 2,
+            "max": 10,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 10,
+            "step": 1
+          },
+          "area": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
         },
         "constraints": {
-          "integer": ["{{area}}"],
-          "positive": ["{{area}}"],
+          "integer": [
+            "{{area}}"
+          ],
+          "positive": [
+            "{{area}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Սենյակի հատակը ուղղանկյուն է՝ {{a}} մ երկարությամբ և {{b}} մ լայնությամբ։ Քանի՞ սալիկ է պետք հատակը ամբողջությամբ ծածկելու համար, եթե մեկ սալիկը 1 մ² է։",
@@ -668,11 +832,30 @@
         "description": "Ընտրիր այն պնդումը, որն սխալ է ուղղանկյան չափերի մասին։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 2, "max": 9, "step": 1 },
-          "b": { "type": "int", "min": 2, "max": 9, "step": 1 },
-          "sum": { "type": "derived", "expression": "{{a}} + {{b}}" },
-          "perim": { "type": "derived", "expression": "2 * {{sum}}" },
-          "area": { "type": "derived", "expression": "{{a}} * {{b}}" }
+          "a": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          },
+          "perim": {
+            "type": "derived",
+            "expression": "2 * {{sum}}"
+          },
+          "area": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
         },
         "prompt": "Ուղղանկյան կողմերն են {{a}} սմ և {{b}} սմ։ Ո՞ր պնդումն է սխալ։",
         "choices": [
@@ -710,12 +893,39 @@
         "description": "Բացահայտիր, թե ինչ սխալ է թույլ տրվել պարագծի հաշվարկում։",
         "kind": "choice",
         "variables": {
-          "name": { "type": "pick", "values": ["Արամը", "Անին", "Տիգրանը", "Մանեն"] },
-          "a": { "type": "int", "min": 2, "max": 9, "step": 1 },
-          "b": { "type": "int", "min": 2, "max": 9, "step": 1 },
-          "sum": { "type": "derived", "expression": "{{a}} + {{b}}" },
-          "perim": { "type": "derived", "expression": "2 * {{sum}}" },
-          "area": { "type": "derived", "expression": "{{a}} * {{b}}" }
+          "name": {
+            "type": "pick",
+            "values": [
+              "Արամը",
+              "Անին",
+              "Տիգրանը",
+              "Մանեն"
+            ]
+          },
+          "a": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          },
+          "perim": {
+            "type": "derived",
+            "expression": "2 * {{sum}}"
+          },
+          "area": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
         },
         "prompt": "{{name}} ուղղանկյան պարագիծը հաշվեց այսպես՝ P = {{a}} × {{b}} = {{area}} սմ։ Ո՞րն է նրա սխալը։",
         "choices": [
@@ -753,10 +963,26 @@
         "description": "Բացատրիր, թե ինչու ուղղանկյան պարագիծը հաշվվում է 2 × (a + b) բանաձևով։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 2, "max": 9, "step": 1 },
-          "b": { "type": "int", "min": 2, "max": 9, "step": 1 },
-          "sum": { "type": "derived", "expression": "{{a}} + {{b}}" },
-          "perim": { "type": "derived", "expression": "2 * {{sum}}" }
+          "a": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          },
+          "perim": {
+            "type": "derived",
+            "expression": "2 * {{sum}}"
+          }
         },
         "prompt": "Ինչո՞ւ {{a}} սմ և {{b}} սմ կողմերով ուղղանկյան պարագիծը հաշվում ենք 2 × ({{a}} + {{b}}) բանաձևով։",
         "choices": [
@@ -794,10 +1020,26 @@
         "description": "Բացատրիր, թե ինչու ուղղանկյան մակերեսը հաշվվում է բազմապատկմամբ։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 2, "max": 9, "step": 1 },
-          "b": { "type": "int", "min": 2, "max": 9, "step": 1 },
-          "sum": { "type": "derived", "expression": "{{a}} + {{b}}" },
-          "area": { "type": "derived", "expression": "{{a}} * {{b}}" }
+          "a": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 9,
+            "step": 1
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          },
+          "area": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
         },
         "prompt": "Ինչո՞ւ {{a}} սմ և {{b}} սմ կողմերով ուղղանկյան մակերեսը հաշվում ենք {{a}} × {{b}} բազմապատկումով։",
         "choices": [
@@ -835,12 +1077,38 @@
         "description": "Համեմատիր երկու ուղղանկյունների պարագծերը։",
         "kind": "compare",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 9, "step": 1 },
-          "b": { "type": "int", "min": 1, "max": 9, "step": 1 },
-          "c": { "type": "int", "min": 1, "max": 9, "step": 1 },
-          "d": { "type": "int", "min": 1, "max": 9, "step": 1 },
-          "p1": { "type": "derived", "expression": "2 * ({{a}} + {{b}})" },
-          "p2": { "type": "derived", "expression": "2 * ({{c}} + {{d}})" }
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "c": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "d": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "p1": {
+            "type": "derived",
+            "expression": "2 * ({{a}} + {{b}})"
+          },
+          "p2": {
+            "type": "derived",
+            "expression": "2 * ({{c}} + {{d}})"
+          }
         },
         "prompt": "Համեմատիր երկու ուղղանկյունների պարագծերը և ընտրիր ճիշտ նշանը (<, = կամ >)։",
         "compare": {

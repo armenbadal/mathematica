@@ -132,7 +132,7 @@ export type LabMissionRule =
   | { type: 'operatorAt'; index: number; operator: ArithmeticOperator }
   | { type: 'convertedEquals'; target: number }
   | { type: 'scaleStepEquals'; target: number }
-  | { type: 'modeEquals'; mode: 'whole-known' | 'part-known' }
+  | { type: 'modeEquals'; mode: 'whole-known' | 'part-known' | 'construct' | 'measure' }
   | { type: 'unitSelected'; role: 'from' | 'to'; unit: string }
   | { type: 'errorStepEquals'; stepId: string }
   | { type: 'scenarioSelected'; index: number };
@@ -336,6 +336,8 @@ export interface AngleBuilderLab extends LabBase {
     step?: number;
     initialAngle: number;
     targetAngle?: number;
+    mode?: 'construct' | 'measure' | 'both';
+    measureAngle?: number;
   };
 }
 
@@ -363,6 +365,7 @@ export interface GeometryExplorerLab extends LabBase {
   type: 'geometry-explorer';
   config: {
     unit?: string;
+    shapes?: string[];
   };
 }
 
@@ -1041,8 +1044,8 @@ function parseMissionRule(raw: unknown, path: string): LabMissionRule {
       return { type, index: requireNumber(record, 'index', path, { integer: true, min: 0 }) };
     case 'modeEquals': {
       const mode = requireString(record, 'mode', path);
-      if (mode !== 'whole-known' && mode !== 'part-known') {
-        fail(`${path}.mode`, 'պետք է լինի «whole-known» կամ «part-known»');
+      if (mode !== 'whole-known' && mode !== 'part-known' && mode !== 'construct' && mode !== 'measure') {
+        fail(`${path}.mode`, 'պետք է լինի «whole-known», «part-known», «construct» կամ «measure»');
       }
       return { type, mode };
     }
@@ -1625,6 +1628,15 @@ function parseLab(raw: unknown, path: string): LabConfig {
     const maxAngle = optionalNumber(config, 'maxAngle', `${path}.config`, { integer: true, min: minAngle + 1, max: 180 }) ?? 180;
     const step = optionalNumber(config, 'step', `${path}.config`, { integer: true, min: 1, max: 30 }) ?? 5;
     const initialAngle = requireNumber(config, 'initialAngle', `${path}.config`, { integer: true, min: minAngle, max: maxAngle });
+    const modeRaw = optionalString(config, 'mode', `${path}.config`) ?? 'construct';
+    if (modeRaw !== 'construct' && modeRaw !== 'measure' && modeRaw !== 'both') {
+      fail(`${path}.config.mode`, 'պետք է լինի «construct», «measure» կամ «both»');
+    }
+    const measureAngle = optionalNumber(config, 'measureAngle', `${path}.config`, {
+      integer: true,
+      min: minAngle,
+      max: maxAngle,
+    });
     return {
       type, title, description, missions, presets,
       config: {
@@ -1633,6 +1645,8 @@ function parseLab(raw: unknown, path: string): LabConfig {
         step,
         initialAngle,
         targetAngle: optionalNumber(config, 'targetAngle', `${path}.config`, { integer: true, min: minAngle, max: maxAngle }),
+        mode: modeRaw as 'construct' | 'measure' | 'both',
+        measureAngle,
       },
     };
   }
@@ -1658,13 +1672,40 @@ function parseLab(raw: unknown, path: string): LabConfig {
   }
 
   if (type === 'geometry-explorer') {
+    const shapes = optionalStringArray(config, 'shapes', `${path}.config`);
+    const allowedShapes = [
+      'open-broken-line',
+      'equilateral',
+      'isosceles',
+      'scalene',
+      'right-triangle',
+      'obtuse-triangle',
+      'quadrilateral',
+      'hexagon',
+      'circle',
+      'parallel-lines',
+      'perpendicular-lines',
+      'intersecting-lines',
+      'circle-arc',
+    ];
+    if (shapes) {
+      for (const shape of shapes) {
+        if (!allowedShapes.includes(shape)) {
+          fail(`${path}.config.shapes`, `անհայտ պատկեր՝ ${shape}`);
+        }
+      }
+      assertUnique(shapes, `${path}.config.shapes`);
+    }
     return {
       type,
       title,
       description,
       missions,
       presets,
-      config: { unit: optionalString(config, 'unit', `${path}.config`) },
+      config: {
+        unit: optionalString(config, 'unit', `${path}.config`),
+        shapes,
+      },
     };
   }
 

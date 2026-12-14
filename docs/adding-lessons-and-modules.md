@@ -240,7 +240,7 @@ src/data/
 
 ## Քայլ 4․ Լաբորատորիա
 
-Աջակցվում են տասնութ տեսակ՝ `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder`, `area-grid`, `order-of-operations`, `unit-converter`, `error-spotter`, `fraction-equivalence`, `mixed-number`, `angle-builder`, `geometry-builder`, `circle-builder`, `geometry-explorer`, `data-graph`, `clock-time` և `fraction-operations`։ `geometry-explorer`-ը տեսողականորեն ներկայացնում է բաց բեկյալը, բազմանկյունները, եռանկյունների տեսակները և շրջանագծի շառավիղն ու տրամագիծը։ Բոլոր լաբորատորիաները կարող են ունենալ ոչ պարտադիր `missions` և `presets` զանգվածներ։
+Աջակցվում են տասնութ տեսակ՝ `equalizer`, `path-builder`, `place-value`, `number-line`, `fraction-builder`, `area-grid`, `order-of-operations`, `unit-converter`, `error-spotter`, `fraction-equivalence`, `mixed-number`, `angle-builder`, `geometry-builder`, `circle-builder`, `geometry-explorer`, `data-graph`, `clock-time` և `fraction-operations`։ `geometry-explorer`-ը տեսողականորեն ներկայացնում է բաց բեկյալը, բազմանկյունները, եռանկյունների տեսակները, շրջանագիծն ու աղեղը, ինչպես նաև զուգահեռ, ուղղահայաց և հատվող ուղիղները։ Բոլոր լաբորատորիաները կարող են ունենալ ոչ պարտադիր `missions` և `presets` զանգվածներ։
 
 Լաբորատորիաների ռեժիսորները բաժանված են `src/ui/labs/` պանակում․ `registry.ts`-ը միացնում է `type` դաշտը համապատասխան մոդուլին։ Կոդը չի պարունակում դասերի ցանկ կամ դասին հատուկ տեքստ․ ամեն ինչ գալիս է JSON-ից։
 
@@ -276,7 +276,7 @@ src/data/
 | `operatorAt` | `index` դիրքի գործողությունը հավասար է `operator`-ին (`+`, `-`, `*`, `/`)։ `fraction-operations`-ում index `0`-ն ընթացիկ գործողությունն է։ |
 | `convertedEquals` | Փոխարկված արժեքը հավասար է `target`-ի (`unit-converter`)։ |
 | `scaleStepEquals` | Սանդղակի ընթացիկ քայլը հավասար է `target`-ի (`data-graph`)։ |
-| `modeEquals` | Ցուցադրման ռեժիմը `whole-known` կամ `part-known` է (`fraction-builder`)։ |
+| `modeEquals` | Ցուցադրման ռեժիմը `whole-known` / `part-known` (`fraction-builder`) կամ `construct` / `measure` (`angle-builder`) է։ |
 | `unitSelected` | `from` կամ `to` միավորը հավասար է `unit` id-ին։ |
 | `errorStepEquals` | Ընտրված սխալ քայլի id-ն հավասար է `stepId`-ին (`error-spotter`)։ |
 | `scenarioSelected` | Ընթացիկ սցենարի ինդեքսը հավասար է `index`-ին։ |
@@ -496,6 +496,51 @@ src/data/
 ### area-grid
 
 Ուղղանկյան պարագծի և մակերեսի ինտերակտիվ վանդակավոր ցանց (`maxWidth`: 2–14, `maxHeight`: 2–12)։
+
+### angle-builder
+
+Անկյունաչափով անկյան մոդել՝ 0°–180° սանդղակով, շարժվող կողմով և արդյունքի քարտերով։
+
+```json
+{
+  "type": "angle-builder",
+  "title": "Անկյունաչափ․ չափում և կառուցում",
+  "description": "Կառուցի՛ր տրված չափով անկյուն կամ չափի՛ր տրված անկյունը։",
+  "config": {
+    "minAngle": 0,
+    "maxAngle": 180,
+    "step": 5,
+    "initialAngle": 40,
+    "targetAngle": 65,
+    "measureAngle": 125,
+    "mode": "both"
+  }
+}
+```
+
+- `mode`՝ `construct` (կառուցում), `measure` (չափում սանդղակից) կամ `both` (երկու ռեժիմների փոխարկում)։ Լռելյայն՝ `construct`։
+- `measureAngle`՝ «Չափել» ռեժիմում ցուցադրվող անկյան իրական չափը (ոչ պարտադիր, լռելյայն՝ `initialAngle`)։ Այն չի ցուցադրվում աշակերտին, ստուգվում է մուտքագրված պատասխանով։
+- `targetAngle`՝ կառուցման ռեժիմի նպատակային ցուցումը։
+- Mission-ներում `valueEquals index 0`-ը ստուգում է կառուցված կամ մուտքագրված անկյունը, իսկ `modeEquals`-ը՝ ընթացիկ ռեժիմը (`construct` / `measure`)։
+
+### geometry-explorer
+
+Պատկերների և ուղիղների փոխհարաբերությունների դիտարկիչ։ Աջակցում է բաց բեկյալ, եռանկյունների տեսակներ, քառանկյուն, վեցանկյուն, շրջանագիծ, աղեղով շրջանագիծ, զուգահեռ/ուղղահայաց/հատվող ուղիղներ։ Աղեղով շրջանագծի վրա կարելի է սեղմել փոքր կամ մեծ աղեղի վրա։
+
+```json
+{
+  "type": "geometry-explorer",
+  "title": "Պատկերներ, շրջանագիծ և աղեղ",
+  "description": "Ընտրիր պատկերը և դիտիր նրա հատկությունները։",
+  "config": {
+    "unit": "սմ",
+    "shapes": ["circle", "circle-arc", "parallel-lines", "perpendicular-lines"]
+  }
+}
+```
+
+- `shapes`՝ ցուցադրվող պատկերների ոչ պարտադիր ցանկ։ Թույլատրելի id-ներն են՝ `open-broken-line`, `equilateral`, `isosceles`, `scalene`, `right-triangle`, `obtuse-triangle`, `quadrilateral`, `hexagon`, `circle`, `parallel-lines`, `perpendicular-lines`, `intersecting-lines`, `circle-arc`։ Բացակայելիս ցուցադրվում են բոլորը։
+- Mission-ների `values`-ը՝ `[ընտրված պատկերի ինդեքսը ընդհանուր ցանկում, ընտրված աղեղը (0՝ փոքր, 1՝ մեծ, -1՝ ընտրված չէ)]`։ Օրինակ՝ `parallel-lines`-ը ինդեքս `9` է, `perpendicular-lines`-ը՝ `10`, `intersecting-lines`-ը՝ `11`, `circle`-ը՝ `8`, `circle-arc`-ը՝ `12`։
 
 ### order-of-operations
 

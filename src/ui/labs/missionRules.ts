@@ -10,7 +10,7 @@ export interface LabSnapshot {
   operators?: string[];
   converted?: number;
   scaleStep?: number;
-  mode?: 'whole-known' | 'part-known';
+  mode?: 'whole-known' | 'part-known' | 'construct' | 'measure';
   fromUnit?: string;
   toUnit?: string;
   selectedStepId?: string | null;

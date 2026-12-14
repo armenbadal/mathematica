@@ -92,10 +92,28 @@
 .shape-toggle { display: flex; gap: 0.55rem; flex-wrap: wrap; }
 .shape-toggle .is-active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
 
-.angle-svg { max-height: 210px; }
+.angle-svg { display: block; width: 100%; max-width: 420px; max-height: 290px; }
 .angle-line, .angle-arm { stroke: #314452; stroke-width: 8; stroke-linecap: round; }
 .angle-arm { stroke: var(--primary); }
 .angle-arc { fill: none; stroke: #c98a2e; stroke-width: 5; }
+.angle-mode-toggle { margin-bottom: 0.35rem; }
+.angle-measure-answer { display: grid; gap: 0.5rem; }
+.angle-measure-label { font-size: 0.86rem; font-weight: 700; color: var(--text-soft); }
+.angle-measure-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.angle-measure-input {
+  width: 6rem;
+  padding: 0.45rem 0.55rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+}
+.angle-measure-unit { font-size: 1.1rem; font-weight: 800; }
+.angle-measure-feedback { margin: 0; min-height: 1.3rem; font-weight: 700; color: var(--text-soft); }
+.angle-measure-feedback.is-success { color: var(--success); }
+.angle-measure-feedback.is-error { color: var(--danger); }
 
 .geometry-shape {
   display: block;
@@ -139,6 +157,7 @@
 .geometry-explorer-circle { fill: none; stroke: var(--primary); stroke-width: 4; }
 .geometry-explorer-radius { stroke: var(--success); stroke-width: 4; stroke-linecap: round; }
 .geometry-explorer-diameter { stroke: var(--danger); stroke-width: 3; stroke-dasharray: 8 5; }
+.geometry-explorer-arc-hit { pointer-events: stroke; cursor: pointer; }
 .geometry-explorer-summary { margin: 0.75rem 0 0; text-align: center; font-weight: 700; }
 
 .circle-shape {

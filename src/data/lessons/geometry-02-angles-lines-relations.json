@@ -2,15 +2,16 @@
   "id": "geometry-02-angles-lines-relations",
   "moduleId": "geometry",
   "order": 2,
-  "title": "Անկյուններ, զուգահեռ և ուղղահայաց գծեր",
-  "description": "Սովորում ենք ճանաչել ուղիղ, սուր և բութ անկյունները, ինչպես նաև տարբերել զուգահեռ և ուղղահայաց գծերը և գտնել տրամաբանական-երկրաչափական սխալները։",
+  "title": "Անկյուններ, անկյունների չափում և կառուցում",
+  "description": "Սովորում ենք ճանաչել անկյունների տեսակները, չափել անկյունները անկյունաչափով, կառուցել տրված աստիճանային չափով անկյուն և ստուգել չափման արդյունքը։",
   "objectives": [
-    "Ճանաչել սուր, ուղիղ և բութ անկյունները՝ դրանց չափը համեմատելով 90°-ի և 180°-ի հետ։",
-    "Տարբերել հատվող, ուղղահայաց և զուգահեռ ուղիղները։",
-    "Գտնել անկյան լրացումը մինչև 90° և լուծել պարզ անկյունային խնդիրներ։",
-    "Գտնել սխալ պնդումը կամ սխալ եզրակացությունը երկրաչափական դատողության մեջ։"
+    "Ճանաչել սուր, ուղիղ, բութ և փռված անկյունները՝ դրանք համեմատելով 90°-ի և 180°-ի հետ։",
+    "Բացատրել անկյունաչափի կառուցվածքը և այն ճիշտ տեղադրել անկյան գագաթի ու կողմերի նկատմամբ։",
+    "Չափել անկյան աստիճանային չափը անկյունաչափով և ստուգել արդյունքը։",
+    "Կառուցել տրված աստիճանային չափով անկյուն անկյունաչափի և քանոնի օգնությամբ։",
+    "Գտնել անկյան լրացումը մինչև 90° և բացահայտել չափման տարածված սխալները։"
   ],
-  "estimatedMinutes": 25,
+  "estimatedMinutes": 45,
   "mascot": {
     "character": "mathos",
     "pose": "book",
@@ -88,187 +89,374 @@
       ]
     },
     {
-      "id": "parallel-and-perpendicular",
-      "title": "Հատվող, ուղղահայաց և զուգահեռ ուղիղներ",
+      "id": "protractor-measurement",
+      "title": "Անկյան չափումը անկյունաչափով",
       "paragraphs": [
-        "Նույն հարթության վրա գտնվող երկու ուղիղ կամ հատվում են, կամ չեն հատվում։ Եթե ուղիղները հատվում են և հատման անկյունը 90° է, ասում են, որ դրանք ուղղահայաց են միմյանց։",
-        "Եթե նույն հարթության վրա գտնվող երկու ուղիղ չեն հատվում, որքան էլ դրանք երկարացնենք, ապա դրանք զուգահեռ են։ Օրինակ՝ երկաթուղու երկու ռելսերը միմյանց զուգահեռ են։"
+        "Անկյան աստիճանային չափը որոշում են հատուկ գործիքով՝ անկյունաչափով։ Անկյունաչափը կիսաշրջանի ձև ունի և բաժանված է $180$ հավասար մասերի՝ աստիճանների։ Սանդղակի վրա թվերը գրվում են $0$-ից մինչև $180$ (հաճախ երկու հակառակ ուղղությամբ՝ ներքին և արտաքին սանդղակներով)։",
+        "Անկյունը չափելու համար անկյունաչափի կենտրոնը դնում ենք անկյան գագաթին, իսկ զրոյական գիծը՝ անկյան այն կողմի երկայնքով, որից սկսում ենք հաշվել։ Ապա նայում ենք, թե անկյան մյուս կողմն անկյունաչափի որ բաժանման միջով է անցնում։",
+        "Կարդում ենք այն սանդղակի ցուցմունքը, որը $0$-ից սկսվում է զրոյական գծի կողմում։ Եթե զրոյական գիծը դրված է աջ կողմում, օգտվում ենք $0$-ից $180$ աճող սանդղակից. եթե ձախ կողմում՝ հակառակ սանդղակից։"
       ],
       "bullets": [
-        "Ուղղահայաց ուղիղները հատվում են և կազմում չորս ուղիղ անկյուն։",
-        "Զուգահեռ ուղիղները նույն հարթության վրա են և չեն հատվում։",
-        "Ուղղանկյան հարակից կողմերը ուղղահայաց են, իսկ հանդիպակաց կողմերը՝ զուգահեռ։"
+        "Կենտրոնը՝ գագաթին, զրոյական գիծը՝ անկյան մի կողմի վրա։",
+        "Կարդա՛ այն սանդղակով, որի $0$-ն համընկնում է զրոյական գծի հետ։",
+        "Արդյունքը ստուգի՛ր՝ անկյունը սուր է, ուղիղ, թե բութ։"
       ],
-      "rule": "Հարթության վրա երկու ուղիղ կամ հատվում են, կամ զուգահեռ են։",
+      "rule": "Անկյունաչափի կենտրոնը դիր անկյան գագաթին, զրոյական գիծը՝ անկյան մի կողմի երկայնքով, և կարդա՛ մյուս կողմին համապատասխանող աստիճանը ճիշտ սանդղակից։",
+      "callout": {
+        "kind": "tip",
+        "title": "Երկու սանդղակներ",
+        "text": "Անկյունաչափի վրա հաճախ կան երկու սանդղակներ՝ $0$–$180$ և $180$–$0$։ Սխալ սանդղակից կարդալու դեպքում $65°$-ի փոխարեն կարելի է ստանալ $115°$․ $180 - 65 = 115$։"
+      },
       "workedExample": {
-        "title": "Ինչպե՞ս որոշել ուղիղների դիրքը",
-        "problem": "Երկու ուղիղ հատվում են, և հատման անկյունը 90° է։ Ի՞նչ փոխադարձ դիրք ունեն դրանք։",
+        "title": "Չափենք 65° անկյունը",
+        "problem": "Անկյունաչափի կենտրոնը համընկնում է անկյան գագաթին, զրոյական գիծը՝ անկյան աջ կողմի հետ։ Անկյան մյուս կողմն անցնում է $65°$ և $115°$ նշանների միջով։ Ի՞նչն է անկյան չափը։",
         "steps": [
           {
-            "label": "Քայլ 1",
-            "text": "Ուղիղները հատվում են, ուստի դրանք զուգահեռ չեն։"
+            "label": "Քայլ 1 · Ընտրում ենք սանդղակը",
+            "text": "Զրոյական գիծը աջ կողմում է, ուստի կարդում ենք աջից $0$-ից աճող սանդղակով։"
           },
           {
-            "label": "Քայլ 2",
-            "text": "Հատման անկյունը 90° է, ուստի ուղիղները ուղղահայաց են։"
+            "label": "Քայլ 2 · Կարդում ենք ցուցմունքը",
+            "text": "Այդ սանդղակով անկյան երկրորդ կողմը համապատասխանում է $65°$-ի։"
+          },
+          {
+            "label": "Քայլ 3 · Ստուգում ենք",
+            "text": "$65° < 90°$, ուստի անկյունը սուր է, ինչը համապատասխանում է նկարին։"
           }
         ],
-        "conclusion": "Ուղիղները ուղղահայաց են։"
+        "conclusion": "Անկյան չափը $65°$ է։"
       },
       "checkIn": {
-        "prompt": "Ի՞նչ չափ ունի երկու ուղղահայաց ուղիղների հատման անկյունը։",
+        "prompt": "Անկյան մի կողմը համընկնում է անկյունաչափի $0°$ գծի հետ (զրոյական գիծը աջ կողմում է)։ Մյուս կողմն անցնում է $120°$ նշանի միջով։ Որքա՞ն է անկյան չափը։",
         "options": [
           {
             "id": "a",
-            "text": "90°",
+            "text": "$120°$",
             "correct": true,
-            "feedback": "Ճիշտ է․ ուղղահայաց ուղիղները կազմում են 90° (ուղիղ) անկյուն։"
+            "feedback": "Ճիշտ է․ զրոյական գիծը աջ կողմում է, ուստի կարդում ենք $0$-ից աճող սանդղակով՝ $120°$։"
           },
           {
             "id": "b",
-            "text": "45°",
+            "text": "$60°$",
             "correct": false,
-            "feedback": "45°-ը սուր անկյուն է։ Ուղղահայացության դեպքում հատման անկյունը 90° է։"
+            "feedback": "$60°$-ը $180 - 120$-ն է․ սա հակառակ սանդղակի ցուցմունքն է, ոչ թե զրոյական գծի կողմում գտնվող սանդղակինը։"
           },
           {
             "id": "c",
-            "text": "180°",
+            "text": "$90°$",
             "correct": false,
-            "feedback": "180°-ը փռված անկյուն է, ոչ թե ուղղահայացության չափ։"
+            "feedback": "$90°$-ը ուղիղ անկյունն է, իսկ $120°$-ը մեծ է նրանից՝ բութ անկյուն է։"
           }
         ]
       },
       "diagrams": [
         {
           "type": "inline-svg",
-          "ariaLabel": "Զուգահեռ և ուղղահայաց գծերի օրինակներ",
-          "caption": "Ձախում՝ զուգահեռ ուղիղներ, աջում՝ ուղղահայաց ուղիղներ՝ 90° նշանով։",
-          "svg": "<svg viewBox='0 0 600 165' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='580' height='145' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><line x1='50' y1='52' x2='250' y2='52' stroke='#4f46e5' stroke-width='3'/><line x1='50' y1='96' x2='250' y2='96' stroke='#4f46e5' stroke-width='3'/><text x='150' y='132' text-anchor='middle' font-size='10.4' font-weight='bold' fill='#4f46e5'>Զուգահեռ գծեր</text><line x1='350' y1='84' x2='530' y2='84' stroke='#0f766e' stroke-width='3'/><line x1='440' y1='26' x2='440' y2='122' stroke='#0f766e' stroke-width='3'/><polyline points='440,68 456,68 456,84' fill='none' stroke='#0f766e' stroke-width='2'/><text x='440' y='142' text-anchor='middle' font-size='10.4' font-weight='bold' fill='#0f766e'>Ուղղահայաց գծեր (90°)</text></svg>"
+          "ariaLabel": "Անկյունաչափի կառուցվածքը՝ 0-ից 180 աստիճան սանդղակ, կենտրոն և զրոյական գիծ",
+          "caption": "Անկյունաչափը կիսաշրջան է՝ $0°$-ից $180°$ աստիճանային սանդղակով։ Կենտրոնը համապատասխանում է անկյան գագաթին, իսկ զրոյական գիծը՝ անկյան մի կողմին։",
+          "svg": "<svg viewBox='0 0 560 310' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><path d='M 110 245 A 170 170 0 0 1 450 245 Z' fill='#f1f5f9' fill-opacity='0.82' stroke='#64748b' stroke-width='1.5'/><line x1='436.00' y1='245.00' x2='450.00' y2='245.00' stroke='#475569' stroke-width='1.2'/><text x='423.00' y='245.00' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>0</text><line x1='442.38' y1='230.79' x2='449.35' y2='230.18' stroke='#94a3b8' stroke-width='0.8'/><line x1='433.63' y1='217.91' x2='447.42' y2='215.48' stroke='#475569' stroke-width='1.2'/><text x='420.83' y='220.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>10</text><line x1='437.45' y1='202.81' x2='444.21' y2='201.00' stroke='#94a3b8' stroke-width='0.8'/><line x1='426.59' y1='191.64' x2='439.75' y2='186.86' stroke='#475569' stroke-width='1.2'/><text x='414.38' y='196.09' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>20</text><line x1='427.73' y1='176.11' x2='434.07' y2='173.15' stroke='#94a3b8' stroke-width='0.8'/><line x1='415.10' y1='167.00' x2='427.22' y2='160.00' stroke='#475569' stroke-width='1.2'/><text x='403.84' y='173.50' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>30</text><line x1='413.52' y1='151.51' x2='419.26' y2='147.49' stroke='#94a3b8' stroke-width='0.8'/><line x1='399.50' y1='144.73' x2='410.23' y2='135.73' stroke='#475569' stroke-width='1.2'/><text x='389.54' y='153.08' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>40</text><line x1='395.26' y1='129.74' x2='400.21' y2='124.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='380.27' y1='125.50' x2='389.27' y2='114.77' stroke='#475569' stroke-width='1.2'/><text x='371.92' y='135.46' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>50</text><line x1='373.49' y1='111.48' x2='377.51' y2='105.74' stroke='#94a3b8' stroke-width='0.8'/><line x1='358.00' y1='109.90' x2='365.00' y2='97.78' stroke='#475569' stroke-width='1.2'/><text x='351.50' y='121.16' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>60</text><line x1='348.89' y1='97.27' x2='351.85' y2='90.93' stroke='#94a3b8' stroke-width='0.8'/><line x1='333.36' y1='98.41' x2='338.14' y2='85.25' stroke='#475569' stroke-width='1.2'/><text x='328.91' y='110.62' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>70</text><line x1='322.19' y1='87.55' x2='324.00' y2='80.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='307.09' y1='91.37' x2='309.52' y2='77.58' stroke='#475569' stroke-width='1.2'/><text x='304.83' y='104.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>80</text><line x1='294.21' y1='82.62' x2='294.82' y2='75.65' stroke='#94a3b8' stroke-width='0.8'/><line x1='280.00' y1='89.00' x2='280.00' y2='75.00' stroke='#475569' stroke-width='1.2'/><text x='280.00' y='102.00' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>90</text><line x1='265.79' y1='82.62' x2='265.18' y2='75.65' stroke='#94a3b8' stroke-width='0.8'/><line x1='252.91' y1='91.37' x2='250.48' y2='77.58' stroke='#475569' stroke-width='1.2'/><text x='255.17' y='104.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>100</text><line x1='237.81' y1='87.55' x2='236.00' y2='80.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='226.64' y1='98.41' x2='221.86' y2='85.25' stroke='#475569' stroke-width='1.2'/><text x='231.09' y='110.62' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>110</text><line x1='211.11' y1='97.27' x2='208.15' y2='90.93' stroke='#94a3b8' stroke-width='0.8'/><line x1='202.00' y1='109.90' x2='195.00' y2='97.78' stroke='#475569' stroke-width='1.2'/><text x='208.50' y='121.16' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>120</text><line x1='186.51' y1='111.48' x2='182.49' y2='105.74' stroke='#94a3b8' stroke-width='0.8'/><line x1='179.73' y1='125.50' x2='170.73' y2='114.77' stroke='#475569' stroke-width='1.2'/><text x='188.08' y='135.46' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>130</text><line x1='164.74' y1='129.74' x2='159.79' y2='124.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='160.50' y1='144.73' x2='149.77' y2='135.73' stroke='#475569' stroke-width='1.2'/><text x='170.46' y='153.08' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>140</text><line x1='146.48' y1='151.51' x2='140.74' y2='147.49' stroke='#94a3b8' stroke-width='0.8'/><line x1='144.90' y1='167.00' x2='132.78' y2='160.00' stroke='#475569' stroke-width='1.2'/><text x='156.16' y='173.50' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>150</text><line x1='132.27' y1='176.11' x2='125.93' y2='173.15' stroke='#94a3b8' stroke-width='0.8'/><line x1='133.41' y1='191.64' x2='120.25' y2='186.86' stroke='#475569' stroke-width='1.2'/><text x='145.62' y='196.09' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>160</text><line x1='122.55' y1='202.81' x2='115.79' y2='201.00' stroke='#94a3b8' stroke-width='0.8'/><line x1='126.37' y1='217.91' x2='112.58' y2='215.48' stroke='#475569' stroke-width='1.2'/><text x='139.17' y='220.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>170</text><line x1='117.62' y1='230.79' x2='110.65' y2='230.18' stroke='#94a3b8' stroke-width='0.8'/><line x1='124.00' y1='245.00' x2='110.00' y2='245.00' stroke='#475569' stroke-width='1.2'/><text x='137.00' y='245.00' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>180</text><circle cx='280' cy='245' r='5' fill='#1e293b'/><text x='290' y='263' font-size='14' font-weight='bold' fill='#1e293b'>O</text><line x1='110' y1='245' x2='450' y2='245' stroke='#475569' stroke-width='1.5'/><text x='455' y='267' font-size='12' font-weight='bold' fill='#334155'>0° գիծ</text><text x='280' y='43' text-anchor='middle' font-size='14' font-weight='bold' fill='#334155'>Անկյունաչափի 0°–180° սանդղակը</text><text x='280' y='298' text-anchor='middle' font-size='13' fill='#475569'>Կենտրոնը O-ն է, հարթ հատվածը՝ զրոյական գիծը</text></svg>"
+        },
+        {
+          "type": "inline-svg",
+          "ariaLabel": "65 աստիճան անկյան չափումը անկյունաչափով",
+          "caption": "Կենտրոնը դրված է գագաթին, զրոյական գիծը՝ անկյան աջ կողմի վրա։ Անկյան մյուս կողմն անցնում է $65°$ նշանի միջով, ուստի անկյունը $65°$ է։",
+          "svg": "<svg viewBox='0 0 560 310' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><path d='M 80 245 A 170 170 0 0 1 420 245 Z' fill='#f1f5f9' fill-opacity='0.82' stroke='#64748b' stroke-width='1.5'/><line x1='406.00' y1='245.00' x2='420.00' y2='245.00' stroke='#475569' stroke-width='1.2'/><text x='393.00' y='245.00' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>0</text><line x1='412.38' y1='230.79' x2='419.35' y2='230.18' stroke='#94a3b8' stroke-width='0.8'/><line x1='403.63' y1='217.91' x2='417.42' y2='215.48' stroke='#475569' stroke-width='1.2'/><text x='390.83' y='220.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>10</text><line x1='407.45' y1='202.81' x2='414.21' y2='201.00' stroke='#94a3b8' stroke-width='0.8'/><line x1='396.59' y1='191.64' x2='409.75' y2='186.86' stroke='#475569' stroke-width='1.2'/><text x='384.38' y='196.09' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>20</text><line x1='397.73' y1='176.11' x2='404.07' y2='173.15' stroke='#94a3b8' stroke-width='0.8'/><line x1='385.10' y1='167.00' x2='397.22' y2='160.00' stroke='#475569' stroke-width='1.2'/><text x='373.84' y='173.50' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>30</text><line x1='383.52' y1='151.51' x2='389.26' y2='147.49' stroke='#94a3b8' stroke-width='0.8'/><line x1='369.50' y1='144.73' x2='380.23' y2='135.73' stroke='#475569' stroke-width='1.2'/><text x='359.54' y='153.08' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>40</text><line x1='365.26' y1='129.74' x2='370.21' y2='124.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='350.27' y1='125.50' x2='359.27' y2='114.77' stroke='#475569' stroke-width='1.2'/><text x='341.92' y='135.46' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>50</text><line x1='343.49' y1='111.48' x2='347.51' y2='105.74' stroke='#94a3b8' stroke-width='0.8'/><line x1='328.00' y1='109.90' x2='335.00' y2='97.78' stroke='#475569' stroke-width='1.2'/><text x='321.50' y='121.16' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>60</text><line x1='318.89' y1='97.27' x2='321.85' y2='90.93' stroke='#94a3b8' stroke-width='0.8'/><line x1='303.36' y1='98.41' x2='308.14' y2='85.25' stroke='#475569' stroke-width='1.2'/><text x='298.91' y='110.62' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>70</text><line x1='292.19' y1='87.55' x2='294.00' y2='80.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='277.09' y1='91.37' x2='279.52' y2='77.58' stroke='#475569' stroke-width='1.2'/><text x='274.83' y='104.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>80</text><line x1='264.21' y1='82.62' x2='264.82' y2='75.65' stroke='#94a3b8' stroke-width='0.8'/><line x1='250.00' y1='89.00' x2='250.00' y2='75.00' stroke='#475569' stroke-width='1.2'/><text x='250.00' y='102.00' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>90</text><line x1='235.79' y1='82.62' x2='235.18' y2='75.65' stroke='#94a3b8' stroke-width='0.8'/><line x1='222.91' y1='91.37' x2='220.48' y2='77.58' stroke='#475569' stroke-width='1.2'/><text x='225.17' y='104.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>100</text><line x1='207.81' y1='87.55' x2='206.00' y2='80.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='196.64' y1='98.41' x2='191.86' y2='85.25' stroke='#475569' stroke-width='1.2'/><text x='201.09' y='110.62' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>110</text><line x1='181.11' y1='97.27' x2='178.15' y2='90.93' stroke='#94a3b8' stroke-width='0.8'/><line x1='172.00' y1='109.90' x2='165.00' y2='97.78' stroke='#475569' stroke-width='1.2'/><text x='178.50' y='121.16' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>120</text><line x1='156.51' y1='111.48' x2='152.49' y2='105.74' stroke='#94a3b8' stroke-width='0.8'/><line x1='149.73' y1='125.50' x2='140.73' y2='114.77' stroke='#475569' stroke-width='1.2'/><text x='158.08' y='135.46' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>130</text><line x1='134.74' y1='129.74' x2='129.79' y2='124.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='130.50' y1='144.73' x2='119.77' y2='135.73' stroke='#475569' stroke-width='1.2'/><text x='140.46' y='153.08' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>140</text><line x1='116.48' y1='151.51' x2='110.74' y2='147.49' stroke='#94a3b8' stroke-width='0.8'/><line x1='114.90' y1='167.00' x2='102.78' y2='160.00' stroke='#475569' stroke-width='1.2'/><text x='126.16' y='173.50' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>150</text><line x1='102.27' y1='176.11' x2='95.93' y2='173.15' stroke='#94a3b8' stroke-width='0.8'/><line x1='103.41' y1='191.64' x2='90.25' y2='186.86' stroke='#475569' stroke-width='1.2'/><text x='115.62' y='196.09' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>160</text><line x1='92.55' y1='202.81' x2='85.79' y2='201.00' stroke='#94a3b8' stroke-width='0.8'/><line x1='96.37' y1='217.91' x2='82.58' y2='215.48' stroke='#475569' stroke-width='1.2'/><text x='109.17' y='220.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>170</text><line x1='87.62' y1='230.79' x2='80.65' y2='230.18' stroke='#94a3b8' stroke-width='0.8'/><line x1='94.00' y1='245.00' x2='80.00' y2='245.00' stroke='#475569' stroke-width='1.2'/><text x='107.00' y='245.00' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>180</text><line x1='250' y1='245' x2='445' y2='245' stroke='#2f5fa8' stroke-width='4' stroke-linecap='round'/><line x1='250' y1='245' x2='328.18' y2='77.33' stroke='#2f5fa8' stroke-width='4' stroke-linecap='round'/><path d='M 308 245 A 58 58 0 0 0 274.51 192.43' fill='none' stroke='#c98a2e' stroke-width='4'/><circle cx='320.15' cy='94.55' r='5' fill='#c98a2e'/><text x='338' y='195' font-size='16' font-weight='bold' fill='#b45309'>65°</text><circle cx='250' cy='245' r='5' fill='#1e293b'/><text x='260' y='263' font-size='14' font-weight='bold' fill='#1e293b'>O</text><text x='250' y='298' text-anchor='middle' font-size='13' fill='#475569'>Կենտրոնը՝ գագաթին, 0° գիծը՝ անկյան աջ կողմի վրա</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "angle-construction",
+      "title": "Անկյան կառուցումը անկյունաչափով",
+      "paragraphs": [
+        "Տրված աստիճանային չափով անկյուն կառուցելու համար նախ գծում ենք անկյան մի կողմը (ճառագայթ) և նշում գագաթը։",
+        "Անկյունաչափի կենտրոնը դնում ենք գագաթին, զրոյական գիծը՝ գծված կողմի երկայնքով։ Սանդղակի վրա գտնում ենք պահանջվող աստիճանին համապատասխան նշանը և այդ տեղում նշում կետ։",
+        "Հանում ենք անկյունաչափը և քանոնով գագաթից ճառագայթ տանում նշված կետով։ Ստացված անկյունը նշում ենք աղեղով և գրում դրա աստիճանային չափը։"
+      ],
+      "bullets": [
+        "Գծի՛ր առաջին կողմը և նշի՛ր գագաթը։",
+        "Կենտրոնը դիր գագաթին, $0°$ գիծը՝ կողմի վրա։",
+        "Նշի՛ր պահանջվող աստիճանի կետը և գագաթից տարի՛ր երկրորդ կողմը։",
+        "Ստուգի՛ր՝ անկյունը սուր է, ուղիղ, թե բութ և արդյոք համապատասխանում է պահանջին։"
+      ],
+      "rule": "Անկյուն կառուցելիս անկյունաչափը դիր գագաթին և առաջին կողմի վրա, նշիր պահանջվող աստիճանը, ապա հանիր անկյունաչափը և գծիր երկրորդ կողմը։",
+      "callout": {
+        "kind": "pitfall",
+        "title": "Մի՛ մոռացիր հանել անկյունաչափը",
+        "text": "Երկրորդ կողմը պետք է անցնի նշված կետով և սկսվի նույն գագաթից։ Ստուգիր քանոնով, որ կետը գտնվում է ճառագայթի վրա։"
+      },
+      "workedExample": {
+        "title": "Կառուցենք 120° անկյուն",
+        "problem": "Անկյունաչափի և քանոնի օգնությամբ կառուցիր $120°$ անկյուն։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Գծում ենք առաջին կողմը",
+            "text": "Նշում ենք $O$ գագաթը և տանում ենք $OA$ ճառագայթը։"
+          },
+          {
+            "label": "Քայլ 2 · Դնում ենք անկյունաչափը",
+            "text": "Անկյունաչափի կենտրոնը համադրում ենք $O$-ի հետ, իսկ $0°$ գիծը՝ $OA$ ճառագայթի երկայնքով։"
+          },
+          {
+            "label": "Քայլ 3 · Նշում ենք 120°-ը",
+            "text": "Սանդղակի վրա գտնում ենք $120°$ նշանը և այդտեղ նշում $B$ կետ։"
+          },
+          {
+            "label": "Քայլ 4 · Տանում ենք երկրորդ կողմը",
+            "text": "Հանում ենք անկյունաչափը և քանոնով $O$-ից $B$-ով տանում ենք ճառագայթ։"
+          }
+        ],
+        "conclusion": "Ստացվեց $\\angle AOB = 120°$ բութ անկյուն։ Ստուգում՝ $120° > 90°$ և $120° < 180°$։"
+      },
+      "checkIn": {
+        "prompt": "Անկյունաչափով $75°$ անկյուն կառուցելիս ո՞րն է առաջին քայլը։",
+        "options": [
+          {
+            "id": "a",
+            "text": "Գծել ճառագայթ, նշել գագաթը, ապա անկյունաչափի կենտրոնը դնել գագաթին և $0°$ գիծը՝ ճառագայթի երկայնքով",
+            "correct": true,
+            "feedback": "Ճիշտ է․ առաջինը պետք է ունենալ գագաթ և առաջին կողմ, որի վրա կդնես անկյունաչափը։"
+          },
+          {
+            "id": "b",
+            "text": "Անմիջապես նշել $75°$ կետը՝ առանց կենտրոնը գագաթին դնելու",
+            "correct": false,
+            "feedback": "Առանց կենտրոնը գագաթին և $0°$ գիծը կողմի վրա դնելու նշված կետը չի համապատասխանի $75°$-ին։"
+          },
+          {
+            "id": "c",
+            "text": "Գծել երկու կամայական ճառագայթներ և նրանց միջև գրել $75°$",
+            "correct": false,
+            "feedback": "Անկյան չափը պետք է ստացվի կառուցմամբ, ոչ թե պարզապես գրառմամբ։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "120 աստիճան անկյան կառուցման երեք քայլերը անկյունաչափով",
+          "caption": "1․ Գծիր առաջին կողմը և դիր անկյունաչափը։ 2․ Նշիր $120°$ կետը։ 3․ Հանիր անկյունաչափը և գագաթից տարիր երկրորդ կողմը նշված կետով։",
+          "svg": "<svg viewBox='0 0 640 235' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><path d='M 29 175 A 76 76 0 0 1 181 175 Z' fill='#f1f5f9' fill-opacity='0.82' stroke='#64748b' stroke-width='1.5'/><line x1='167.00' y1='175.00' x2='181.00' y2='175.00' stroke='#475569' stroke-width='1.2'/><line x1='166.06' y1='164.23' x2='179.85' y2='161.80' stroke='#475569' stroke-width='1.2'/><line x1='163.26' y1='153.79' x2='176.42' y2='149.01' stroke='#475569' stroke-width='1.2'/><line x1='158.69' y1='144.00' x2='170.82' y2='137.00' stroke='#475569' stroke-width='1.2'/><line x1='152.49' y1='135.15' x2='163.22' y2='126.15' stroke='#475569' stroke-width='1.2'/><line x1='144.85' y1='127.51' x2='153.85' y2='116.78' stroke='#475569' stroke-width='1.2'/><line x1='136.00' y1='121.31' x2='143.00' y2='109.18' stroke='#475569' stroke-width='1.2'/><line x1='126.21' y1='116.74' x2='130.99' y2='103.58' stroke='#475569' stroke-width='1.2'/><line x1='115.77' y1='113.94' x2='118.20' y2='100.15' stroke='#475569' stroke-width='1.2'/><line x1='105.00' y1='113.00' x2='105.00' y2='99.00' stroke='#475569' stroke-width='1.2'/><line x1='94.23' y1='113.94' x2='91.80' y2='100.15' stroke='#475569' stroke-width='1.2'/><line x1='83.79' y1='116.74' x2='79.01' y2='103.58' stroke='#475569' stroke-width='1.2'/><line x1='74.00' y1='121.31' x2='67.00' y2='109.18' stroke='#475569' stroke-width='1.2'/><line x1='65.15' y1='127.51' x2='56.15' y2='116.78' stroke='#475569' stroke-width='1.2'/><line x1='57.51' y1='135.15' x2='46.78' y2='126.15' stroke='#475569' stroke-width='1.2'/><line x1='51.31' y1='144.00' x2='39.18' y2='137.00' stroke='#475569' stroke-width='1.2'/><line x1='46.74' y1='153.79' x2='33.58' y2='149.01' stroke='#475569' stroke-width='1.2'/><line x1='43.94' y1='164.23' x2='30.15' y2='161.80' stroke='#475569' stroke-width='1.2'/><line x1='43.00' y1='175.00' x2='29.00' y2='175.00' stroke='#475569' stroke-width='1.2'/><line x1='105' y1='175' x2='199' y2='175' stroke='#2f5fa8' stroke-width='3.5' stroke-linecap='round'/><circle cx='105' cy='175' r='4' fill='#1e293b'/><text x='105' y='205' text-anchor='middle' font-size='11' fill='#475569'>Կողմ և անկյունաչափ</text><path d='M 244 175 A 76 76 0 0 1 396 175 Z' fill='#f1f5f9' fill-opacity='0.82' stroke='#64748b' stroke-width='1.5'/><line x1='382.00' y1='175.00' x2='396.00' y2='175.00' stroke='#475569' stroke-width='1.2'/><line x1='381.06' y1='164.23' x2='394.85' y2='161.80' stroke='#475569' stroke-width='1.2'/><line x1='378.26' y1='153.79' x2='391.42' y2='149.01' stroke='#475569' stroke-width='1.2'/><line x1='373.69' y1='144.00' x2='385.82' y2='137.00' stroke='#475569' stroke-width='1.2'/><line x1='367.49' y1='135.15' x2='378.22' y2='126.15' stroke='#475569' stroke-width='1.2'/><line x1='359.85' y1='127.51' x2='368.85' y2='116.78' stroke='#475569' stroke-width='1.2'/><line x1='351.00' y1='121.31' x2='358.00' y2='109.18' stroke='#475569' stroke-width='1.2'/><line x1='341.21' y1='116.74' x2='345.99' y2='103.58' stroke='#475569' stroke-width='1.2'/><line x1='330.77' y1='113.94' x2='333.20' y2='100.15' stroke='#475569' stroke-width='1.2'/><line x1='320.00' y1='113.00' x2='320.00' y2='99.00' stroke='#475569' stroke-width='1.2'/><line x1='309.23' y1='113.94' x2='306.80' y2='100.15' stroke='#475569' stroke-width='1.2'/><line x1='298.79' y1='116.74' x2='294.01' y2='103.58' stroke='#475569' stroke-width='1.2'/><line x1='289.00' y1='121.31' x2='282.00' y2='109.18' stroke='#475569' stroke-width='1.2'/><line x1='280.15' y1='127.51' x2='271.15' y2='116.78' stroke='#475569' stroke-width='1.2'/><line x1='272.51' y1='135.15' x2='261.78' y2='126.15' stroke='#475569' stroke-width='1.2'/><line x1='266.31' y1='144.00' x2='254.18' y2='137.00' stroke='#475569' stroke-width='1.2'/><line x1='261.74' y1='153.79' x2='248.58' y2='149.01' stroke='#475569' stroke-width='1.2'/><line x1='258.94' y1='164.23' x2='245.15' y2='161.80' stroke='#475569' stroke-width='1.2'/><line x1='258.00' y1='175.00' x2='244.00' y2='175.00' stroke='#475569' stroke-width='1.2'/><line x1='320' y1='175' x2='414' y2='175' stroke='#2f5fa8' stroke-width='3.5' stroke-linecap='round'/><line x1='320' y1='175' x2='287.00' y2='117.84' stroke='#c98a2e' stroke-width='1.5' stroke-dasharray='4 4'/><circle cx='287.00' cy='117.84' r='5' fill='#c98a2e'/><circle cx='320' cy='175' r='4' fill='#1e293b'/><text x='320' y='205' text-anchor='middle' font-size='11' fill='#475569'>Նշիր 120°-ը</text><path d='M 459 175 A 76 76 0 0 1 611 175 Z' fill='#f1f5f9' fill-opacity='0.82' stroke='#64748b' stroke-width='1.5'/><line x1='597.00' y1='175.00' x2='611.00' y2='175.00' stroke='#475569' stroke-width='1.2'/><line x1='596.06' y1='164.23' x2='609.85' y2='161.80' stroke='#475569' stroke-width='1.2'/><line x1='593.26' y1='153.79' x2='606.42' y2='149.01' stroke='#475569' stroke-width='1.2'/><line x1='588.69' y1='144.00' x2='600.82' y2='137.00' stroke='#475569' stroke-width='1.2'/><line x1='582.49' y1='135.15' x2='593.22' y2='126.15' stroke='#475569' stroke-width='1.2'/><line x1='574.85' y1='127.51' x2='583.85' y2='116.78' stroke='#475569' stroke-width='1.2'/><line x1='566.00' y1='121.31' x2='573.00' y2='109.18' stroke='#475569' stroke-width='1.2'/><line x1='556.21' y1='116.74' x2='560.99' y2='103.58' stroke='#475569' stroke-width='1.2'/><line x1='545.77' y1='113.94' x2='548.20' y2='100.15' stroke='#475569' stroke-width='1.2'/><line x1='535.00' y1='113.00' x2='535.00' y2='99.00' stroke='#475569' stroke-width='1.2'/><line x1='524.23' y1='113.94' x2='521.80' y2='100.15' stroke='#475569' stroke-width='1.2'/><line x1='513.79' y1='116.74' x2='509.01' y2='103.58' stroke='#475569' stroke-width='1.2'/><line x1='504.00' y1='121.31' x2='497.00' y2='109.18' stroke='#475569' stroke-width='1.2'/><line x1='495.15' y1='127.51' x2='486.15' y2='116.78' stroke='#475569' stroke-width='1.2'/><line x1='487.51' y1='135.15' x2='476.78' y2='126.15' stroke='#475569' stroke-width='1.2'/><line x1='481.31' y1='144.00' x2='469.18' y2='137.00' stroke='#475569' stroke-width='1.2'/><line x1='476.74' y1='153.79' x2='463.58' y2='149.01' stroke='#475569' stroke-width='1.2'/><line x1='473.94' y1='164.23' x2='460.15' y2='161.80' stroke='#475569' stroke-width='1.2'/><line x1='473.00' y1='175.00' x2='459.00' y2='175.00' stroke='#475569' stroke-width='1.2'/><line x1='535' y1='175' x2='629' y2='175' stroke='#2f5fa8' stroke-width='3.5' stroke-linecap='round'/><line x1='535' y1='175' x2='488.00' y2='93.59' stroke='#2f5fa8' stroke-width='3.5' stroke-linecap='round'/><path d='M 565 175 A 30 30 0 0 0 520.00 149.02' fill='none' stroke='#c98a2e' stroke-width='3'/><text x='517' y='137' font-size='14' font-weight='bold' fill='#b45309'>120°</text><circle cx='535' cy='175' r='4' fill='#1e293b'/><text x='535' y='205' text-anchor='middle' font-size='11' fill='#475569'>Երկրորդ կողմը</text><text x='320' y='224' text-anchor='middle' font-size='13' fill='#475569'>120° անկյան կառուցման երեք քայլերը</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "protractor-errors",
+      "title": "Չափման և կառուցման տարածված սխալները",
+      "paragraphs": [
+        "Անկյունաչափից սխալ արդյունք ստանալու ամենահաճախ պատճառները երեքն են՝ կենտրոնը գագաթին չդնելը, զրոյական գիծը անկյան կողմի հետ չհամադրելը և սխալ սանդղակից կարդալը։",
+        "Երբ զրոյական գիծը դրված է անկյան մի կողմի վրա, մյուս կողմի համար պետք է կարդալ այն սանդղակով, որի $0$-ն այդ կողմում է։ Հակառակ սանդղակից կարդալիս $65°$-ի փոխարեն կարելի է ստանալ $115°$՝ $180 - 65 = 115$։",
+        "Կառուցելիս հաճախ մոռանում են ճիշտ տեղադրել կենտրոնը կամ երկրորդ կողմը տանում են սխալ կետով։ Չափման արդյունքը ստուգում ենք անկյան տեսակով և անկյունաչափը նորից ճիշտ տեղադրելով։"
+      ],
+      "bullets": [
+        "Կենտրոնը պետք է ճիշտ համընկնի գագաթին։",
+        "$0°$ գիծը պետք է անցնի անկյան մի կողմով։",
+        "Կարդա՛ $0$-ից սկսվող սանդղակով և անհրաժեշտության դեպքում ստուգի՛ր $180° - \\text{չափ}$։",
+        "Ստուգի՛ր՝ սուր, ուղիղ կամ բութ լինելը համապատասխանում է ստացված չափին։"
+      ],
+      "rule": "Չափումից հետո ստուգի՛ր՝ արդյոք ստացված աստիճանը համապատասխանում է անկյան տեսակին, և անհրաժեշտության դեպքում նորից ճիշտ տեղադրի՛ր անկյունաչափը։",
+      "callout": {
+        "kind": "pitfall",
+        "title": "180°-ից հանելու ստուգում",
+        "text": "Եթե անկյունաչափի վրա կարդացել ես $115°$, ստուգիր՝ արդյոք անկյունը սուր է, թե բութ․ եթե սուր է, հնարավոր է՝ պետք է կարդալ $180° - 115° = 65°$։"
+      },
+      "workedExample": {
+        "title": "Գտնենք սխալը",
+        "problem": "Աշակերտը $65°$ սուր անկյունը չափելիս ստացել է $115°$։ Ի՞նչ սխալ է թույլ տվել։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Ստուգում ենք անկյան տեսակով",
+            "text": "Անկյունը սուր է, ուստի նրա չափը պետք է փոքր լինի $90°$-ից։ $115°$-ը չի կարող լինել սուր անկյան չափ։"
+          },
+          {
+            "label": "Քայլ 2 · Գտնում ենք կապը",
+            "text": "$115 = 180 - 65$, այսինքն՝ աշակերտը կարդացել է հակառակ սանդղակից։"
+          },
+          {
+            "label": "Քայլ 3 · Ուղղում ենք",
+            "text": "Զրոյական գծի կողմում գտնվող սանդղակով կարդալիս ստանում ենք $65°$։"
+          }
+        ],
+        "conclusion": "Ճիշտ չափը $65°$ է։"
+      },
+      "checkIn": {
+        "prompt": "Աշակերտը բութ անկյունը չափելիս ստացել է $40°$։ Ո՞րն է ամենահավանական սխալը։",
+        "options": [
+          {
+            "id": "a",
+            "text": "Կարդացել է հակառակ սանդղակից՝ $180° - 40° = 140°$, իսկ անկյունը բութ է",
+            "correct": true,
+            "feedback": "Ճիշտ է․ $40°$-ը սուր անկյան չափ է, իսկ $140°$-ը բութ է և լրացնում է $40°$-ին մինչև $180°$։"
+          },
+          {
+            "id": "b",
+            "text": "Անկյունը իրոք $40°$ է, քանի որ բութ անկյունները կարող են լինել $90°$-ից փոքր",
+            "correct": false,
+            "feedback": "Բութ անկյունը միշտ $90°$-ից մեծ և $180°$-ից փոքր է։"
+          },
+          {
+            "id": "c",
+            "text": "Պետք է $40°$-ին գումարել $90°$ և ստանալ $130°$",
+            "correct": false,
+            "feedback": "$130°$-ը նույնպես բութ է, բայց սխալ սանդղակից կարդալու դեպքում ստացվում է $180° - 40° = 140°$։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Անկյունաչափի ճիշտ և սխալ տեղադրման համեմատություն",
+          "caption": "Ձախում անկյունաչափի կենտրոնը գագաթին է և $0°$ գիծը՝ կողմի վրա․ չափումը ճիշտ է։ Աջում կենտրոնը գագաթին չէ, ուստի սանդղակի ցուցմունքը չի համապատասխանում անկյան չափին։",
+          "svg": "<svg viewBox='0 0 640 260' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='15' y='20' width='290' height='215' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='335' y='20' width='290' height='215' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><path d='M 90 175 A 75 75 0 0 1 240 175 Z' fill='#f1f5f9' fill-opacity='0.82' stroke='#64748b' stroke-width='1.5'/><line x1='226.00' y1='175.00' x2='240.00' y2='175.00' stroke='#475569' stroke-width='1.2'/><text x='213.00' y='175.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>0</text><line x1='225.07' y1='164.41' x2='238.86' y2='161.98' stroke='#475569' stroke-width='1.2'/><line x1='222.32' y1='154.14' x2='235.48' y2='149.35' stroke='#475569' stroke-width='1.2'/><line x1='217.83' y1='144.50' x2='229.95' y2='137.50' stroke='#475569' stroke-width='1.2'/><text x='206.57' y='151.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>30</text><line x1='211.73' y1='135.79' x2='222.45' y2='126.79' stroke='#475569' stroke-width='1.2'/><line x1='204.21' y1='128.27' x2='213.21' y2='117.55' stroke='#475569' stroke-width='1.2'/><line x1='195.50' y1='122.17' x2='202.50' y2='110.05' stroke='#475569' stroke-width='1.2'/><text x='189.00' y='133.43' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>60</text><line x1='185.86' y1='117.68' x2='190.65' y2='104.52' stroke='#475569' stroke-width='1.2'/><line x1='175.59' y1='114.93' x2='178.02' y2='101.14' stroke='#475569' stroke-width='1.2'/><line x1='165.00' y1='114.00' x2='165.00' y2='100.00' stroke='#475569' stroke-width='1.2'/><text x='165.00' y='127.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>90</text><line x1='154.41' y1='114.93' x2='151.98' y2='101.14' stroke='#475569' stroke-width='1.2'/><line x1='144.14' y1='117.68' x2='139.35' y2='104.52' stroke='#475569' stroke-width='1.2'/><line x1='134.50' y1='122.17' x2='127.50' y2='110.05' stroke='#475569' stroke-width='1.2'/><text x='141.00' y='133.43' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>120</text><line x1='125.79' y1='128.27' x2='116.79' y2='117.55' stroke='#475569' stroke-width='1.2'/><line x1='118.27' y1='135.79' x2='107.55' y2='126.79' stroke='#475569' stroke-width='1.2'/><line x1='112.17' y1='144.50' x2='100.05' y2='137.50' stroke='#475569' stroke-width='1.2'/><text x='123.43' y='151.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>150</text><line x1='107.68' y1='154.14' x2='94.52' y2='149.35' stroke='#475569' stroke-width='1.2'/><line x1='104.93' y1='164.41' x2='91.14' y2='161.98' stroke='#475569' stroke-width='1.2'/><line x1='104.00' y1='175.00' x2='90.00' y2='175.00' stroke='#475569' stroke-width='1.2'/><text x='117.00' y='175.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>180</text><line x1='165' y1='175' x2='265' y2='175' stroke='#2f5fa8' stroke-width='3.5' stroke-linecap='round'/><line x1='165' y1='175' x2='223.49' y2='100.14' stroke='#2f5fa8' stroke-width='3.5' stroke-linecap='round'/><path d='M 201 175 A 36 36 0 0 0 187.16 146.63' fill='none' stroke='#c98a2e' stroke-width='3'/><circle cx='165' cy='175' r='4' fill='#1e293b'/><text x='160' y='222' text-anchor='middle' font-size='15' font-weight='bold' fill='#15803d'>Ճիշտ՝ կենտրոնը գագաթին է</text><text x='106' y='48' font-size='12' fill='#166534'>0° գիծը՝ կողմի վրա</text><path d='M 387 165 A 75 75 0 0 1 537 165 Z' fill='#f1f5f9' fill-opacity='0.82' stroke='#64748b' stroke-width='1.5'/><line x1='523.00' y1='165.00' x2='537.00' y2='165.00' stroke='#475569' stroke-width='1.2'/><text x='510.00' y='165.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>0</text><line x1='522.07' y1='154.41' x2='535.86' y2='151.98' stroke='#475569' stroke-width='1.2'/><line x1='519.32' y1='144.14' x2='532.48' y2='139.35' stroke='#475569' stroke-width='1.2'/><line x1='514.83' y1='134.50' x2='526.95' y2='127.50' stroke='#475569' stroke-width='1.2'/><text x='503.57' y='141.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>30</text><line x1='508.73' y1='125.79' x2='519.45' y2='116.79' stroke='#475569' stroke-width='1.2'/><line x1='501.21' y1='118.27' x2='510.21' y2='107.55' stroke='#475569' stroke-width='1.2'/><line x1='492.50' y1='112.17' x2='499.50' y2='100.05' stroke='#475569' stroke-width='1.2'/><text x='486.00' y='123.43' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>60</text><line x1='482.86' y1='107.68' x2='487.65' y2='94.52' stroke='#475569' stroke-width='1.2'/><line x1='472.59' y1='104.93' x2='475.02' y2='91.14' stroke='#475569' stroke-width='1.2'/><line x1='462.00' y1='104.00' x2='462.00' y2='90.00' stroke='#475569' stroke-width='1.2'/><text x='462.00' y='117.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>90</text><line x1='451.41' y1='104.93' x2='448.98' y2='91.14' stroke='#475569' stroke-width='1.2'/><line x1='441.14' y1='107.68' x2='436.35' y2='94.52' stroke='#475569' stroke-width='1.2'/><line x1='431.50' y1='112.17' x2='424.50' y2='100.05' stroke='#475569' stroke-width='1.2'/><text x='438.00' y='123.43' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>120</text><line x1='422.79' y1='118.27' x2='413.79' y2='107.55' stroke='#475569' stroke-width='1.2'/><line x1='415.27' y1='125.79' x2='404.55' y2='116.79' stroke='#475569' stroke-width='1.2'/><line x1='409.17' y1='134.50' x2='397.05' y2='127.50' stroke='#475569' stroke-width='1.2'/><text x='420.43' y='141.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>150</text><line x1='404.68' y1='144.14' x2='391.52' y2='139.35' stroke='#475569' stroke-width='1.2'/><line x1='401.93' y1='154.41' x2='388.14' y2='151.98' stroke='#475569' stroke-width='1.2'/><line x1='401.00' y1='165.00' x2='387.00' y2='165.00' stroke='#475569' stroke-width='1.2'/><text x='414.00' y='165.00' text-anchor='middle' dominant-baseline='middle' font-size='8' fill='#475569'>180</text><line x1='387' y1='165' x2='537' y2='165' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='4 4'/><line x1='490' y1='185' x2='590' y2='185' stroke='#2f5fa8' stroke-width='3.5' stroke-linecap='round'/><line x1='490' y1='185' x2='548.49' y2='110.14' stroke='#2f5fa8' stroke-width='3.5' stroke-linecap='round'/><path d='M 526 185 A 36 36 0 0 0 512.16 156.63' fill='none' stroke='#c98a2e' stroke-width='3'/><circle cx='490' cy='185' r='4' fill='#1e293b'/><text x='480' y='222' text-anchor='middle' font-size='15' font-weight='bold' fill='#b91c1c'>Սխալ՝ կենտրոնը գագաթին չէ</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "complementary-angles",
+      "title": "Անկյունների գումարը և լրացումը մինչև 90°",
+      "paragraphs": [
+        "Երբ երկու անկյուններ միասին կազմում են ուղիղ անկյուն ($90°$), դրանք լրացնում են միմյանց մինչև $90°$։ Օրինակ՝ $35°$ և $55°$ անկյունները միասին տալիս են $90°$։",
+        "Եթե հայտնի է մեկ անկյունը, մյուսը գտնելու համար $90°$-ից հանում ենք հայտնի աստիճանը։ Նույն ձևով կարող ենք գումարել երկու անկյունների չափերը կամ գտնել, թե չափված անկյունը որքանով է պակաս $90°$-ից։"
+      ],
+      "bullets": [
+        "Երկու անկյունների գումարը $90°$ լինելիս նրանք լրացնում են միմյանց։",
+        "Անհայտ անկյունը՝ $90° - \\text{հայտնի անկյուն}$։",
+        "Պատասխանը ստուգի՛ր գումարելով։"
+      ],
+      "rule": "Եթե երկու անկյունների գումարը $90°$ է, ապա անհայտ անկյունը գտնում ենք՝ $90° - \\text{հայտնի անկյուն}$։",
+      "workedExample": {
+        "title": "Գտնենք լրացնող անկյունը",
+        "problem": "Երկու անկյունների գումարը $90°$ է։ Մեկը $28°$ է։ Գտիր մյուսը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Կիրառում ենք կանոնը",
+            "text": "$90° - 28° = 62°$։"
+          },
+          {
+            "label": "Քայլ 2 · Ստուգում ենք",
+            "text": "$28° + 62° = 90°$, ուստի պատասխանը ճիշտ է։"
+          }
+        ],
+        "conclusion": "Մյուս անկյունը $62°$ է։"
+      },
+      "checkIn": {
+        "prompt": "Ուղիղ անկյունը բաժանված է երկու անկյունների։ Մեկը $40°$ է։ Որքա՞ն է մյուսը։",
+        "options": [
+          {
+            "id": "a",
+            "text": "$50°$",
+            "correct": true,
+            "feedback": "Ճիշտ է․ $90° - 40° = 50°$, և $40° + 50° = 90°$։"
+          },
+          {
+            "id": "b",
+            "text": "$140°$",
+            "correct": false,
+            "feedback": "$140°$-ը կստացվեր $180° - 40°$-ից, բայց խոսքը ուղիղ անկյան՝ $90°$-ի մասին է։"
+          },
+          {
+            "id": "c",
+            "text": "$40°$",
+            "correct": false,
+            "feedback": "Եթե երկուսն էլ $40°$ լինեին, գումարը կլիներ $80°$, ոչ թե $90°$։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Ուղիղ անկյունը բաժանված է 35 և 55 աստիճան անկյունների",
+          "caption": "Ուղիղ անկյունը ($90°$) բաժանված է երկու մասի՝ $35°$ և $55°$։ Նրանք միասին կազմում են $90°$։",
+          "svg": "<svg viewBox='0 0 480 235' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><line x1='110' y1='185' x2='340' y2='185' stroke='#2f5fa8' stroke-width='4' stroke-linecap='round'/><line x1='110' y1='185' x2='110' y2='-15' stroke='#2f5fa8' stroke-width='4' stroke-linecap='round'/><line x1='110' y1='185' x2='207.51' y2='45.74' stroke='#0f766e' stroke-width='3.5' stroke-linecap='round'/><path d='M 166 185 A 56 56 0 0 0 155.87 152.88' fill='none' stroke='#c98a2e' stroke-width='4'/><path d='M 153.59 122.74 A 76 76 0 0 0 110 109' fill='none' stroke='#4f46e5' stroke-width='4'/><polyline points='110,167 128,167 128,185' fill='none' stroke='#334155' stroke-width='2'/><text x='198' y='165' font-size='15' font-weight='bold' fill='#b45309'>35°</text><text x='140' y='97' font-size='15' font-weight='bold' fill='#4338ca'>55°</text><text x='110' y='215' text-anchor='middle' font-size='13' fill='#475569'>35° + 55° = 90°</text></svg>"
         }
       ]
     }
   ],
   "lab": {
-    "type": "error-spotter",
-    "title": "Գտիր սխալ քայլը երկրաչափական դատողության մեջ",
-    "description": "Կարդա յուրաքանչյուր քայլը և սեղմիր այն քայլի վրա, որտեղ կա սխալ։",
-    "config": {
-      "initialScenario": "angle-mistake",
-      "scenarios": [
-        {
-          "id": "angle-mistake",
-          "title": "Անկյան տեսակի որոշում",
-          "problem": "Տրված է 125° մեծությամբ անկյուն։ Աշակերտը փորձում է որոշել՝ այն սուր է, ուղիղ, թե՞ բութ։",
-          "question": "Ո՞ր քայլում է թույլ տրված սխալը։",
-          "steps": [
-            {
-              "id": "step-right-angle",
-              "text": "Հիշում ենք, որ ուղիղ անկյունը 90° է։",
-              "correct": true,
-              "explanation": "Ճիշտ է․ ուղիղ անկյան չափը 90° է։"
-            },
-            {
-              "id": "step-wrong-type",
-              "text": "Քանի որ 125° > 90°, եզրակացնում ենք, որ անկյունը սուր է։",
-              "correct": false,
-              "explanation": "Սխալ է․ 90°-ից մեծ, բայց 180°-ից փոքր անկյունը բութ է, ոչ թե սուր։"
-            },
-            {
-              "id": "step-fix",
-              "text": "Ուղղում ենք՝ 90° < 125° < 180°, ուստի 125°-ը բութ անկյուն է։",
-              "correct": true,
-              "explanation": "Ճիշտ եզրակացություն է։ 125°-ը բութ անկյուն է։"
-            }
-          ]
-        },
-        {
-          "id": "parallel-mistake",
-          "title": "Զուգահեռ և ուղղահայաց ուղիղներ",
-          "problem": "Երկու ուղիղ հարթության վրա չեն հատվում։ Աշակերտը եզրակացնում է, որ դրանք ուղղահայաց են։",
-          "question": "Ո՞ր քայլում է սխալը։",
-          "steps": [
-            {
-              "id": "step-par-start",
-              "text": "Ուղիղները հարթության վրա չեն հատվում, ուստի դրանք զուգահեռ են։",
-              "correct": true,
-              "explanation": "Ճիշտ է․ նույն հարթության վրա չհատվող ուղիղները զուգահեռ են։"
-            },
-            {
-              "id": "step-par-wrong",
-              "text": "Ուղղահայաց ուղիղները նույնպես չեն հատվում, ուստի դրանք ուղղահայաց են։",
-              "correct": false,
-              "explanation": "Սխալ է․ ուղղահայաց ուղիղները հատվում են 90° անկյան տակ։ Չհատվող ուղիղները զուգահեռ են, ոչ թե ուղղահայաց։"
-            },
-            {
-              "id": "step-par-end",
-              "text": "Եզրակացություն․ ուղիղները զուգահեռ են։",
-              "correct": true,
-              "explanation": "Ճիշտ է։"
-            }
-          ]
-        },
-        {
-          "id": "acute-mistake",
-          "title": "75° անկյան տեսակը",
-          "problem": "Տրված է 75° մեծությամբ անկյուն։ Աշակերտը պնդում է, որ այն բութ է։",
-          "question": "Ո՞ր քայլում է սխալը։",
-          "steps": [
-            {
-              "id": "step-ac-start",
-              "text": "Ուղիղ անկյունը 90° է, ուստի անկյունը պետք է համեմատենք 90°-ի հետ։",
-              "correct": true,
-              "explanation": "Ճիշտ է։ Անկյան տեսակը որոշվում է 90°-ի հետ համեմատությամբ։"
-            },
-            {
-              "id": "step-ac-wrong",
-              "text": "Քանի որ 75° < 90°, ուստի անկյունը բութ է։",
-              "correct": false,
-              "explanation": "Սխալ է․ 75°-ը փոքր է 90°-ից, ուստի սուր է։ Բութ է միայն 90°-ից մեծ անկյունը։"
-            },
-            {
-              "id": "step-ac-end",
-              "text": "Եզրակացություն․ 75°-ը սուր անկյուն է։",
-              "correct": true,
-              "explanation": "Ճիշտ է։ 0° < 75° < 90°։"
-            }
-          ]
-        }
-      ]
-    },
-    "presets": [
-      { "id": "p-angle", "label": "Սցենար 1․ Անկյուն", "scenarioId": "angle-mistake" },
-      { "id": "p-parallel", "label": "Սցենար 2․ Զուգահեռ և ուղղահայաց", "scenarioId": "parallel-mistake" },
-      { "id": "p-acute", "label": "Սցենար 3․ 75° անկյուն", "scenarioId": "acute-mistake" }
-    ],
+    "type": "angle-builder",
+    "title": "Անկյունաչափ․ չափում և կառուցում",
+    "description": "Կառուցի՛ր տրված չափով անկյուն կամ չափի՛ր տրված անկյունը անկյունաչափի օգնությամբ։",
     "missions": [
       {
-        "id": "spot-angle-error",
-        "prompt": "Առաջին սցենարում գտիր այն քայլը, որտեղ 125°-ը սխալմամբ սուր է համարվել։",
-        "hint": "Մտածիր՝ 90°-ից մեծ անկյունը ո՞ր տեսակին է պատկանում։",
+        "id": "construct-65",
+        "prompt": "«Կառուցել» ռեժիմում կառուցիր $65°$ անկյուն։",
+        "hint": "Անկյունաչափի սանդղակով սահիչը դիր 65° նշանի վրա։",
         "checks": [
-          { "type": "scenarioSelected", "index": 0 },
-          { "type": "errorStepEquals", "stepId": "step-wrong-type" }
+          {
+            "type": "modeEquals",
+            "mode": "construct"
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 65
+          }
         ]
       },
       {
-        "id": "spot-parallel-error",
-        "prompt": "Երկրորդ սցենարում գտիր այն քայլը, որտեղ ուղղահայաց ուղիղները սխալմամբ չհատվող են համարվել։",
-        "hint": "Ուղղահայաց ուղիղները հատվո՞ւմ են, թե՞ ոչ։",
+        "id": "construct-120",
+        "prompt": "Կառուցիր $120°$ բութ անկյուն։",
+        "hint": "120°-ը 90°-ից մեծ է և 180°-ից փոքր։",
         "checks": [
-          { "type": "scenarioSelected", "index": 1 },
-          { "type": "errorStepEquals", "stepId": "step-par-wrong" }
+          {
+            "type": "modeEquals",
+            "mode": "construct"
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 120
+          }
         ]
       },
       {
-        "id": "spot-acute-error",
-        "prompt": "Երրորդ սցենարում գտիր այն քայլը, որտեղ 75°-ը սխալմամբ բութ է համարվել։",
-        "hint": "Մտածիր՝ 75°-ը 90°-ից մեծ է, թե փոքր։",
+        "id": "measure-125",
+        "prompt": "Անցիր «Չափել» ռեժիմին, անկյունաչափով չափիր տրված անկյունը և գրիր աստիճանային չափը։",
+        "hint": "Կենտրոնը գագաթին է, 0° գիծը՝ աջ կողմի վրա։ Կարդա՛ 0-ից սկսվող սանդղակով։",
         "checks": [
-          { "type": "scenarioSelected", "index": 2 },
-          { "type": "errorStepEquals", "stepId": "step-ac-wrong" }
+          {
+            "type": "modeEquals",
+            "mode": "measure"
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 125
+          }
         ]
       }
-    ]
+    ],
+    "presets": [
+      {
+        "id": "preset-40",
+        "label": "40°",
+        "values": [
+          40
+        ]
+      },
+      {
+        "id": "preset-65",
+        "label": "65°",
+        "values": [
+          65
+        ]
+      },
+      {
+        "id": "preset-120",
+        "label": "120°",
+        "values": [
+          120
+        ]
+      }
+    ],
+    "config": {
+      "minAngle": 0,
+      "maxAngle": 180,
+      "step": 5,
+      "initialAngle": 40,
+      "targetAngle": 65,
+      "measureAngle": 125,
+      "mode": "both"
+    }
   },
   "generator": {
     "templates": [
@@ -277,12 +465,24 @@
         "label": "Մասը ուղիղ անկյան (90°) մեջ",
         "description": "Գտիր մյուս անկյան աստիճանային չափը, երբ երկուսը միասին կազմում են 90°։",
         "variables": {
-          "firstAngle": { "type": "int", "min": 5, "max": 85, "step": 5 },
-          "secondAngle": { "type": "derived", "expression": "90 - {{firstAngle}}" }
+          "firstAngle": {
+            "type": "int",
+            "min": 5,
+            "max": 85,
+            "step": 5
+          },
+          "secondAngle": {
+            "type": "derived",
+            "expression": "90 - {{firstAngle}}"
+          }
         },
         "constraints": {
-          "integer": ["{{secondAngle}}"],
-          "positive": ["{{secondAngle}}"],
+          "integer": [
+            "{{secondAngle}}"
+          ],
+          "positive": [
+            "{{secondAngle}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ուղիղ անկյունը (90°) բաժանված է երկու մասի։ Մեկ մասը {{firstAngle}}° է։ Քանի՞ աստիճան է մյուս մասը։",
@@ -303,13 +503,30 @@
         "label": "Երկու անկյան գումարը",
         "description": "Գտիր երկու տրված անկյունների գումարը աստիճաններով։",
         "variables": {
-          "ang1": { "type": "int", "min": 5, "max": 85, "step": 5 },
-          "ang2": { "type": "int", "min": 5, "max": 85, "step": 5 },
-          "sumAng": { "type": "derived", "expression": "{{ang1}} + {{ang2}}" }
+          "ang1": {
+            "type": "int",
+            "min": 5,
+            "max": 85,
+            "step": 5
+          },
+          "ang2": {
+            "type": "int",
+            "min": 5,
+            "max": 85,
+            "step": 5
+          },
+          "sumAng": {
+            "type": "derived",
+            "expression": "{{ang1}} + {{ang2}}"
+          }
         },
         "constraints": {
-          "integer": ["{{sumAng}}"],
-          "positive": ["{{sumAng}}"],
+          "integer": [
+            "{{sumAng}}"
+          ],
+          "positive": [
+            "{{sumAng}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Մի անկյան մեծությունը {{ang1}}° է, իսկ մյուսինը՝ {{ang2}}°։ Քանի՞ աստիճան է դրանց գումարը։",
@@ -331,7 +548,12 @@
         "description": "Ընտրիր, թե տրված անկյունը ո՞ր տեսակին է պատկանում։",
         "kind": "choice",
         "variables": {
-          "deg": { "type": "int", "min": 5, "max": 85, "step": 5 }
+          "deg": {
+            "type": "int",
+            "min": 5,
+            "max": 85,
+            "step": 5
+          }
         },
         "prompt": "{{deg}}° անկյունը ո՞ր տեսակին է պատկանում։",
         "choices": [
@@ -369,7 +591,12 @@
         "description": "Ընտրիր, թե տրված բութ անկյունը ո՞ր տեսակին է պատկանում։",
         "kind": "choice",
         "variables": {
-          "deg": { "type": "int", "min": 95, "max": 175, "step": 5 }
+          "deg": {
+            "type": "int",
+            "min": 95,
+            "max": 175,
+            "step": 5
+          }
         },
         "prompt": "{{deg}}° անկյունը ո՞ր տեսակին է պատկանում։",
         "choices": [
@@ -407,7 +634,12 @@
         "description": "Համեմատիր անկյան չափը 90°-ի հետ և ընտրիր ճիշտ նշանը։",
         "kind": "compare",
         "variables": {
-          "a": { "type": "int", "min": 10, "max": 170, "step": 5 }
+          "a": {
+            "type": "int",
+            "min": 10,
+            "max": 170,
+            "step": 5
+          }
         },
         "prompt": "Համեմատիր անկյան չափը ուղիղ անկյան (90°) հետ և ընտրիր ճիշտ նշանը (<, = կամ >)։",
         "compare": {
@@ -431,7 +663,12 @@
         "description": "Ընտրիր ճիշտ բացատրությունը, թե ինչու է տրված անկյունը սուր։",
         "kind": "choice",
         "variables": {
-          "deg": { "type": "int", "min": 5, "max": 85, "step": 5 }
+          "deg": {
+            "type": "int",
+            "min": 5,
+            "max": 85,
+            "step": 5
+          }
         },
         "prompt": "Ինչո՞ւ {{deg}}° անկյունը սուր է կոչվում։",
         "choices": [
@@ -464,50 +701,17 @@
         ]
       },
       {
-        "id": "false-statement",
-        "label": "Գտիր սխալ պնդումը",
-        "description": "Գտիր երկրաչափական պնդումը, որը սխալ է։",
-        "kind": "choice",
-        "variables": {
-          "deg": { "type": "int", "min": 5, "max": 85, "step": 5 }
-        },
-        "prompt": "Ո՞ր պնդումն է սխալ։",
-        "choices": [
-          {
-            "id": "wrong-claim",
-            "text": "Երկու ուղիղ, որոնք հատվում են {{deg}}° անկյան տակ, ուղղահայաց են",
-            "correct": true,
-            "feedback": "Սխալ է․ ուղղահայաց են միայն 90° անկյան տակ հատվող ուղիղները, իսկ {{deg}}°-ը 90° չէ։"
-          },
-          {
-            "id": "true-perpendicular",
-            "text": "Երկու ուղիղ, որոնք հատվում են 90° անկյան տակ, ուղղահայաց են",
-            "correct": false,
-            "feedback": "Ճիշտ պնդում է․ սա ուղղահայացության սահմանումն է։"
-          },
-          {
-            "id": "true-parallel",
-            "text": "Հարթության վրա չհատվող ուղիղները զուգահեռ են",
-            "correct": false,
-            "feedback": "Ճիշտ պնդում է․ զուգահեռ ուղիղները չեն հատվում։"
-          }
-        ],
-        "hints": [
-          "Ուղղահայաց ուղիղները հատվում են 90° անկյան տակ։",
-          "Նայիր, թե որ պնդումն է չի համապատասխանում այս սահմանմանը։"
-        ],
-        "solutionSteps": [
-          "Ուղղահայացությունը պահանջում է ճիշտ 90° անկյուն։",
-          "{{deg}}° ≠ 90°, ուստի այդ պնդումը սխալ է։"
-        ]
-      },
-      {
         "id": "error-in-reasoning",
         "label": "Գտիր սխալ եզրակացությունը",
         "description": "Գտիր, թե աշակերտի լուծման մեջ որտեղ է սխալը։",
         "kind": "choice",
         "variables": {
-          "deg": { "type": "int", "min": 5, "max": 85, "step": 5 }
+          "deg": {
+            "type": "int",
+            "min": 5,
+            "max": 85,
+            "step": 5
+          }
         },
         "prompt": "Աշակերտը {{deg}}° անկյունը անվանեց բութ և գրեց՝ «{{deg}}° > 90°, ուստի անկյունը բութ է»։ Ո՞րն է սխալը։",
         "choices": [
@@ -544,12 +748,24 @@
         "label": "Չափված անկյունը ուղիղից",
         "description": "Գտիր, թե չափված անկյունը քանի աստիճանով է պակաս ուղիղ անկյունից։",
         "variables": {
-          "measured": { "type": "int", "min": 60, "max": 85, "step": 5 },
-          "missing": { "type": "derived", "expression": "90 - {{measured}}" }
+          "measured": {
+            "type": "int",
+            "min": 60,
+            "max": 85,
+            "step": 5
+          },
+          "missing": {
+            "type": "derived",
+            "expression": "90 - {{measured}}"
+          }
         },
         "constraints": {
-          "integer": ["{{missing}}"],
-          "positive": ["{{missing}}"],
+          "integer": [
+            "{{missing}}"
+          ],
+          "positive": [
+            "{{missing}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Տախտակի անկյունը պետք է լինի ուղիղ՝ 90°։ Չափիչով ստացվեց {{measured}}°։ Քանի՞ աստիճանով է այն պակաս 90°-ից։",
@@ -563,6 +779,158 @@
         "solutionSteps": [
           "90 − {{measured}} = {{missing}}։",
           "Անկյունը {{missing}}°-ով պակաս է ուղիղից։"
+        ]
+      },
+      {
+        "id": "read-protractor-scale",
+        "label": "Կարդա՛ անկյունաչափի ցուցմունքը",
+        "description": "Որոշիր անկյան աստիճանային չափը՝ անկյունաչափի ճիշտ սանդղակից։",
+        "kind": "choice",
+        "variables": {
+          "deg": {
+            "type": "int",
+            "min": 5,
+            "max": 175,
+            "step": 5
+          },
+          "supplement": {
+            "type": "derived",
+            "expression": "180 - {{deg}}"
+          }
+        },
+        "constraints": {
+          "positive": [
+            "({{deg}} - 90) * ({{deg}} - 90)"
+          ],
+          "maxAttempts": 200
+        },
+        "prompt": "Անկյունաչափի կենտրոնը դրված է անկյան գագաթին, զրոյական գիծը՝ անկյան աջ կողմի վրա։ Անկյան մյուս կողն անցնում է {{deg}}° նշանի միջով։ Որքա՞ն է անկյան աստիճանային չափը։",
+        "choices": [
+          {
+            "id": "correct",
+            "text": "{{deg}}°",
+            "correct": true,
+            "feedback": "Ճիշտ է․ զրոյական գիծը աջ կողմում է, ուստի կարդում ենք 0-ից աճող սանդղակով՝ {{deg}}°։"
+          },
+          {
+            "id": "opposite-scale",
+            "text": "{{supplement}}°",
+            "correct": false,
+            "feedback": "Սա հակառակ սանդղակի ցուցմունքն է․ 180° − {{deg}}° = {{supplement}}°։"
+          },
+          {
+            "id": "right",
+            "text": "90°",
+            "correct": false,
+            "feedback": "90°-ը ուղիղ անկյունն է, իսկ տրված ցուցմունքը՝ {{deg}}°։"
+          }
+        ],
+        "hints": [
+          "Զրոյական գիծը աջ կողմում է․ սկսիր հաշվել աջ կողմի 0-ից։",
+          "Կարդա՛ այն սանդղակը, որի 0-ն գտնվում է զրոյական գծի կողմում։"
+        ],
+        "solutionSteps": [
+          "Զրոյական գիծը դրված է անկյան աջ կողմի վրա։",
+          "Աջից 0-ից աճող սանդղակով անկյան երկրորդ կողմը ցույց է տալիս {{deg}}°։",
+          "Պատասխան՝ {{deg}}°։"
+        ]
+      },
+      {
+        "id": "construction-first-step",
+        "label": "Անկյան կառուցման առաջին քայլը",
+        "description": "Ընտրիր անկյունաչափով անկյուն կառուցելու ճիշտ առաջին քայլը։",
+        "kind": "choice",
+        "variables": {
+          "target": {
+            "type": "int",
+            "min": 30,
+            "max": 150,
+            "step": 5
+          }
+        },
+        "prompt": "Պետք է անկյունաչափով կառուցել {{target}}° անկյուն։ Ո՞րն է առաջին քայլը։",
+        "choices": [
+          {
+            "id": "correct",
+            "text": "Գծել ճառագայթ, նշել գագաթը, անկյունաչափի կենտրոնը դնել գագաթին և 0° գիծը՝ ճառագայթի երկայնքով",
+            "correct": true,
+            "feedback": "Ճիշտ է․ առաջինը պետք է գծել անկյան մի կողմը և անկյունաչափը ճիշտ տեղադրել դրա վրա։"
+          },
+          {
+            "id": "mark-first",
+            "text": "Անմիջապես նշել {{target}}° կետը՝ առանց կենտրոնը գագաթին դնելու",
+            "correct": false,
+            "feedback": "Առանց կենտրոնը գագաթին և 0° գիծը կողմի վրա դնելու նշված կետը չի համապատասխանի {{target}}°-ին։"
+          },
+          {
+            "id": "any-rays",
+            "text": "Գծել երկու կամայական ճառագայթներ և նրանց միջև գրել {{target}}°",
+            "correct": false,
+            "feedback": "Անկյան չափը պետք է ստացվի կառուցմամբ, այլ ոչ թե պարզապես գրառմամբ։"
+          }
+        ],
+        "hints": [
+          "Նախ պետք է ունենալ անկյան գագաթ և առաջին կողմ։",
+          "Անկյունաչափի կենտրոնը պետք է համընկնի գագաթին, իսկ 0° գիծը՝ կողմին։"
+        ],
+        "solutionSteps": [
+          "Գծում ենք առաջին ճառագայթը և նշում գագաթը։",
+          "Անկյունաչափի կենտրոնը դնում ենք գագաթին, 0° գիծը՝ ճառագայթի երկայնքով։",
+          "Միայն դրանից հետո ենք նշում {{target}}° կետը և տանում երկրորդ կողմը։"
+        ]
+      },
+      {
+        "id": "measurement-error-choice",
+        "label": "Գտիր չափման սխալը",
+        "description": "Բացահայտիր սուր անկյունը սխալ սանդղակով չափելու սխալը։",
+        "kind": "choice",
+        "variables": {
+          "actual": {
+            "type": "int",
+            "min": 20,
+            "max": 80,
+            "step": 5
+          },
+          "wrong": {
+            "type": "derived",
+            "expression": "180 - {{actual}}"
+          }
+        },
+        "constraints": {
+          "positive": [
+            "{{wrong}}"
+          ],
+          "maxAttempts": 50
+        },
+        "prompt": "Աշակերտը {{actual}}° սուր անկյունը չափելիս ստացել է {{wrong}}°։ Ո՞րն է ամենահավանական սխալը։",
+        "choices": [
+          {
+            "id": "correct",
+            "text": "Կարդացել է հակառակ սանդղակից՝ 180° − {{actual}}° = {{wrong}}°",
+            "correct": true,
+            "feedback": "Ճիշտ է․ {{wrong}}°-ը {{actual}}°-ին լրացնող անկյունն է մինչև 180°։"
+          },
+          {
+            "id": "really-obtuse",
+            "text": "Անկյունը իրոք {{wrong}}° է, քանի որ սուր անկյունները կարող են լինել 90°-ից մեծ",
+            "correct": false,
+            "feedback": "Սուր անկյունը միշտ 90°-ից փոքր է, ուստի {{wrong}}°-ը չի կարող լինել սուր անկյան չափ։"
+          },
+          {
+            "id": "add-90",
+            "text": "Պետք է ստացված թվին գումարել 90°",
+            "correct": false,
+            "feedback": "Խոսքը հակառակ սանդղակի մասին է․ {{wrong}}° + {{actual}}° = 180°։"
+          }
+        ],
+        "hints": [
+          "Սուր անկյունը 90°-ից փոքր է։ Համապատասխանու՞մ է արդյոք ստացված թիվը դրան։",
+          "Ստուգիր՝ {{wrong}} + {{actual}} = 180, թե ոչ։"
+        ],
+        "solutionSteps": [
+          "Սուր անկյունը պետք է լինի 90°-ից փոքր, իսկ {{wrong}}°-ը մեծ է 90°-ից։",
+          "{{wrong}}° + {{actual}}° = 180°, ուստի աշակերտը կարդացել է հակառակ սանդղակից։",
+          "Ճիշտ չափը {{actual}}° է։"
         ]
       }
     ]
@@ -594,31 +962,6 @@
       ]
     },
     {
-      "id": "g2-q2",
-      "prompt": "Ի՞նչ կոչվում են հարթության վրա չհատվող երկու ուղիղները։",
-      "hint": "Հիշիր երկաթուղային ռելսերի օրինակը։",
-      "options": [
-        {
-          "id": "a",
-          "text": "Զուգահեռ ուղիղներ",
-          "correct": true,
-          "explanation": "Ճիշտ է․ հարթության վրա չհատվող ուղիղները զուգահեռ են։"
-        },
-        {
-          "id": "b",
-          "text": "Ուղղահայաց ուղիղներ",
-          "correct": false,
-          "explanation": "Ուղղահայաց ուղիղները հատվում են 90° անկյան տակ։"
-        },
-        {
-          "id": "c",
-          "text": "Հատվող ուղիղներ",
-          "correct": false,
-          "explanation": "Հատվող ուղիղները ունեն ընդհանուր կետ, ուստի չեն համապատասխանում հարցին։"
-        }
-      ]
-    },
-    {
       "id": "g2-q3",
       "prompt": "Ինչո՞ւ 120° անկյունը բութ է։",
       "hint": "Համեմատիր 120-ը 90-ի և 180-ի հետ։",
@@ -640,31 +983,6 @@
           "text": "Որովհետև 120°-ը հավասար է ուղիղ անկյանը",
           "correct": false,
           "explanation": "Ուղիղ անկյունը 90° է, իսկ 120°-ը՝ ոչ։"
-        }
-      ]
-    },
-    {
-      "id": "g2-q4",
-      "prompt": "Ո՞ր պնդումն է սխալ։",
-      "hint": "Հիշիր՝ զուգահեռ ուղիղները չեն հատվում։",
-      "options": [
-        {
-          "id": "a",
-          "text": "Ուղիղ անկյունը 90° է",
-          "correct": false,
-          "explanation": "Ճիշտ պնդում է։ Ուղիղ անկյունը 90° է։"
-        },
-        {
-          "id": "b",
-          "text": "Զուգահեռ ուղիղները հարթության վրա հատվում են",
-          "correct": true,
-          "explanation": "Սխալ է․ զուգահեռ ուղիղները հարթության վրա չեն հատվում։"
-        },
-        {
-          "id": "c",
-          "text": "Ուղղահայաց ուղիղները հատվում են 90° անկյան տակ",
-          "correct": false,
-          "explanation": "Ճիշտ պնդում է։ Սա ուղղահայացության սահմանումն է։"
         }
       ]
     },
@@ -744,31 +1062,6 @@
       ]
     },
     {
-      "id": "g2-q8",
-      "prompt": "Ինչո՞ւ զուգահեռ ուղիղները չեն հատվում։",
-      "hint": "Մտածիր՝ ինչ հեռավորություն ունեն ուղիղները միմյանցից։",
-      "options": [
-        {
-          "id": "a",
-          "text": "Որովհետև նրանք հավասար հեռավորության վրա են և չեն մոտենում իրար",
-          "correct": true,
-          "explanation": "Ճիշտ է․ զուգահեռ ուղիղները միշտ նույն հեռավորության վրա են միմյանցից, ուստի չեն հատվում։"
-        },
-        {
-          "id": "b",
-          "text": "Որովհետև նրանք ուղիղ անկյուն են կազմում",
-          "correct": false,
-          "explanation": "Ուղիղ անկյուն կազմում են ուղղահայաց ուղիղները, ոչ թե զուգահեռները։"
-        },
-        {
-          "id": "c",
-          "text": "Որովհետև նրանք միշտ հատվում են մի կետում",
-          "correct": false,
-          "explanation": "Սխալ է․ զուգահեռ ուղիղները չեն հատվում։"
-        }
-      ]
-    },
-    {
       "id": "g2-q9",
       "prompt": "Երկու անկյունները միասին կազմում են ուղիղ անկյուն։ Մեկը 35° է։ Որքա՞ն է մյուսը։",
       "hint": "Ուղիղ անկյունը 90° է։ Հանիր 35-ը 90-ից։",
@@ -790,6 +1083,106 @@
           "text": "65°",
           "correct": false,
           "explanation": "65° կստացվեր 100-ից 35 հանելիս, բայց ուղիղ անկյունը 90° է։"
+        }
+      ]
+    },
+    {
+      "id": "g2-q10",
+      "prompt": "Անկյան մի կողմը համընկնում է անկյունաչափի 0° գծի հետ (զրոյական գիծը աջ կողմում է), իսկ մյուս կողմն անցնում է 120° նշանի միջով։ Որքա՞ն է անկյան չափը։",
+      "hint": "Կարդա՛ 0-ից աճող սանդղակով։",
+      "options": [
+        {
+          "id": "a",
+          "text": "120°",
+          "correct": true,
+          "explanation": "Ճիշտ է․ զրոյական գիծը աջ կողմում է, ուստի կարդում ենք աջից 0-ից աճող սանդղակով՝ 120°։"
+        },
+        {
+          "id": "b",
+          "text": "60°",
+          "correct": false,
+          "explanation": "60°-ը 180 − 120-ն է՝ հակառակ սանդղակի ցուցմունքը։"
+        },
+        {
+          "id": "c",
+          "text": "90°",
+          "correct": false,
+          "explanation": "120°-ը մեծ է 90°-ից, ուստի անկյունը բութ է, ոչ թե ուղիղ։"
+        }
+      ]
+    },
+    {
+      "id": "g2-q11",
+      "prompt": "Աշակերտը 40° սուր անկյունը չափելիս ստացել է 140°։ Ո՞րն է սխալը։",
+      "hint": "Հաշվիր՝ 180 − 40։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Կարդացել է հակառակ սանդղակից՝ 180° − 40° = 140°",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 140°-ը 40°-ին լրացնող անկյունն է մինչև 180°։"
+        },
+        {
+          "id": "b",
+          "text": "Սխալ չկա, 40° սուր անկյունը կարող է չափվել 140°-ով",
+          "correct": false,
+          "explanation": "Սուր անկյունը 90°-ից փոքր է, ուստի 140° չի կարող լինել նրա չափը։"
+        },
+        {
+          "id": "c",
+          "text": "Պետք է 40°-ին գումարել 90° և ստանալ 130°",
+          "correct": false,
+          "explanation": "Հակառակ սանդղակը տալիս է 180° − 40° = 140°, ոչ թե 40 + 90։"
+        }
+      ]
+    },
+    {
+      "id": "g2-q12",
+      "prompt": "Անկյունաչափով 75° անկյուն կառուցելիս 75° կետը նշելուց հետո ի՞նչ պետք է անել։",
+      "hint": "Ինչպե՞ս է ստացվում անկյան երկրորդ կողմը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Հանել անկյունաչափը և քանոնով գագաթից ճառագայթ տանել նշված կետով",
+          "correct": true,
+          "explanation": "Ճիշտ է․ երկրորդ կողմը գագաթից անցնում է նշված 75° կետով։"
+        },
+        {
+          "id": "b",
+          "text": "Նույն կետը ևս մեկ անգամ նշել",
+          "correct": false,
+          "explanation": "Կետը նշված է, պետք է գծել երկրորդ կողմը։"
+        },
+        {
+          "id": "c",
+          "text": "Ջնջել առաջին ճառագայթը",
+          "correct": false,
+          "explanation": "Առաջին ճառագայթը անկյան կողմն է և պետք է մնա։"
+        }
+      ]
+    },
+    {
+      "id": "g2-q13",
+      "prompt": "Անկյունաչափի կենտրոնը անկյուն չափելիս որտե՞ղ պետք է լինի։",
+      "hint": "Հիշիր անկյունաչափի ճիշտ տեղադրումը։",
+      "options": [
+        {
+          "id": "a",
+          "text": "Անկյան գագաթին",
+          "correct": true,
+          "explanation": "Ճիշտ է․ կենտրոնը համընկնում է անկյան գագաթին, իսկ 0° գիծը՝ կողմերից մեկին։"
+        },
+        {
+          "id": "b",
+          "text": "Անկյան կողմի մեջտեղում",
+          "correct": false,
+          "explanation": "Կենտրոնը պետք է լինի գագաթին։"
+        },
+        {
+          "id": "c",
+          "text": "Անկյունից դուրս՝ ցանկացած տեղ",
+          "correct": false,
+          "explanation": "Այդ դեպքում սանդղակի ցուցմունքը չի համապատասխանի անկյան չափին։"
         }
       ]
     }

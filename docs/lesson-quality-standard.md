@@ -159,7 +159,7 @@
 
 ## 6. Պահոցի ուսումնասիրություն և գործող սխեմայի սահմանները
 
-Դիտարկվել են `src/types/schema.ts`-ի runtime TypeScript վավերացուցիչը, `src/ui/LessonView.ts`, `src/ui/DiagramRenderer.ts`, `src/ui/labs/registry.ts`, `src/engine/templateGenerator.ts`, դասերի 27 JSON ֆայլերը և `docs/adding-lessons-and-modules.md`-ը։ Ներկայիս դասերում կա **109 տեսության բաժին**․ դրանցից 90-ում կա `workedExample`, 100-ում՝ `checkIn`, 91-ում՝ տեսության ներսում դիագրամ։ Այս թվերը առկայության հաշվարկ են, ոչ թե որակի գնահատում․ դիագրամների բացակայությունը ինքնին չի ապացուցում տեսողական մոդելի բացակայություն, քանի որ այն կարող է լինել լաբորատորիայում։
+Դիտարկվել են `src/types/schema.ts`-ի runtime TypeScript վավերացուցիչը, `src/ui/LessonView.ts`, `src/ui/DiagramRenderer.ts`, `src/ui/labs/registry.ts`, `src/engine/templateGenerator.ts`, դասերի 28 JSON ֆայլերը և `docs/adding-lessons-and-modules.md`-ը։ Ներկայիս դասերում կա **117 տեսության բաժին**․ դրանցից 100-ում կա `workedExample`, 109-ում՝ `checkIn`, 100-ում՝ տեսության ներսում դիագրամ։ Այս թվերը առկայության հաշվարկ են, ոչ թե որակի գնահատում․ դիագրամների բացակայությունը ինքնին չի ապացուցում տեսողական մոդելի բացակայություն, քանի որ այն կարող է լինել լաբորատորիայում։
 
 ### Ինչն է արդեն աջակցվում
 
