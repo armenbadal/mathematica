@@ -29,7 +29,7 @@ describe('real library data', () => {
       'geometry',
       'measurement',
     ]);
-    expect(library.lessons).toHaveLength(23);
+    expect(library.lessons).toHaveLength(24);
     expect(library.issues).toEqual([]);
   });
 
@@ -45,8 +45,12 @@ describe('real library data', () => {
     expect(modules[0]?.status).toBe('available');
     expect(getGradeLessons(library, 'grade-4').map((lesson) => lesson.id)).toEqual([
       'g4-multi-digit-numbers-01-place-value',
+      'g4-multi-digit-numbers-02-expanded-form',
     ]);
     expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-01-place-value')?.id).toBe(
+      'grade-4',
+    );
+    expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-02-expanded-form')?.id).toBe(
       'grade-4',
     );
   });
