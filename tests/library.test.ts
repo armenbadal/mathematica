@@ -29,20 +29,31 @@ describe('real library data', () => {
       'geometry',
       'measurement',
     ]);
-    expect(library.lessons).toHaveLength(22);
+    expect(library.lessons).toHaveLength(23);
     expect(library.issues).toEqual([]);
   });
 
-  it('assigns every existing module to grade-5', () => {
+  it('assigns every existing module to its grade', () => {
     for (const module of library.modules) {
-      expect(module.gradeId).toBe('grade-5');
+      expect(['grade-4', 'grade-5']).toContain(module.gradeId);
     }
   });
 
+  it('activates the grade-4 theme when it gets a lesson', () => {
+    const modules = getGradeModules(library, 'grade-4');
+    expect(modules.map((module) => module.id)).toEqual(['g4-multi-digit-numbers']);
+    expect(modules[0]?.status).toBe('available');
+    expect(getGradeLessons(library, 'grade-4').map((lesson) => lesson.id)).toEqual([
+      'g4-multi-digit-numbers-01-place-value',
+    ]);
+    expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-01-place-value')?.id).toBe(
+      'grade-4',
+    );
+  });
+
   it('leaves grades without content empty but available', () => {
-    expect(getGradeModules(library, 'grade-4')).toEqual([]);
     expect(getGradeModules(library, 'grade-6')).toEqual([]);
-    expect(getGradeLessons(library, 'grade-4')).toEqual([]);
+    expect(getGradeLessons(library, 'grade-6')).toEqual([]);
   });
 
   it('resolves a grade from a lesson id through its module', () => {

@@ -1508,7 +1508,7 @@ right: 8px;
   border-radius: 16px;
 }
 
-.diagram-wrap svg text {
+.diagram-wrap svg:not(.diagram-wide) text {
   font-size: 12px;
 }
 
@@ -1518,6 +1518,10 @@ right: 8px;
   max-width: 560px;
   height: auto;
   margin-inline: auto;
+}
+
+.diagram-wrap svg.diagram-wide {
+  max-width: 100%;
 }
 
 .diagram {
