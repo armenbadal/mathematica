@@ -1,14 +1,24 @@
 import './styles/main.css';
-import { getLessonById, getModuleById, loadLibrary } from './data/loader';
+import {
+  getGradeById,
+  getModuleById,
+  getModuleLessons,
+  getLessonById,
+  loadLibrary,
+  type LibraryData,
+} from './data/loader';
 import { createStorageAdapter } from './storage/StorageAdapter';
+import { loadPreferredGradeId, savePreferredGradeId } from './storage/gradePreference';
 import { renderHubView } from './ui/HubView';
 import { renderLessonView } from './ui/LessonView';
 import {
   createEmptyLessonProgress,
   createEmptyProgress,
+  type GradeMeta,
   type LessonProgress,
   type ProgressState,
 } from './types/schema';
+import { gradePath, lessonPath, parseRoute, resolveGrade, type Route } from './routing';
 
 const appRoot = document.getElementById('app');
 if (!appRoot) {
@@ -17,8 +27,9 @@ if (!appRoot) {
 const app: HTMLElement = appRoot;
 
 const storage = createStorageAdapter();
-const library = loadLibrary();
+const library: LibraryData = loadLibrary();
 let progress: ProgressState = createEmptyProgress();
+let preferredGradeId: string | null = loadPreferredGradeId();
 
 function getLessonProgress(lessonId: string): LessonProgress {
   return progress.lessons[lessonId] ?? createEmptyLessonProgress();
@@ -39,25 +50,36 @@ function updateLessonProgress(
   void storage.save(progress);
 }
 
-type Route = { view: 'hub' } | { view: 'lesson'; id: string } | { view: 'module'; id: string };
+function rememberGrade(grade: GradeMeta): void {
+  preferredGradeId = grade.id;
+  savePreferredGradeId(grade.id);
+}
 
-function parseRoute(): Route {
-  const raw = window.location.hash.replace(/^#\/?/, '');
-  const [segment, id] = raw.split('/');
-  if (segment === 'lesson' && id) {
-    return { view: 'lesson', id };
+function defaultGrade(): GradeMeta {
+  const grade = resolveGrade(library.grades, undefined, preferredGradeId);
+  if (!grade) {
+    throw new Error('Չեն գտնվել դասարաններ։');
   }
-  if (segment === 'module' && id) {
-    return { view: 'module', id };
+  return grade;
+}
+
+function gradeForRoute(route: Route): GradeMeta {
+  return route.view === 'grade'
+    ? (resolveGrade(library.grades, route.gradeNumber, preferredGradeId) ?? defaultGrade())
+    : defaultGrade();
+}
+
+function syncHash(target: string): void {
+  if (window.location.hash !== target) {
+    window.history.replaceState(null, '', target);
   }
-  return { view: 'hub' };
 }
 
 function openLesson(lessonId: string): void {
   if (!getLessonById(library, lessonId)) {
     return;
   }
-  const target = `#/lesson/${lessonId}`;
+  const target = lessonPath(lessonId);
   if (window.location.hash === target) {
     render();
   } else {
@@ -65,24 +87,33 @@ function openLesson(lessonId: string): void {
   }
 }
 
-function goToHub(): void {
-  if (window.location.hash === '#/' || window.location.hash === '') {
+function goToGrade(gradeId: string): void {
+  const grade = getGradeById(library, gradeId);
+  if (!grade) {
+    return;
+  }
+  const target = gradePath(grade);
+  if (window.location.hash === target) {
     render();
   } else {
-    window.location.hash = '#/';
+    window.location.hash = target;
   }
 }
 
 function render(): void {
-  const route = parseRoute();
+  const route = parseRoute(window.location.hash);
 
   if (route.view === 'module') {
-    const lessons = library.lessonsByModule[route.id] ?? [];
-    const firstLesson = lessons[0];
-    if (firstLesson) {
-      openLesson(firstLesson.id);
+    const module = getModuleById(library, route.id);
+    if (module) {
+      const firstLesson = getModuleLessons(library, module.id)[0];
+      if (firstLesson) {
+        openLesson(firstLesson.id);
+      } else {
+        goToGrade(module.gradeId);
+      }
     } else {
-      goToHub();
+      goToGrade(defaultGrade().id);
     }
     return;
   }
@@ -90,29 +121,38 @@ function render(): void {
   if (route.view === 'lesson') {
     const lesson = getLessonById(library, route.id);
     const module = lesson ? getModuleById(library, lesson.moduleId) : undefined;
-    if (!lesson || !module) {
-      goToHub();
+    const grade = module ? getGradeById(library, module.gradeId) : undefined;
+    if (!lesson || !module || !grade) {
+      goToGrade(defaultGrade().id);
       return;
     }
 
+    rememberGrade(grade);
     updateLessonProgress(lesson.id, (current) => ({
       ...current,
       lastVisited: new Date().toISOString(),
     }));
 
-    document.title = `${lesson.title} — Մաթեմատիկա 5`;
+    document.title = `${lesson.title} — ${grade.title}`;
     renderLessonView(app, {
       module,
       lesson,
+      gradeTitle: grade.title,
       progress: getLessonProgress(lesson.id),
-      onBack: goToHub,
+      onBack: () => goToGrade(grade.id),
       onProgressChange: (updater) => updateLessonProgress(lesson.id, updater),
     });
   } else {
-    document.title = 'Մաթեմատիկա 5 — Ինտերակտիվ ինքնուսույց';
+    const grade = gradeForRoute(route);
+    rememberGrade(grade);
+    syncHash(gradePath(grade));
+    document.title = `${grade.title} — Mathematica`;
     renderHubView(app, {
       library,
       progress,
+      grade,
+      grades: library.grades,
+      onSelectGrade: goToGrade,
       onOpenLesson: openLesson,
     });
   }

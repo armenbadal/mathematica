@@ -26,6 +26,7 @@ import { el, starIcon, svgIcon, type IconName } from './dom';
 export interface LessonViewOptions {
   module: ModuleMeta;
   lesson: LessonData;
+  gradeTitle: string;
   progress: LessonProgress;
   onBack: () => void;
   onProgressChange: (updater: (progress: LessonProgress) => LessonProgress) => void;
@@ -514,7 +515,7 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
     const head = el('div', 'exercise-head');
     head.append(
       el('span', 'exercise-type', exercise.templateLabel),
-      el('span', 'exercise-level', '5-րդ դասարան'),
+      el('span', 'exercise-level', options.gradeTitle),
     );
 
     const problemRow = el('div', 'exercise-problem-row');

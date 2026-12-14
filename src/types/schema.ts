@@ -3,8 +3,17 @@ export const LESSON_STAR_CAP = 30;
 
 export type ModuleStatus = 'available' | 'coming-soon';
 
+export interface GradeMeta {
+  id: string;
+  number: number;
+  order: number;
+  title: string;
+  description: string;
+}
+
 export interface ModuleMeta {
   id: string;
+  gradeId: string;
   order: number;
   title: string;
   shortTitle: string;
@@ -705,9 +714,21 @@ function requireId(record: JsonRecord, key: string, path: string): string {
   return value;
 }
 
+export function parseGrade(raw: unknown, source: string): GradeMeta {
+  const record = requireRecord(raw, source);
+  return {
+    id: requireId(record, 'id', source),
+    number: requireNumber(record, 'number', source, { integer: true, min: 1 }),
+    order: requireNumber(record, 'order', source, { integer: true, min: 1 }),
+    title: requireString(record, 'title', source),
+    description: requireString(record, 'description', source),
+  };
+}
+
 export function parseModule(raw: unknown, source: string): ModuleMeta {
   const record = requireRecord(raw, source);
   const id = requireId(record, 'id', source);
+  const gradeId = requireId(record, 'gradeId', source);
   const status = requireString(record, 'status', source);
   if (status !== 'available' && status !== 'coming-soon') {
     fail(`${source}.status`, 'կարգավիճակը պետք է լինի «available» կամ «coming-soon»');
@@ -723,6 +744,7 @@ export function parseModule(raw: unknown, source: string): ModuleMeta {
   const description = requireString(record, 'description', source);
   return {
     id,
+    gradeId,
     order: requireNumber(record, 'order', source, { integer: true, min: 1 }),
     title: requireString(record, 'title', source),
     shortTitle: optionalString(record, 'shortTitle', source) ?? requireString(record, 'title', source),

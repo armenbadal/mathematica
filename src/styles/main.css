@@ -586,20 +586,6 @@ svg {
   letter-spacing: -0.02em;
 }
 
-.hero-number {
-  display: inline-grid;
-  place-items: center;
-  width: 1.25em;
-  height: 1.25em;
-  margin-left: 0.15em;
-  border-radius: 0.32em;
-  background: #fbbf24;
-  color: #0b3b3a;
-  font-size: 0.92em;
-  vertical-align: baseline;
-  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.3);
-}
-
 .hero-lead {
   max-width: 36rem;
   color: rgba(255, 255, 255, 0.84);
@@ -4303,20 +4289,6 @@ grid-template-columns: 1.18fr 0.82fr;
   color: var(--text);
 }
 
-.hub .hero-number {
-  width: 1.12em;
-  height: 1.12em;
-  margin-left: 0.18em;
-  border: 2px solid var(--danger);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--danger);
-  font-family: var(--font-display);
-  font-size: 0.82em;
-  transform: rotate(-4deg);
-  box-shadow: 2px 2px 0 rgba(181, 67, 47, 0.16);
-}
-
 .hub .hero-lead {
   max-width: 34rem;
   color: var(--text-soft);
@@ -6773,4 +6745,79 @@ h4 {
   .next-step-card .btn {
     width: 100%;
   }
+}
+
+/* --- Hero grade selection --- */
+
+.hero-grade-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: -0.15rem 0 1.15rem;
+}
+
+.hero-grade-button {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: 0;
+  border: 2px solid var(--danger);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--danger);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transform: rotate(-3deg);
+  box-shadow: 2px 2px 0 rgba(181, 67, 47, 0.16);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.hero-grade-button:nth-child(2) {
+  transform: rotate(2deg);
+}
+
+.hero-grade-button:nth-child(3) {
+  transform: rotate(-1.5deg);
+}
+
+.hero-grade-button:hover {
+  transform: translate(-1px, -1px) rotate(-3deg);
+  box-shadow: 3px 3px 0 rgba(181, 67, 47, 0.22);
+}
+
+.hero-grade-button:nth-child(2):hover {
+  transform: translate(-1px, -1px) rotate(2deg);
+}
+
+.hero-grade-button:nth-child(3):hover {
+  transform: translate(-1px, -1px) rotate(-1.5deg);
+}
+
+.hero-grade-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.hero-grade-button.is-active {
+  background: var(--danger);
+  color: #fffdf6;
+  box-shadow: 2px 2px 0 rgba(34, 48, 58, 0.22);
+}
+
+.modules-empty,
+.lessons-empty {
+  padding: 0.95rem 1.1rem;
+  border: 1.5px dashed var(--border);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text-soft);
+  font-size: 0.9rem;
 }
