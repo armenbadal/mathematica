@@ -1,0 +1,545 @@
+{
+  "id": "fractions-03-comparing-fractions",
+  "moduleId": "fractions",
+  "order": 3,
+  "title": "Տարբեր հայտարարներով կոտորակների համեմատում",
+  "description": "Սովորում ենք համեմատել տարբեր հայտարարներով կոտորակները՝ դրանք ընդհանուր հայտարարի բերելով, և համեմատել կոտորակը 1/2-ի հետ։",
+  "objectives": [
+    "Ընդհանուր հայտարարի բերելու միջոցով համեմատել տարբեր հայտարարներով կոտորակները։",
+    "Համեմատել կոտորակը 1/2-ի հետ՝ համեմատելով համարիչի կրկնապատիկը հայտարարի հետ։",
+    "Ընտրել համեմատման հարմար եղանակ՝ հիմնվելով կոտորակների հատկությունների վրա։"
+  ],
+  "estimatedMinutes": 25,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
+  "theory": [
+    {
+      "id": "different-denominator-comparison",
+      "title": "Տարբեր հայտարարներով կոտորակների համեմատումը",
+      "paragraphs": [
+        "Երբ համարիչներն ու հայտարարները տարբեր են, օգտվում ենք հավասար կոտորակների հատկությունից և երկու կոտորակներն էլ գրում ենք նույն հայտարարով՝ ընդհանուր հայտարարով։ Դա անելու համար կոտորակի համարիչն ու հայտարարը բազմապատկում ենք նույն թվով․ ամբողջի չափը չի փոխվում, միայն յուրաքանչյուր փոքր մաս է բաժանվում հավասար մասերի։",
+        "Օրինակ՝ $\\frac{3}{5}$-ը կարելի է գրել $\\frac{9}{15}$, որովհետև յուրաքանչյուր հինգերորդական մասը բաժանել ենք 3 հավասար մասի։ Իսկ $\\frac{2}{3}$-ը կարելի է գրել $\\frac{10}{15}$՝ յուրաքանչյուր երրորդական մասը բաժանելով 5 հավասար մասի։ Հիմա երկու կոտորակներն էլ ցույց են տալիս տասնհինգերորդական մասեր, ուստի կարող ենք համեմատել 9-ն ու 10-ը։"
+      ],
+      "bullets": [
+        "Գտիր երկու հայտարարներին հարմար ընդհանուր հայտարար։",
+        "Յուրաքանչյուր կոտորակի համարիչն ու հայտարարը բազմապատկիր նույն թվով։",
+        "Հավասար հայտարարներից հետո համեմատիր համարիչները։"
+      ],
+      "rule": "Նույն թվով բազմապատկիր համարիչն ու հայտարարը, ապա համեմատիր նույն հայտարարով կոտորակները։",
+      "callout": {
+        "kind": "pitfall",
+        "title": "Մի՛ փոխիր կոտորակի արժեքը",
+        "text": "$\\frac{3}{5}$-ը $\\frac{9}{15}$ է, որովհետև և՛ 3-ը, և՛ 5-ը բազմապատկել ենք 3-ով։ Եթե փոխենք միայն հայտարարը, կոտորակի արժեքը կփոխվի։"
+      },
+      "workedExample": {
+        "title": "Համեմատենք $\\frac{3}{5}$-ը և $\\frac{2}{3}$-ը",
+        "problem": "Ո՞ր կոտորակն է մեծ՝ $\\frac{3}{5}$-ը, թե՞ $\\frac{2}{3}$-ը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Ընտրում ենք ընդհանուր հայտարար",
+            "text": "5-ի և 3-ի ընդհանուր բազմապատիկը 15 է։"
+          },
+          {
+            "label": "Քայլ 2 · Կոտորակները գրում ենք տասնհինգերորդականներով",
+            "text": "$\\frac{3}{5}$ = $\\frac{9}{15}$՝ համարիչն ու հայտարարը բազմապատկելով 3-ով։ $\\frac{2}{3}$ = $\\frac{10}{15}$՝ երկուսն էլ բազմապատկելով 5-ով։"
+          },
+          {
+            "label": "Քայլ 3 · Համեմատում ենք համարիչները",
+            "text": "9 < 10, հետևաբար $\\frac{9}{15}$ < $\\frac{10}{15}$։"
+          }
+        ],
+        "conclusion": "$\\frac{3}{5}$ < $\\frac{2}{3}$։ Երկու կոտորակներն էլ բաժանվեցին նույն չափի տասնհինգերորդական մասերի, և $\\frac{2}{3}$-ն ունի դրանցից ավելի շատ։"
+      },
+      "checkIn": {
+        "prompt": "Համեմատի՛ր $\\frac{1}{2}$-ը և $\\frac{3}{8}$-ը։",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{1}{2}$ > $\\frac{3}{8}$, որովհետև $\\frac{1}{2}$ = $\\frac{4}{8}$",
+            "correct": true,
+            "feedback": "Ճիշտ է․ $\\frac{1}{2}$-ը ներկայացրինք $\\frac{4}{8}$ տեսքով, իսկ $\\frac{4}{8}$ > $\\frac{3}{8}$։"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{1}{2}$ < $\\frac{3}{8}$, որովհետև 8 > 2",
+            "correct": false,
+            "feedback": "Հայտարարները տարբեր են, ուստի միայն 8 և 2 համեմատելը բավարար չէ։ Նույն հայտարարով՝ $\\frac{4}{8}$ > $\\frac{3}{8}$։"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{1}{2}$ = $\\frac{3}{8}$, որովհետև երկուսն էլ փոքր են մեկից",
+            "correct": false,
+            "feedback": "Երկու կոտորակ փոքր են 1-ից, բայց հավասար չեն․ $\\frac{1}{2}$ = $\\frac{4}{8}$, իսկ $\\frac{4}{8}$ > $\\frac{3}{8}$։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Երեք հինգերորդը ինը տասնհինգերորդ է, երկու երրորդը՝ տասը տասնհինգերորդ",
+          "caption": "Երկու շերտն էլ բաժանված է 15 հավասար մասի․ երկրորդում ներկված է մեկ մասով ավելի։",
+          "svg": "<svg viewBox='0 0 470 145' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><text x='18' y='48' font-size='17' font-weight='bold' fill='#334155'>Առաջին կոտորակ</text><text x='18' y='108' font-size='17' font-weight='bold' fill='#334155'>Երկրորդ կոտորակ</text><g stroke='#334155' stroke-width='1'><rect x='160' y='20' width='18' height='36' fill='#4f46e5'/><rect x='178' y='20' width='18' height='36' fill='#4f46e5'/><rect x='196' y='20' width='18' height='36' fill='#4f46e5'/><rect x='214' y='20' width='18' height='36' fill='#4f46e5'/><rect x='232' y='20' width='18' height='36' fill='#4f46e5'/><rect x='250' y='20' width='18' height='36' fill='#4f46e5'/><rect x='268' y='20' width='18' height='36' fill='#4f46e5'/><rect x='286' y='20' width='18' height='36' fill='#4f46e5'/><rect x='304' y='20' width='18' height='36' fill='#4f46e5'/><rect x='322' y='20' width='18' height='36' fill='#f1f5f9'/><rect x='340' y='20' width='18' height='36' fill='#f1f5f9'/><rect x='358' y='20' width='18' height='36' fill='#f1f5f9'/><rect x='376' y='20' width='18' height='36' fill='#f1f5f9'/><rect x='394' y='20' width='18' height='36' fill='#f1f5f9'/><rect x='412' y='20' width='18' height='36' fill='#f1f5f9'/><rect x='160' y='80' width='18' height='36' fill='#4f46e5'/><rect x='178' y='80' width='18' height='36' fill='#4f46e5'/><rect x='196' y='80' width='18' height='36' fill='#4f46e5'/><rect x='214' y='80' width='18' height='36' fill='#4f46e5'/><rect x='232' y='80' width='18' height='36' fill='#4f46e5'/><rect x='250' y='80' width='18' height='36' fill='#4f46e5'/><rect x='268' y='80' width='18' height='36' fill='#4f46e5'/><rect x='286' y='80' width='18' height='36' fill='#4f46e5'/><rect x='304' y='80' width='18' height='36' fill='#4f46e5'/><rect x='322' y='80' width='18' height='36' fill='#4f46e5'/><rect x='340' y='80' width='18' height='36' fill='#f1f5f9'/><rect x='358' y='80' width='18' height='36' fill='#f1f5f9'/><rect x='376' y='80' width='18' height='36' fill='#f1f5f9'/><rect x='394' y='80' width='18' height='36' fill='#f1f5f9'/><rect x='412' y='80' width='18' height='36' fill='#f1f5f9'/></g></svg>"
+        }
+      ]
+    },
+    {
+      "id": "compare-with-half",
+      "title": "Կոտորակը համեմատենք կեսի հետ",
+      "paragraphs": [
+        "Կարող ենք պարզել՝ կոտորակը փոքր է կեսից, հավասար է կեսին, թե մեծ է կեսից։ Օրինակ՝ $\\frac{5}{8}$-ի կեսից լինելը ստուգելու համար համարիչը կրկնապատկում ենք՝ 2 · 5 = 10, հետո համեմատում հայտարարի՝ 8-ի հետ։",
+        "Եթե կրկնապատկած համարիչը փոքր է հայտարարից, կոտորակը կեսից փոքր է։ Եթե հավասար է՝ կոտորակը կես է։ Եթե մեծ է՝ կոտորակը կեսից մեծ է։"
+      ],
+      "bullets": [
+        "2 · համարիչ < հայտարար՝ կոտորակը փոքր է $\\frac{1}{2}$-ից։",
+        "2 · համարիչ = հայտարար՝ կոտորակը հավասար է $\\frac{1}{2}$-ի։",
+        "2 · համարիչ > հայտարար՝ կոտորակը մեծ է $\\frac{1}{2}$-ից։"
+      ],
+      "rule": "Համեմատիր համարիչի կրկնապատիկը հայտարարի հետ։",
+      "workedExample": {
+        "title": "Համեմատենք $\\frac{3}{8}$-ը կեսի հետ",
+        "problem": "$\\frac{3}{8}$-ը փոքր է, հավասար է, թե՞ մեծ է $\\frac{1}{2}$-ից։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Կրկնապատկում ենք համարիչը",
+            "text": "2 · 3 = 6։"
+          },
+          {
+            "label": "Քայլ 2 · Համեմատում ենք հայտարարի հետ",
+            "text": "6 < 8, այսինքն՝ կրկնապատկած համարիչը փոքր է հայտարարից։"
+          },
+          {
+            "label": "Քայլ 3 · Եզրակացնում ենք",
+            "text": "Ուրեմն $\\frac{3}{8}$ < $\\frac{1}{2}$։"
+          }
+        ],
+        "conclusion": "$\\frac{3}{8}$-ը կեսից փոքր է։ Նույն եղանակով՝ $\\frac{4}{8}$ = $\\frac{1}{2}$, իսկ $\\frac{5}{8}$ > $\\frac{1}{2}$։"
+      },
+      "checkIn": {
+        "prompt": "$\\frac{5}{12}$-ը ինչպե՞ս է համեմատվում $\\frac{1}{2}$-ի հետ։",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{5}{12}$ < $\\frac{1}{2}$, որովհետև 2 · 5 = 10 < 12",
+            "correct": true,
+            "feedback": "Ճիշտ է․ կրկնապատկած համարիչը՝ 10-ը, փոքր է 12 հայտարարից։"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{5}{12}$ = $\\frac{1}{2}$, որովհետև 5-ը մոտ է 6-ին",
+            "correct": false,
+            "feedback": "Հավասար լինելու համար 2 · 5-ը պետք է հավասար լիներ 12-ի, բայց 10 ≠ 12։"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{5}{12}$ > $\\frac{1}{2}$, որովհետև 12 > 5",
+            "correct": false,
+            "feedback": "Համեմատում ենք ոչ թե 12-ը 5-ի հետ, այլ համարիչի կրկնապատիկը հայտարարի հետ՝ 10 < 12։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "Երեք ութերորդը կեսից փոքր է, չորս ութերորդը կես է, հինգ ութերորդը կեսից մեծ է",
+          "caption": "Նույն ութ հավասար մասից 4-ը կեսն է․ 3-ը պակաս է, 5-ը՝ ավելի։",
+          "svg": "<svg viewBox='0 0 470 174' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><text x='18'  font-size='16' font-weight='bold' fill='#334155' text-anchor='middle' y='37.2'>3</text><line x1='11.6' y1='43.6' x2='24.4' y2='43.6' stroke='#334155' stroke-width='1.5'/><text x='18'  font-size='16' font-weight='bold' fill='#334155' text-anchor='middle' y='58'>8</text><text x='18'  font-size='16' font-weight='bold' fill='#334155' text-anchor='middle' y='89.2'>4</text><line x1='11.6' y1='95.6' x2='24.4' y2='95.6' stroke='#334155' stroke-width='1.5'/><text x='18'  font-size='16' font-weight='bold' fill='#334155' text-anchor='middle' y='110'>8</text><text x='18'  font-size='16' font-weight='bold' fill='#334155' text-anchor='middle' y='141.2'>5</text><line x1='11.6' y1='147.6' x2='24.4' y2='147.6' stroke='#334155' stroke-width='1.5'/><text x='18'  font-size='16' font-weight='bold' fill='#334155' text-anchor='middle' y='162'>8</text><g stroke='#334155' stroke-width='1.3'><rect x='85' y='20' width='40' height='32' fill='#4f46e5'/><rect x='125' y='20' width='40' height='32' fill='#4f46e5'/><rect x='165' y='20' width='40' height='32' fill='#4f46e5'/><rect x='205' y='20' width='40' height='32' fill='#f1f5f9'/><rect x='245' y='20' width='40' height='32' fill='#f1f5f9'/><rect x='285' y='20' width='40' height='32' fill='#f1f5f9'/><rect x='325' y='20' width='40' height='32' fill='#f1f5f9'/><rect x='365' y='20' width='40' height='32' fill='#f1f5f9'/><rect x='85' y='72' width='40' height='32' fill='#4f46e5'/><rect x='125' y='72' width='40' height='32' fill='#4f46e5'/><rect x='165' y='72' width='40' height='32' fill='#4f46e5'/><rect x='205' y='72' width='40' height='32' fill='#4f46e5'/><rect x='245' y='72' width='40' height='32' fill='#f1f5f9'/><rect x='285' y='72' width='40' height='32' fill='#f1f5f9'/><rect x='325' y='72' width='40' height='32' fill='#f1f5f9'/><rect x='365' y='72' width='40' height='32' fill='#f1f5f9'/><rect x='85' y='124' width='40' height='32' fill='#4f46e5'/><rect x='125' y='124' width='40' height='32' fill='#4f46e5'/><rect x='165' y='124' width='40' height='32' fill='#4f46e5'/><rect x='205' y='124' width='40' height='32' fill='#4f46e5'/><rect x='245' y='124' width='40' height='32' fill='#4f46e5'/><rect x='285' y='124' width='40' height='32' fill='#f1f5f9'/><rect x='325' y='124' width='40' height='32' fill='#f1f5f9'/><rect x='365' y='124' width='40' height='32' fill='#f1f5f9'/></g></svg>"
+        }
+      ]
+    }
+  ],
+  "lab": {
+    "type": "fraction-builder",
+    "title": "Կոտորակի համեմատումը կեսի հետ",
+    "description": "Կառուցի՛ր կոտորակ և դիտի՛ր արդյունքի քարտը՝ կոտորակը փոքր է, հավասար, թե մեծ է 1/2-ից։",
+    "missions": [
+      {
+        "id": "build-three-eighths",
+        "prompt": "Կառուցիր $\\frac{3}{8}$ կոտորակը և համոզվիր, որ այն փոքր է $\\frac{1}{2}$-ից։",
+        "hint": "Հայտարարը դարձրու 8, ապա ներկիր 3 մաս։",
+        "checks": [
+          {
+            "type": "fractionEquals",
+            "numerator": 3,
+            "denominator": 8
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 3
+          },
+          {
+            "type": "valueEquals",
+            "index": 1,
+            "target": 8
+          }
+        ]
+      },
+      {
+        "id": "build-five-eighths",
+        "prompt": "Կառուցիր $\\frac{5}{8}$ կոտորակը և համոզվիր, որ այն մեծ է $\\frac{1}{2}$-ից։",
+        "hint": "Հայտարարը դարձրու 8, ապա ներկիր 5 մաս։",
+        "checks": [
+          {
+            "type": "fractionEquals",
+            "numerator": 5,
+            "denominator": 8
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 5
+          },
+          {
+            "type": "valueEquals",
+            "index": 1,
+            "target": 8
+          }
+        ]
+      },
+      {
+        "id": "build-five-twelfths",
+        "prompt": "Կառուցիր $\\frac{5}{12}$ կոտորակը և համոզվիր, որ այն փոքր է $\\frac{1}{2}$-ից։",
+        "hint": "Հայտարարը դարձրու 12, ապա ներկիր 5 մաս։ Կեսը կլիներ 6/12-ը։",
+        "checks": [
+          {
+            "type": "fractionEquals",
+            "numerator": 5,
+            "denominator": 12
+          },
+          {
+            "type": "valueEquals",
+            "index": 0,
+            "target": 5
+          },
+          {
+            "type": "valueEquals",
+            "index": 1,
+            "target": 12
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "preset-three-eighths",
+        "label": "$\\frac{3}{8}$",
+        "values": [
+          3,
+          8
+        ]
+      },
+      {
+        "id": "preset-five-eighths",
+        "label": "$\\frac{5}{8}$",
+        "values": [
+          5,
+          8
+        ]
+      },
+      {
+        "id": "preset-five-twelfths",
+        "label": "$\\frac{5}{12}$",
+        "values": [
+          5,
+          12
+        ]
+      },
+      {
+        "id": "preset-half",
+        "label": "$\\frac{1}{2}$",
+        "values": [
+          1,
+          2
+        ]
+      }
+    ],
+    "config": {
+      "maxDenominator": 12,
+      "initialNumerator": 1,
+      "initialDenominator": 2,
+      "shape": "bar",
+      "unitLabel": "մաս"
+    }
+  },
+  "generator": {
+    "intro": "Տարբեր հայտարարներով կոտորակները համեմատի՛ր ընդհանուր հայտարարի բերելով կամ համեմատի՛ր կեսի հետ։",
+    "templates": [
+      {
+        "id": "compare-fractions",
+        "label": "Համեմատիր կոտորակները",
+        "description": "Ընտրիր <, = կամ > նշանը երկու կոտորակների միջև։",
+        "kind": "compare",
+        "variables": {
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 8
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "c": {
+            "type": "int",
+            "min": 1,
+            "max": 8
+          },
+          "d": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "ad": {
+            "type": "derived",
+            "expression": "{{a}} * {{d}}"
+          },
+          "cb": {
+            "type": "derived",
+            "expression": "{{c}} * {{b}}"
+          },
+          "bd": {
+            "type": "derived",
+            "expression": "{{b}} * {{d}}"
+          },
+          "diff": {
+            "type": "derived",
+            "expression": "{{ad}} - {{cb}}"
+          }
+        },
+        "constraints": {
+          "positive": [
+            "{{b}} - {{a}}",
+            "{{d}} - {{c}}"
+          ],
+          "maxAttempts": 100
+        },
+        "prompt": "Համեմատիր $\\frac{ {{a}} }{ {{b}} }$ և $\\frac{ {{c}} }{ {{d}} }$ կոտորակները։",
+        "compare": {
+          "leftLabel": "$\\frac{ {{a}} }{ {{b}} }$",
+          "rightLabel": "$\\frac{ {{c}} }{ {{d}} }$",
+          "leftValue": "{{a}} / {{b}}",
+          "rightValue": "{{c}} / {{d}}"
+        },
+        "hints": [
+          "Ընդհանուր հայտարար կարող է լինել {{bd}}։ $\\frac{ {{a}} }{ {{b}} }$-ի համարիչն ու հայտարարը բազմապատկիր {{d}}-ով, իսկ $\\frac{ {{c}} }{ {{d}} }$-ինը՝ {{b}}-ով։",
+          "Համեմատիր նոր համարիչները՝ {{ad}} և {{cb}}։"
+        ],
+        "solutionSteps": [
+          "Ընդհանուր հայտարար՝ {{bd}}։ Նույն թվով բազմապատկելով համարիչն ու հայտարարը՝ $\\frac{ {{a}} }{ {{b}} }$ = $\\frac{ {{ad}} }{ {{bd}} }$, իսկ $\\frac{ {{c}} }{ {{d}} }$ = $\\frac{ {{cb}} }{ {{bd}} }$։",
+          "Տարբերությունը՝ {{ad}} − {{cb}} = {{diff}}։ Դրական տարբերությունը նշանակում է, որ $\\frac{ {{a}} }{ {{b}} }$-ն մեծ է, բացասականը՝ որ $\\frac{ {{c}} }{ {{d}} }$-ն է մեծ, իսկ զրոն՝ որ կոտորակները հավասար են։"
+        ]
+      },
+      {
+        "id": "compare-with-half",
+        "label": "Համեմատիր կոտորակը կեսի հետ",
+        "description": "Կրկնապատկիր համարիչը և համեմատիր հայտարարի հետ։",
+        "kind": "compare",
+        "variables": {
+          "num": {
+            "type": "int",
+            "min": 1,
+            "max": 8
+          },
+          "den": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "doubleNum": {
+            "type": "derived",
+            "expression": "{{num}} * 2"
+          }
+        },
+        "constraints": {
+          "positive": [
+            "{{den}} - {{num}}"
+          ],
+          "maxAttempts": 100
+        },
+        "prompt": "Համեմատիր $\\frac{ {{num}} }{ {{den}} }$ և $\\frac{1}{2}$ կոտորակները։",
+        "compare": {
+          "leftLabel": "$\\frac{ {{num}} }{ {{den}} }$",
+          "rightLabel": "$\\frac{1}{2}$",
+          "leftValue": "{{num}} / {{den}}",
+          "rightValue": "1 / 2"
+        },
+        "hints": [
+          "Կրկնապատկիր համարիչը՝ 2 · {{num}} = {{doubleNum}}։",
+          "Համեմատիր {{doubleNum}}-ը {{den}} հայտարարի հետ․ փոքր, հավասար կամ մեծ լինելու դեպքերը որոշում են կոտորակի դիրքը կեսի նկատմամբ։"
+        ],
+        "solutionSteps": [
+          "Կրկնապատկած համարիչը {{doubleNum}} է, իսկ հայտարարը՝ {{den}}։",
+          "Եթե {{doubleNum}}-ը փոքր է հայտարարից, կոտորակը փոքր է $\\frac{1}{2}$-ից, եթե հավասար է՝ հավասար է $\\frac{1}{2}$-ի, իսկ եթե մեծ է՝ մեծ է $\\frac{1}{2}$-ից։"
+        ]
+      },
+      {
+        "id": "compare-related-denominators",
+        "label": "Համեմատիր՝ մեկ հայտարարը մյուսի բազմապատիկն է",
+        "description": "Ընդհանուր հայտարարի բերելով համեմատիր տարբեր հայտարարներով կոտորակները։",
+        "kind": "compare",
+        "variables": {
+          "p": {
+            "type": "pick",
+            "values": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "k": {
+            "type": "int",
+            "min": 2,
+            "max": 4
+          },
+          "q": {
+            "type": "derived",
+            "expression": "{{p}} * {{k}}"
+          },
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 4
+          },
+          "c": {
+            "type": "int",
+            "min": 1,
+            "max": 19
+          },
+          "scaled": {
+            "type": "derived",
+            "expression": "{{a}} * {{k}}"
+          }
+        },
+        "constraints": {
+          "positive": [
+            "{{p}} - {{a}}",
+            "{{q}} - {{c}}"
+          ],
+          "maxAttempts": 300
+        },
+        "prompt": "Համեմատիր $\\frac{{{a}}}{{{p}}}$ և $\\frac{{{c}}}{{{q}}}$ կոտորակները։",
+        "compare": {
+          "leftLabel": "$\\frac{{{a}}}{{{p}}}$",
+          "rightLabel": "$\\frac{{{c}}}{{{q}}}$",
+          "leftValue": "{{a}} / {{p}}",
+          "rightValue": "{{c}} / {{q}}"
+        },
+        "hints": [
+          "{{q}}-ը {{p}}-ի բազմապատիկն է, ուստի $\\frac{{{a}}}{{{p}}}$-ը կարող ես գրել {{q}} հայտարարով․ համարիչն ու հայտարարը բազմապատկիր {{k}}-ով։",
+          "Համեմատիր ստացված համարիչը՝ {{scaled}}-ը {{c}}-ի հետ։"
+        ],
+        "solutionSteps": [
+          "$\\frac{{{a}}}{{{p}}}=\\frac{{{a}} \\cdot {{k}}}{{{p}} \\cdot {{k}}}=\\frac{{{scaled}}}{{{q}}}$։",
+          "Համեմատիր {{scaled}}-ը և {{c}}-ն և դրիր <, = կամ > նշանը։"
+        ]
+      }
+    ]
+  },
+  "test": [
+    {
+      "id": "compare-q1",
+      "prompt": "Ո՞ր կոտորակն է ավելի մեծ՝ $\\frac{3}{5}$-ը, թե՞ $\\frac{2}{3}$-ը։",
+      "hint": "Բե՛ր երկու կոտորակն էլ ընդհանուր հայտարարի՝ 15։",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{3}{5}$",
+          "correct": false,
+          "explanation": "$\\frac{3}{5}$ = $\\frac{9}{15}$, իսկ $\\frac{2}{3}$ = $\\frac{10}{15}$, ուստի $\\frac{3}{5}$-ը փոքր է։"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{2}{3}$",
+          "correct": true,
+          "explanation": "Ճիշտ է․ $\\frac{2}{3}$ = $\\frac{10}{15}$, $\\frac{3}{5}$ = $\\frac{9}{15}$, և 10 > 9։"
+        },
+        {
+          "id": "c",
+          "text": "Հավասար են",
+          "correct": false,
+          "explanation": "Հավասար չեն․ $\\frac{9}{15}$ և $\\frac{10}{15}$ տարբեր են։"
+        }
+      ]
+    },
+    {
+      "id": "compare-q2",
+      "prompt": "Համեմատի՛ր $\\frac{2}{5}$ և $\\frac{3}{10}$ կոտորակները։",
+      "hint": "5-ը և 10-ը բեր ընդհանուր հայտարարի՝ 10-ի։",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{2}{5}$ > $\\frac{3}{10}$",
+          "correct": true,
+          "explanation": "Ճիշտ է․ $\\frac{2}{5}=\\frac{4}{10}$, իսկ $\\frac{4}{10}$ > $\\frac{3}{10}$։"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{2}{5}$ < $\\frac{3}{10}$",
+          "correct": false,
+          "explanation": "$\\frac{2}{5}$-ը $\\frac{4}{10}$ է, որը մեծ է $\\frac{3}{10}$-ից։"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{2}{5}$ = $\\frac{3}{10}$",
+          "correct": false,
+          "explanation": "Հավասար չեն․ $\\frac{4}{10}$ և $\\frac{3}{10}$ տարբեր են։"
+        }
+      ]
+    },
+    {
+      "id": "compare-q3",
+      "prompt": "Ո՞ր կոտորակն է մեծ $\\frac{1}{2}$-ից։",
+      "hint": "Համեմատիր համարիչի կրկնապատիկը հայտարարի հետ։",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{5}{9}$",
+          "correct": true,
+          "explanation": "Ճիշտ է․ $2 \\cdot 5 = 10 > 9$, ուստի $\\frac{5}{9}$-ը մեծ է $\\frac{1}{2}$-ից։"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{4}{9}$",
+          "correct": false,
+          "explanation": "$2 \\cdot 4 = 8 < 9$, ուստի $\\frac{4}{9}$-ը փոքր է $\\frac{1}{2}$-ից։"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{4}{8}$",
+          "correct": false,
+          "explanation": "$2 \\cdot 4 = 8$, ուստի $\\frac{4}{8}$-ը հավասար է $\\frac{1}{2}$-ին, ոչ թե մեծ։"
+        }
+      ]
+    },
+    {
+      "id": "compare-q4",
+      "prompt": "Ինչպե՞ս է $\\frac{7}{12}$-ը համեմատվում $\\frac{1}{2}$-ի հետ։",
+      "hint": "Կրկնապատկիր համարիչը և համեմատիր հայտարարի հետ։",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{7}{12}$ > $\\frac{1}{2}$, որովհետև $2 \\cdot 7 = 14 > 12$",
+          "correct": true,
+          "explanation": "Ճիշտ է․ համարիչի կրկնապատիկը՝ 14-ը, մեծ է 12 հայտարարից։"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{7}{12}$ < $\\frac{1}{2}$, որովհետև 7 < 12",
+          "correct": false,
+          "explanation": "Համեմատում ենք ոչ թե 7-ը 12-ի հետ, այլ համարիչի կրկնապատիկը՝ 14-ը, 12-ի հետ։"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{7}{12}$ = $\\frac{1}{2}$, որովհետև 7-ը մոտ է 6-ին",
+          "correct": false,
+          "explanation": "Հավասար լինելու համար $2 \\cdot 7$-ը պետք է հավասար լիներ 12-ի, բայց 14 ≠ 12։"
+        }
+      ]
+    }
+  ]
+}

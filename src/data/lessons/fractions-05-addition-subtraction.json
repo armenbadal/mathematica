@@ -468,7 +468,13 @@
           "num": { "type": "derived", "expression": "{{scaled}} - {{b}}" }
         },
         "constraints": {
-          "positive": ["{{num}}", "{{num}} % 2", "{{num}} % 3"],
+          "positive": [
+            "{{num}}",
+            "{{num}} % 2",
+            "{{num}} % 3",
+            "({{a}} - {{num}}) * ({{a}} - {{num}})",
+            "({{a}} - 2 * {{num}}) * ({{a}} - 2 * {{num}})"
+          ],
           "maxAttempts": 400
         },
         "prompt": "Հաշվի՛ր՝ $\\frac{{{a}}}{6} - \\frac{{{b}}}{12}$։",
