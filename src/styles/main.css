@@ -92,10 +92,28 @@
 .shape-toggle { display: flex; gap: 0.55rem; flex-wrap: wrap; }
 .shape-toggle .is-active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
 
-.angle-svg { max-height: 210px; }
+.angle-svg { display: block; width: 100%; max-width: 420px; max-height: 290px; }
 .angle-line, .angle-arm { stroke: #314452; stroke-width: 8; stroke-linecap: round; }
 .angle-arm { stroke: var(--primary); }
 .angle-arc { fill: none; stroke: #c98a2e; stroke-width: 5; }
+.angle-mode-toggle { margin-bottom: 0.35rem; }
+.angle-measure-answer { display: grid; gap: 0.5rem; }
+.angle-measure-label { font-size: 0.86rem; font-weight: 700; color: var(--text-soft); }
+.angle-measure-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.angle-measure-input {
+  width: 6rem;
+  padding: 0.45rem 0.55rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+}
+.angle-measure-unit { font-size: 1.1rem; font-weight: 800; }
+.angle-measure-feedback { margin: 0; min-height: 1.3rem; font-weight: 700; color: var(--text-soft); }
+.angle-measure-feedback.is-success { color: var(--success); }
+.angle-measure-feedback.is-error { color: var(--danger); }
 
 .geometry-shape {
   display: block;
@@ -139,6 +157,7 @@
 .geometry-explorer-circle { fill: none; stroke: var(--primary); stroke-width: 4; }
 .geometry-explorer-radius { stroke: var(--success); stroke-width: 4; stroke-linecap: round; }
 .geometry-explorer-diameter { stroke: var(--danger); stroke-width: 3; stroke-dasharray: 8 5; }
+.geometry-explorer-arc-hit { pointer-events: stroke; cursor: pointer; }
 .geometry-explorer-summary { margin: 0.75rem 0 0; text-align: center; font-weight: 700; }
 
 .circle-shape {
@@ -244,6 +263,30 @@
 .fraction-term { min-width: 78px; padding: 0.65rem; border: 2px solid var(--border); border-radius: 8px; background: #fff; text-align: center; }
 .fraction-term.is-result { border-color: var(--primary); color: var(--primary-dark); }
 .fraction-operation-sign { color: var(--primary-dark); font-size: 1.5rem; }
+.fraction-operation-content { display: grid; gap: 0.85rem; justify-items: center; width: 100%; }
+.fraction-area-model { display: grid; gap: 0.5rem; justify-items: center; }
+.fraction-area-grid { display: grid; border: 2px solid #475569; background: #ffffff; }
+.fraction-area-cell { border: 0.5px solid #cbd5e1; background: #ffffff; }
+.fraction-area-cell.is-first { background: #dbeafe; }
+.fraction-area-cell.is-second { background: #fde68a; }
+.fraction-area-cell.is-both { background: #a855f7; }
+.fraction-area-caption { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--text-soft); text-align: center; }
+.scale-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin: 0.4rem 0 0.25rem; }
+.scale-controls-label { font-size: 0.86rem; font-weight: 700; color: var(--text-soft); }
+.scale-step-readout { color: var(--primary-dark); font-size: 1.05rem; }
+.bar-chart-shell { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.45rem; width: min(640px, 100%); }
+.bar-chart-y-axis { position: relative; height: 220px; }
+.bar-chart-tick { position: absolute; right: 0.3rem; transform: translateY(50%); font-size: 0.78rem; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.bar-chart-plot { position: relative; height: 220px; border-left: 2px solid var(--border); border-bottom: 2px solid var(--border); }
+.bar-chart-gridline { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--border); pointer-events: none; }
+.bar-chart-bars { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 0.75rem; height: 100%; padding: 0 0.75rem; }
+.pie-chart-wrap { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; width: 100%; }
+.pie-chart-svg { display: block; width: min(240px, 70vw); max-height: 240px; }
+.pie-chart-empty { fill: #f1f5f9; stroke: var(--border); stroke-width: 2; }
+.pie-chart-legend { display: grid; gap: 0.4rem; text-align: left; }
+.pie-chart-legend-item { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.pie-chart-legend-dot { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 auto; }
+.pie-chart-empty-note { color: var(--text-soft); font-weight: 700; }
 
 *,
 *::before,
@@ -2250,6 +2293,19 @@ right: 8px;
   border-radius: 16px;
   background: #f8fafc;
   border: 1px solid var(--border);
+}
+
+.frac-value-controls {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+}
+
+.frac-mode-toggle {
+  flex-wrap: wrap;
 }
 
 .frac-bar {

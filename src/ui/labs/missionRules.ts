@@ -9,6 +9,8 @@ export interface LabSnapshot {
   hasParentheses?: boolean;
   operators?: string[];
   converted?: number;
+  scaleStep?: number;
+  mode?: 'whole-known' | 'part-known' | 'construct' | 'measure';
   fromUnit?: string;
   toUnit?: string;
   selectedStepId?: string | null;
@@ -81,6 +83,12 @@ export function matchesRule(rule: LabMissionRule, snapshot: LabSnapshot): boolea
       return (
         snapshot.converted !== undefined && Math.abs(snapshot.converted - rule.target) < EPSILON
       );
+    case 'scaleStepEquals':
+      return (
+        snapshot.scaleStep !== undefined && Math.abs(snapshot.scaleStep - rule.target) < EPSILON
+      );
+    case 'modeEquals':
+      return snapshot.mode === rule.mode;
     case 'unitSelected':
       return rule.role === 'from'
         ? snapshot.fromUnit === rule.unit
