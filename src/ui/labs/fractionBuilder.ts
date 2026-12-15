@@ -1,14 +1,24 @@
 import type { FractionBuilderLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
 import { createMissionController } from './missionController';
-import { clamp, createCounter, createPresetBar, makeResultCard } from './shared';
+import { clamp, createCounter, createPresetBar, createSlider, formatDecimal, makeResultCard } from './shared';
 import { setMathText } from '../math';
+
+function formatValueNumber(value: number): string {
+  return Number.isInteger(value) ? String(value) : formatDecimal(value, 2);
+}
 
 export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
   const { config } = lab;
   let denominator = config.initialDenominator;
   let numerator = clamp(config.initialNumerator, 0, denominator);
   let shape: 'bar' | 'circle' = config.shape ?? 'bar';
+  const hasWholeModel = config.maxWhole !== undefined;
+  const maxWhole = config.maxWhole ?? 100;
+  const valueStep = config.valueStep ?? 1;
+  let mode: 'whole-known' | 'part-known' = config.initialMode ?? 'whole-known';
+  let wholeValue = clamp(config.initialWhole ?? Math.min(100, maxWhole), 0, maxWhole);
+  let partValue = (wholeValue * numerator) / denominator;
 
   const wrap = el('div', 'lab');
   const missionCtrl = createMissionController(lab.missions);
@@ -57,11 +67,63 @@ export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
   shapeToggle.append(barModeBtn, circleModeBtn);
   topControls.append(numCtrl.box, denCtrl.box, shapeToggle);
 
+  const modeToggle = el('div', 'frac-shape-toggle frac-mode-toggle');
+  const wholeKnownBtn = el('button', 'btn btn-outline', 'Հայտնի է ամբողջը');
+  wholeKnownBtn.type = 'button';
+  const partKnownBtn = el('button', 'btn btn-outline', 'Հայտնի է մասը');
+  partKnownBtn.type = 'button';
+  modeToggle.append(wholeKnownBtn, partKnownBtn);
+  modeToggle.hidden = !hasWholeModel;
+
+  let valueSlider: ReturnType<typeof createSlider> | null = null;
+  let sliderLabel: HTMLElement | null = null;
+  const valueControls = el('div', 'frac-value-controls');
+  if (hasWholeModel) {
+    valueSlider = createSlider(
+      'Ամբողջի արժեքը',
+      wholeValue,
+      0,
+      maxWhole,
+      valueStep,
+      () => {
+        if (!valueSlider) {
+          return;
+        }
+        const next = Number(valueSlider.input.value);
+        if (mode === 'whole-known') {
+          wholeValue = next;
+        } else {
+          partValue = next;
+        }
+        render();
+      },
+    );
+    sliderLabel = valueSlider.field.querySelector('.lab-slider-label') as HTMLElement | null;
+    valueSlider.input.addEventListener('input', () => {
+      if (!valueSlider) {
+        return;
+      }
+      const next = Number(valueSlider.input.value);
+      if (mode === 'whole-known') {
+        wholeValue = next;
+      } else {
+        partValue = next;
+      }
+      render();
+    });
+    valueControls.append(modeToggle, valueSlider.field);
+  }
+
   const visualHost = el('div', 'frac-visual-host');
   const results = el('div', 'lab-results');
   const fractionCard = makeResultCard('Կոտորակը');
   const remainingCard = makeResultCard('Մնացած մասը');
   const halfCompareCard = makeResultCard('Համեմատում կեսի հետ');
+  const wholeCard = makeResultCard('Ամբողջը');
+  const partCard = makeResultCard('Մասը');
+  if (hasWholeModel) {
+    results.append(wholeCard.card, partCard.card);
+  }
   results.append(fractionCard.card, remainingCard.card, halfCompareCard.card);
 
   const actions = el('div', 'lab-actions');
@@ -77,11 +139,19 @@ export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
     }
     denominator = clamp(Math.round(preset.values[1] as number), 2, config.maxDenominator);
     numerator = clamp(Math.round(preset.values[0] as number), 0, denominator);
+    if (hasWholeModel && preset.values[2] !== undefined) {
+      wholeValue = clamp(Math.round(preset.values[2] as number), 0, maxWhole);
+      partValue = (wholeValue * numerator) / denominator;
+    }
     render();
   };
   const presetBar = createPresetBar(lab.presets, applyPreset);
 
-  wrap.append(topControls, visualHost, results, note, actions);
+  wrap.append(topControls);
+  if (hasWholeModel) {
+    wrap.append(valueControls);
+  }
+  wrap.append(visualHost, results, note, actions);
   if (presetBar) {
     wrap.insertBefore(presetBar, topControls);
   }
@@ -135,6 +205,26 @@ export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
     return svg as unknown as HTMLElement;
   };
 
+  const getEffectiveWhole = (): number => {
+    if (!hasWholeModel) {
+      return 0;
+    }
+    if (mode === 'whole-known') {
+      return wholeValue;
+    }
+    return numerator === 0 ? 0 : (partValue * denominator) / numerator;
+  };
+
+  const getEffectivePart = (): number => {
+    if (!hasWholeModel) {
+      return 0;
+    }
+    if (mode === 'whole-known') {
+      return (wholeValue * numerator) / denominator;
+    }
+    return partValue;
+  };
+
   function render(): void {
     numCtrl.val.textContent = String(numerator);
     numCtrl.dec.disabled = numerator <= 0;
@@ -146,6 +236,8 @@ export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
 
     barModeBtn.classList.toggle('is-active', shape === 'bar');
     circleModeBtn.classList.toggle('is-active', shape === 'circle');
+    wholeKnownBtn.classList.toggle('is-active', mode === 'whole-known');
+    partKnownBtn.classList.toggle('is-active', mode === 'part-known');
 
     visualHost.replaceChildren(shape === 'circle' ? renderCirclePieces() : renderBarPieces());
 
@@ -155,10 +247,32 @@ export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
     halfCompareCard.value.textContent =
       doubleNum === denominator ? '= 1/2 (ուղիղ կեսը)' : doubleNum < denominator ? '< 1/2' : '> 1/2';
 
-    missionCtrl.evaluate({
-      values: [numerator, denominator],
-      fraction: { numerator, denominator },
-    });
+    if (hasWholeModel) {
+      const effectiveWhole = getEffectiveWhole();
+      const effectivePart = getEffectivePart();
+      wholeCard.value.textContent =
+        numerator === 0 && mode === 'part-known' ? '—' : formatValueNumber(effectiveWhole);
+      partCard.value.textContent = formatValueNumber(effectivePart);
+      if (valueSlider) {
+        const currentSliderValue = mode === 'whole-known' ? wholeValue : partValue;
+        if (sliderLabel) {
+          sliderLabel.textContent = mode === 'whole-known' ? 'Ամբողջի արժեքը' : 'Մասի արժեքը';
+        }
+        valueSlider.input.value = String(currentSliderValue);
+        valueSlider.output.textContent = String(currentSliderValue);
+        valueSlider.syncStepButtons();
+      }
+      missionCtrl.evaluate({
+        values: [numerator, denominator, effectiveWhole, effectivePart],
+        fraction: { numerator, denominator },
+        mode,
+      });
+    } else {
+      missionCtrl.evaluate({
+        values: [numerator, denominator],
+        fraction: { numerator, denominator },
+      });
+    }
   }
 
   barModeBtn.addEventListener('click', () => {
@@ -169,9 +283,35 @@ export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
     shape = 'circle';
     render();
   });
+  if (hasWholeModel) {
+    wholeKnownBtn.addEventListener('click', () => {
+      if (mode === 'whole-known') {
+        return;
+      }
+      wholeValue =
+        numerator === 0
+          ? 0
+          : clamp(Math.round((partValue * denominator) / numerator), 0, maxWhole);
+      mode = 'whole-known';
+      render();
+    });
+    partKnownBtn.addEventListener('click', () => {
+      if (mode === 'part-known') {
+        return;
+      }
+      partValue = (wholeValue * numerator) / denominator;
+      mode = 'part-known';
+      render();
+    });
+  }
   resetButton.addEventListener('click', () => {
     denominator = config.initialDenominator;
     numerator = clamp(config.initialNumerator, 0, denominator);
+    if (hasWholeModel) {
+      mode = config.initialMode ?? 'whole-known';
+      wholeValue = clamp(config.initialWhole ?? Math.min(100, maxWhole), 0, maxWhole);
+      partValue = (wholeValue * numerator) / denominator;
+    }
     render();
   });
 
