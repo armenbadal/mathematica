@@ -322,7 +322,7 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
   const companions = el('section', 'hero-companions');
 
   const mathosCompanion = el('article', 'companion companion-mathos');
-  const mathosBubble = el('div', 'companion-bubble', 'Ողջո՜ւյն։ Ես Մաթոսն եմ։ Արի իրար հետ մաթեմատիկա սովորենք։');
+  const mathosBubble = el('div', 'companion-bubble', 'Ողջո՜ւյն, ես Մաթոսն եմ։ Շա՜տ եմ սիրում եմ մաթեմատիկա։ Արի՛ միասին մտածենք, փորձենք ու լուծենք հետաքրքիր խնդիրներ։ Պատրա՞ստ ես։');
   const mathos = document.createElement('img');
   mathos.className = 'companion-image';
   mathos.src = mathosMain;
@@ -331,7 +331,7 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
   mathosCompanion.append(mathosBubble, mathos);
 
   const thathosCompanion = el('article', 'companion companion-thathos');
-  const thathosBubble = el('div', 'companion-bubble', 'Բարև։ Ես Թաթոսն եմ։ Ես էլ քեզ կօգնեմ սովորել (բայց մեկ֊մեկ էլ կխանգարեմ)։');
+  const thathosBubble = el('div', 'companion-bubble', 'Հե՜յ, ես Թաթոսն եմ։ Ես էլ եմ շատ սիրում մաթեմատիկա։ Երբեմն շտապում եմ, երբեմն էլ սխալվում, բայց երբեք չեմ ձանձրանում։ Արի՛ տեսնենք՝ ինչ հետաքրքիր բաներ կբացահայտենք միասին։');
   const thathos = document.createElement('img');
   thathos.className = 'companion-image';
   thathos.src = thathosMain;
@@ -400,10 +400,13 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
   modulesSection.append(modulesHead, grid);
 
   const footer = el('footer', 'site-footer');
-  footer.append(
-    el('p', undefined, 'Նյութերը նախատեսված են ինքնուրույն ուսուցման համար։ Ուսուցիչը միշտ կարող է օգնել, բայց առաջին քայլը դու ես անում։'),
-    el('p', undefined, '© Արմեն Բադալյան, 2026'),
-  );
+  const authorLine = el('p');
+  const authorLink = el('a', 'site-footer-link', 'Արմեն Բադալյան, 2026');
+  authorLink.href = 'https://www.linkedin.com/in/armen-badalian/';
+  authorLink.target = '_blank';
+  authorLink.rel = 'noopener noreferrer';
+  authorLine.append(authorLink);
+  footer.append(authorLine);
 
   page.append(hero, companions, stats, modulesSection, lessonsSection, footer);
   root.replaceChildren(page);
