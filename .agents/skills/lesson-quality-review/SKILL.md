@@ -1,4 +1,3 @@
-
 ---
 name: lesson-quality-review
 description: Reviews the educational quality of mathematics lessons in the Mathematica 5 project. Identifies learning concepts, evaluates their instructional completeness using the project's five-component quality standard, detects gaps, and produces an evidence-based improvement plan. Use when reviewing a new or existing lesson, auditing lesson quality, or preparing lessons for teacher review.
@@ -97,7 +96,7 @@ description: Reviews the educational quality of mathematics lessons in the Mathe
 - մտավոր բարդության աստիճանական աճին,
 - օրինակների և խնդիրների հասանելիությանը։
 
-Մի պահանջել ավելի բարձր դասարանների գիտելիքներ, եթե դրանք անհրաժեշտ չեն տվյալ դասի նպատակների համար։
+Չպահանջել ավելի բարձր դասարանների գիտելիքներ, եթե դրանք անհրաժեշտ չեն տվյալ դասի նպատակների համար։
 
 ### 3.6 Չենթադրել, որ ինտերակտիվությունն ինքնին առավելություն է
 
