@@ -46,6 +46,7 @@ describe('real library data', () => {
     expect(getGradeLessons(library, 'grade-4').map((lesson) => lesson.id)).toEqual([
       'g4-multi-digit-numbers-01-place-value',
       'g4-multi-digit-numbers-02-expanded-form',
+      'g4-multi-digit-numbers-03-arithmetic-operations',
     ]);
     expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-01-place-value')?.id).toBe(
       'grade-4',
@@ -53,6 +54,9 @@ describe('real library data', () => {
     expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-02-expanded-form')?.id).toBe(
       'grade-4',
     );
+    expect(
+      getGradeByLessonId(library, 'g4-multi-digit-numbers-03-arithmetic-operations')?.id,
+    ).toBe('grade-4');
   });
 
   it('leaves grades without content empty but available', () => {
