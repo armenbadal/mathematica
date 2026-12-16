@@ -1,20 +1,23 @@
 import type { LibraryData } from '../data/loader';
-import { getModuleLessons } from '../data/loader';
+import { getGradeModules, getModuleLessons } from '../data/loader';
 import {
-  createEmptyLessonProgress,
   LESSON_STAR_CAP,
+  type GradeMeta,
   type LessonData,
-  type LessonProgress,
   type ModuleMeta,
   type ProgressState,
 } from '../types/schema';
 import { el, starIcon, svgIcon, type IconName } from './dom';
+import { computeGradeStats, lessonProgress } from './hubStats';
 import mathosMain from '../assets/mathos/mathos-main.png';
 import thathosMain from '../assets/thathos/thathos-main.png';
 
 export interface HubViewOptions {
   library: LibraryData;
   progress: ProgressState;
+  grade: GradeMeta;
+  grades: GradeMeta[];
+  onSelectGrade: (gradeId: string) => void;
   onOpenLesson: (lessonId: string) => void;
 }
 
@@ -39,18 +42,37 @@ function formatDate(iso: string | null): string {
   }
 }
 
-function lessonProgress(progress: ProgressState, lessonId: string): LessonProgress {
-  return progress.lessons[lessonId] ?? createEmptyLessonProgress();
-}
-
-function orderedLessons(library: LibraryData): OrderedLesson[] {
+function orderedLessons(library: LibraryData, gradeId: string): OrderedLesson[] {
   const result: OrderedLesson[] = [];
-  for (const module of library.modules) {
+  for (const module of getGradeModules(library, gradeId)) {
     getModuleLessons(library, module.id).forEach((lesson, indexInModule) => {
       result.push({ lesson, module, indexInModule });
     });
   }
   return result;
+}
+
+function createHeroGradeChoices(
+  grades: GradeMeta[],
+  selectedGradeId: string,
+  onSelectGrade: (gradeId: string) => void,
+): HTMLElement {
+  const choices = el('div', 'hero-grade-choices');
+  choices.setAttribute('role', 'group');
+  choices.setAttribute('aria-label', 'Դասարանի ընտրություն');
+
+  for (const grade of grades) {
+    const button = el('button', 'hero-grade-button', String(grade.number));
+    button.type = 'button';
+    button.setAttribute('aria-label', `Ընտրել ${grade.title}`);
+    const isSelected = grade.id === selectedGradeId;
+    button.classList.toggle('is-active', isSelected);
+    button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    button.addEventListener('click', () => onSelectGrade(grade.id));
+    choices.append(button);
+  }
+
+  return choices;
 }
 
 function createStatCard(
@@ -240,9 +262,10 @@ function createLessonCard(
 function createLessonsSection(
   library: LibraryData,
   progress: ProgressState,
+  gradeId: string,
   onOpen: (lessonId: string) => void,
 ): HTMLElement {
-  const entries = orderedLessons(library);
+  const entries = orderedLessons(library, gradeId);
   const section = el('section', 'lessons-section');
   section.id = 'lessons-section';
   const head = el('div', 'section-head');
@@ -251,7 +274,7 @@ function createLessonsSection(
 
   if (entries.length === 0) {
     section.append(
-      el('p', 'lessons-empty', 'Դասերը շուտով կհայտնվեն։'),
+      el('p', 'lessons-empty', 'Այս դասարանի դասերը շուտով կհայտնվեն։'),
     );
     return section;
   }
@@ -265,38 +288,17 @@ function createLessonsSection(
 }
 
 export function renderHubView(root: HTMLElement, options: HubViewOptions): void {
-  const { library, progress } = options;
-  const entries = orderedLessons(library);
-  const lessons = entries.map((entry) => entry.lesson);
-  const totalStars = lessons.reduce((sum, lesson) => sum + lessonProgress(progress, lesson.id).stars, 0);
-  const maxStars = lessons.length * LESSON_STAR_CAP;
-  const totalSolved = lessons.reduce(
-    (sum, lesson) => sum + lessonProgress(progress, lesson.id).solved,
-    0,
-  );
-  const totals = lessons.reduce(
-    (acc, lesson) => {
-      const item = lessonProgress(progress, lesson.id);
-      acc.attempts += item.attempts;
-      acc.correct += item.correct;
-      return acc;
-    },
-    { attempts: 0, correct: 0 },
-  );
-  const completedTests = lessons.filter(
-    (lesson) => lessonProgress(progress, lesson.id).bestTestScore > 0,
-  ).length;
-  const accuracy =
-    totals.attempts > 0
-      ? Math.min(100, Math.round((totals.correct / totals.attempts) * 100))
-      : 0;
+  const { library, progress, grade, grades } = options;
+  const gradeStats = computeGradeStats(library, grade.id, progress);
+  const lessons = gradeStats.lessons;
   const page = el('main', 'hub');
 
   const hero = el('section', 'hero');
   const heroCopy = el('div', 'hero-copy');
-  const heading = el('h1', 'hero-title');
-  heading.append(document.createTextNode('Մաթեմատիկա '), el('span', 'hero-number', '5'));
-  heroCopy.append(heading);
+  heroCopy.append(el('span', 'eyebrow', grade.title));
+  const heading = el('h1', 'hero-title', 'Մաթեմատիկա');
+  const gradeChoices = createHeroGradeChoices(grades, grade.id, options.onSelectGrade);
+  heroCopy.append(heading, gradeChoices);
   heroCopy.append(
     el(
       'p',
@@ -346,34 +348,36 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
     createStatCard(
       'star',
       'Ընդհանուր աստղեր',
-      String(totalStars),
-      `Առավելագույնը՝ ${maxStars}`,
+      String(gradeStats.totalStars),
+      `Առավելագույնը՝ ${gradeStats.maxStars}`,
       'stat-stars',
     ),
     createStatCard(
       'check',
       'Լուծված վարժություններ',
-      String(totalSolved),
-      totalSolved === 0 ? 'Առաջին քայլը քոնն է' : 'Շարունակիր նույն ոգով',
+      String(gradeStats.totalSolved),
+      gradeStats.totalSolved === 0 ? 'Առաջին քայլը քոնն է' : 'Շարունակիր նույն ոգով',
       'stat-solved',
     ),
     createStatCard(
       'test',
       'Անցած թեստեր',
-      `${completedTests} / ${lessons.length}`,
+      `${gradeStats.completedTests} / ${lessons.length}`,
       'Լավագույն արդյունքները պահվում են',
       'stat-tests',
     ),
     createStatCard(
       'generator',
       'Ճիշտ պատասխաններ',
-      `${accuracy}%`,
-      totals.attempts > 0 ? `${totals.correct} ճիշտ՝ ${totals.attempts} փորձից` : 'Դեռ տվյալ չկա',
+      `${gradeStats.accuracy}%`,
+      gradeStats.attempts > 0
+        ? `${gradeStats.correct} ճիշտ՝ ${gradeStats.attempts} փորձից`
+        : 'Դեռ տվյալ չկա',
       'stat-accuracy',
     ),
   );
 
-  const lessonsSection = createLessonsSection(library, progress, options.onOpenLesson);
+  const lessonsSection = createLessonsSection(library, progress, grade.id, options.onOpenLesson);
   const showModuleLessons = (lessonId: string): void => {
     const target = document.getElementById(`lesson-card-${lessonId}`);
     if (target) {
@@ -386,8 +390,9 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
   const modulesSection = el('section', 'modules-section');
   const modulesHead = el('div', 'section-head');
   modulesHead.append(el('h2', 'section-title', 'Թեմաներ'));
+  const gradeModules = getGradeModules(library, grade.id);
   const grid = el('div', 'modules-grid');
-  for (const module of library.modules) {
+  for (const module of gradeModules) {
     grid.append(
       createModuleCard(
         module,
@@ -397,7 +402,14 @@ export function renderHubView(root: HTMLElement, options: HubViewOptions): void 
       ),
     );
   }
-  modulesSection.append(modulesHead, grid);
+  modulesSection.append(modulesHead);
+  if (gradeModules.length > 0) {
+    modulesSection.append(grid);
+  } else {
+    modulesSection.append(
+      el('p', 'modules-empty', 'Այս դասարանի թեմաները շուտով կհայտնվեն։'),
+    );
+  }
 
   const footer = el('footer', 'site-footer');
   const authorLine = el('p');

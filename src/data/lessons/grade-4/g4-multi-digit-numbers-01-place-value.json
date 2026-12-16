@@ -1,0 +1,564 @@
+{
+  "id": "g4-multi-digit-numbers-01-place-value",
+  "moduleId": "g4-multi-digit-numbers",
+  "order": 1,
+  "title": "Դիրքային գրառում, դասեր և կարգեր",
+  "description": "Սովորում ենք կարդալ և գրառել բազմանիշ թվերը մինչև միլիարդի սահմաններում՝ օգտվելով դասերից և կարգերից, գտնել հարևան թվերը և համեմատել թվերը։",
+  "objectives": [
+    "Տարբերել բազմանիշ թվի դիրքային գրառման դասերը (միավորների, հազարավորների, միլիոնավորների, միլիարդավորների) և կարգերը։",
+    "Ճիշտ ընթերցել և թվանշաններով գրառել բազմանիշ թվերը մինչև միլիարդի սահմաններում։",
+    "Որոշել ցանկացած բազմանիշ թվին նախորդող և հաջորդող թվերը։",
+    "Համեմատել բազմանիշ թվերը և դասավորել դրանք աճման կամ նվազման կարգով։"
+  ],
+  "estimatedMinutes": 35,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
+  "theory": [
+    {
+      "id": "classes-and-places",
+      "title": "Դիրքային գրառում, դասեր և կարգեր",
+      "paragraphs": [
+        "Բնական թվերը գրելու համար օգտագործում ենք տասը թվանշան՝ 0, 1, 2, 3, 4, 5, 6, 7, 8 և 9։ Մեր թվարկության համակարգը տասական է և դիրքային, որովհետև նույն թվանշանը կարող է ունենալ տարբեր արժեք՝ կախված նրանից, թե որ կարգում է գրված։",
+        "Օրինակ՝ 777 թվի մեջ աջից առաջին 7-ը ցույց է տալիս 7 միավոր, երկրորդը՝ 7 տասնյակ (70), իսկ երրորդը՝ 7 հարյուրյակ (700)։",
+        "Բազմանիշ թվերը հեշտ կարդալու համար թվանշանները աջից ձախ բաժանում ենք երեքական խմբերի, որոնք կոչվում են դասեր։ Յուրաքանչյուր դաս ունի իր անվանումը։"
+      ],
+      "bullets": [
+        "Աջից առաջին դասը միավորների դասն է, երկրորդը՝ հազարավորների, երրորդը՝ միլիոնավորների, չորրորդը՝ միլիարդավորների։",
+        "Յուրաքանչյուր դաս ունի երեք կարգ՝ աջից ձախ՝ միավոր, տասնյակ և հարյուրյակ (օրինակ՝ հազար, տասը հազար, հարյուր հազար)։",
+        "Ամենաձախ (ավագ) դասը կարող է ունենալ երեքից պակաս թվանշան։"
+      ],
+      "rule": "Դիրքային համակարգում յուրաքանչյուր հաջորդ կարգային միավոր նախորդից մեծ է 10 անգամ՝ $1$ տասնյակ $= 10$ միավոր, $1$ հարյուրյակ $= 10$ տասնյակ։ Աջից ձախ յուրաքանչյուր երեք կարգ կազմում է մեկ դաս։",
+      "callout": {
+        "kind": "story",
+        "title": "Ուշադիր",
+        "text": "Հայաստանի քաղաքացու սոցիալական քարտի 10-անիշ համարը մարդիկ հաճախ թելադրում են երկնիշ խմբերով, օրինակ՝ 43, 03, 85…, որպեսզի հեշտ հիշեն։ Բայց մաթեմատիկայում բնական թիվը կարդալու համար թվանշանները միշտ տրոհում ենք երեքական՝ սկսելով աջից։"
+      },
+      "workedExample": {
+        "title": "Դասերն ու կարգը 402 533 526 թվում",
+        "problem": "Առանձնացրո՛ւ 402 533 526 թվի դասերը և որոշի՛ր 4 թվանշանի կարգային արժեքը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Տրոհում ենք դասերի",
+            "text": "Աջից ձախ թիվը տրոհենք երեքական խմբերի՝ միավորների դասում կլինի 526, հազարավորների դասում՝ 533, միլիոնավորների դասում՝ 402։"
+          },
+          {
+            "label": "Քայլ 2 · Նայում ենք ավագ դասին",
+            "text": "402 դասում 2-ը միլիոնների կարգում է, 0-ն՝ տասը միլիոնների, իսկ 4-ը՝ հարյուր միլիոնների կարգում։"
+          }
+        ],
+        "conclusion": "402 533 526 թիվը բաղկացած է 3 դասից և 9 կարգից, իսկ 4 թվանշանի կարգային արժեքը 400 000 000 է։"
+      },
+      "checkIn": {
+        "prompt": "Քանի՞ դաս և քանի՞ կարգ ունի 5 050 505 000 թիվը։",
+        "options": [
+          {
+            "id": "four-classes",
+            "text": "4 դաս և 10 կարգ",
+            "correct": true,
+            "feedback": "Ճիշտ է․ աջից ձախ տրոհելիս ստանում ենք միավորների (000), հազարավորների (505), միլիոնավորների (050) և միլիարդավորների (5) դասերը՝ ընդամենը 4 դաս և 10 կարգ։"
+          },
+          {
+            "id": "three-classes",
+            "text": "3 դաս և 10 կարգ",
+            "correct": false,
+            "feedback": "Այս թիվն ունի 4 դաս․ աջից ձախ՝ 000, 505, 050 և 5։ չորրորդ՝ ամենաձախ դասը միլիարդավորների դասն է։"
+          },
+          {
+            "id": "nine-places",
+            "text": "4 դաս և 9 կարգ",
+            "correct": false,
+            "feedback": "Թվանշանների քանակը կարգերի քանակն է․ այստեղ կան 10 թվանշան, այդ թվում՝ զրոները, որոնք նույնպես զբաղեցնում են իրենց կարգերը։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "25 419 871 075 թվի դասերն ու կարգերը չորս դասի աղյուսակում",
+          "caption": "25 419 871 075 թիվը ունի 4 դաս և 11 կարգ։ Ամենաձախ դասը կարող է ունենալ երեքից պակաս թվանշան, ուստի հարյուր միլիարդների կարգը դատարկ է մնում։",
+          "svg": "<svg class='diagram-wide' viewBox='0 0 900 140' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='2' width='896' height='136' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='8' y='8' width='216' height='32' rx='8' fill='#e0e7ff'/><text x='116' y='29' text-anchor='middle' font-size='14' font-weight='bold' fill='#312e81'>ՄԻԼԻԱՐԴՆԵՐԻ ԴԱՍ</text><rect x='8' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='44' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>հարյուրավոր</text><rect x='80' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='116' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>տասնավոր</text><rect x='152' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='188' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>միավոր</text><rect x='10' y='74' width='68' height='52' rx='6' fill='#e2e8f0'/><text x='44' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#94a3b8'>—</text><rect x='82' y='74' width='68' height='52' rx='6' fill='#6366f1'/><text x='116' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffffff'>2</text><rect x='154' y='74' width='68' height='52' rx='6' fill='#4f46e5'/><text x='188' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffffff'>5</text><rect x='232' y='8' width='216' height='32' rx='8' fill='#dcfce7'/><text x='340' y='29' text-anchor='middle' font-size='14' font-weight='bold' fill='#14532d'>ՄԻԼԻՈՆՆԵՐԻ ԴԱՍ</text><rect x='232' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='268' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>հարյուրավոր</text><rect x='304' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='340' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>տասնավոր</text><rect x='376' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='412' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>միավոր</text><rect x='234' y='74' width='68' height='52' rx='6' fill='#15803d'/><text x='268' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffffff'>4</text><rect x='306' y='74' width='68' height='52' rx='6' fill='#16a34a'/><text x='340' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffffff'>1</text><rect x='378' y='74' width='68' height='52' rx='6' fill='#22c55e'/><text x='412' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#0f172a'>9</text><rect x='456' y='8' width='216' height='32' rx='8' fill='#fef3c7'/><text x='564' y='29' text-anchor='middle' font-size='14' font-weight='bold' fill='#78350f'>ՀԱԶԱՐԱՎՈՐՆԵՐԻ ԴԱՍ</text><rect x='456' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='492' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>հարյուրավոր</text><rect x='528' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='564' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>տասնավոր</text><rect x='600' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='636' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>միավոր</text><rect x='458' y='74' width='68' height='52' rx='6' fill='#b45309'/><text x='492' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffffff'>8</text><rect x='530' y='74' width='68' height='52' rx='6' fill='#d97706'/><text x='564' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffffff'>7</text><rect x='602' y='74' width='68' height='52' rx='6' fill='#f59e0b'/><text x='636' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#0f172a'>1</text><rect x='680' y='8' width='216' height='32' rx='8' fill='#ffe4e6'/><text x='788' y='29' text-anchor='middle' font-size='14' font-weight='bold' fill='#881337'>ՄԻԱՎՈՐՆԵՐԻ ԴԱՍ</text><rect x='680' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='716' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>հարյուրավոր</text><rect x='752' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='788' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>տասնավոր</text><rect x='824' y='44' width='72' height='26' fill='#ffffff' stroke='#cbd5e1'/><text x='860' y='61' text-anchor='middle' font-size='11.5' fill='#475569'>միավոր</text><rect x='682' y='74' width='68' height='52' rx='6' fill='#be123c'/><text x='716' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffffff'>0</text><rect x='754' y='74' width='68' height='52' rx='6' fill='#e11d48'/><text x='788' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffffff'>7</text><rect x='826' y='74' width='68' height='52' rx='6' fill='#f43f5e'/><text x='860' y='108' text-anchor='middle' font-size='26' font-weight='bold' fill='#0f172a'>5</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "reading-and-writing",
+      "title": "Բազմանիշ թվերի ընթերցումն ու գրառումը",
+      "paragraphs": [
+        "Բազմանիշ թիվն ընթերցելու համար նախ այն աջից ձախ բաժանում ենք դասերի, ապա ձախից աջ հերթականությամբ կարդում ենք յուրաքանչյուր դասի թիվը՝ ավելացնելով տվյալ դասի անվանումը։",
+        "Միավորների դասի անվանումը վերջում չի արտասանվում։ Եթե որևէ կարգում գրված է 0, այդ կարգը չի կարդացվում․ օրինակ՝ 908-ը կարդում ենք «ինը հարյուր ութ»։ Եթե դասի բոլոր երեք թվանշանները 0 են, այդ դասի անվանումը նույնպես չի արտասանվում․ 5 000-ը կարդում ենք «հինգ հազար»։"
+      ],
+      "bullets": [
+        "Բառերով գրելիս օգտագործում ենք կրճատումներ՝ միլիարդը՝ մլրդ, միլիոնը՝ մլն, հազարը՝ հազ.։",
+        "Ավագ դասից բացի մնացած բոլոր դասերում պետք է լինի ուղիղ երեք թվանշան․ բացակա կարգերը ձախից լրացնում ենք զրոներով։"
+      ],
+      "rule": "Թիվը թվանշաններով գրառելիս սկսում ենք ավագ դասից և հետևում, որ ավագ դասից բացի մնացած բոլոր դասերում լինի ճիշտ երեք թվանշան։ Բացակա կարգերը ձախից լրացնում ենք զրոներով։",
+      "callout": {
+        "kind": "pitfall",
+        "title": "Ամենատարածված սխալը",
+        "text": "«6 հազար 24» գրելիս չի կարելի գրել 624․ միավորների դասում պետք է լինի երեք նիշ՝ 024, ուստի ճիշտ գրառումն է 6 024։"
+      },
+      "workedExample": {
+        "title": "«515 մլրդ 410 մլն 6 հազ. 24» թիվը",
+        "problem": "Թվանշաններով գրառի՛ր «515 մլրդ 410 մլն 6 հազ. 24» թիվը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Առանձնացնում ենք դասերը",
+            "text": "Ձախից աջ՝ միլիարդների դասում 515, միլիոնների դասում՝ 410, հազարների դասում՝ 6, միավորների դասում՝ 24։"
+          },
+          {
+            "label": "Քայլ 2 · Լրացնում ենք զրոները",
+            "text": "Ավագ դասից բացի մնացած դասերի պակաս կարգերը ձախից լրացնում ենք զրոներով․ 6-ը դառնում է 006, իսկ 24-ը՝ 024։"
+          }
+        ],
+        "conclusion": "Ստացվում է 515 410 006 024 թիվը։"
+      },
+      "checkIn": {
+        "prompt": "Ինչպե՞ս է թվանշաններով գրվում «45 մլրդ 4 մլն 17 հազ.» թիվը։",
+        "mascot": {
+          "character": "tatos",
+          "pose": "numbers",
+          "size": "small"
+        },
+        "options": [
+          {
+            "id": "correct-form",
+            "text": "45 004 017 000",
+            "correct": true,
+            "feedback": "Ճիշտ է․ միլիոնների դասում 4-ը գրվում է 004, հազարների դասում 17-ը՝ 017, իսկ միավորների դասը լրացվում է երեք զրոյով՝ 000։"
+          },
+          {
+            "id": "lost-zeros",
+            "text": "45 417 000",
+            "correct": false,
+            "feedback": "Այստեղ բաց են թողնված միլիոնների և հազարների դասերի ձախ զրոները, և թիվը դարձել է ընդամենը 45 միլիոն։"
+          },
+          {
+            "id": "shifted-digits",
+            "text": "45 400 017 000",
+            "correct": false,
+            "feedback": "4 միլիոնը պետք է լինի 004, իսկ 17 հազարը՝ 017։ Այս գրառման մեջ 4-ը դարձել է 400 միլիոն։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "24 006 թվի բաժանումը հազարավորների և միավորների դասերի",
+          "caption": "24 006-ը բաժանում ենք 24 | 006 դասերի։ Միավորների դասի երկու զրոները պահում են վեցի տեղը․ առանց դրանց կստացվեր 246։",
+          "svg": "<svg viewBox='0 0 560 160' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='8' y='8' width='544' height='144' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='20' y='20' width='240' height='100' rx='10' fill='#eef2ff' stroke='#4f46e5' stroke-width='2'/><rect x='290' y='20' width='250' height='100' rx='10' fill='#ecfdf5' stroke='#16a34a' stroke-width='2'/><text x='140' y='44' text-anchor='middle' font-size='11.5' font-weight='bold' fill='#312e81'>ՀԱԶԱՐԱՎՈՐՆԵՐԻ ԴԱՍ</text><text x='415' y='44' text-anchor='middle' font-size='11.5' font-weight='bold' fill='#166534'>ՄԻԱՎՈՐՆԵՐԻ ԴԱՍ</text><text x='140' y='88' text-anchor='middle' font-size='26' font-weight='bold' fill='#312e81'>24</text><text x='415' y='88' text-anchor='middle' font-size='26' font-weight='bold' fill='#166534'>006</text><text x='140' y='110' text-anchor='middle' font-size='10.5' fill='#475569'>քսանչորս հազար</text><text x='415' y='110' text-anchor='middle' font-size='10.5' fill='#475569'>վեց</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "neighbours",
+      "title": "Նախորդող և հաջորդող թվեր",
+      "paragraphs": [
+        "Բնական թվերի շարքում յուրաքանչյուր թիվ ունի իր հստակ տեղը։ Ցանկացած բնական թվից անմիջապես առաջ գրված թիվը կոչվում է նախորդող թիվ (ստացվում է 1 հանելով), իսկ անմիջապես հետո գրվածը՝ հաջորդող թիվ (ստացվում է 1 գումարելով)։"
+      ],
+      "bullets": [
+        "Նախորդող թիվը գտնելու համար թվից պետք է հանել 1, հաջորդող թիվը գտնելու համար՝ գումարել 1։",
+        "Զրոներով ավարտվող թվից 1 հանելիս վերջին զրոները դառնում են 9, իսկ ավագ դասի 1-ը՝ 0։"
+      ],
+      "workedExample": {
+        "title": "Նախորդող թիվը",
+        "problem": "Գտի՛ր 1 000 000 թվին նախորդող թիվը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Հանում ենք 1",
+            "text": "Նախորդող թիվը գտնելու համար թվից հանում ենք 1․ 1 000 000 − 1 = 999 999։"
+          },
+          {
+            "label": "Քայլ 2 · Նայում ենք զրոների փոփոխությունը",
+            "text": "Ավագ դասի 1-ը դառնում է 0 և չի գրվում, իսկ վեց զրոները դառնում են 9․ ստացվում է 999 999։"
+          }
+        ],
+        "conclusion": "1 000 000-ի նախորդող թիվը 999 999-ն է։"
+      },
+      "checkIn": {
+        "prompt": "Ո՞ր զույգում են ճիշտ նշված 10 000 թվի նախորդողն ու հաջորդողը։",
+        "options": [
+          {
+            "id": "correct-pair",
+            "text": "Նախորդողը՝ 9 999, հաջորդողը՝ 10 001",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 10 000 − 1 = 9 999, իսկ 10 000 + 1 = 10 001։"
+          },
+          {
+            "id": "swapped-pair",
+            "text": "Նախորդողը՝ 10 001, հաջորդողը՝ 9 999",
+            "correct": false,
+            "feedback": "Թվերը շփոթված են․ նախորդողը միշտ փոքր է (10 000 − 1), հաջորդողը՝ մեծ (10 000 + 1)։"
+          },
+          {
+            "id": "wrong-successor",
+            "text": "Նախորդողը՝ 9 999, հաջորդողը՝ 10 010",
+            "correct": false,
+            "feedback": "Նախորդողը ճիշտ է, բայց հաջորդողը պետք է լինի 10 000 + 1 = 10 001, ոչ թե 10 010։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "10 000 թվի նախորդող և հաջորդող թվերը թվային ճառագայթի վրա",
+          "caption": "10 000-ից 1 հանելով ստանում ենք նախորդ թիվը՝ 9 999, իսկ 1 գումարելով՝ հաջորդ թիվը՝ 10 001։",
+          "svg": "<svg viewBox='0 0 700 160' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='688' height='148' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='350' y='30' text-anchor='middle' font-size='13' font-weight='bold' fill='#312e81'>10 000-ի նախորդող և հաջորդող թվերը</text><line x1='330' y1='60' x2='234' y2='60' stroke='#e11d48' stroke-width='2'/><polygon points='234,60 244,55 244,65' fill='#e11d48'/><text x='282' y='52' text-anchor='middle' font-size='11.5' fill='#e11d48'>−1</text><line x1='370' y1='60' x2='466' y2='60' stroke='#16a34a' stroke-width='2'/><polygon points='466,60 456,55 456,65' fill='#16a34a'/><text x='418' y='52' text-anchor='middle' font-size='11.5' fill='#16a34a'>+1</text><line x1='60' y1='95' x2='640' y2='95' stroke='#475569' stroke-width='2'/><line x1='90' y1='88' x2='90' y2='102' stroke='#475569' stroke-width='2'/><line x1='220' y1='88' x2='220' y2='102' stroke='#475569' stroke-width='2'/><line x1='350' y1='84' x2='350' y2='106' stroke='#4f46e5' stroke-width='3'/><line x1='480' y1='88' x2='480' y2='102' stroke='#475569' stroke-width='2'/><line x1='610' y1='88' x2='610' y2='102' stroke='#475569' stroke-width='2'/><text x='90' y='125' text-anchor='middle' font-size='13' fill='#475569'>9 998</text><text x='220' y='125' text-anchor='middle' font-size='13' fill='#475569'>9 999</text><text x='350' y='125' text-anchor='middle' font-size='14' font-weight='bold' fill='#4f46e5'>10 000</text><text x='480' y='125' text-anchor='middle' font-size='13' fill='#475569'>10 001</text><text x='610' y='125' text-anchor='middle' font-size='13' fill='#475569'>10 002</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "comparison-and-ordering",
+      "title": "Համեմատում և դասավորում",
+      "paragraphs": [
+        "Երկու բնական թիվ համեմատելիս նախ հաշվում ենք նրանց նիշերի (կարգերի) քանակը․ ավելի շատ նիշ ունեցող թիվը միշտ մեծ է։ Եթե նիշերի քանակը նույնն է, թվերը տրոհում ենք դասերի և համեմատում ձախից աջ՝ սկսելով ավագ դասից և ավագ կարգից։"
+      ],
+      "bullets": [
+        "Առաջին տարբերվող կարգում ավելի մեծ թվանշան ունեցող թիվն էլ մեծ է։",
+        "Աճման կարգով դասավորելիս թվերը գրում ենք ամենափոքրից դեպի ամենամեծը, իսկ նվազման կարգով՝ ամենամեծից դեպի ամենափոքրը։"
+      ],
+      "rule": "Հավասար քանակությամբ նիշեր ունեցող երկու բնական թվերից մեծ է այն թիվը, որի ձախից առաջին տարբերվող կարգում գրված թվանշանն ավելի մեծ է։",
+      "callout": {
+        "kind": "tip",
+        "title": "Զրոն առաջին տեղում չի կանգնում",
+        "text": "Երբ թվանշաններից պետք է կազմել ամենափոքր բազմանիշ թիվը, հիշի՛ր, որ բնական թվի գրառումը չի կարող սկսվել 0-ով։ 0, 2, 4, 6 թվանշաններով ամենափոքր քառանիշը 2046-ն է, ոչ թե 0246-ը։"
+      },
+      "workedExample": {
+        "title": "Դասերով համեմատում",
+        "problem": "Համեմատի՛ր 415 760 205 և 415 670 502 թվերը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Հաշվում ենք նիշերը",
+            "text": "Երկու թվերն էլ ունեն նույն քանակի՝ 9 նիշ, ուստի համեմատում ենք դասերով՝ ձախից աջ։"
+          },
+          {
+            "label": "Քայլ 2 · Համեմատում ենք դասերով",
+            "text": "Միլիոնների դասում երկուսն էլ ունեն 415, ուստի անցնում ենք հազարների դասին՝ 760 > 670։"
+          }
+        ],
+        "conclusion": "415 760 205 > 415 670 502։"
+      },
+      "checkIn": {
+        "prompt": "Ո՞ր շարքում են թվերը դասավորված նվազման կարգով։",
+        "options": [
+          {
+            "id": "descending",
+            "text": "22 020, 20 202, 12 548, 1 139, 1 039, 99",
+            "correct": true,
+            "feedback": "Ճիշտ է․ թվերը գրված են ամենամեծից (22 020) մինչև ամենափոքրը (99)։"
+          },
+          {
+            "id": "swapped",
+            "text": "20 202, 22 020, 12 548, 1 139, 1 039, 99",
+            "correct": false,
+            "feedback": "22 020-ը մեծ է 20 202-ից, ուստի նվազման կարգի դեպքում այն պետք է գրվեր առաջինը։"
+          },
+          {
+            "id": "ascending",
+            "text": "99, 1 039, 1 139, 12 548, 20 202, 22 020",
+            "correct": false,
+            "feedback": "Այստեղ թվերը դասավորված են աճման կարգով՝ ամենափոքրից դեպի ամենամեծը։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "415 760 205 և 415 670 502 թվերի կարգային համեմատումը",
+          "caption": "Երկու թվերի միլիոնների դասը նույնն է՝ 415։ Հազարների դասում 760 > 670, ուստի 415 760 205 > 415 670 502։ Առաջին տարբերվող կարգը հարյուր հազարների կարգն է։",
+          "svg": "<svg viewBox='0 0 700 180' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='6' width='688' height='168' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='130' y='8' width='174' height='24' rx='6' fill='#e0e7ff'/><text x='217' y='24' text-anchor='middle' font-size='10' font-weight='bold' fill='#312e81'>ՄԻԼԻՈՆՆԵՐ</text><rect x='310' y='8' width='174' height='24' rx='6' fill='#fef3c7'/><text x='397' y='24' text-anchor='middle' font-size='10' font-weight='bold' fill='#78350f'>ՀԱԶԱՐՆԵՐ</text><rect x='490' y='8' width='174' height='24' rx='6' fill='#dcfce7'/><text x='577' y='24' text-anchor='middle' font-size='10' font-weight='bold' fill='#14532d'>ՄԻԱՎՈՐՆԵՐ</text><text x='70' y='70' text-anchor='middle' font-size='11' fill='#475569'>առաջին թիվ</text><text x='70' y='124' text-anchor='middle' font-size='11' fill='#475569'>երկրորդ թիվ</text><rect x='130' y='42' width='54' height='42' rx='6' fill='#e0e7ff'/><text x='157' y='70' text-anchor='middle' font-size='19' font-weight='bold' fill='#312e81'>4</text><rect x='190' y='42' width='54' height='42' rx='6' fill='#e0e7ff'/><text x='217' y='70' text-anchor='middle' font-size='19' font-weight='bold' fill='#312e81'>1</text><rect x='250' y='42' width='54' height='42' rx='6' fill='#e0e7ff'/><text x='277' y='70' text-anchor='middle' font-size='19' font-weight='bold' fill='#312e81'>5</text><rect x='310' y='42' width='54' height='42' rx='6' fill='#fef3c7' stroke='#f59e0b' stroke-width='3'/><text x='337' y='70' text-anchor='middle' font-size='19' font-weight='bold' fill='#78350f'>7</text><rect x='370' y='42' width='54' height='42' rx='6' fill='#fef3c7'/><text x='397' y='70' text-anchor='middle' font-size='19' font-weight='bold' fill='#78350f'>6</text><rect x='430' y='42' width='54' height='42' rx='6' fill='#fef3c7'/><text x='457' y='70' text-anchor='middle' font-size='19' font-weight='bold' fill='#78350f'>0</text><rect x='490' y='42' width='54' height='42' rx='6' fill='#dcfce7'/><text x='517' y='70' text-anchor='middle' font-size='19' font-weight='bold' fill='#14532d'>2</text><rect x='550' y='42' width='54' height='42' rx='6' fill='#dcfce7'/><text x='577' y='70' text-anchor='middle' font-size='19' font-weight='bold' fill='#14532d'>0</text><rect x='610' y='42' width='54' height='42' rx='6' fill='#dcfce7'/><text x='637' y='70' text-anchor='middle' font-size='19' font-weight='bold' fill='#14532d'>5</text><rect x='130' y='96' width='54' height='42' rx='6' fill='#e0e7ff'/><text x='157' y='124' text-anchor='middle' font-size='19' font-weight='bold' fill='#312e81'>4</text><rect x='190' y='96' width='54' height='42' rx='6' fill='#e0e7ff'/><text x='217' y='124' text-anchor='middle' font-size='19' font-weight='bold' fill='#312e81'>1</text><rect x='250' y='96' width='54' height='42' rx='6' fill='#e0e7ff'/><text x='277' y='124' text-anchor='middle' font-size='19' font-weight='bold' fill='#312e81'>5</text><rect x='310' y='96' width='54' height='42' rx='6' fill='#fef3c7' stroke='#f59e0b' stroke-width='3'/><text x='337' y='124' text-anchor='middle' font-size='19' font-weight='bold' fill='#78350f'>6</text><rect x='370' y='96' width='54' height='42' rx='6' fill='#fef3c7'/><text x='397' y='124' text-anchor='middle' font-size='19' font-weight='bold' fill='#78350f'>7</text><rect x='430' y='96' width='54' height='42' rx='6' fill='#fef3c7'/><text x='457' y='124' text-anchor='middle' font-size='19' font-weight='bold' fill='#78350f'>0</text><rect x='490' y='96' width='54' height='42' rx='6' fill='#dcfce7'/><text x='517' y='124' text-anchor='middle' font-size='19' font-weight='bold' fill='#14532d'>5</text><rect x='550' y='96' width='54' height='42' rx='6' fill='#dcfce7'/><text x='577' y='124' text-anchor='middle' font-size='19' font-weight='bold' fill='#14532d'>0</text><rect x='610' y='96' width='54' height='42' rx='6' fill='#dcfce7'/><text x='637' y='124' text-anchor='middle' font-size='19' font-weight='bold' fill='#14532d'>2</text></svg>"
+        }
+      ]
+    }
+  ],
+  "lab": {
+    "type": "place-value",
+    "title": "Դասերի և կարգերի կառուցիչ",
+    "description": "Փոխիր հնգանիշ թվի կարգերի թվանշանները ▲ և ▼ կոճակներով և հետևիր, թե ինչպես է փոխվում թիվը, նրա կարգային գումարելիները և զրոների դերը։",
+    "missions": [
+      {
+        "id": "build-25409",
+        "prompt": "Կազմի՛ր 25 409 թիվը։ Ուշադրություն դարձրու հարյուրյակների կարգի զրոյին։",
+        "hint": "Տասնհազար՝ 2, հազար՝ 5, հարյուրյակ՝ 4, տասնյակ՝ 0, միավոր՝ 9։",
+        "checks": [
+          { "type": "composedEquals", "target": 25409 }
+        ]
+      },
+      {
+        "id": "build-70005",
+        "prompt": "Կազմի՛ր 70 005 թիվը։ Այստեղ զրոներ կան հազարների, հարյուրյակների և տասնյակների կարգերում։",
+        "hint": "Տասնհազարների կարգում դիր 7, միավորների կարգում՝ 5, իսկ մնացած բոլոր կարգերում՝ 0։",
+        "checks": [
+          { "type": "composedEquals", "target": 70005 }
+        ]
+      },
+      {
+        "id": "build-90009",
+        "prompt": "Կազմի՛ր 90 009 թիվը։ Նկատի՛ր՝ 9-ը երկու անգամ է գրված, բայց երկու տարբեր արժեք ունի։",
+        "hint": "9-ը տասնհազարների կարգում 90 000 է, իսկ միավորների կարգում՝ ընդամենը 9։",
+        "checks": [
+          { "type": "composedEquals", "target": 90009 }
+        ]
+      },
+      {
+        "id": "build-10000",
+        "prompt": "Ստացի՛ր 10 000 թիվը՝ միայն մեկ կարգում դնելով 1։",
+        "hint": "Տասնհազարների կարգում դիր 1, իսկ մնացած բոլոր կարգերում՝ 0։ Այդպես 10 հազարը դառնում է նոր դաս։",
+        "checks": [
+          { "type": "composedEquals", "target": 10000 }
+        ]
+      }
+    ],
+    "presets": [
+      { "id": "preset-25409", "label": "25 409", "values": [2, 5, 4, 0, 9] },
+      { "id": "preset-70005", "label": "70 005", "values": [7, 0, 0, 0, 5] },
+      { "id": "preset-90009", "label": "90 009", "values": [9, 0, 0, 0, 9] },
+      { "id": "preset-10000", "label": "10 000", "values": [1, 0, 0, 0, 0] }
+    ],
+    "config": {
+      "places": [
+        { "label": "Տասնհազար", "multiplier": 10000, "tone": "a" },
+        { "label": "Հազար", "multiplier": 1000, "tone": "b" },
+        { "label": "Հարյուրյակ", "multiplier": 100, "tone": "c" },
+        { "label": "Տասնյակ", "multiplier": 10, "tone": "a" },
+        { "label": "Միավոր", "multiplier": 1, "tone": "total" }
+      ],
+      "initialDigits": [2, 5, 4, 0, 9]
+    }
+  },
+  "generator": {
+    "intro": "Փորձի՛ր տարբեր վարժություններ․ թվերը գրիր ըստ դասերի, գտիր հարևան թվերը և համեմատի՛ր բազմանիշ թվերը։",
+    "templates": [
+      {
+        "id": "write-from-classes",
+        "label": "Գրիր թիվը ըստ դասերի",
+        "description": "Կազմիր բազմանիշ թիվը՝ ըստ տրված դասերի թվերի։ Հետևիր, որ միջանկյալ դասերում լինի երեք նիշ։",
+        "variables": {
+          "b": { "type": "int", "min": 1, "max": 99 },
+          "m": { "type": "pick", "values": [8, 17, 42, 50, 60, 305, 410] },
+          "t": { "type": "pick", "values": [6, 9, 24, 70, 305, 410, 533] },
+          "u": { "type": "pick", "values": [5, 8, 24, 30, 42, 205, 526] },
+          "num": {
+            "type": "derived",
+            "expression": "{{b}} * 1000000000 + {{m}} * 1000000 + {{t}} * 1000 + {{u}}"
+          }
+        },
+        "constraints": {
+          "integer": ["{{num}}"],
+          "positive": ["{{num}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "Գրի՛ր թվանշաններով այն թիվը, որը պարունակում է {{b}} մլրդ, {{m}} մլն, {{t}} հազ. և {{u}} միավոր։",
+        "answer": "{{num}}",
+        "answerType": "number",
+        "hints": [
+          "Առանձնացրո՛ւ յուրաքանչյուր դասի թիվը՝ սկսելով միլիարդներից։",
+          "Հիշի՛ր, որ միլիոնների, հազարների և միավորների դասերից յուրաքանչյուրում պետք է գրվի 3 թվանշան․ ձախից ավելացրո՛ւ պակասող զրոները։"
+        ],
+        "solutionSteps": [
+          "Դասերը հերթով գրում ենք ավագից կրտսեր՝ միլիարդներ՝ {{b}}, միլիոններ՝ {{m}}, հազարներ՝ {{t}}, միավորներ՝ {{u}}։",
+          "Ավագ դասից բացի յուրաքանչյուր դաս լրացնում ենք ձախից զրոներով, որ ստացվի երեք նիշ։",
+          "Միացնելով դասերը՝ ստանում ենք {{num}} թիվը։"
+        ]
+      },
+      {
+        "id": "previous-number",
+        "label": "Նախորդող թիվը",
+        "description": "Գտիր զրոներով ավարտվող բազմանիշ թվին նախորդող թիվը։",
+        "variables": {
+          "base": { "type": "int", "min": 10000, "max": 999999999, "step": 1000 },
+          "prev": { "type": "derived", "expression": "{{base}} - 1" }
+        },
+        "constraints": {
+          "integer": ["{{prev}}"],
+          "positive": ["{{prev}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "Գտի՛ր {{base}} թվին նախորդող թիվը։",
+        "answer": "{{prev}}",
+        "answerType": "number",
+        "hints": [
+          "Նախորդող թիվը ստանալու համար տրված թվից հանի՛ր 1։",
+          "Ուշադի՛ր եղիր կարգերի փոփոխությանը․ զրոներով ավարտվող թվից 1 հանելիս զրոները դառնում են 9։"
+        ],
+        "solutionSteps": [
+          "Տրված թվից հանում ենք 1 միավոր․ {{base}} − 1 = {{prev}}։",
+          "Վերջին զրոները փոխարինվում են 9-երով, իսկ ավագ կարգերը մնում են նույնը։"
+        ]
+      },
+      {
+        "id": "compare-multi-digit",
+        "label": "Համեմատիր բազմանիշ թվերը",
+        "description": "Համեմատիր երկու իննանիշ թիվ, որոնց ավագ դասը նույնն է։",
+        "kind": "compare",
+        "variables": {
+          "head": { "type": "pick", "values": [402, 415, 550, 784] },
+          "t1": { "type": "int", "min": 100, "max": 999 },
+          "u1": { "type": "int", "min": 0, "max": 999 },
+          "t2": { "type": "int", "min": 100, "max": 999 },
+          "u2": { "type": "int", "min": 0, "max": 999 },
+          "left": {
+            "type": "derived",
+            "expression": "{{head}} * 1000000 + {{t1}} * 1000 + {{u1}}"
+          },
+          "right": {
+            "type": "derived",
+            "expression": "{{head}} * 1000000 + {{t2}} * 1000 + {{u2}}"
+          }
+        },
+        "constraints": {
+          "integer": ["{{left}}", "{{right}}"],
+          "positive": ["{{left}}", "{{right}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "Համեմատի՛ր երկու բազմանիշ թվերը և ընտրի՛ր ճիշտ նշանը։",
+        "compare": {
+          "leftLabel": "{{left}}",
+          "rightLabel": "{{right}}",
+          "leftValue": "{{left}}",
+          "rightValue": "{{right}}"
+        },
+        "hints": [
+          "Նախ համեմատի՛ր թվերի նիշերի քանակը, ապա՝ կարգերը ձախից աջ՝ սկսելով ավագ դասից։",
+          "Երկու թվերի միլիոնների դասը նույնն է․ համեմատի՛ր հազարների դասը, իսկ եթե այն էլ հավասար է՝ միավորների դասը։"
+        ],
+        "solutionSteps": [
+          "Երկու թվերն էլ ունեն 9 նիշ, ուստի համեմատում ենք դասերով՝ ձախից աջ։",
+          "Միլիոնների դասերը հավասար են, ուստի համեմատում ենք հազարների դասերը․ եթե դրանք էլ հավասար են, անցնում ենք միավորների դասին։",
+          "Առաջին տարբերվող կարգում ավելի մեծ թվանշան ունեցող թիվն ավելի մեծ է․ եթե բոլոր դասերը հավասար են, թվերը հավասար են։"
+        ]
+      },
+      {
+        "id": "missing-digit-comparison",
+        "label": "Անհայտ թվանշանը համեմատության մեջ",
+        "description": "Գտիր աստղանիշի փոխարեն ամենամեծ թվանշանը, որ անհավասարությունը ճիշտ լինի։",
+        "variables": {
+          "p1": { "type": "int", "min": 1, "max": 9 },
+          "p2": { "type": "int", "min": 0, "max": 9 },
+          "p3": { "type": "int", "min": 0, "max": 9 },
+          "limit": { "type": "int", "min": 1, "max": 9 },
+          "ans": { "type": "derived", "expression": "{{limit}} - 1" }
+        },
+        "constraints": {
+          "integer": ["{{ans}}"],
+          "maxAttempts": 50
+        },
+        "prompt": "Աստղանիշի փոխարեն գրի՛ր ամենամեծ թվանշանը, որպեսզի {{p1}}{{p2}}{{p3}}* < {{p1}}{{p2}}{{p3}}{{limit}} անհավասարությունը լինի ճիշտ։",
+        "answer": "{{ans}}",
+        "answerType": "number",
+        "hints": [
+          "Համեմատի՛ր երկու թվերի կարգերը ձախից աջ։",
+          "Առաջին երեք թվանշանները հավասար են, ուստի աստղանիշի տեղում պետք է լինի {{limit}}-ից փոքր թվանշան։"
+        ],
+        "solutionSteps": [
+          "Որպեսզի {{p1}}{{p2}}{{p3}}* թիվը փոքր լինի {{p1}}{{p2}}{{p3}}{{limit}}-ից, աստղանիշը պետք է փոխարինել {{limit}}-ից փոքր թվանշանով։",
+          "Ամենամեծ այդպիսի թվանշանը {{limit}} − 1 = {{ans}}-ն է։"
+        ]
+      }
+    ]
+  },
+  "test": [
+    {
+      "id": "g4-mdn-q1",
+      "prompt": "Ի՞նչ կարգում է գտնվում 8 թվանշանը 784 312 905 թվում և ի՞նչ արժեք ունի այն։",
+      "hint": "Թիվը աջից ձախ բաժանի՛ր երեքական թվանշանների՝ դասերի։",
+      "options": [
+        {
+          "id": "tens-of-millions",
+          "text": "Տասը միլիոնների կարգում, արժեքը՝ 80 000 000",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 784-ը միլիոնների դասն է, որտեղ 8-ը գտնվում է տասնյակների (տասը միլիոնների) կարգում։"
+        },
+        {
+          "id": "millions",
+          "text": "Միլիոնների կարգում, արժեքը՝ 8 000 000",
+          "correct": false,
+          "explanation": "Միլիոնների կարգում գտնվում է 4 թվանշանը, իսկ 8-ը նրանից մեկ կարգ ձախ է։"
+        },
+        {
+          "id": "tens-of-thousands",
+          "text": "Տասը հազարների կարգում, արժեքը՝ 80 000",
+          "correct": false,
+          "explanation": "Հազարների դասը 312-ն է, իսկ 8-ը գտնվում է միլիոնների դասում։"
+        }
+      ]
+    },
+    {
+      "id": "g4-mdn-q2",
+      "prompt": "Ո՞ր գրառումն է համապատասխանում «7 մլրդ 50 մլն 9 հազ. 30» թվին։",
+      "hint": "Ավագ դասից հետո եկող յուրաքանչյուր դաս պետք է ունենա 3 թվանշան։",
+      "options": [
+        {
+          "id": "lost-zeros",
+          "text": "7 509 300",
+          "correct": false,
+          "explanation": "Այս թիվը ընդամենը յոթանիշ է (7 միլիոն), քանի որ բաց են թողնված դասերի զրոները։"
+        },
+        {
+          "id": "correct-form",
+          "text": "7 050 009 030",
+          "correct": true,
+          "explanation": "Ճիշտ է․ միլիարդների դասում՝ 7, միլիոնների դասում՝ 050, հազարների դասում՝ 009, միավորների դասում՝ 030։"
+        },
+        {
+          "id": "zeros-right",
+          "text": "7 500 900 030",
+          "correct": false,
+          "explanation": "Զրոները դրվել են աջից, ինչի հետևանքով 50 միլիոնը դարձել է 500 միլիոն, իսկ 9 հազարը՝ 900 հազար։"
+        }
+      ]
+    },
+    {
+      "id": "g4-mdn-q3",
+      "prompt": "Ո՞ր թիվն է անմիջապես նախորդում 123 568 000 թվին։",
+      "hint": "Տրված թվից հանի՛ր 1։",
+      "options": [
+        {
+          "id": "correct-prev",
+          "text": "123 567 999",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 123 568 000 − 1 = 123 567 999։"
+        },
+        {
+          "id": "next-number",
+          "text": "123 568 999",
+          "correct": false,
+          "explanation": "Հազարյակների կարգի 8-ը պետք է փոքրանա մեկով և դառնա 7, իսկ վերջին զրոները՝ 9։"
+        },
+        {
+          "id": "minus-thousand",
+          "text": "123 567 000",
+          "correct": false,
+          "explanation": "Սա տրված թվից 1000-ով փոքր թիվն է, ոչ թե անմիջապես նախորդողը։"
+        }
+      ]
+    },
+    {
+      "id": "g4-mdn-q4",
+      "prompt": "Ո՞րն է ամենափոքր քառանիշ թիվը, որը կարելի է կազմել 0, 2, 4, 6 թվանշաններով՝ յուրաքանչյուրն օգտագործելով մեկ անգամ։",
+      "hint": "Հիշի՛ր, որ բնական թիվը չի կարող սկսվել 0 թվանշանով։",
+      "options": [
+        {
+          "id": "leading-zero",
+          "text": "0246",
+          "correct": false,
+          "explanation": "0-ով սկսվող գրառումը քառանիշ թիվ չէ, այն հավասար է 246 եռանիշ թվին։"
+        },
+        {
+          "id": "not-smallest",
+          "text": "2406",
+          "correct": false,
+          "explanation": "Հնարավոր է ստանալ ավելի փոքր թիվ, եթե հարյուրյակների կարգում դնենք 0-ն, իսկ տասնյակների կարգում՝ 4-ը։"
+        },
+        {
+          "id": "smallest",
+          "text": "2046",
+          "correct": true,
+          "explanation": "Ճիշտ է․ հազարյակների կարգում դնում ենք ամենափոքր ոչ զրոյական թվանշանը՝ 2-ը, ապա մնացած թվանշանները դասավորում աճման կարգով՝ 0, 4, 6։"
+        }
+      ]
+    }
+  ]
+}
