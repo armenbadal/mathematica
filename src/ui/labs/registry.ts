@@ -17,6 +17,7 @@ import { renderGeometryExplorer } from './geometryExplorer';
 import { renderDataGraph } from './dataGraph';
 import { renderClockTime } from './clockTime';
 import { renderFractionOperations } from './fractionOperations';
+import { renderArithmeticGrid } from './arithmeticGrid';
 
 export type LabRenderer = (lab: LabConfig) => HTMLElement;
 
@@ -75,6 +76,9 @@ export function renderLabInto(lab: LabConfig, container: HTMLElement): void {
       return;
     case 'fraction-operations':
       container.replaceChildren(renderFractionOperations(lab));
+      return;
+    case 'arithmetic-grid':
+      container.replaceChildren(renderArithmeticGrid(lab));
       return;
   }
 }

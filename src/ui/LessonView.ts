@@ -21,6 +21,7 @@ import {
 import { renderDiagram } from './DiagramRenderer';
 import { renderLab } from './LabRenderer';
 import { renderMascot } from './Mascot';
+import { renderMathGrid } from './MathGrid';
 import { el, starIcon, svgIcon, type IconName } from './dom';
 
 export interface LessonViewOptions {
@@ -100,6 +101,13 @@ function renderWorkedExample(example: WorkedExample): HTMLElement {
       item.append(el('span', 'worked-step-label', step.label));
     }
     item.append(el('p', 'worked-step-text', step.text));
+    if (step.grid) {
+      item.append(
+        renderMathGrid(step.grid, {
+          ariaLabel: `Վանդակավոր օրինակ․ ${step.label ?? example.title}`,
+        }),
+      );
+    }
     stepsHost.append(item);
   };
 

@@ -41,13 +41,26 @@ describe('real library data', () => {
 
   it('activates the grade-4 theme when it gets a lesson', () => {
     const modules = getGradeModules(library, 'grade-4');
+    const lessons = getGradeLessons(library, 'grade-4');
     expect(modules.map((module) => module.id)).toEqual(['g4-multi-digit-numbers']);
     expect(modules[0]?.status).toBe('available');
-    expect(getGradeLessons(library, 'grade-4').map((lesson) => lesson.id)).toEqual([
+    expect(lessons.map((lesson) => lesson.id)).toEqual([
       'g4-multi-digit-numbers-01-place-value',
       'g4-multi-digit-numbers-02-expanded-form',
       'g4-multi-digit-numbers-03-arithmetic-operations',
     ]);
+    const diagram = lessons[2]?.theory[0]?.diagrams?.[0];
+    expect(diagram?.type).toBe('arithmetic-grid');
+    if (diagram?.type === 'arithmetic-grid') {
+      expect(diagram.gridLabels).toEqual(['Գումարում', 'Հանում']);
+      expect(diagram.grids).toHaveLength(2);
+      for (const grid of diagram.grids) {
+        expect(grid.rows[0]).toBe(' '.repeat(grid.rows[0]?.length ?? 0));
+        expect(grid.rows.at(-1)).toBe(' '.repeat(grid.rows.at(-1)?.length ?? 0));
+        expect(grid.rows.every((row) => row[0] === ' ' && row.at(-1) === ' ')).toBe(true);
+      }
+    }
+    expect(lessons[2]?.theory[0]?.workedExample?.steps[0]?.grid).toBeUndefined();
     expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-01-place-value')?.id).toBe(
       'grade-4',
     );
@@ -57,6 +70,38 @@ describe('real library data', () => {
     expect(
       getGradeByLessonId(library, 'g4-multi-digit-numbers-03-arithmetic-operations')?.id,
     ).toBe('grade-4');
+  });
+
+  it('uses a MathGrid long-division diagram with quotient-zero steps', () => {
+    const lesson = getGradeLessons(library, 'grade-4').find(
+      (item) => item.id === 'g4-multi-digit-numbers-03-arithmetic-operations',
+    );
+    const section = lesson?.theory.find((item) => item.id === 'long-division');
+    const diagram = section?.diagrams?.[0];
+
+    expect(section?.diagrams?.map((item) => item.type)).toEqual(['arithmetic-grid']);
+    if (diagram?.type === 'arithmetic-grid') {
+      expect(diagram.gridLabels).toEqual(['26 350 : 25 = 1 054']);
+      expect(diagram.grids[0]?.rows).toEqual([
+        '           ',
+        '     1 054 ',
+        '  25)26350 ',
+        '    −25    ',
+        '      13   ',
+        '      135  ',
+        '     −125  ',
+        '       100 ',
+        '      −100 ',
+        '         0 ',
+        '           ',
+      ]);
+      expect(diagram.grids[0]?.horizontalRuleSegments).toEqual([
+        { row: 4, startColumn: 5, endColumn: 7 },
+        { row: 7, startColumn: 6, endColumn: 9 },
+        { row: 9, startColumn: 7, endColumn: 10 },
+      ]);
+    }
+    expect(section?.workedExample?.title).toBe('26 350 : 25 բաժանումը անկյունով');
   });
 
   it('leaves grades without content empty but available', () => {
@@ -130,6 +175,120 @@ describe('buildLibrary grouping and ordering', () => {
 });
 
 describe('buildLibrary validation', () => {
+  it('rejects math-grid examples whose rows do not align', () => {
+    const library = buildLibrary({
+      grades: [file('grades/g4.json', gradeRaw())],
+      modules: [file('modules/m.json', moduleRaw())],
+      lessons: [
+        file(
+          'lessons/l.json',
+          lessonRaw({
+            theory: [
+              {
+                id: 'grid-example',
+                title: 'Վանդակավոր օրինակ',
+                paragraphs: ['Օրինակ։'],
+                workedExample: {
+                  title: 'Գումարում',
+                  problem: 'Հաշվիր։',
+                  steps: [
+                    {
+                      text: 'Հավասարեցրու թվերը։',
+                      grid: { rows: ['1234', '+ 2'] },
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+        ),
+      ],
+    });
+
+    expect(library.lessons).toEqual([]);
+    expect(library.issues.some((issue) => issue.includes('նույն քանակի վանդակներ'))).toBe(true);
+  });
+
+  it('rejects math-grid rule segments with reversed column bounds', () => {
+    const library = buildLibrary({
+      grades: [file('grades/g4.json', gradeRaw())],
+      modules: [file('modules/m.json', moduleRaw())],
+      lessons: [
+        file(
+          'lessons/l.json',
+          lessonRaw({
+            theory: [
+              {
+                id: 'grid-example',
+                title: 'Վանդակավոր օրինակ',
+                paragraphs: ['Օրինակ։'],
+                workedExample: {
+                  title: 'Բաժանում',
+                  problem: 'Հաշվիր։',
+                  steps: [
+                    {
+                      text: 'Կատարիր գործողությունը։',
+                      grid: {
+                        rows: ['123', '456', '789'],
+                        horizontalRuleSegments: [
+                          { row: 2, startColumn: 3, endColumn: 1 },
+                        ],
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+        ),
+      ],
+    });
+
+    expect(library.lessons).toEqual([]);
+    expect(library.issues.some((issue) => issue.includes('startColumn'))).toBe(true);
+  });
+
+  it('accepts vertical MathGrid rule segments', () => {
+    const library = buildLibrary({
+      grades: [file('grades/g4.json', gradeRaw())],
+      modules: [file('modules/m.json', moduleRaw())],
+      lessons: [
+        file(
+          'lessons/l.json',
+          lessonRaw({
+            theory: [
+              {
+                id: 'grid-example',
+                title: 'Վանդակավոր օրինակ',
+                paragraphs: ['Օրինակ։'],
+                workedExample: {
+                  title: 'Բաժանում',
+                  problem: 'Հաշվիր։',
+                  steps: [
+                    {
+                      text: 'Կատարիր գործողությունը։',
+                      grid: {
+                        rows: ['123', '456', '789'],
+                        verticalRuleSegments: [
+                          { column: 2, startRow: 1, endRow: 3 },
+                        ],
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+        ),
+      ],
+    });
+
+    expect(library.issues).toEqual([]);
+    expect(
+      library.lessons[0]?.theory[0]?.workedExample?.steps[0]?.grid?.verticalRuleSegments,
+    ).toEqual([{ column: 2, startRow: 1, endRow: 3 }]);
+  });
+
   it('rejects a module with an unknown gradeId', () => {
     const library = buildLibrary({
       grades: [file('grades/g4.json', gradeRaw())],

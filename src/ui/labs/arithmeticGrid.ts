@@ -1,0 +1,25 @@
+import type { ArithmeticGridLab } from '../../types/schema';
+import { el } from '../dom';
+import { renderMathGrid } from '../MathGrid';
+
+export function renderArithmeticGrid(lab: ArithmeticGridLab): HTMLElement {
+  const { initialRows, initialColumns } = lab.config;
+  const wrap = el('div', 'lab');
+  wrap.append(
+    el(
+      'p',
+      'lab-note',
+      'Յուրաքանչյուր վանդակում գրիր մեկ թվանշան կամ գործողության նշան։ Սլաքներով շարժվիր վանդակների միջև, իսկ Shift+սլաքներով կամ քաշելով ընտրիր վանդակների միջակայքը։ Ընտրիր նույն տողի վանդակները հորիզոնական գծի, նույն սյան վանդակները՝ ուղղահայաց գծի համար։',
+    ),
+    renderMathGrid(
+      {
+        rows: Array.from({ length: initialRows }, () => ' '.repeat(initialColumns)),
+      },
+      {
+        editable: true,
+        ariaLabel: 'Խմբագրվող վանդակավոր էջ',
+      },
+    ),
+  );
+  return wrap;
+}

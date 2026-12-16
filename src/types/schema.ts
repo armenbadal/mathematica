@@ -54,7 +54,15 @@ export interface SegmentDiagram {
   caption?: string;
 }
 
-export type DiagramConfig = InlineSvgDiagram | SegmentDiagram;
+export interface ArithmeticGridDiagram {
+  type: 'arithmetic-grid';
+  grids: ArithmeticGridData[];
+  gridLabels?: string[];
+  caption?: string;
+  ariaLabel?: string;
+}
+
+export type DiagramConfig = InlineSvgDiagram | SegmentDiagram | ArithmeticGridDiagram;
 
 export type TheoryCalloutKind = 'story' | 'pitfall' | 'tip';
 
@@ -88,7 +96,30 @@ export interface MascotConfig {
 export interface WorkedExampleStep {
   label?: string;
   text: string;
+  grid?: ArithmeticGridData;
 }
+
+export interface ArithmeticGridData {
+  rows: string[];
+  horizontalRules?: number[];
+  horizontalRuleSegments?: ArithmeticGridRuleSegment[];
+  verticalRuleSegments?: ArithmeticGridVerticalRuleSegment[];
+}
+
+export interface ArithmeticGridRuleSegment {
+  row: number;
+  startColumn: number;
+  endColumn: number;
+}
+
+export interface ArithmeticGridVerticalRuleSegment {
+  column: number;
+  startRow: number;
+  endRow: number;
+}
+
+export const ARITHMETIC_GRID_MAX_ROWS = 30;
+export const ARITHMETIC_GRID_MAX_COLUMNS = 30;
 
 export interface WorkedExample {
   title: string;
@@ -418,6 +449,14 @@ export interface FractionOperationsLab extends LabBase {
   };
 }
 
+export interface ArithmeticGridLab extends LabBase {
+  type: 'arithmetic-grid';
+  config: {
+    initialRows: number;
+    initialColumns: number;
+  };
+}
+
 export type LabConfig =
   | EqualizerLab
   | PathBuilderLab
@@ -436,7 +475,8 @@ export type LabConfig =
   | GeometryExplorerLab
   | DataGraphLab
   | ClockTimeLab
-  | FractionOperationsLab;
+  | FractionOperationsLab
+  | ArithmeticGridLab;
 
 export type VariableSpec =
   | { type: 'int'; min: number; max: number; step?: number }
@@ -843,6 +883,28 @@ function parseDiagram(raw: unknown, path: string): DiagramConfig {
       caption: optionalString(record, 'caption', path),
     };
   }
+  if (type === 'arithmetic-grid') {
+    const gridsRaw = requireArray(record, 'grids', path);
+    if (gridsRaw.length === 0 || gridsRaw.length > 4) {
+      fail(`${path}.grids`, 'պետք է լինի 1-ից 4 վանդակավոր գրառում');
+    }
+    const grids = gridsRaw.map((grid, index) => {
+      const parsed = parseArithmeticGridData(grid, `${path}.grids[${index}]`);
+      if (!parsed) fail(`${path}.grids[${index}]`, 'վանդակավոր տվյալներ են պահանջվում');
+      return parsed;
+    });
+    const gridLabels = optionalStringArray(record, 'gridLabels', path);
+    if (gridLabels && gridLabels.length !== grids.length) {
+      fail(`${path}.gridLabels`, 'պիտակների քանակը պետք է համապատասխանի վանդակների քանակին');
+    }
+    return {
+      type,
+      grids,
+      gridLabels,
+      caption: optionalString(record, 'caption', path),
+      ariaLabel: optionalString(record, 'ariaLabel', path),
+    };
+  }
   return fail(`${path}.type`, `անհայտ գծագրի տեսակ՝ ${type}`);
 }
 
@@ -903,6 +965,97 @@ function parseMascot(raw: unknown, path: string): MascotConfig | undefined {
   };
 }
 
+function parseArithmeticGridData(raw: unknown, path: string): ArithmeticGridData | undefined {
+  if (raw === undefined || raw === null) {
+    return undefined;
+  }
+  const record = requireRecord(raw, path);
+  const rowsRaw = requireArray(record, 'rows', path);
+  if (rowsRaw.length === 0 || rowsRaw.length > ARITHMETIC_GRID_MAX_ROWS) {
+    fail(`${path}.rows`, `պետք է լինի 1-ից ${ARITHMETIC_GRID_MAX_ROWS} տող`);
+  }
+  const rows = rowsRaw.map((row, index) => {
+    if (typeof row !== 'string') {
+      fail(`${path}.rows[${index}]`, 'տող է պահանջվում');
+    }
+    return row;
+  });
+  const columnCount = Array.from(rows[0] ?? '').length;
+  if (columnCount === 0 || columnCount > ARITHMETIC_GRID_MAX_COLUMNS) {
+    fail(`${path}.rows`, `յուրաքանչյուր տողում պետք է լինի 1-ից ${ARITHMETIC_GRID_MAX_COLUMNS} վանդակ`);
+  }
+  const allowedCell = /^[0-9+\-−*×·/÷=(): ]$/u;
+  rows.forEach((row, index) => {
+    const cells = Array.from(row);
+    if (cells.length !== columnCount) {
+      fail(`${path}.rows[${index}]`, 'բոլոր տողերը պետք է ունենան նույն քանակի վանդակներ');
+    }
+    if (cells.some((cell) => !allowedCell.test(cell))) {
+      fail(`${path}.rows[${index}]`, 'վանդակներում կան չթույլատրված նիշեր');
+    }
+  });
+  const rulesRaw = optionalArray(record, 'horizontalRules', path);
+  const horizontalRules = rulesRaw?.map((rule, index) =>
+    requireNumber({ rule }, 'rule', `${path}.horizontalRules[${index}]`, {
+      integer: true,
+      min: 1,
+      max: rows.length - 1,
+    }),
+  );
+  if (horizontalRules && new Set(horizontalRules).size !== horizontalRules.length) {
+    fail(`${path}.horizontalRules`, 'գծերի դիրքերը չպետք է կրկնվեն');
+  }
+  const ruleSegmentsRaw = optionalArray(record, 'horizontalRuleSegments', path);
+  const horizontalRuleSegments = ruleSegmentsRaw?.map((rawSegment, index) => {
+    const segmentPath = `${path}.horizontalRuleSegments[${index}]`;
+    const segment = requireRecord(rawSegment, segmentPath);
+    const row = requireNumber(segment, 'row', segmentPath, {
+      integer: true,
+      min: 1,
+      max: rows.length - 1,
+    });
+    const startColumn = requireNumber(segment, 'startColumn', segmentPath, {
+      integer: true,
+      min: 1,
+      max: columnCount,
+    });
+    const endColumn = requireNumber(segment, 'endColumn', segmentPath, {
+      integer: true,
+      min: 1,
+      max: columnCount,
+    });
+    if (startColumn > endColumn) {
+      fail(`${segmentPath}.startColumn`, 'պետք է փոքր կամ հավասար լինի endColumn-ին');
+    }
+    return { row, startColumn, endColumn };
+  });
+  const verticalRuleSegmentsRaw = optionalArray(record, 'verticalRuleSegments', path);
+  const verticalRuleSegments = verticalRuleSegmentsRaw?.map((rawSegment, index) => {
+    const segmentPath = `${path}.verticalRuleSegments[${index}]`;
+    const segment = requireRecord(rawSegment, segmentPath);
+    const column = requireNumber(segment, 'column', segmentPath, {
+      integer: true,
+      min: 1,
+      max: columnCount - 1,
+    });
+    const startRow = requireNumber(segment, 'startRow', segmentPath, {
+      integer: true,
+      min: 1,
+      max: rows.length,
+    });
+    const endRow = requireNumber(segment, 'endRow', segmentPath, {
+      integer: true,
+      min: 1,
+      max: rows.length,
+    });
+    if (startRow > endRow) {
+      fail(`${segmentPath}.startRow`, 'պետք է փոքր կամ հավասար լինի endRow-ին');
+    }
+    return { column, startRow, endRow };
+  });
+  return { rows, horizontalRules, horizontalRuleSegments, verticalRuleSegments };
+}
+
 function parseWorkedExample(raw: unknown, path: string): WorkedExample | undefined {
   if (raw === undefined || raw === null) {
     return undefined;
@@ -918,6 +1071,7 @@ function parseWorkedExample(raw: unknown, path: string): WorkedExample | undefin
     return {
       label: optionalString(stepRecord, 'label', stepPath),
       text: requireString(stepRecord, 'text', stepPath),
+      grid: parseArithmeticGridData(stepRecord.grid, `${stepPath}.grid`),
     };
   });
   return {
@@ -1870,6 +2024,28 @@ function parseLab(raw: unknown, path: string): LabConfig {
         initialOperation,
         allowImproper,
         maxNumerator: maxNumeratorRaw,
+      },
+    };
+  }
+
+  if (type === 'arithmetic-grid') {
+    return {
+      type,
+      title,
+      description,
+      missions,
+      presets,
+      config: {
+        initialRows: requireNumber(config, 'initialRows', `${path}.config`, {
+          integer: true,
+          min: 1,
+          max: ARITHMETIC_GRID_MAX_ROWS,
+        }),
+        initialColumns: requireNumber(config, 'initialColumns', `${path}.config`, {
+          integer: true,
+          min: 1,
+          max: ARITHMETIC_GRID_MAX_COLUMNS,
+        }),
       },
     };
   }

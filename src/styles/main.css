@@ -1864,6 +1864,129 @@ right: 8px;
   line-height: 1.6;
 }
 
+.math-grid {
+  display: grid;
+  min-width: 0;
+  gap: 0.55rem;
+}
+
+.math-grid-diagram-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.math-grid-diagram-item {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+}
+
+.math-grid-diagram-item .math-grid {
+  width: max-content;
+  max-width: 100%;
+}
+
+.math-grid-diagram-label {
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.math-grid-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.math-grid-control {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+.math-grid-scroll {
+  max-width: 100%;
+  overflow: auto;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: #fff;
+}
+
+.math-grid-sheet {
+  display: grid;
+  width: max-content;
+  --math-grid-cell-size: 6mm;
+  border-top: 1px solid #bac5d1;
+  border-left: 1px solid #bac5d1;
+  background-color: #fff;
+}
+
+.math-grid-row {
+  display: grid;
+  grid-template-columns: repeat(var(--math-grid-columns), var(--math-grid-cell-size));
+}
+
+.math-grid-cell {
+  display: grid;
+  width: var(--math-grid-cell-size);
+  height: var(--math-grid-cell-size);
+  box-sizing: border-box;
+  place-items: center;
+  border-right: 1px solid #bac5d1;
+  border-bottom: 1px solid #bac5d1;
+  color: #172033;
+  font: 600 12px/1 system-ui, sans-serif;
+}
+
+.math-grid-row.has-horizontal-rule .math-grid-cell {
+  border-bottom: 2px solid #172033;
+}
+
+.math-grid-cell.has-horizontal-rule-segment {
+  border-bottom: 2px solid #172033;
+}
+
+.math-grid-cell.has-vertical-rule-segment {
+  border-right: 2px solid #172033;
+}
+
+.math-grid-cell.is-selected {
+  background-color: #e0e7ff;
+}
+
+.math-grid-input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+.math-grid-input:focus {
+  outline: 2px solid var(--module-accent);
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--module-accent-soft) 65%, #fff);
+}
+
+.math-grid-message {
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--danger, #b91c1c);
+  font-size: 0.8rem;
+}
+
+.math-grid-message:empty {
+  display: none;
+}
+
 .lab-actions .btn-primary {
   background: var(--module-accent);
   box-shadow: none;
