@@ -29,7 +29,7 @@ describe('real library data', () => {
       'geometry',
       'measurement',
     ]);
-    expect(library.lessons).toHaveLength(24);
+    expect(getGradeLessons(library, 'grade-5')).toHaveLength(28);
     expect(library.issues).toEqual([]);
   });
 
