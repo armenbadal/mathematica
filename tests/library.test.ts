@@ -64,7 +64,10 @@ describe('real library data', () => {
         expect(grid.rows.every((row) => row[0] === ' ' && row.at(-1) === ' ')).toBe(true);
       }
     }
-    expect(lessons[2]?.theory[0]?.workedExample?.steps[0]?.grid).toBeUndefined();
+    const additionSteps = lessons[2]?.theory[0]?.workedExample?.steps;
+    expect(additionSteps?.map((step) => step.grid?.rows?.[1])).toEqual(['  45286 ', '  10101 ']);
+    expect(additionSteps?.[0]?.grid?.horizontalRules).toEqual([3]);
+    expect(additionSteps?.[1]?.grid?.horizontalRules).toEqual([3]);
     expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-01-place-value')?.id).toBe(
       'grade-4',
     );
