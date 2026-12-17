@@ -1,0 +1,292 @@
+{
+  "id": "g4-column-multiplication-01",
+  "moduleId": "g4-multi-digit-numbers",
+  "order": 4,
+  "title": "Բազմանիշ թվերի բազմապատկումը",
+  "description": "Բազմապատկումը նույնպես կատարում ենք սյունակով՝ թվերը հավասարեցնելով աջից։ Երկնիշ և եռանիշ թվերով բազմապատկելիս օգտվում ենք բաշխական օրենքից․ բազմանիշ թիվը հերթով բազմապատկում ենք երկրորդ արտադրիչի միավորներով, տասնյակներով և հարյուրյակներով, ապա ստացված ոչ լրիվ արտադրյալները գումարում ենք իրար։",
+  "objectives": [
+    "Միանիշ թվով բազմապատկելիս աջից ձախ բազմապատկում ենք յուրաքանչյուր կարգի թվանշանը՝ մտքում պահելով հաջորդ կարգ փոխանցվող տասնյակները։",
+    "Երկնիշ թվով բազմապատկելիս ստանում ենք երկու ոչ լրիվ արտադրյալ․ տասնյակներով բազմապատկելիս երկրորդ տողի գրառումը սկսում ենք տասնյակների կարգի տակից (մեկ տեղ ձախ շեղված)։",
+    "Եռանիշ թվով բազմապատկելիս ստանում ենք երեք ոչ լրիվ արտադրյալ․ հարյուրյակներով բազմապատկելիս երրորդ տողի գրառումը սկսում ենք հարյուրյակների կարգի տակից (երկու տեղ ձախ շեղված)։"
+  ],
+  "estimatedMinutes": 15,
+  "mascot": {
+    "character": "mathos",
+    "pose": "book",
+    "size": "medium"
+  },
+  "theory": [
+    {
+      "id": "column-multiplication",
+      "title": "Բազմանիշ թվի բազմապատկումը միանիշ, երկնիշ և եռանիշ թվերով",
+      "paragraphs": [
+        "Բազմապատկումը նույնպես կատարում ենք սյունակով՝ թվերը հավասարեցնելով աջից։ Երկնիշ և եռանիշ թվերով բազմապատկելիս օգտվում ենք բաշխական օրենքից․ բազմանիշ թիվը հերթով բազմապատկում ենք երկրորդ արտադրիչի միավորներով, տասնյակներով և հարյուրյակներով, ապա ստացված ոչ լրիվ արտադրյալները գումարում ենք իրար։"
+      ],
+      "bullets": [
+        "Միանիշ թվով բազմապատկելիս աջից ձախ բազմապատկում ենք յուրաքանչյուր կարգի թվանշանը՝ մտքում պահելով հաջորդ կարգ փոխանցվող տասնյակները։",
+        "Երկնիշ թվով բազմապատկելիս ստանում ենք երկու ոչ լրիվ արտադրյալ․ տասնյակներով բազմապատկելիս երկրորդ տողի գրառումը սկսում ենք տասնյակների կարգի տակից (մեկ տեղ ձախ շեղված)։",
+        "Եռանիշ թվով բազմապատկելիս ստանում ենք երեք ոչ լրիվ արտադրյալ․ հարյուրյակներով բազմապատկելիս երրորդ տողի գրառումը սկսում ենք հարյուրյակների կարգի տակից (երկու տեղ ձախ շեղված)։"
+      ],
+      "rule": "Յուրաքանչյուր ոչ լրիվ արտադրյալի աջ թվանշանը գրվում է բազմապատկիչի այն կարգի տակ, որով տվյալ պահին բազմապատկում ենք։",
+      "callout": {
+        "kind": "pitfall",
+        "title": "Զրոն մեջտեղում և վերջում",
+        "text": "Եթե երկրորդ արտադրիչի մեջտեղում կա 0 (օրինակ՝ 324 · 205), ապա զրոյով բազմապատկելու տողը կարելի է չգրել, բայց հարյուրյակների (2-ի) արտադրյալը պարտադիր պետք է գրել երկու տեղ ձախ շեղված՝ հարյուրյակների կարգի տակից։ Իսկ զրոներով ավարտվող թվերը բազմապատկելիս (օրինակ՝ 340 · 200) բազմապատկում ենք առանց վերջին զրոների (34 · 2 = 68) և աջից կցագրում ընդհանուր զրոների քանակը՝ 68 000։"
+      },
+      "workedExample": {
+        "title": "324 · 125 արտադրյալը սյունակով",
+        "problem": "Սյունակով հաշվի՛ր 324 · 125 արտադրյալը։",
+        "steps": [
+          {
+            "label": "Քայլ 1 · Միավորներ",
+            "text": "Բազմապատկենք 324-ը միավորների 5-ով․ 324 · 5 = 1620 (գրում ենք միավորների տակից)։"
+          },
+          {
+            "label": "Քայլ 2 · Տասնյակներ",
+            "text": "Բազմապատկենք 324-ը տասնյակների 2-ով․ 324 · 2 = 648 (գրում ենք մեկ կարգ ձախ շեղված՝ տասնյակների տակից, որը նշանակում է 6480)։"
+          },
+          {
+            "label": "Քայլ 3 · Հարյուրյակներ",
+            "grid": {
+              "rows": [
+                "    324",
+                "×   125",
+                "   1620",
+                "   648 ",
+                "  324  ",
+                "  40500"
+              ],
+              "horizontalRules": [
+                2,
+                5
+              ]
+            },
+            "text": "Բազմապատկենք 324-ը հարյուրյակների 1-ով․ 324 · 1 = 324 (գրում ենք երկու կարգ ձախ շեղված՝ հարյուրյակների տակից, որը նշանակում է 32 400)։"
+          }
+        ],
+        "conclusion": "Գումարենք երեք ոչ լրիվ արտադրյալները․ 1620 + 6480 + 32 400 = 40 500։ Ստուգում՝ 40 500 : 125 = 324։"
+      },
+      "checkIn": {
+        "prompt": "Քանի՞ զրոյով է ավարտվում 250 · 40 արտադրյալը։",
+        "options": [
+          {
+            "id": "four-zeros-10000",
+            "text": "4 զրոյով (10 000)",
+            "correct": true,
+            "feedback": "Ճիշտ է․ 25 · 4 = 100 (երկու զրո), և աջից ավելացնում ենք երկու արտադրիչների վերջին 2 զրոները՝ ստանալով 10 000՝ 4 զրոյով։"
+          },
+          {
+            "id": "three-zeros-1000",
+            "text": "3 զրոյով (1 000)",
+            "correct": false,
+            "feedback": "250 · 40 = 250 · 4 · 10 = 1000 · 10 = 10 000։ Պետք է հաշվի առնել և՛ 25 · 4 = 100-ի երկու զրոները, և՛ երկու արտադրիչների վերջին երկու զրոները։"
+          }
+        ]
+      },
+      "diagrams": [
+        {
+          "type": "inline-svg",
+          "ariaLabel": "324 · 125 սյունակով բազմապատկման սխեման՝ երեք ոչ լրիվ արտադրյալների ձախ շեղումով",
+          "caption": "648-ը սկսվում է 2-ի տակից (տասնյակների կարգ), իսկ 324-ը՝ 1-ի տակից (հարյուրյակների կարգ)․ արդյունքը՝ 40 500։",
+          "svg": "<svg class='diagram-wide' viewBox='0 0 900 272' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='2' width='896' height='268' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='300' y='34' text-anchor='middle' font-size='13' fill='#475569'>Տասը հազար</text><text x='344' y='34' text-anchor='middle' font-size='13' fill='#475569'>Հազար</text><text x='388' y='34' text-anchor='middle' font-size='13' fill='#475569'>Հարյուրյակ</text><text x='432' y='34' text-anchor='middle' font-size='13' fill='#475569'>Տասնյակ</text><text x='476' y='34' text-anchor='middle' font-size='13' fill='#475569'>Միավոր</text><text x='388' y='62' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#0f172a'>3</text><text x='432' y='62' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#0f172a'>2</text><text x='476' y='62' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#0f172a'>4</text><text x='344' y='92' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#0f172a'>×</text><text x='388' y='92' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#0f172a'>1</text><text x='432' y='92' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#0f172a'>2</text><text x='476' y='92' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#0f172a'>5</text><line x1='292' y1='104' x2='500' y2='104' stroke='#0f172a' stroke-width='2'/><text x='344' y='136' text-anchor='middle' font-family='monospace' font-size='23' fill='#2563eb'>1</text><text x='388' y='136' text-anchor='middle' font-family='monospace' font-size='23' fill='#2563eb'>6</text><text x='432' y='136' text-anchor='middle' font-family='monospace' font-size='23' fill='#2563eb'>2</text><text x='476' y='136' text-anchor='middle' font-family='monospace' font-size='23' fill='#2563eb'>0</text><text x='344' y='168' text-anchor='middle' font-family='monospace' font-size='23' fill='#16a34a'>6</text><text x='388' y='168' text-anchor='middle' font-family='monospace' font-size='23' fill='#16a34a'>4</text><text x='432' y='168' text-anchor='middle' font-family='monospace' font-size='23' fill='#16a34a'>8</text><text x='300' y='200' text-anchor='middle' font-family='monospace' font-size='23' fill='#7c3aed'>3</text><text x='344' y='200' text-anchor='middle' font-family='monospace' font-size='23' fill='#7c3aed'>2</text><text x='388' y='200' text-anchor='middle' font-family='monospace' font-size='23' fill='#7c3aed'>4</text><line x1='292' y1='214' x2='500' y2='214' stroke='#0f172a' stroke-width='2'/><text x='300' y='248' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#b91c1c'>4</text><text x='344' y='248' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#b91c1c'>0</text><text x='388' y='248' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#b91c1c'>5</text><text x='432' y='248' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#b91c1c'>0</text><text x='476' y='248' text-anchor='middle' font-family='monospace' font-size='24' font-weight='bold' fill='#b91c1c'>0</text><line x1='548' y1='136' x2='510' y2='136' stroke='#2563eb' stroke-width='2'/><polygon points='510,131 498,136 510,141' fill='#2563eb'/><text x='558' y='132' font-size='14' fill='#2563eb'>324 · 5 = 1 620</text><text x='558' y='150' font-size='12' fill='#64748b'>սկսվում է միավորներից</text><line x1='548' y1='168' x2='464' y2='168' stroke='#16a34a' stroke-width='2'/><polygon points='464,163 452,168 464,173' fill='#16a34a'/><text x='558' y='164' font-size='14' fill='#16a34a'>324 · 20 = 6 480</text><text x='558' y='182' font-size='12' fill='#64748b'>մեկ կարգ ձախ շեղված</text><line x1='548' y1='200' x2='420' y2='200' stroke='#7c3aed' stroke-width='2'/><polygon points='420,195 408,200 420,205' fill='#7c3aed'/><text x='558' y='196' font-size='14' fill='#7c3aed'>324 · 100 = 32 400</text><text x='558' y='214' font-size='12' fill='#64748b'>երկու կարգ ձախ շեղված</text></svg>"
+        }
+      ]
+    }
+  ],
+  "lab": {
+    "type": "arithmetic-grid",
+    "title": "Հաշվիր վանդակավոր էջում",
+    "description": "Գրիր և լուծիր սյունակով գումարման, հանման, բազմապատկման կամ բաժանման օրինակ։",
+    "config": {
+      "initialRows": 10,
+      "initialColumns": 12
+    }
+  },
+  "generator": {
+    "templates": [
+      {
+        "id": "multiply-two-digit",
+        "label": "Բազմապատկում երկնիշ թվով",
+        "description": "Բազմանիշ թիվը բազմապատկիր երկնիշ թվով՝ գրելով երկու ոչ լրիվ արտադրյալ։",
+        "variables": {
+          "a": {
+            "type": "int",
+            "min": 100,
+            "max": 9999
+          },
+          "u": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "t": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "b": {
+            "type": "derived",
+            "expression": "{{t}} * 10 + {{u}}"
+          },
+          "tens": {
+            "type": "derived",
+            "expression": "{{t}} * 10"
+          },
+          "p1": {
+            "type": "derived",
+            "expression": "{{a}} * {{u}}"
+          },
+          "p2": {
+            "type": "derived",
+            "expression": "{{a}} * {{tens}}"
+          },
+          "product": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
+        },
+        "constraints": {
+          "integer": [
+            "{{b}}",
+            "{{p1}}",
+            "{{p2}}",
+            "{{product}}"
+          ],
+          "positive": [
+            "{{b}}",
+            "{{p1}}",
+            "{{p2}}",
+            "{{product}}"
+          ],
+          "maxAttempts": 50
+        },
+        "prompt": "Հաշվի՛ր {{a}} · {{b}} արտադրյալը սյունակով։",
+        "answer": "{{product}}",
+        "answerType": "number",
+        "hints": [
+          "Առաջին արտադրիչը հերթով բազմապատկի՛ր երկրորդ արտադրիչի միավորներով և տասնյակներով։",
+          "Տասնյակներով բազմապատկելիս երկրորդ ոչ լրիվ արտադրյալը գրի՛ր մեկ կարգ ձախ շեղված՝ տասնյակների կարգի տակից։"
+        ],
+        "solutionSteps": [
+          "Առաջին ոչ լրիվ արտադրյալը՝ {{a}} · {{u}} = {{p1}}։",
+          "Երկրորդ ոչ լրիվ արտադրյալը՝ {{a}} · {{tens}} = {{p2}} (գրվում է մեկ կարգ ձախ շեղված)։",
+          "Գումարենք ոչ լրիվ արտադրյալները՝ {{p1}} + {{p2}} = {{product}}։",
+          "Ստուգում՝ {{product}} : {{b}} = {{a}}։"
+        ]
+      },
+      {
+        "id": "multiply-three-digit",
+        "label": "Բազմապատկում եռանիշ թվով",
+        "description": "Բազմանիշ թիվը բազմապատկիր եռանիշ թվով՝ երեք ոչ լրիվ արտադրյալներով։",
+        "variables": {
+          "a": {
+            "type": "int",
+            "min": 100,
+            "max": 9999
+          },
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 4
+          },
+          "t": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "u": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "hundreds": {
+            "type": "derived",
+            "expression": "{{h}} * 100"
+          },
+          "tens": {
+            "type": "derived",
+            "expression": "{{t}} * 10"
+          },
+          "b": {
+            "type": "derived",
+            "expression": "{{hundreds}} + {{tens}} + {{u}}"
+          },
+          "p1": {
+            "type": "derived",
+            "expression": "{{a}} * {{u}}"
+          },
+          "p2": {
+            "type": "derived",
+            "expression": "{{a}} * {{tens}}"
+          },
+          "p3": {
+            "type": "derived",
+            "expression": "{{a}} * {{hundreds}}"
+          },
+          "product": {
+            "type": "derived",
+            "expression": "{{a}} * {{b}}"
+          }
+        },
+        "constraints": {
+          "integer": [
+            "{{b}}",
+            "{{p1}}",
+            "{{p2}}",
+            "{{p3}}",
+            "{{product}}"
+          ],
+          "positive": [
+            "{{b}}",
+            "{{p1}}",
+            "{{p2}}",
+            "{{p3}}",
+            "{{product}}"
+          ],
+          "maxAttempts": 50
+        },
+        "prompt": "Հաշվի՛ր {{a}} · {{b}} արտադրյալը սյունակով։",
+        "answer": "{{product}}",
+        "answerType": "number",
+        "hints": [
+          "Առաջին արտադրիչը հերթով բազմապատկի՛ր երկրորդ արտադրիչի միավորներով, տասնյակներով և հարյուրյակներով։",
+          "Չմոռանա՛ս յուրաքանչյուր հաջորդ ոչ լրիվ արտադրյալը գրել մեկ կարգ ավելի ձախ շեղված։"
+        ],
+        "solutionSteps": [
+          "Միավորներով՝ {{a}} · {{u}} = {{p1}}։",
+          "Տասնյակներով՝ {{a}} · {{tens}} = {{p2}}։",
+          "Հարյուրյակներով՝ {{a}} · {{hundreds}} = {{p3}}։",
+          "Գումարենք ոչ լրիվ արտադրյալները՝ {{p1}} + {{p2}} + {{p3}} = {{product}}։",
+          "Ստուգում՝ {{product}} : {{b}} = {{a}}։"
+        ]
+      }
+    ]
+  },
+  "test": [
+    {
+      "id": "g4-mdn3-q2",
+      "prompt": "432 · 215 արտադրյալը սյունակով հաշվելիս որքա՞ն է երկրորդ ոչ լրիվ արտադրյալը (տասնյակներով բազմապատկելիս) և որտեղի՞ց է սկսվում նրա գրառումը։",
+      "hint": "Երկրորդ արտադրիչի (215) տասնյակների կարգում գրված է 1։",
+      "options": [
+        {
+          "id": "q2-units-start",
+          "text": "432, գրառումը սկսվում է միավորների կարգի տակից",
+          "correct": false,
+          "explanation": "Միավորների կարգի տակից սկսվում է առաջին ոչ լրիվ արտադրյալը (432 · 5 = 2 160)։"
+        },
+        {
+          "id": "q2-tens-start",
+          "text": "432, գրառումը սկսվում է տասնյակների կարգի տակից",
+          "correct": true,
+          "explanation": "Ճիշտ է․ 432 · 1 = 432, և քանի որ 1-ը տասնյակների կարգում է, գրառումը շեղվում է մեկ տեղ ձախ։"
+        },
+        {
+          "id": "q2-hundreds-start",
+          "text": "864, գրառումը սկսվում է հարյուրյակների կարգի տակից",
+          "correct": false,
+          "explanation": "Սա երրորդ ոչ լրիվ արտադրյալն է (432 · 2 = 864)։"
+        }
+      ]
+    }
+  ]
+}

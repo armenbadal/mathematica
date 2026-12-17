@@ -47,7 +47,11 @@ describe('real library data', () => {
     expect(lessons.map((lesson) => lesson.id)).toEqual([
       'g4-multi-digit-numbers-01-place-value',
       'g4-multi-digit-numbers-02-expanded-form',
-      'g4-multi-digit-numbers-03-arithmetic-operations',
+      'g4-column-addition-subtraction-01',
+      'g4-column-multiplication-01',
+      'g4-long-division-01',
+      'g4-inverse-check-01',
+      'g4-order-of-operations-01',
     ]);
     const diagram = lessons[2]?.theory[0]?.diagrams?.[0];
     expect(diagram?.type).toBe('arithmetic-grid');
@@ -67,14 +71,16 @@ describe('real library data', () => {
     expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-02-expanded-form')?.id).toBe(
       'grade-4',
     );
-    expect(
-      getGradeByLessonId(library, 'g4-multi-digit-numbers-03-arithmetic-operations')?.id,
-    ).toBe('grade-4');
+    expect(getGradeByLessonId(library, 'g4-column-addition-subtraction-01')?.id).toBe('grade-4');
+    expect(getGradeByLessonId(library, 'g4-column-multiplication-01')?.id).toBe('grade-4');
+    expect(getGradeByLessonId(library, 'g4-long-division-01')?.id).toBe('grade-4');
+    expect(getGradeByLessonId(library, 'g4-inverse-check-01')?.id).toBe('grade-4');
+    expect(getGradeByLessonId(library, 'g4-order-of-operations-01')?.id).toBe('grade-4');
   });
 
   it('uses a MathGrid long-division diagram with quotient-zero steps', () => {
     const lesson = getGradeLessons(library, 'grade-4').find(
-      (item) => item.id === 'g4-multi-digit-numbers-03-arithmetic-operations',
+      (item) => item.id === 'g4-long-division-01',
     );
     const section = lesson?.theory.find((item) => item.id === 'long-division');
     const diagram = section?.diagrams?.[0];
