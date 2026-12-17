@@ -118,6 +118,31 @@ export interface ArithmeticGridVerticalRuleSegment {
   endRow: number;
 }
 
+export const ARITHMETIC_GRID_MODE_IDS = [
+  'free',
+  'addition',
+  'subtraction',
+  'multiplication',
+  'division',
+  'fraction',
+] as const;
+
+export type ArithmeticGridModeId = (typeof ARITHMETIC_GRID_MODE_IDS)[number];
+
+export const ARITHMETIC_GRID_AID_IDS = [
+  'placeValueAlignment',
+  'activeColumn',
+  'carryMarks',
+  'borrowMarks',
+  'partialProducts',
+  'division',
+  'fractionBar',
+] as const;
+
+export type ArithmeticGridAidId = (typeof ARITHMETIC_GRID_AID_IDS)[number];
+
+export type ArithmeticGridAids = Partial<Record<ArithmeticGridAidId, boolean>>;
+
 export const ARITHMETIC_GRID_MAX_ROWS = 30;
 export const ARITHMETIC_GRID_MAX_COLUMNS = 30;
 
@@ -454,6 +479,8 @@ export interface ArithmeticGridLab extends LabBase {
   config: {
     initialRows: number;
     initialColumns: number;
+    mode?: ArithmeticGridModeId;
+    aids?: ArithmeticGridAids;
   };
 }
 
@@ -2029,6 +2056,29 @@ function parseLab(raw: unknown, path: string): LabConfig {
   }
 
   if (type === 'arithmetic-grid') {
+    const configPath = `${path}.config`;
+    const modeRaw = optionalString(config, 'mode', configPath);
+    if (
+      modeRaw !== undefined &&
+      !ARITHMETIC_GRID_MODE_IDS.includes(modeRaw as ArithmeticGridModeId)
+    ) {
+      fail(`${configPath}.mode`, `անհայտ ռեժիմ՝ ${modeRaw}`);
+    }
+    let aids: ArithmeticGridAids | undefined;
+    if (config.aids !== undefined && config.aids !== null) {
+      const aidsRecord = requireRecord(config.aids, `${configPath}.aids`);
+      const parsedAids: ArithmeticGridAids = {};
+      for (const [key, value] of Object.entries(aidsRecord)) {
+        if (!ARITHMETIC_GRID_AID_IDS.includes(key as ArithmeticGridAidId)) {
+          fail(`${configPath}.aids.${key}`, `անհայտ օժանդակ գործիք՝ ${key}`);
+        }
+        if (typeof value !== 'boolean') {
+          fail(`${configPath}.aids.${key}`, 'boolean արժեք է պահանջվում');
+        }
+        parsedAids[key as ArithmeticGridAidId] = value;
+      }
+      aids = parsedAids;
+    }
     return {
       type,
       title,
@@ -2036,16 +2086,18 @@ function parseLab(raw: unknown, path: string): LabConfig {
       missions,
       presets,
       config: {
-        initialRows: requireNumber(config, 'initialRows', `${path}.config`, {
+        initialRows: requireNumber(config, 'initialRows', configPath, {
           integer: true,
           min: 1,
           max: ARITHMETIC_GRID_MAX_ROWS,
         }),
-        initialColumns: requireNumber(config, 'initialColumns', `${path}.config`, {
+        initialColumns: requireNumber(config, 'initialColumns', configPath, {
           integer: true,
           min: 1,
           max: ARITHMETIC_GRID_MAX_COLUMNS,
         }),
+        mode: modeRaw as ArithmeticGridModeId | undefined,
+        aids,
       },
     };
   }

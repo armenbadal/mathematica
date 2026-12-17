@@ -1928,7 +1928,26 @@ right: 8px;
   grid-template-columns: repeat(var(--math-grid-columns), var(--math-grid-cell-size));
 }
 
+.math-grid-place-values {
+  display: grid;
+  grid-template-columns: repeat(var(--math-grid-columns), var(--math-grid-cell-size));
+  width: max-content;
+  margin-bottom: 0.25rem;
+}
+
+.math-grid-place-value {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 0.42rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .math-grid-cell {
+  position: relative;
   display: grid;
   width: var(--math-grid-cell-size);
   height: var(--math-grid-cell-size);
@@ -1954,6 +1973,51 @@ right: 8px;
 
 .math-grid-cell.is-selected {
   background-color: #e0e7ff;
+}
+
+.math-grid-cell.is-active-column {
+  background-color: #f1f5ff;
+}
+
+.math-grid-cell.is-selected.is-active-column {
+  background-color: #dbe4ff;
+}
+
+.math-grid-mark {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  z-index: 1;
+  max-width: 100%;
+  padding: 0 1px;
+  border-radius: 3px;
+  font-size: 0.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+.math-grid-mark-carry,
+.math-grid-mark-borrow {
+  background-color: rgba(255, 255, 255, 0.78);
+  color: #b45309;
+}
+
+.math-grid-mark-partial-product,
+.math-grid-mark-division-step {
+  background-color: rgba(255, 255, 255, 0.78);
+  color: #0f766e;
+}
+
+.math-grid-mark-fraction {
+  background-color: rgba(255, 255, 255, 0.78);
+  color: #7c3aed;
+}
+
+.math-grid-mark-hint,
+.math-grid-mark-label {
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #4f46e5;
 }
 
 .math-grid-input {
@@ -1985,6 +2049,70 @@ right: 8px;
 
 .math-grid-message:empty {
   display: none;
+}
+
+.math-grid-guided,
+.math-grid-exercise {
+  display: grid;
+  min-width: 0;
+  gap: 0.55rem;
+}
+
+.math-grid-guided-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.math-grid-guided-progress {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--module-accent-soft, #eef2ff);
+  color: var(--module-accent, #4f46e5);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.math-grid-guided-label {
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.math-grid-guided-text,
+.math-grid-exercise-prompt {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.math-grid-guided-controls,
+.math-grid-exercise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.math-grid-exercise-feedback {
+  min-height: 1.3em;
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.math-grid-exercise-feedback:empty {
+  display: none;
+}
+
+.math-grid-exercise[data-status='correct'] .math-grid-exercise-feedback {
+  color: #15803d;
+}
+
+.math-grid-exercise[data-status='incorrect'] .math-grid-exercise-feedback,
+.math-grid-exercise[data-status='incomplete'] .math-grid-exercise-feedback {
+  color: #b45309;
 }
 
 .lab-actions .btn-primary {
