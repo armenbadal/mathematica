@@ -283,7 +283,10 @@
         "prompt": "Կազմի՛ր 25 409 թիվը։ Ուշադրություն դարձրու հարյուրյակների կարգի զրոյին։",
         "hint": "Տասնհազար՝ 2, հազար՝ 5, հարյուրյակ՝ 4, տասնյակ՝ 0, միավոր՝ 9։",
         "checks": [
-          { "type": "composedEquals", "target": 25409 }
+          {
+            "type": "composedEquals",
+            "target": 25409
+          }
         ]
       },
       {
@@ -291,7 +294,10 @@
         "prompt": "Կազմի՛ր 70 005 թիվը։ Այստեղ զրոներ կան հազարների, հարյուրյակների և տասնյակների կարգերում։",
         "hint": "Տասնհազարների կարգում դիր 7, միավորների կարգում՝ 5, իսկ մնացած բոլոր կարգերում՝ 0։",
         "checks": [
-          { "type": "composedEquals", "target": 70005 }
+          {
+            "type": "composedEquals",
+            "target": 70005
+          }
         ]
       },
       {
@@ -299,7 +305,10 @@
         "prompt": "Կազմի՛ր 90 009 թիվը։ Նկատի՛ր՝ 9-ը երկու անգամ է գրված, բայց երկու տարբեր արժեք ունի։",
         "hint": "9-ը տասնհազարների կարգում 90 000 է, իսկ միավորների կարգում՝ ընդամենը 9։",
         "checks": [
-          { "type": "composedEquals", "target": 90009 }
+          {
+            "type": "composedEquals",
+            "target": 90009
+          }
         ]
       },
       {
@@ -307,25 +316,94 @@
         "prompt": "Ստացի՛ր 10 000 թիվը՝ միայն մեկ կարգում դնելով 1։",
         "hint": "Տասնհազարների կարգում դիր 1, իսկ մնացած բոլոր կարգերում՝ 0։ Այդպես 10 հազարը դառնում է նոր դաս։",
         "checks": [
-          { "type": "composedEquals", "target": 10000 }
+          {
+            "type": "composedEquals",
+            "target": 10000
+          }
         ]
       }
     ],
     "presets": [
-      { "id": "preset-25409", "label": "25 409", "values": [2, 5, 4, 0, 9] },
-      { "id": "preset-70005", "label": "70 005", "values": [7, 0, 0, 0, 5] },
-      { "id": "preset-90009", "label": "90 009", "values": [9, 0, 0, 0, 9] },
-      { "id": "preset-10000", "label": "10 000", "values": [1, 0, 0, 0, 0] }
+      {
+        "id": "preset-25409",
+        "label": "25 409",
+        "values": [
+          2,
+          5,
+          4,
+          0,
+          9
+        ]
+      },
+      {
+        "id": "preset-70005",
+        "label": "70 005",
+        "values": [
+          7,
+          0,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "id": "preset-90009",
+        "label": "90 009",
+        "values": [
+          9,
+          0,
+          0,
+          0,
+          9
+        ]
+      },
+      {
+        "id": "preset-10000",
+        "label": "10 000",
+        "values": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     ],
     "config": {
       "places": [
-        { "label": "Տասնհազար", "multiplier": 10000, "tone": "a" },
-        { "label": "Հազար", "multiplier": 1000, "tone": "b" },
-        { "label": "Հարյուրյակ", "multiplier": 100, "tone": "c" },
-        { "label": "Տասնյակ", "multiplier": 10, "tone": "a" },
-        { "label": "Միավոր", "multiplier": 1, "tone": "total" }
+        {
+          "label": "Տասնհազար",
+          "multiplier": 10000,
+          "tone": "a"
+        },
+        {
+          "label": "Հազար",
+          "multiplier": 1000,
+          "tone": "b"
+        },
+        {
+          "label": "Հարյուրյակ",
+          "multiplier": 100,
+          "tone": "c"
+        },
+        {
+          "label": "Տասնյակ",
+          "multiplier": 10,
+          "tone": "a"
+        },
+        {
+          "label": "Միավոր",
+          "multiplier": 1,
+          "tone": "total"
+        }
       ],
-      "initialDigits": [2, 5, 4, 0, 9]
+      "initialDigits": [
+        2,
+        5,
+        4,
+        0,
+        9
+      ]
     }
   },
   "generator": {
@@ -336,18 +414,59 @@
         "label": "Գրիր թիվը ըստ դասերի",
         "description": "Կազմիր բազմանիշ թիվը՝ ըստ տրված դասերի թվերի։ Հետևիր, որ միջանկյալ դասերում լինի երեք նիշ։",
         "variables": {
-          "b": { "type": "int", "min": 1, "max": 99 },
-          "m": { "type": "pick", "values": [8, 17, 42, 50, 60, 305, 410] },
-          "t": { "type": "pick", "values": [6, 9, 24, 70, 305, 410, 533] },
-          "u": { "type": "pick", "values": [5, 8, 24, 30, 42, 205, 526] },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 99
+          },
+          "m": {
+            "type": "pick",
+            "values": [
+              8,
+              17,
+              42,
+              50,
+              60,
+              305,
+              410
+            ]
+          },
+          "t": {
+            "type": "pick",
+            "values": [
+              6,
+              9,
+              24,
+              70,
+              305,
+              410,
+              533
+            ]
+          },
+          "u": {
+            "type": "pick",
+            "values": [
+              5,
+              8,
+              24,
+              30,
+              42,
+              205,
+              526
+            ]
+          },
           "num": {
             "type": "derived",
             "expression": "{{b}} * 1000000000 + {{m}} * 1000000 + {{t}} * 1000 + {{u}}"
           }
         },
         "constraints": {
-          "integer": ["{{num}}"],
-          "positive": ["{{num}}"],
+          "integer": [
+            "{{num}}"
+          ],
+          "positive": [
+            "{{num}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Գրի՛ր թվանշաններով այն թիվը, որը պարունակում է {{b}} մլրդ, {{m}} մլն, {{t}} հազ. և {{u}} միավոր։",
@@ -368,12 +487,24 @@
         "label": "Նախորդող թիվը",
         "description": "Գտիր զրոներով ավարտվող բազմանիշ թվին նախորդող թիվը։",
         "variables": {
-          "base": { "type": "int", "min": 10000, "max": 999999999, "step": 1000 },
-          "prev": { "type": "derived", "expression": "{{base}} - 1" }
+          "base": {
+            "type": "int",
+            "min": 10000,
+            "max": 999999999,
+            "step": 1000
+          },
+          "prev": {
+            "type": "derived",
+            "expression": "{{base}} - 1"
+          }
         },
         "constraints": {
-          "integer": ["{{prev}}"],
-          "positive": ["{{prev}}"],
+          "integer": [
+            "{{prev}}"
+          ],
+          "positive": [
+            "{{prev}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Գտի՛ր {{base}} թվին նախորդող թիվը։",
@@ -394,11 +525,35 @@
         "description": "Համեմատիր երկու իննանիշ թիվ, որոնց ավագ դասը նույնն է։",
         "kind": "compare",
         "variables": {
-          "head": { "type": "pick", "values": [402, 415, 550, 784] },
-          "t1": { "type": "int", "min": 100, "max": 999 },
-          "u1": { "type": "int", "min": 0, "max": 999 },
-          "t2": { "type": "int", "min": 100, "max": 999 },
-          "u2": { "type": "int", "min": 0, "max": 999 },
+          "head": {
+            "type": "pick",
+            "values": [
+              402,
+              415,
+              550,
+              784
+            ]
+          },
+          "t1": {
+            "type": "int",
+            "min": 100,
+            "max": 999
+          },
+          "u1": {
+            "type": "int",
+            "min": 0,
+            "max": 999
+          },
+          "t2": {
+            "type": "int",
+            "min": 100,
+            "max": 999
+          },
+          "u2": {
+            "type": "int",
+            "min": 0,
+            "max": 999
+          },
           "left": {
             "type": "derived",
             "expression": "{{head}} * 1000000 + {{t1}} * 1000 + {{u1}}"
@@ -409,8 +564,14 @@
           }
         },
         "constraints": {
-          "integer": ["{{left}}", "{{right}}"],
-          "positive": ["{{left}}", "{{right}}"],
+          "integer": [
+            "{{left}}",
+            "{{right}}"
+          ],
+          "positive": [
+            "{{left}}",
+            "{{right}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Համեմատի՛ր երկու բազմանիշ թվերը և ընտրի՛ր ճիշտ նշանը։",
@@ -435,14 +596,35 @@
         "label": "Անհայտ թվանշանը համեմատության մեջ",
         "description": "Գտիր աստղանիշի փոխարեն ամենամեծ թվանշանը, որ անհավասարությունը ճիշտ լինի։",
         "variables": {
-          "p1": { "type": "int", "min": 1, "max": 9 },
-          "p2": { "type": "int", "min": 0, "max": 9 },
-          "p3": { "type": "int", "min": 0, "max": 9 },
-          "limit": { "type": "int", "min": 1, "max": 9 },
-          "ans": { "type": "derived", "expression": "{{limit}} - 1" }
+          "p1": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "p2": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "p3": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "limit": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "ans": {
+            "type": "derived",
+            "expression": "{{limit}} - 1"
+          }
         },
         "constraints": {
-          "integer": ["{{ans}}"],
+          "integer": [
+            "{{ans}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Աստղանիշի փոխարեն գրի՛ր ամենամեծ թվանշանը, որպեսզի {{p1}}{{p2}}{{p3}}* < {{p1}}{{p2}}{{p3}}{{limit}} անհավասարությունը լինի ճիշտ։",

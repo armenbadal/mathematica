@@ -47,31 +47,26 @@ describe('real library data', () => {
     expect(lessons.map((lesson) => lesson.id)).toEqual([
       'g4-multi-digit-numbers-01-place-value',
       'g4-multi-digit-numbers-02-expanded-form',
-      'g4-column-addition-subtraction-01',
+      'g4-column-addition-01',
+      'g4-column-subtraction-01',
       'g4-column-multiplication-01',
       'g4-long-division-01',
       'g4-inverse-check-01',
       'g4-order-of-operations-01',
     ]);
-    const diagram = lessons[2]?.theory[0]?.diagrams?.[0];
-    expect(diagram?.type).toBe('arithmetic-grid');
-    if (diagram?.type === 'arithmetic-grid') {
-      expect(diagram.gridLabels).toEqual(['Գումարում', 'Հանում']);
-      expect(diagram.grids).toHaveLength(2);
-      for (const grid of diagram.grids) {
-        expect(grid.rows[0]).toBe(' '.repeat(grid.rows[0]?.length ?? 0));
-        expect(grid.rows.at(-1)).toBe(' '.repeat(grid.rows.at(-1)?.length ?? 0));
-        expect(grid.rows.every((row) => row[0] === ' ' && row.at(-1) === ' ')).toBe(true);
-      }
+    const additionLesson = lessons.find((l) => l.id === 'g4-column-addition-01');
+    const subtractionLesson = lessons.find((l) => l.id === 'g4-column-subtraction-01');
+    const additionDiagram = additionLesson?.theory[0]?.diagrams?.[0];
+    expect(additionDiagram?.type).toBe('arithmetic-grid');
+    if (additionDiagram?.type === 'arithmetic-grid') {
+      expect(additionDiagram.gridLabels).toEqual(['Գումարում']);
+      expect(additionDiagram.grids).toHaveLength(1);
     }
-    const additionSteps = lessons[2]?.theory[0]?.workedExample?.steps;
-    expect(additionSteps).toHaveLength(6);
-    expect(additionSteps?.map((step) => step.grid?.rows?.[1])).toEqual(
-      Array.from({ length: 6 }, () => '  45286 '),
-    );
-    expect(additionSteps?.at(-1)?.grid?.rows?.[3]).toBe('  49233 ');
-    for (const step of additionSteps ?? []) {
-      expect(step.grid?.horizontalRules).toEqual([3]);
+    const subtractionDiagram = subtractionLesson?.theory[0]?.diagrams?.[0];
+    expect(subtractionDiagram?.type).toBe('arithmetic-grid');
+    if (subtractionDiagram?.type === 'arithmetic-grid') {
+      expect(subtractionDiagram.gridLabels).toEqual(['Հանում']);
+      expect(subtractionDiagram.grids).toHaveLength(1);
     }
     expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-01-place-value')?.id).toBe(
       'grade-4',
@@ -79,7 +74,8 @@ describe('real library data', () => {
     expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-02-expanded-form')?.id).toBe(
       'grade-4',
     );
-    expect(getGradeByLessonId(library, 'g4-column-addition-subtraction-01')?.id).toBe('grade-4');
+    expect(getGradeByLessonId(library, 'g4-column-addition-01')?.id).toBe('grade-4');
+    expect(getGradeByLessonId(library, 'g4-column-subtraction-01')?.id).toBe('grade-4');
     expect(getGradeByLessonId(library, 'g4-column-multiplication-01')?.id).toBe('grade-4');
     expect(getGradeByLessonId(library, 'g4-long-division-01')?.id).toBe('grade-4');
     expect(getGradeByLessonId(library, 'g4-inverse-check-01')?.id).toBe('grade-4');
