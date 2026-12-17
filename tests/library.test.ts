@@ -65,9 +65,14 @@ describe('real library data', () => {
       }
     }
     const additionSteps = lessons[2]?.theory[0]?.workedExample?.steps;
-    expect(additionSteps?.map((step) => step.grid?.rows?.[1])).toEqual(['  45286 ', '  10101 ']);
-    expect(additionSteps?.[0]?.grid?.horizontalRules).toEqual([3]);
-    expect(additionSteps?.[1]?.grid?.horizontalRules).toEqual([3]);
+    expect(additionSteps).toHaveLength(6);
+    expect(additionSteps?.map((step) => step.grid?.rows?.[1])).toEqual(
+      Array.from({ length: 6 }, () => '  45286 '),
+    );
+    expect(additionSteps?.at(-1)?.grid?.rows?.[3]).toBe('  49233 ');
+    for (const step of additionSteps ?? []) {
+      expect(step.grid?.horizontalRules).toEqual([3]);
+    }
     expect(getGradeByLessonId(library, 'g4-multi-digit-numbers-01-place-value')?.id).toBe(
       'grade-4',
     );
