@@ -81,33 +81,43 @@
           "grids": [
             {
               "rows": [
-                "           ",
-                "     1 054 ",
-                "  25)26350 ",
-                "    −25    ",
-                "      13   ",
-                "      135  ",
-                "     −125  ",
-                "       100 ",
-                "      −100 ",
-                "         0 ",
-                "           "
+                "            ",
+                "  2635025   ",
+                " -25   1054 ",
+                "   135      ",
+                "  -125      ",
+                "    100     ",
+                "   -100     ",
+                "      0     ",
+                "            "
+              ],
+              "verticalRuleSegments": [
+                {
+                  "column": 7,
+                  "startRow": 2,
+                  "endRow": 3
+                }
               ],
               "horizontalRuleSegments": [
                 {
-                  "row": 4,
-                  "startColumn": 5,
-                  "endColumn": 7
+                  "row": 2,
+                  "startColumn": 8,
+                  "endColumn": 11
+                },
+                {
+                  "row": 3,
+                  "startColumn": 3,
+                  "endColumn": 4
+                },
+                {
+                  "row": 5,
+                  "startColumn": 4,
+                  "endColumn": 6
                 },
                 {
                   "row": 7,
-                  "startColumn": 6,
-                  "endColumn": 9
-                },
-                {
-                  "row": 9,
-                  "startColumn": 7,
-                  "endColumn": 10
+                  "startColumn": 5,
+                  "endColumn": 7
                 }
               ]
             }
