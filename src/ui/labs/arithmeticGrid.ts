@@ -9,8 +9,8 @@ export function renderArithmeticGrid(lab: ArithmeticGridLab): HTMLElement {
   const { initialRows, initialColumns, mode, aids } = lab.config;
   const resolvedMode = mode ? getMathGridMode(mode) : undefined;
   const noteParts = [defaultNote];
-  if (mode && mode !== 'free') {
-    noteParts.push(getMathGridMode(mode).notation);
+  if (resolvedMode && mode !== 'free') {
+    noteParts.push(resolvedMode.notation);
   }
   const wrap = el('div', 'lab');
   wrap.append(

@@ -499,6 +499,18 @@ Implemented layers: value/selection foundation, arithmetic modes, opt-in visual
 aids/annotations, a read-only guided step player and reusable answer checking
 with an editable exercise runner.
 
+The implementation has comprehensive test coverage (77 tests) including:
+
+- value serialization and selection state preservation
+- mode-specific character validation and paste handling
+- dimension clamping without truncating existing content
+- pointer and keyboard selection interactions
+- annotation visibility gating by aids
+- place-value alignment guide lifecycle
+- guided step navigation with annotations
+- exercise answer checking with equivalent arithmetic signs
+- edge cases at maximum grid size (30×30)
+
 Still intentionally **not implemented**:
 
 - automatic derivation of carry/borrow/partial-product annotations from

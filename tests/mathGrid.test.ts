@@ -680,4 +680,122 @@ describe('math grid', () => {
     copy[0]!.text = 'changed';
     expect(controller.getAnnotations()[0]?.text).toBe('2');
   });
+
+  it('resets the selection to the active cell when setValue replaces the value', () => {
+    const controller = createMathGrid(
+      { rows: ['      ', '      '] },
+      { editable: true },
+    );
+    mount(controller.element);
+    const inputs = inputsOf(controller.element);
+    inputs[1]!.focus();
+    inputs[1]!.dispatchEvent(
+      new dom.window.KeyboardEvent('keydown', {
+        key: 'ArrowRight',
+        shiftKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(selectedRow(controller.element, 0)).toEqual([false, true, true, false, false, false]);
+
+    controller.setValue({
+      rows: ['      ', '      '],
+      horizontalRules: [2],
+    });
+
+    expect(selectedRow(controller.element, 0)).toEqual([false, false, true, false, false, false]);
+    expect(dom.window.document.activeElement).toBe(inputsOf(controller.element)[2]);
+    expect(controller.getValue().horizontalRules).toEqual([2]);
+  });
+
+  it('clears the previous cell and moves focus in one Backspace press', () => {
+    const controller = createMathGrid(
+      { rows: [' 2'] },
+      { editable: true },
+    );
+    mount(controller.element);
+    const inputs = inputsOf(controller.element);
+    expect(inputs[0]!.tabIndex).toBe(0);
+    expect(inputs[1]!.tabIndex).toBe(-1);
+
+    inputs[1]!.dispatchEvent(
+      new dom.window.KeyboardEvent('keydown', {
+        key: 'Backspace',
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+
+    expect(controller.getValue().rows).toEqual([' 2']);
+    const finalInputs = inputsOf(controller.element);
+    expect(finalInputs[0]!.value).toBe('');
+    expect(finalInputs[1]!.value).toBe('2');
+    expect(finalInputs[0]!.tabIndex).toBe(0);
+    expect(finalInputs[1]!.tabIndex).toBe(-1);
+  });
+
+  it('supports navigation and selection at the maximum grid size', () => {
+    const controller = createMathGrid(
+      { rows: Array.from({ length: 30 }, () => ' '.repeat(30)) },
+      { editable: true },
+    );
+    mount(controller.element);
+    const sheet = controller.element.querySelector<HTMLElement>('.math-grid-sheet')!;
+    expect(sheet.getAttribute('aria-rowcount')).toBe('30');
+    expect(sheet.getAttribute('aria-colcount')).toBe('30');
+
+    const inputs = inputsOf(controller.element);
+    expect(inputs).toHaveLength(900);
+    inputs[0]!.focus();
+    inputs[0]!.dispatchEvent(
+      new dom.window.KeyboardEvent('keydown', {
+        key: 'End',
+        ctrlKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(dom.window.document.activeElement).toBe(inputs[899]);
+    expect(inputs[899]!.tabIndex).toBe(0);
+  });
+
+  it('rejects paste content that would leave the grid without changing cells', () => {
+    const controller = createMathGrid(
+      { rows: ['  ', '  ', '  '] },
+      { editable: true },
+    );
+    mount(controller.element);
+    const inputs = inputsOf(controller.element);
+    inputs[1]!.focus();
+
+    paste(inputs[1]!, '1\n2\n3\n4');
+
+    expect(controller.getValue().rows).toEqual(['  ', '  ', '  ']);
+    expect(controller.element.querySelector('.math-grid-message')?.textContent).toContain(
+      'չի տեղավորվում',
+    );
+  });
+
+  it('pastes tab-aligned text preserving empty fields and ignoring spaces', () => {
+    const controller = createMathGrid(
+      { rows: ['     ', '     ', '     '] },
+      { editable: true },
+    );
+    mount(controller.element);
+    paste(inputsOf(controller.element)[0]!, '1\t \n \t34');
+
+    expect(controller.getValue().rows).toEqual(['1    ', ' 34  ', '     ']);
+  });
+
+  it('normalizes CRLF and CR paste line endings', () => {
+    const controller = createMathGrid(
+      { rows: ['     ', '     ', '     '] },
+      { editable: true },
+    );
+    mount(controller.element);
+    paste(inputsOf(controller.element)[0]!, '12\r\n34\r56');
+
+    expect(controller.getValue().rows).toEqual(['12   ', '34   ', '56   ']);
+  });
 });

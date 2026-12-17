@@ -27,6 +27,20 @@ export { getMathGridMode, resolveMathGridMode } from './mathGridModes';
 const invalidPasteMessage = 'Տեղադրվող տեքստը պարունակում է չթույլատրված նիշ։';
 const pasteOverflowMessage = 'Տեքստը չի տեղավորվում վանդակներում։';
 
+function isCellInRange(
+  row: number,
+  column: number,
+  anchor: GridSelection,
+  focus: GridSelection,
+): boolean {
+  return (
+    row >= Math.min(anchor.row, focus.row) &&
+    row <= Math.max(anchor.row, focus.row) &&
+    column >= Math.min(anchor.column, focus.column) &&
+    column <= Math.max(anchor.column, focus.column)
+  );
+}
+
 export type MathGridAnnotationKind =
   | 'carry'
   | 'borrow'
@@ -529,11 +543,7 @@ export function createMathGrid(
     grid.querySelectorAll<HTMLElement>('.math-grid-cell').forEach((cell) => {
       const row = Number(cell.dataset.row);
       const column = Number(cell.dataset.column);
-      const selected =
-        row >= Math.min(selectionAnchor.row, selectionFocus.row) &&
-        row <= Math.max(selectionAnchor.row, selectionFocus.row) &&
-        column >= Math.min(selectionAnchor.column, selectionFocus.column) &&
-        column <= Math.max(selectionAnchor.column, selectionFocus.column);
+      const selected = isCellInRange(row, column, selectionAnchor, selectionFocus);
       cell.classList.toggle('is-selected', selected);
       cell.setAttribute('aria-selected', String(selected));
       if (aids.activeColumn) {
@@ -767,11 +777,7 @@ export function createMathGrid(
         }
         cell.setAttribute('role', editable ? 'gridcell' : 'cell');
         if (editable) {
-          const selected =
-            cellRow >= Math.min(selectionAnchor.row, selectionFocus.row) &&
-            cellRow <= Math.max(selectionAnchor.row, selectionFocus.row) &&
-            cellColumn >= Math.min(selectionAnchor.column, selectionFocus.column) &&
-            cellColumn <= Math.max(selectionAnchor.column, selectionFocus.column);
+          const selected = isCellInRange(cellRow, cellColumn, selectionAnchor, selectionFocus);
           cell.setAttribute('aria-selected', String(selected));
           cell.classList.toggle('is-selected', selected);
           if (aids.activeColumn && columnIndex === activeColumn) {
@@ -864,14 +870,14 @@ export function createMathGrid(
               if (event.ctrlKey || event.metaKey) targetRow = rowCount - 1;
             } else if (event.key === 'Backspace' && !input.value && columnIndex > 0) {
               event.preventDefault();
-              if (values[rowIndex]![columnIndex - 1] !== '') {
-                values[rowIndex]![columnIndex - 1] = '';
-                emitChange();
-              }
               const previousInput = grid.querySelectorAll<HTMLInputElement>('.math-grid-input')[
                 rowIndex * columnCount + columnIndex - 1
               ];
               if (previousInput) previousInput.value = '';
+              if (values[rowIndex]![columnIndex - 1] !== '') {
+                values[rowIndex]![columnIndex - 1] = '';
+                emitChange();
+              }
               focusCell(rowIndex, columnIndex - 1);
               return;
             } else {
