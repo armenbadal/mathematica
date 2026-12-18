@@ -1,7 +1,7 @@
 import type { ErrorSpotterLab, ErrorSpotterScenario, LabPreset } from '../../types/schema';
 import { el, svgIcon } from '../dom';
 import { renderMascot } from '../Mascot';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { createPresetBar, makeResultCard } from './shared';
 
 function findInitialScenarioIndex(
@@ -15,14 +15,14 @@ function findInitialScenarioIndex(
   return index >= 0 ? index : 0;
 }
 
-export function renderErrorSpotter(lab: ErrorSpotterLab): HTMLElement {
+export function renderErrorSpotter(lab: ErrorSpotterLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   const scenarios = config.scenarios;
   let scenarioIndex = findInitialScenarioIndex(scenarios, config.initialScenario);
   let selectedStepId: string | null = null;
 
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) {
     wrap.append(missionCtrl.element);
   }

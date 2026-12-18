@@ -1,6 +1,6 @@
 import type { LabPreset, NumberLineLab } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import {
   clamp,
   createPresetBar,
@@ -9,14 +9,14 @@ import {
   randomStepValue,
 } from './shared';
 
-export function renderNumberLine(lab: NumberLineLab): HTMLElement {
+export function renderNumberLine(lab: NumberLineLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   const step = config.step ?? 1;
   const majorStep = config.majorStep ?? step * 5;
   let current = clamp(config.initial, config.min, config.max);
 
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) {
     wrap.append(missionCtrl.element);
   }

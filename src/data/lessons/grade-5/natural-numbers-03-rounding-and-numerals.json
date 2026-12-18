@@ -81,6 +81,105 @@
           "caption": "460 թիվը մինչև հարյուրյակը կլորացնելիս տասնյակում 6 է (≥ 5), ուստի հարյուրյակը 4-ից դառնում է 5, և ստացվում է 500։",
           "svg": "<svg viewBox='0 0 600 155' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='580' height='135' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='35' y='34' width='70' height='44' rx='8' fill='#eef2ff' stroke='#4f46e5' stroke-width='2'/><text x='70' y='62' text-anchor='middle' font-size='16' font-weight='bold' fill='#312e81'>4</text><rect x='125' y='34' width='70' height='44' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='160' y='62' text-anchor='middle' font-size='16' font-weight='bold' fill='#b45309'>6</text><rect x='215' y='34' width='70' height='44' rx='8' fill='#f1f5f9' stroke='#94a3b8'/><text x='250' y='62' text-anchor='middle' font-size='16' font-weight='bold' fill='#475569'>0</text><text x='70' y='98' text-anchor='middle' font-size='8.8' fill='#4f46e5'>Հարյուրյակ</text><text x='160' y='98' text-anchor='middle' font-size='8.8' fill='#b45309'>Տասնյակ</text><text x='160' y='116' text-anchor='middle' font-size='8.8' fill='#b45309'>6 ≥ 5 → վերև</text><text x='250' y='98' text-anchor='middle' font-size='8.8' fill='#475569'>Միավոր</text><text x='340' y='62' font-size='16' font-weight='bold' fill='#0f766e'>→ 500</text><text x='340' y='90' font-size='9.6' fill='#334155'>Հարյուրյակը մեծացավ 1-ով (4 + 1 = 5)</text><text x='340' y='110' font-size='9.6' fill='#334155'>Տասնյակն ու միավորը դարձան 0</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "rounding-number-line",
+          "kind": "exploration",
+          "goal": "Տեսնել, թե որ հարյուրյակին է ավելի մոտ տրված թիվը և ինչպես է կատարվում կլորացումը։",
+          "instruction": "Շարժի՛ր կետը ճառագայթի վրա և հետևի՛ր, թե որ հարյուրյակին է թիվը ավելի մոտ։ Գտի՛ր թվեր, որոնք կլորացվում են 200-ի, 300-ի և 400-ի։",
+          "conclusion": "Երբ թիվը մեջտեղից՝ 250-ից, 350-ից փոքր է, կլորացնում ենք ներքև, իսկ երբ մեծ կամ հավասար է՝ վերև։",
+          "guidingQuestion": "Ինչո՞ւ 250-ը մինչև հարյուրյակը կլորացվում է 300-ի, այլ ոչ թե 200-ի։",
+          "lab": {
+            "type": "number-line",
+            "title": "Կլորացման ճառագայթ (մինչև հարյուրյակ)",
+            "missions": [
+              {
+                "id": "round-to-200",
+                "prompt": "Գտիր մի թիվ, որը մինչև հարյուրյակը կլորացվում է 200-ի (օրինակ՝ 240)։",
+                "hint": "150-ից մինչև 249 թվերը կլորացվում են 200-ի։ 250-ից սկսած թվերը արդեն 300 են։",
+                "checks": [
+                  {
+                    "type": "valueAtLeast",
+                    "index": 0,
+                    "target": 150
+                  },
+                  {
+                    "type": "valueAtMost",
+                    "index": 0,
+                    "target": 249
+                  }
+                ]
+              },
+              {
+                "id": "boundary-250",
+                "prompt": "Գտիր թիվ, որը մինչև հարյուրյակը կլորացվում է 300-ի։ Նկատիր՝ 250-ը 200-ի և 300-ի մեջտեղում է։",
+                "hint": "Մեջտեղի 250-ը կլորացվում է դեպի վերև՝ 300։ 349-ը նույնպես 300 է։",
+                "checks": [
+                  {
+                    "type": "valueAtLeast",
+                    "index": 0,
+                    "target": 250
+                  },
+                  {
+                    "type": "valueAtMost",
+                    "index": 0,
+                    "target": 349
+                  }
+                ]
+              },
+              {
+                "id": "round-to-400",
+                "prompt": "Գտիր թիվ, որը մինչև հարյուրյակը կլորացվում է 400-ի։",
+                "hint": "350-ից մինչև 449 թվերը կլորացվում են 400-ի։",
+                "checks": [
+                  {
+                    "type": "valueAtLeast",
+                    "index": 0,
+                    "target": 350
+                  },
+                  {
+                    "type": "valueAtMost",
+                    "index": 0,
+                    "target": 449
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "round-240",
+                "label": "240",
+                "values": [
+                  240
+                ]
+              },
+              {
+                "id": "round-250",
+                "label": "250",
+                "values": [
+                  250
+                ]
+              },
+              {
+                "id": "round-410",
+                "label": "410",
+                "values": [
+                  410
+                ]
+              }
+            ],
+            "config": {
+              "min": 100,
+              "max": 500,
+              "step": 10,
+              "majorStep": 100,
+              "initial": 230,
+              "roundTo": 100,
+              "label": "Կլորացվող թիվը"
+            }
+          }
+        }
       ]
     },
     {
@@ -288,96 +387,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "number-line",
-    "title": "Կլորացման ճառագայթ (մինչև հարյուրյակ)",
-    "description": "Շարժիր կետը ճառագայթի վրա և տես, թե որ հարյուրյակին է այն ավելի մոտ։ Յուրաքանչյուր առաջադրանք ստուգում է, թե թիվը ճիշտ հարյուրյակին է կլորացվում։",
-    "missions": [
-      {
-        "id": "round-to-200",
-        "prompt": "Գտիր մի թիվ, որը մինչև հարյուրյակը կլորացվում է 200-ի (օրինակ՝ 240)։",
-        "hint": "150-ից մինչև 249 թվերը կլորացվում են 200-ի։ 250-ից սկսած թվերը արդեն 300 են։",
-        "checks": [
-          {
-            "type": "valueAtLeast",
-            "index": 0,
-            "target": 150
-          },
-          {
-            "type": "valueAtMost",
-            "index": 0,
-            "target": 249
-          }
-        ]
-      },
-      {
-        "id": "boundary-250",
-        "prompt": "Գտիր թիվ, որը մինչև հարյուրյակը կլորացվում է 300-ի։ Նկատիր՝ 250-ը 200-ի և 300-ի մեջտեղում է։",
-        "hint": "Մեջտեղի 250-ը կլորացվում է դեպի վերև՝ 300։ 349-ը նույնպես 300 է։",
-        "checks": [
-          {
-            "type": "valueAtLeast",
-            "index": 0,
-            "target": 250
-          },
-          {
-            "type": "valueAtMost",
-            "index": 0,
-            "target": 349
-          }
-        ]
-      },
-      {
-        "id": "round-to-400",
-        "prompt": "Գտիր թիվ, որը մինչև հարյուրյակը կլորացվում է 400-ի։",
-        "hint": "350-ից մինչև 449 թվերը կլորացվում են 400-ի։",
-        "checks": [
-          {
-            "type": "valueAtLeast",
-            "index": 0,
-            "target": 350
-          },
-          {
-            "type": "valueAtMost",
-            "index": 0,
-            "target": 449
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "round-240",
-        "label": "240",
-        "values": [
-          240
-        ]
-      },
-      {
-        "id": "round-250",
-        "label": "250",
-        "values": [
-          250
-        ]
-      },
-      {
-        "id": "round-410",
-        "label": "410",
-        "values": [
-          410
-        ]
-      }
-    ],
-    "config": {
-      "min": 100,
-      "max": 500,
-      "step": 10,
-      "majorStep": 100,
-      "initial": 230,
-      "roundTo": 100,
-      "label": "Կլորացվող թիվը"
-    }
-  },
   "generator": {
     "templates": [
       {

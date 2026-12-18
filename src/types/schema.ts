@@ -110,6 +110,22 @@ export interface TheoryCheckIn {
   mascot?: MascotConfig;
 }
 
+export type InteractiveBlockKind =
+  | 'interactive-model'
+  | 'exploration'
+  | 'guided-experiment'
+  | 'prediction';
+
+export interface TheoryInteractiveBlock {
+  id: string;
+  kind: InteractiveBlockKind;
+  goal: string;
+  instruction: string;
+  conclusion?: string;
+  guidingQuestion?: string;
+  lab: LabConfig;
+}
+
 export interface TheorySection {
   id: string;
   title: string;
@@ -120,6 +136,7 @@ export interface TheorySection {
   workedExample?: WorkedExample;
   checkIn?: TheoryCheckIn;
   diagrams?: DiagramConfig[];
+  interactive?: TheoryInteractiveBlock[];
 }
 
 export type ArithmeticOperator = '+' | '-' | '*' | '/';
@@ -166,8 +183,8 @@ export interface LabPreset {
 }
 
 export interface LabBase {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   missions?: LabMission[];
   presets?: LabPreset[];
 }
@@ -536,7 +553,7 @@ export interface LessonData {
   estimatedMinutes?: number;
   mascot?: MascotConfig;
   theory: TheorySection[];
-  lab: LabConfig;
+  lab?: LabConfig;
   generator: GeneratorConfig;
   test: TestQuestion[];
 }
@@ -965,6 +982,33 @@ function parseTheoryCheckIn(raw: unknown, path: string): TheoryCheckIn | undefin
   };
 }
 
+const interactiveBlockKinds: InteractiveBlockKind[] = [
+  'interactive-model',
+  'exploration',
+  'guided-experiment',
+  'prediction',
+];
+
+function parseInteractiveBlock(raw: unknown, path: string): TheoryInteractiveBlock {
+  const record = requireRecord(raw, path);
+  const kind = requireString(record, 'kind', path);
+  if (!interactiveBlockKinds.includes(kind as InteractiveBlockKind)) {
+    fail(
+      `${path}.kind`,
+      'պետք է լինի «interactive-model», «exploration», «guided-experiment» կամ «prediction»',
+    );
+  }
+  return {
+    id: requireId(record, 'id', path),
+    kind: kind as InteractiveBlockKind,
+    goal: requireString(record, 'goal', path),
+    instruction: requireString(record, 'instruction', path),
+    conclusion: optionalString(record, 'conclusion', path),
+    guidingQuestion: optionalString(record, 'guidingQuestion', path),
+    lab: parseLab(record.lab, `${path}.lab`),
+  };
+}
+
 function parseTheorySection(raw: unknown, path: string): TheorySection {
   const record = requireRecord(raw, path);
   const id = requireId(record, 'id', path);
@@ -973,6 +1017,20 @@ function parseTheorySection(raw: unknown, path: string): TheorySection {
   const diagrams = diagramsRaw
     ? diagramsRaw.map((diagram, index) => parseDiagram(diagram, `${path}.diagrams[${index}]`))
     : undefined;
+  const interactiveRaw = optionalArray(record, 'interactive', path);
+  let interactive: TheoryInteractiveBlock[] | undefined;
+  if (interactiveRaw) {
+    interactive = interactiveRaw.map((block, index) =>
+      parseInteractiveBlock(block, `${path}.interactive[${index}]`),
+    );
+    assertUnique(
+      interactive.map((block) => block.id),
+      `${path}.interactive`,
+    );
+    if (interactive.length === 0) {
+      interactive = undefined;
+    }
+  }
   return {
     id,
     title: requireString(record, 'title', path),
@@ -983,6 +1041,7 @@ function parseTheorySection(raw: unknown, path: string): TheorySection {
     workedExample: parseWorkedExample(record.workedExample, `${path}.workedExample`),
     checkIn: parseTheoryCheckIn(record.checkIn, `${path}.checkIn`),
     diagrams,
+    interactive,
   };
 }
 
@@ -1198,8 +1257,8 @@ function parseLabPresets(raw: unknown, path: string): LabPreset[] | undefined {
 function parseLab(raw: unknown, path: string): LabConfig {
   const record = requireRecord(raw, path);
   const type = requireString(record, 'type', path);
-  const title = requireString(record, 'title', path);
-  const description = requireString(record, 'description', path);
+  const title = optionalString(record, 'title', path);
+  const description = optionalString(record, 'description', path);
   const missions = parseLabMissions(record.missions, `${path}.missions`);
   const presets = parseLabPresets(record.presets, `${path}.presets`);
   const config = requireRecord(record.config, `${path}.config`);
@@ -2338,7 +2397,10 @@ export function parseLesson(raw: unknown, source: string): LessonData {
     theory: requireArray(record, 'theory', source).map((section, index) =>
       parseTheorySection(section, `${source}.theory[${index}]`),
     ),
-    lab: parseLab(record.lab, `${source}.lab`),
+    lab:
+      record.lab === undefined || record.lab === null
+        ? undefined
+        : parseLab(record.lab, `${source}.lab`),
     generator: parseGenerator(record.generator, `${source}.generator`),
     test: requireArray(record, 'test', source).map((question, index) =>
       parseTestQuestion(question, `${source}.test[${index}]`),
@@ -2357,6 +2419,10 @@ export function parseLesson(raw: unknown, source: string): LessonData {
   assertUnique(
     lesson.theory.map((section) => section.id),
     `${source}.theory`,
+  );
+  assertUnique(
+    lesson.theory.flatMap((section) => section.interactive?.map((block) => block.id) ?? []),
+    `${source}.theory.interactive`,
   );
   assertUnique(
     lesson.test.map((question) => question.id),

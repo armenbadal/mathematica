@@ -315,161 +315,170 @@
             "feedback": "4 370-ը վերջանում է 0-ով, ուստի բաժանվում է 10-ի․ 4 370 ÷ 10 = 437։"
           }
         ]
-      }
-    }
-  ],
-  "lab": {
-    "type": "error-spotter",
-    "title": "Գտիր սխալ դատողությունը",
-    "description": "Կարդա քայլերը և սեղմիր այն քայլի վրա, որտեղ սխալ կա։ Յուրաքանչյուր լուծում ստուգում է բաժանելիության կամ բաժանարարների մասին գիտելիքդ։",
-    "config": {
-      "initialScenario": "ten-rule",
-      "scenarios": [
+      },
+      "interactive": [
         {
-          "id": "ten-rule",
-          "title": "4 370-ը և 10-ը",
-          "problem": "Աշակերտը պետք է որոշի՝ 4 370-ը բաժանվու՞մ է 5-ի և 10-ի։",
-          "question": "Ո՞ր քայլում է թույլ տրված սխալը։",
-          "steps": [
-            {
-              "id": "ten-step-last",
-              "text": "4 370-ը վերջանում է 0-ով։",
-              "correct": true,
-              "explanation": "Ճիշտ դիտարկում է․ վերջին թվանշանը 0-ն է։"
+          "id": "divisibility-error-spotter",
+          "kind": "guided-experiment",
+          "goal": "Սովորել ստուգել բաժանելիության և բաժանարարների մասին դատողությունների ճշտությունը։",
+          "instruction": "Կարդա՛ քայլերը և սեղմի՛ր այն քայլի վրա, որտեղ սխալ կա։ Ստուգի՛ր երեք լուծումները և բացատրի՛ր, թե ինչու է ընտրված քայլը սխալ։",
+          "conclusion": "Բաժանելիության կանոնները պետք է կիրառել ուշադիր․ 0-ով վերջացող թիվը բաժանվում է և՛ 10-ի, և՛ 5-ի, իսկ զույգ լինելը դեռ չի նշանակում, որ թիվը բաժանվում է բոլոր զույգ թվերի։",
+          "guidingQuestion": "Ինչո՞ւ «18-ը զույգ է, ուստի 4-ը նրա բաժանարարն է» պնդումը սխալ է։",
+          "lab": {
+            "type": "error-spotter",
+            "title": "Գտիր սխալ դատողությունը",
+            "config": {
+              "initialScenario": "ten-rule",
+              "scenarios": [
+                {
+                  "id": "ten-rule",
+                  "title": "4 370-ը և 10-ը",
+                  "problem": "Աշակերտը պետք է որոշի՝ 4 370-ը բաժանվու՞մ է 5-ի և 10-ի։",
+                  "question": "Ո՞ր քայլում է թույլ տրված սխալը։",
+                  "steps": [
+                    {
+                      "id": "ten-step-last",
+                      "text": "4 370-ը վերջանում է 0-ով։",
+                      "correct": true,
+                      "explanation": "Ճիշտ դիտարկում է․ վերջին թվանշանը 0-ն է։"
+                    },
+                    {
+                      "id": "ten-step-ten",
+                      "text": "Ուստի 4 370-ը բաժանվում է 10-ի։",
+                      "correct": true,
+                      "explanation": "Ճիշտ է․ 0-ով վերջացող թվերը բաժանվում են 10-ի։"
+                    },
+                    {
+                      "id": "ten-step-five",
+                      "text": "Բայց 5-ի այն չի բաժանվում, որովհետև 0-ով վերջացող թվերը 5-ի չեն բաժանվում։",
+                      "correct": false,
+                      "explanation": "Սխալ է․ 0-ով վերջացող ցանկացած թիվ բաժանվում է նաև 5-ի, քանի որ 5-ի համար բավական է 0 կամ 5 վերջին թվանշանը։"
+                    }
+                  ]
+                },
+                {
+                  "id": "even-rule",
+                  "title": "485-ը և 2-ը",
+                  "problem": "Աշակերտը պետք է որոշի՝ 485-ը բաժանվու՞մ է 2-ի։",
+                  "question": "Ո՞ր քայլում է սխալը։",
+                  "steps": [
+                    {
+                      "id": "even-step-rule",
+                      "text": "2-ի բաժանվող թվերը վերջանում են զույգ թվանշանով։",
+                      "correct": true,
+                      "explanation": "Ճիշտ է․ 0, 2, 4, 6, 8 վերջավորությամբ թվերը բաժանվում են 2-ի։"
+                    },
+                    {
+                      "id": "even-step-last",
+                      "text": "485-ի վերջին թվանշանը 5 է, որը կենտ է։",
+                      "correct": true,
+                      "explanation": "Ճիշտ դիտարկում է։"
+                    },
+                    {
+                      "id": "even-step-wrong",
+                      "text": "Ուստի 485-ը բաժանվում է 2-ի, որովհետև 5-ը մեծ է 2-ից։",
+                      "correct": false,
+                      "explanation": "Սխալ է․ 485-ը կենտ է, ուստի 2-ի չի բաժանվում։ Այն բաժանվում է 5-ի, քանի որ վերջանում է 5-ով։"
+                    }
+                  ]
+                },
+                {
+                  "id": "divisors-rule",
+                  "title": "18-ի բաժանարարները",
+                  "problem": "Աշակերտը թվարկում է 18 թվի բաժանարարները։",
+                  "question": "Ո՞ր քայլում է սխալը։",
+                  "steps": [
+                    {
+                      "id": "div-step-def",
+                      "text": "Բաժանարարը թիվ է, որի վրա 18-ը բաժանվում է առանց մնացորդի։",
+                      "correct": true,
+                      "explanation": "Ճիշտ սահմանում է։"
+                    },
+                    {
+                      "id": "div-step-list",
+                      "text": "18-ը բաժանվում է 1, 2, 3, 6, 9 և 18 թվերի վրա։",
+                      "correct": true,
+                      "explanation": "Ճիշտ ցանկ է․ այլ բաժանարար 18-ը չունի։"
+                    },
+                    {
+                      "id": "div-step-wrong",
+                      "text": "Ուստի 18-ի բաժանարար է նաև 4-ը, որովհետև 18-ը զույգ է։",
+                      "correct": false,
+                      "explanation": "Սխալ է․ 18 ÷ 4 = 4 (2 մնացորդ), ուստի 4-ը 18-ի բաժանարար չէ։ Զույգ լինելը բավարար չէ։"
+                    }
+                  ]
+                }
+              ]
             },
-            {
-              "id": "ten-step-ten",
-              "text": "Ուստի 4 370-ը բաժանվում է 10-ի։",
-              "correct": true,
-              "explanation": "Ճիշտ է․ 0-ով վերջացող թվերը բաժանվում են 10-ի։"
-            },
-            {
-              "id": "ten-step-five",
-              "text": "Բայց 5-ի այն չի բաժանվում, որովհետև 0-ով վերջացող թվերը 5-ի չեն բաժանվում։",
-              "correct": false,
-              "explanation": "Սխալ է․ 0-ով վերջացող ցանկացած թիվ բաժանվում է նաև 5-ի, քանի որ 5-ի համար բավական է 0 կամ 5 վերջին թվանշանը։"
-            }
-          ]
-        },
-        {
-          "id": "even-rule",
-          "title": "485-ը և 2-ը",
-          "problem": "Աշակերտը պետք է որոշի՝ 485-ը բաժանվու՞մ է 2-ի։",
-          "question": "Ո՞ր քայլում է սխալը։",
-          "steps": [
-            {
-              "id": "even-step-rule",
-              "text": "2-ի բաժանվող թվերը վերջանում են զույգ թվանշանով։",
-              "correct": true,
-              "explanation": "Ճիշտ է․ 0, 2, 4, 6, 8 վերջավորությամբ թվերը բաժանվում են 2-ի։"
-            },
-            {
-              "id": "even-step-last",
-              "text": "485-ի վերջին թվանշանը 5 է, որը կենտ է։",
-              "correct": true,
-              "explanation": "Ճիշտ դիտարկում է։"
-            },
-            {
-              "id": "even-step-wrong",
-              "text": "Ուստի 485-ը բաժանվում է 2-ի, որովհետև 5-ը մեծ է 2-ից։",
-              "correct": false,
-              "explanation": "Սխալ է․ 485-ը կենտ է, ուստի 2-ի չի բաժանվում։ Այն բաժանվում է 5-ի, քանի որ վերջանում է 5-ով։"
-            }
-          ]
-        },
-        {
-          "id": "divisors-rule",
-          "title": "18-ի բաժանարարները",
-          "problem": "Աշակերտը թվարկում է 18 թվի բաժանարարները։",
-          "question": "Ո՞ր քայլում է սխալը։",
-          "steps": [
-            {
-              "id": "div-step-def",
-              "text": "Բաժանարարը թիվ է, որի վրա 18-ը բաժանվում է առանց մնացորդի։",
-              "correct": true,
-              "explanation": "Ճիշտ սահմանում է։"
-            },
-            {
-              "id": "div-step-list",
-              "text": "18-ը բաժանվում է 1, 2, 3, 6, 9 և 18 թվերի վրա։",
-              "correct": true,
-              "explanation": "Ճիշտ ցանկ է․ այլ բաժանարար 18-ը չունի։"
-            },
-            {
-              "id": "div-step-wrong",
-              "text": "Ուստի 18-ի բաժանարար է նաև 4-ը, որովհետև 18-ը զույգ է։",
-              "correct": false,
-              "explanation": "Սխալ է․ 18 ÷ 4 = 4 (2 մնացորդ), ուստի 4-ը 18-ի բաժանարար չէ։ Զույգ լինելը բավարար չէ։"
-            }
-          ]
+            "missions": [
+              {
+                "id": "find-ten-error",
+                "prompt": "Առաջին լուծման մեջ գտիր սխալ քայլը։",
+                "hint": "Մտածիր՝ 0-ով վերջացող թիվը 5-ի՞ է բաժանվում։",
+                "checks": [
+                  {
+                    "type": "scenarioSelected",
+                    "index": 0
+                  },
+                  {
+                    "type": "errorStepEquals",
+                    "stepId": "ten-step-five"
+                  }
+                ]
+              },
+              {
+                "id": "find-even-error",
+                "prompt": "Երկրորդ լուծման մեջ գտիր սխալ քայլը։",
+                "hint": "Նայի՛ր 485-ի վերջին թվանշանին։",
+                "checks": [
+                  {
+                    "type": "scenarioSelected",
+                    "index": 1
+                  },
+                  {
+                    "type": "errorStepEquals",
+                    "stepId": "even-step-wrong"
+                  }
+                ]
+              },
+              {
+                "id": "find-divisors-error",
+                "prompt": "Երրորդ լուծման մեջ գտիր սխալ քայլը։",
+                "hint": "Ստուգիր 18 ÷ 4-ը մնացորդով։",
+                "checks": [
+                  {
+                    "type": "scenarioSelected",
+                    "index": 2
+                  },
+                  {
+                    "type": "errorStepEquals",
+                    "stepId": "div-step-wrong"
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-ten",
+                "label": "4 370-ը և 10-ը",
+                "scenarioId": "ten-rule"
+              },
+              {
+                "id": "preset-even",
+                "label": "485-ը և 2-ը",
+                "scenarioId": "even-rule"
+              },
+              {
+                "id": "preset-divisors",
+                "label": "18-ի բաժանարարները",
+                "scenarioId": "divisors-rule"
+              }
+            ]
+          }
         }
       ]
-    },
-    "missions": [
-      {
-        "id": "find-ten-error",
-        "prompt": "Առաջին լուծման մեջ գտիր սխալ քայլը։",
-        "hint": "Մտածիր՝ 0-ով վերջացող թիվը 5-ի՞ է բաժանվում։",
-        "checks": [
-          {
-            "type": "scenarioSelected",
-            "index": 0
-          },
-          {
-            "type": "errorStepEquals",
-            "stepId": "ten-step-five"
-          }
-        ]
-      },
-      {
-        "id": "find-even-error",
-        "prompt": "Երկրորդ լուծման մեջ գտիր սխալ քայլը։",
-        "hint": "Նայի՛ր 485-ի վերջին թվանշանին։",
-        "checks": [
-          {
-            "type": "scenarioSelected",
-            "index": 1
-          },
-          {
-            "type": "errorStepEquals",
-            "stepId": "even-step-wrong"
-          }
-        ]
-      },
-      {
-        "id": "find-divisors-error",
-        "prompt": "Երրորդ լուծման մեջ գտիր սխալ քայլը։",
-        "hint": "Ստուգիր 18 ÷ 4-ը մնացորդով։",
-        "checks": [
-          {
-            "type": "scenarioSelected",
-            "index": 2
-          },
-          {
-            "type": "errorStepEquals",
-            "stepId": "div-step-wrong"
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-ten",
-        "label": "4 370-ը և 10-ը",
-        "scenarioId": "ten-rule"
-      },
-      {
-        "id": "preset-even",
-        "label": "485-ը և 2-ը",
-        "scenarioId": "even-rule"
-      },
-      {
-        "id": "preset-divisors",
-        "label": "18-ի բաժանարարները",
-        "scenarioId": "divisors-rule"
-      }
-    ]
-  },
+    }
+  ],
   "generator": {
     "intro": "Ընտրիր վարժությունը։ Պատասխանը գրիր թվով կամ ընտրիր տարբերակը։",
     "templates": [

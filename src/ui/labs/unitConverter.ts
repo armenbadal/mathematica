@@ -1,6 +1,6 @@
 import type { LabPreset, UnitConverterLab, UnitDefinition } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import {
   clamp,
   createPresetBar,
@@ -13,7 +13,7 @@ function unitById(units: UnitDefinition[], id: string): UnitDefinition {
   return units.find((unit) => unit.id === id) ?? (units[0] as UnitDefinition);
 }
 
-export function renderUnitConverter(lab: UnitConverterLab): HTMLElement {
+export function renderUnitConverter(lab: UnitConverterLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   const units = config.units;
   const step = config.step ?? 1;
@@ -23,7 +23,7 @@ export function renderUnitConverter(lab: UnitConverterLab): HTMLElement {
   let toId = config.initialTo;
 
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) {
     wrap.append(missionCtrl.element);
   }

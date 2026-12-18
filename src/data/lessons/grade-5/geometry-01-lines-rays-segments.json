@@ -151,64 +151,115 @@
           "type": "segment-model",
           "label": "A կետը 20-ում է, B կետը՝ 65-ում․ AB հեռավորությունը",
           "values": [
-            { "id": "zero-to-a", "label": "0-ից A (20)", "value": 20, "tone": "a" },
-            { "id": "a-to-b", "label": "A-ից B (45)", "value": 45, "tone": "diff" }
+            {
+              "id": "zero-to-a",
+              "label": "0-ից A (20)",
+              "value": 20,
+              "tone": "a"
+            },
+            {
+              "id": "a-to-b",
+              "label": "A-ից B (45)",
+              "value": 45,
+              "tone": "diff"
+            }
           ],
           "showTotal": true,
           "totalLabel": "B կետի կոորդինատը (65)",
-          "highlights": ["a-to-b"],
+          "highlights": [
+            "a-to-b"
+          ],
           "highlightNote": "65 − 20 = 45 միավոր՝ AB հեռավորությունը։",
           "unit": "միավոր",
           "caption": "20 + 45 = 65, ուրեմն 65 − 20 = 45։"
         }
+      ],
+      "interactive": [
+        {
+          "id": "coordinate-ray-model",
+          "kind": "interactive-model",
+          "goal": "Տեսնել կոորդինատային ճառագայթի վրա կետերի դիրքը և նրանց միջև հեռավորությունը։",
+          "instruction": "Շարժի՛ր կետը կոորդինատային ճառագայթի վրա և հետևի՛ր 20 կոորդինատով կետից ունեցած հեռավորությանը։ Փորձի՛ր դնել կետը 20-ից աջ, ձախ և ճիշտ 40 միավոր հեռու։",
+          "conclusion": "Թվային ճառագայթի վրա աջ գտնվող կետն ավելի մեծ կոորդինատ ունի, իսկ երկու կետերի հեռավորությունը հավասար է նրանց կոորդինատների տարբերությանը։",
+          "guidingQuestion": "Ինչպե՞ս կգտնես 20 և 60 կոորդինատներով կետերի հեռավորությունը առանց ճառագայթին նայելու։",
+          "lab": {
+            "type": "number-line",
+            "title": "Կետեր կոորդինատային ճառագայթի վրա",
+            "config": {
+              "min": 0,
+              "max": 120,
+              "step": 10,
+              "majorStep": 20,
+              "initial": 30,
+              "compareTo": 20,
+              "label": "Ընտրված կետի կոորդինատը"
+            },
+            "presets": [
+              {
+                "id": "p-10",
+                "label": "Կետ՝ 10",
+                "values": [
+                  10
+                ]
+              },
+              {
+                "id": "p-60",
+                "label": "Կետ՝ 60",
+                "values": [
+                  60
+                ]
+              },
+              {
+                "id": "p-100",
+                "label": "Կետ՝ 100",
+                "values": [
+                  100
+                ]
+              }
+            ],
+            "missions": [
+              {
+                "id": "distance-40",
+                "prompt": "Տեղադրիր կետը 20-ից աջ այնպես, որ նրա հեռավորությունը 20-ից լինի 40 միավոր։",
+                "hint": "20-ից 40 միավոր աջ գտնվող կետի կոորդինատը 20 + 40 = 60 է։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 60
+                  }
+                ]
+              },
+              {
+                "id": "right-at-least-50",
+                "prompt": "Տեղադրիր կետը 20-ից աջ՝ այնպես, որ հեռավորությունը լինի առնվազն 50 միավոր։",
+                "hint": "Աջ կետի կոորդինատը 20-ից մեծ է։ Փորձիր 70 կամ ավելի մեծ թիվ։",
+                "checks": [
+                  {
+                    "type": "valueAtLeast",
+                    "index": 0,
+                    "target": 70
+                  }
+                ]
+              },
+              {
+                "id": "left-of-20",
+                "prompt": "Տեղադրիր կետը 20-ից ձախ։",
+                "hint": "Ձախ գտնվող կետի կոորդինատը 20-ից փոքր է։ Օրինակ՝ 10 կամ 0։",
+                "checks": [
+                  {
+                    "type": "valueAtMost",
+                    "index": 0,
+                    "target": 10
+                  }
+                ]
+              }
+            ]
+          }
+        }
       ]
     }
   ],
-  "lab": {
-    "type": "number-line",
-    "title": "Կոորդինատային ճառագայթի փորձարկում",
-    "description": "Շարժիր կետը կոորդինատային ճառագայթի վրա և դիտիր, թե որքան հեռու է այն 20 կոորդինատով կետից։",
-    "config": {
-      "min": 0,
-      "max": 120,
-      "step": 10,
-      "majorStep": 20,
-      "initial": 30,
-      "compareTo": 20,
-      "label": "Ընտրված կետի կոորդինատը"
-    },
-    "presets": [
-      { "id": "p-10", "label": "Կետ՝ 10", "values": [10] },
-      { "id": "p-60", "label": "Կետ՝ 60", "values": [60] },
-      { "id": "p-100", "label": "Կետ՝ 100", "values": [100] }
-    ],
-    "missions": [
-      {
-        "id": "distance-40",
-        "prompt": "Տեղադրիր կետը 20-ից աջ այնպես, որ նրա հեռավորությունը 20-ից լինի 40 միավոր։",
-        "hint": "20-ից 40 միավոր աջ գտնվող կետի կոորդինատը 20 + 40 = 60 է։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 60 }
-        ]
-      },
-      {
-        "id": "right-at-least-50",
-        "prompt": "Տեղադրիր կետը 20-ից աջ՝ այնպես, որ հեռավորությունը լինի առնվազն 50 միավոր։",
-        "hint": "Աջ կետի կոորդինատը 20-ից մեծ է։ Փորձիր 70 կամ ավելի մեծ թիվ։",
-        "checks": [
-          { "type": "valueAtLeast", "index": 0, "target": 70 }
-        ]
-      },
-      {
-        "id": "left-of-20",
-        "prompt": "Տեղադրիր կետը 20-ից ձախ։",
-        "hint": "Ձախ գտնվող կետի կոորդինատը 20-ից փոքր է։ Օրինակ՝ 10 կամ 0։",
-        "checks": [
-          { "type": "valueAtMost", "index": 0, "target": 10 }
-        ]
-      }
-    ]
-  },
   "generator": {
     "templates": [
       {
@@ -217,8 +268,22 @@
         "description": "Տարբերիր հատվածը ճառագայթից և ուղղից՝ ըստ ծայրակետերի։",
         "kind": "choice",
         "variables": {
-          "first": { "type": "pick", "values": ["A", "M", "B"] },
-          "second": { "type": "pick", "values": ["C", "N", "K"] }
+          "first": {
+            "type": "pick",
+            "values": [
+              "A",
+              "M",
+              "B"
+            ]
+          },
+          "second": {
+            "type": "pick",
+            "values": [
+              "C",
+              "N",
+              "K"
+            ]
+          }
         },
         "prompt": "Պատկերը սահմանափակված է {{first}} և {{second}} կետերով և չի շարունակվում դրանցից այն կողմ։ Ի՞նչ պատկեր է սա և ինչպե՞ս է այն նշանակվում։",
         "choices": [
@@ -256,8 +321,22 @@
         "description": "Տարբերիր ճառագայթը և ճիշտ գրիր նրա նշանակումը՝ սկզբնակետը առաջինը։",
         "kind": "choice",
         "variables": {
-          "origin": { "type": "pick", "values": ["O", "S", "K"] },
-          "point": { "type": "pick", "values": ["A", "P", "C"] }
+          "origin": {
+            "type": "pick",
+            "values": [
+              "O",
+              "S",
+              "K"
+            ]
+          },
+          "point": {
+            "type": "pick",
+            "values": [
+              "A",
+              "P",
+              "C"
+            ]
+          }
         },
         "prompt": "Պատկերը սկսվում է {{origin}} կետից և {{point}} կետի ուղղությամբ անվերջ ձգվում է առանց վերջի։ Ի՞նչ պատկեր է սա և ինչպե՞ս է այն նշանակվում։",
         "choices": [
@@ -294,13 +373,30 @@
         "label": "Հեռավորություն երկու կետի միջև",
         "description": "Գտիր ճառագայթի վրա տրված երկու կետի հեռավորությունը։",
         "variables": {
-          "a": { "type": "int", "min": 0, "max": 40, "step": 1 },
-          "dist": { "type": "int", "min": 1, "max": 50, "step": 1 },
-          "b": { "type": "derived", "expression": "{{a}} + {{dist}}" }
+          "a": {
+            "type": "int",
+            "min": 0,
+            "max": 40,
+            "step": 1
+          },
+          "dist": {
+            "type": "int",
+            "min": 1,
+            "max": 50,
+            "step": 1
+          },
+          "b": {
+            "type": "derived",
+            "expression": "{{a}} + {{dist}}"
+          }
         },
         "constraints": {
-          "integer": ["{{dist}}"],
-          "positive": ["{{dist}}"],
+          "integer": [
+            "{{dist}}"
+          ],
+          "positive": [
+            "{{dist}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Կոորդինատային ճառագայթի վրա A կետի կոորդինատը {{a}} է, իսկ B կետինը՝ {{b}}։ Որքա՞ն է հեռավորությունը A և B կետերի միջև։",
@@ -321,13 +417,30 @@
         "label": "Շարժում դեպի աջ ճառագայթի վրա",
         "description": "Գտիր նոր կետի կոորդինատը՝ տրված քայլով դեպի աջ շարժվելիս։",
         "variables": {
-          "start": { "type": "int", "min": 0, "max": 70, "step": 1 },
-          "jump": { "type": "int", "min": 1, "max": 40, "step": 1 },
-          "finish": { "type": "derived", "expression": "{{start}} + {{jump}}" }
+          "start": {
+            "type": "int",
+            "min": 0,
+            "max": 70,
+            "step": 1
+          },
+          "jump": {
+            "type": "int",
+            "min": 1,
+            "max": 40,
+            "step": 1
+          },
+          "finish": {
+            "type": "derived",
+            "expression": "{{start}} + {{jump}}"
+          }
         },
         "constraints": {
-          "integer": ["{{finish}}"],
-          "positive": ["{{finish}}"],
+          "integer": [
+            "{{finish}}"
+          ],
+          "positive": [
+            "{{finish}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ճառագայթի վրա կետը գտնվում է {{start}} կոորդինատում։ Եթե այն տեղափոխենք {{jump}} միավոր դեպի աջ, ո՞ր կոորդինատում կհայտնվի։",
@@ -347,13 +460,31 @@
         "label": "Շարժում դեպի ձախ ճառագայթի վրա",
         "description": "Գտիր նոր կետի կոորդինատը՝ տրված քայլով դեպի ձախ շարժվելիս։",
         "variables": {
-          "jump": { "type": "int", "min": 1, "max": 40, "step": 1 },
-          "rest": { "type": "int", "min": 0, "max": 50, "step": 1 },
-          "start": { "type": "derived", "expression": "{{jump}} + {{rest}}" },
-          "finish": { "type": "derived", "expression": "{{start}} - {{jump}}" }
+          "jump": {
+            "type": "int",
+            "min": 1,
+            "max": 40,
+            "step": 1
+          },
+          "rest": {
+            "type": "int",
+            "min": 0,
+            "max": 50,
+            "step": 1
+          },
+          "start": {
+            "type": "derived",
+            "expression": "{{jump}} + {{rest}}"
+          },
+          "finish": {
+            "type": "derived",
+            "expression": "{{start}} - {{jump}}"
+          }
         },
         "constraints": {
-          "integer": ["{{finish}}"],
+          "integer": [
+            "{{finish}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ճառագայթի վրա կետը գտնվում է {{start}} կոորդինատում։ Եթե այն տեղափոխենք {{jump}} միավոր դեպի ձախ, ո՞ր կոորդինատում կհայտնվի։",
@@ -374,8 +505,18 @@
         "description": "Համեմատիր երկու կետի կոորդինատները և ընտրիր ճիշտ նշանը։",
         "kind": "compare",
         "variables": {
-          "a": { "type": "int", "min": 0, "max": 100, "step": 10 },
-          "b": { "type": "int", "min": 0, "max": 100, "step": 10 }
+          "a": {
+            "type": "int",
+            "min": 0,
+            "max": 100,
+            "step": 10
+          },
+          "b": {
+            "type": "int",
+            "min": 0,
+            "max": 100,
+            "step": 10
+          }
         },
         "prompt": "Համեմատիր երկու կետերի կոորդինատները և ընտրիր ճիշտ նշանը (<, = կամ >)։",
         "compare": {
@@ -399,9 +540,22 @@
         "description": "Բացատրիր, թե ինչու է հեռավորությունը գտնվում հանմամբ։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 10, "max": 40, "step": 10 },
-          "dist": { "type": "int", "min": 10, "max": 40, "step": 10 },
-          "b": { "type": "derived", "expression": "{{a}} + {{dist}}" }
+          "a": {
+            "type": "int",
+            "min": 10,
+            "max": 40,
+            "step": 10
+          },
+          "dist": {
+            "type": "int",
+            "min": 10,
+            "max": 40,
+            "step": 10
+          },
+          "b": {
+            "type": "derived",
+            "expression": "{{a}} + {{dist}}"
+          }
         },
         "prompt": "Ճառագայթի վրա A կետի կոորդինատը {{a}} է, B-ինը՝ {{b}}։ Ինչո՞ւ նրանց հեռավորությունը գտնում ենք հանմամբ՝ {{b}} − {{a}}, այլ ոչ թե գումարմամբ։",
         "choices": [
@@ -439,7 +593,12 @@
         "description": "Բացատրիր, թե ինչու է կոորդինատը միաժամանակ հեռավորությունը սկզբնակետից։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 5, "max": 60, "step": 1 }
+          "a": {
+            "type": "int",
+            "min": 5,
+            "max": 60,
+            "step": 1
+          }
         },
         "prompt": "Կոորդինատային ճառագայթի վրա կետը գտնվում է {{a}} կոորդինատում։ Ինչո՞ւ է այդ թիվը միաժամանակ կետի հեռավորությունը սկզբնակետից։",
         "choices": [
@@ -477,10 +636,26 @@
         "description": "Բացահայտիր, թե ինչ սխալ է թույլ տվել աշակերտը։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 10, "max": 40, "step": 10 },
-          "dist": { "type": "int", "min": 10, "max": 50, "step": 10 },
-          "b": { "type": "derived", "expression": "{{a}} + {{dist}}" },
-          "total": { "type": "derived", "expression": "{{a}} + {{b}}" }
+          "a": {
+            "type": "int",
+            "min": 10,
+            "max": 40,
+            "step": 10
+          },
+          "dist": {
+            "type": "int",
+            "min": 10,
+            "max": 50,
+            "step": 10
+          },
+          "b": {
+            "type": "derived",
+            "expression": "{{a}} + {{dist}}"
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          }
         },
         "prompt": "Աշակերտը A ({{a}}) և B ({{b}}) կետերի հեռավորությունը գրեց այսպես՝ {{a}} + {{b}} = {{total}}։ Ո՞րն է նրա սխալը։",
         "choices": [
@@ -517,9 +692,22 @@
         "label": "Կիրառական խնդիր՝ կանգառների հեռավորություն",
         "description": "Գտիր երկու կանգառի հեռավորությունը ճանապարհի սկզբից հաշված։",
         "variables": {
-          "a": { "type": "int", "min": 10, "max": 60, "step": 10 },
-          "dist": { "type": "int", "min": 10, "max": 40, "step": 10 },
-          "b": { "type": "derived", "expression": "{{a}} + {{dist}}" }
+          "a": {
+            "type": "int",
+            "min": 10,
+            "max": 60,
+            "step": 10
+          },
+          "dist": {
+            "type": "int",
+            "min": 10,
+            "max": 40,
+            "step": 10
+          },
+          "b": {
+            "type": "derived",
+            "expression": "{{a}} + {{dist}}"
+          }
         },
         "prompt": "Ավտոբուսի երթուղին սկսվում է 0 կմ-ից և ուղիղ գծով շարունակվում է մի ուղղությամբ։ Առաջին կանգառը {{a}} կմ-ում է, երկրորդը՝ {{b}} կմ-ում։ Որքա՞ն է երկու կանգառների միջև հեռավորությունը։",
         "answer": "{{dist}}",

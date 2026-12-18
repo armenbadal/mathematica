@@ -1,15 +1,15 @@
 import type { DiagramTone, LabPreset, PlaceValueLab } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { createPresetBar, formatGroupedNumber, makeResultCard, randomStepValue } from './shared';
 
 const fallbackTones: DiagramTone[] = ['a', 'b', 'c'];
 
-export function renderPlaceValue(lab: PlaceValueLab): HTMLElement {
+export function renderPlaceValue(lab: PlaceValueLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   const digits = [...config.initialDigits];
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) {
     wrap.append(missionCtrl.element);
   }

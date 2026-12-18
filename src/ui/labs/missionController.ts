@@ -4,21 +4,29 @@ import { setMathText } from '../math';
 import { renderMascot } from '../Mascot';
 import { matchesRule, type LabSnapshot } from './missionRules';
 
+export interface LabRenderOptions {
+  embedded?: boolean;
+}
+
 export interface MissionController {
   element: HTMLElement | null;
   evaluate: (snapshot: LabSnapshot) => void;
 }
 
-export function createMissionController(missions?: LabMission[]): MissionController {
+export function createMissionController(
+  missions?: LabMission[],
+  options: LabRenderOptions = {},
+): MissionController {
   if (!missions || missions.length === 0) {
     return { element: null, evaluate: () => {} };
   }
 
+  const embedded = options.embedded === true;
   let currentIndex = 0;
   let lastSnapshot: LabSnapshot | null = null;
   const completedIds = new Set<string>();
 
-  const card = el('div', 'lab-missions');
+  const card = el('div', embedded ? 'lab-missions is-embedded' : 'lab-missions');
   const top = el('div', 'lab-missions-top');
   const titleBadge = el('span', 'lab-missions-badge');
   const dots = el('div', 'lab-missions-dots');
@@ -58,8 +66,12 @@ export function createMissionController(missions?: LabMission[]): MissionControl
     const alreadyCompleted = completedIds.has(mission.id);
 
     card.classList.toggle('is-complete', isDone);
-    titleBadge.textContent = `Առաջադրանք ${currentIndex + 1} / ${missions.length}`;
-    countLabel.textContent = `Կատարված՝ ${completedIds.size} / ${missions.length}`;
+    titleBadge.textContent = embedded
+      ? `Քայլ ${currentIndex + 1} / ${missions.length}`
+      : `Առաջադրանք ${currentIndex + 1} / ${missions.length}`;
+    countLabel.textContent = embedded
+      ? `Բացահայտված՝ ${completedIds.size} / ${missions.length}`
+      : `Կատարված՝ ${completedIds.size} / ${missions.length}`;
     setMathText(promptEl, mission.prompt);
     promptRow.replaceChildren(promptEl);
     if (mission.mascot) {
@@ -77,16 +89,33 @@ export function createMissionController(missions?: LabMission[]): MissionControl
     statusRow.replaceChildren();
     if (isDone) {
       statusRow.className = 'lab-mission-status is-done';
-      statusRow.append(svgIcon('check', 'button-icon'), el('span', undefined, 'Հրաշալի է՝ կատարվեց։'));
+      statusRow.append(
+        svgIcon('check', 'button-icon'),
+        el('span', undefined, embedded ? 'Հիանալի է՝ փորձը հաջողվեց։' : 'Հրաշալի է՝ կատարվեց։'),
+      );
     } else if (alreadyCompleted) {
       statusRow.className = 'lab-mission-status is-past';
       statusRow.append(
         svgIcon('check', 'button-icon'),
-        el('span', undefined, 'Արդեն կատարել ես (կարող ես փորձել նորից)։'),
+        el(
+          'span',
+          undefined,
+          embedded
+            ? 'Այս քայլն արդեն փորձել ես (կարող ես կրկնել)։'
+            : 'Արդեն կատարել ես (կարող ես փորձել նորից)։',
+        ),
       );
     } else {
       statusRow.className = 'lab-mission-status is-pending';
-      statusRow.append(el('span', undefined, 'Փորձիր ստանալ պահանջվող արդյունքը։'));
+      statusRow.append(
+        el(
+          'span',
+          undefined,
+          embedded
+            ? 'Փորձի՛ր և դիտարկիր՝ ինչ է փոխվում։'
+            : 'Փորձիր ստանալ պահանջվող արդյունքը։',
+        ),
+      );
     }
 
     dots.replaceChildren();
@@ -97,7 +126,7 @@ export function createMissionController(missions?: LabMission[]): MissionControl
         String(idx + 1),
       );
       dot.type = 'button';
-      dot.setAttribute('aria-label', `Առաջադրանք ${idx + 1}`);
+      dot.setAttribute('aria-label', embedded ? `Քայլ ${idx + 1}` : `Առաջադրանք ${idx + 1}`);
       dot.addEventListener('click', () => {
         currentIndex = idx;
         hintBox.hidden = true;

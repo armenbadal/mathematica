@@ -150,6 +150,148 @@
           "caption": "Զրոյական կարգերը գումարելի չեն տալիս, բայց նրանք պահում են մյուս թվանշանների տեղերը․ 4 050 062 = 4 000 000 + 50 000 + 60 + 2։",
           "svg": "<svg class='diagram-wide' viewBox='0 0 900 150' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='2' width='896' height='146' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='66' y='26' text-anchor='middle' font-size='10.5' fill='#475569'>Միլիոն</text><text x='194' y='26' text-anchor='middle' font-size='10.5' fill='#475569'>Հարյուր հազար</text><text x='322' y='26' text-anchor='middle' font-size='10.5' fill='#475569'>Տասը հազար</text><text x='450' y='26' text-anchor='middle' font-size='10.5' fill='#475569'>Հազար</text><text x='578' y='26' text-anchor='middle' font-size='10.5' fill='#475569'>Հարյուրյակ</text><text x='706' y='26' text-anchor='middle' font-size='10.5' fill='#475569'>Տասնյակ</text><text x='834' y='26' text-anchor='middle' font-size='10.5' fill='#475569'>Միավոր</text><rect x='10' y='34' width='112' height='46' rx='6' fill='#4f46e5'/><text x='66' y='66' text-anchor='middle' font-size='24' font-weight='bold' fill='#ffffff'>4</text><rect x='138' y='34' width='112' height='46' rx='6' fill='#e2e8f0'/><text x='194' y='66' text-anchor='middle' font-size='24' font-weight='bold' fill='#94a3b8'>0</text><rect x='266' y='34' width='112' height='46' rx='6' fill='#16a34a'/><text x='322' y='66' text-anchor='middle' font-size='24' font-weight='bold' fill='#ffffff'>5</text><rect x='394' y='34' width='112' height='46' rx='6' fill='#e2e8f0'/><text x='450' y='66' text-anchor='middle' font-size='24' font-weight='bold' fill='#94a3b8'>0</text><rect x='522' y='34' width='112' height='46' rx='6' fill='#e2e8f0'/><text x='578' y='66' text-anchor='middle' font-size='24' font-weight='bold' fill='#94a3b8'>0</text><rect x='650' y='34' width='112' height='46' rx='6' fill='#22c55e'/><text x='706' y='66' text-anchor='middle' font-size='24' font-weight='bold' fill='#0f172a'>6</text><rect x='778' y='34' width='112' height='46' rx='6' fill='#4ade80'/><text x='834' y='66' text-anchor='middle' font-size='24' font-weight='bold' fill='#0f172a'>2</text><text x='66' y='104' text-anchor='middle' font-size='13.5' font-weight='bold' fill='#312e81'>4 000 000</text><text x='194' y='104' text-anchor='middle' font-size='13.5' fill='#cbd5e1'>—</text><text x='322' y='104' text-anchor='middle' font-size='13.5' font-weight='bold' fill='#166534'>50 000</text><text x='450' y='104' text-anchor='middle' font-size='13.5' fill='#cbd5e1'>—</text><text x='578' y='104' text-anchor='middle' font-size='13.5' fill='#cbd5e1'>—</text><text x='706' y='104' text-anchor='middle' font-size='13.5' font-weight='bold' fill='#166534'>60</text><text x='834' y='104' text-anchor='middle' font-size='13.5' font-weight='bold' fill='#166534'>2</text><text x='450' y='134' text-anchor='middle' font-size='14' font-weight='bold' fill='#1e293b'>4 000 000 + 50 000 + 60 + 2 = 4 050 062</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "place-value-expanded-builder",
+          "kind": "guided-experiment",
+          "goal": "Կապել կարգային գումարելիների գումարը և բազմանիշ թվի գրառումը մեկ ամբողջության մեջ։",
+          "instruction": "Փոխի՛ր կարգերի թվանշանները ▲ և ▼ կոճակներով և հետևի՛ր, թե ինչպես են առանձին կարգային գումարելիները միավորվում մեկ թվի մեջ։ Փորձի՛ր ստանալ 30 004 և 40 005 թվերը։",
+          "conclusion": "Յուրաքանչյուր թվանշան ցույց է տալիս համապատասխան կարգի քանի միավոր կա, իսկ զրոն նշանակում է՝ այդ կարգում միավոր չկա։",
+          "guidingQuestion": "Ինչո՞ւ 30 004 թվի մեջտեղի կարգերում պետք է զրոներ գրել։",
+          "lab": {
+            "type": "place-value",
+            "title": "Կարգային գումարելիների կառուցիչ",
+            "missions": [
+              {
+                "id": "build-30004",
+                "prompt": "Կազմի՛ր 30 004 թիվը՝ օգտագործելով միայն երկու ոչ զրոյական թվանշան։",
+                "hint": "Տասնհազարների կարգում դիր 3, միավորների կարգում՝ 4, իսկ մնացած երեք կարգերում՝ 0։",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 30004
+                  }
+                ]
+              },
+              {
+                "id": "build-65420",
+                "prompt": "Կազմի՛ր 65 420 թիվը և տես, թե որ թվանշանն է գրված հազարյակների կարգում։",
+                "hint": "Տասնհազար՝ 6, հազար՝ 5, հարյուրյակ՝ 4, տասնյակ՝ 2, միավոր՝ 0։",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 65420
+                  }
+                ]
+              },
+              {
+                "id": "build-68420",
+                "prompt": "65 420 թվից սկսելով՝ ստացի՛ր նոր թիվը, որում հազարյակների կարգի թվանշանը մեծացած է 3-ով։",
+                "hint": "Հազարյակների կարգում 5-ի փոխարեն դիր 8․ մյուս կարգերը թողնել նույնը։",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 68420
+                  }
+                ]
+              },
+              {
+                "id": "build-40005",
+                "prompt": "Կազմի՛ր 40 005 թիվը և բացատրիր, թե ինչու են մեջտեղի կարգերում զրոներ։",
+                "hint": "Տասնհազարների կարգում՝ 4, միավորների կարգում՝ 5, իսկ հազարների, հարյուրյակների և տասնյակների կարգերում՝ 0։",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 40005
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-30004",
+                "label": "30 004",
+                "values": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  4
+                ]
+              },
+              {
+                "id": "preset-65420",
+                "label": "65 420",
+                "values": [
+                  6,
+                  5,
+                  4,
+                  2,
+                  0
+                ]
+              },
+              {
+                "id": "preset-68420",
+                "label": "68 420",
+                "values": [
+                  6,
+                  8,
+                  4,
+                  2,
+                  0
+                ]
+              },
+              {
+                "id": "preset-40005",
+                "label": "40 005",
+                "values": [
+                  4,
+                  0,
+                  0,
+                  0,
+                  5
+                ]
+              }
+            ],
+            "config": {
+              "places": [
+                {
+                  "label": "Տասնհազար",
+                  "multiplier": 10000,
+                  "tone": "a"
+                },
+                {
+                  "label": "Հազար",
+                  "multiplier": 1000,
+                  "tone": "b"
+                },
+                {
+                  "label": "Հարյուրյակ",
+                  "multiplier": 100,
+                  "tone": "c"
+                },
+                {
+                  "label": "Տասնյակ",
+                  "multiplier": 10,
+                  "tone": "a"
+                },
+                {
+                  "label": "Միավոր",
+                  "multiplier": 1,
+                  "tone": "total"
+                }
+              ],
+              "initialDigits": [
+                6,
+                5,
+                4,
+                2,
+                0
+              ]
+            }
+          }
+        }
       ]
     },
     {
@@ -222,61 +364,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "place-value",
-    "title": "Կարգային գումարելիների կառուցիչ",
-    "description": "Փոխիր կարգերի թվանշանները ▲ և ▼ կոճակներով և հետևիր, թե ինչպես են առանձին կարգային գումարելիները միավորվում մեկ բազմանիշ թվի մեջ։",
-    "missions": [
-      {
-        "id": "build-30004",
-        "prompt": "Կազմի՛ր 30 004 թիվը՝ օգտագործելով միայն երկու ոչ զրոյական թվանշան։",
-        "hint": "Տասնհազարների կարգում դիր 3, միավորների կարգում՝ 4, իսկ մնացած երեք կարգերում՝ 0։",
-        "checks": [
-          { "type": "composedEquals", "target": 30004 }
-        ]
-      },
-      {
-        "id": "build-65420",
-        "prompt": "Կազմի՛ր 65 420 թիվը և տես, թե որ թվանշանն է գրված հազարյակների կարգում։",
-        "hint": "Տասնհազար՝ 6, հազար՝ 5, հարյուրյակ՝ 4, տասնյակ՝ 2, միավոր՝ 0։",
-        "checks": [
-          { "type": "composedEquals", "target": 65420 }
-        ]
-      },
-      {
-        "id": "build-68420",
-        "prompt": "65 420 թվից սկսելով՝ ստացի՛ր նոր թիվը, որում հազարյակների կարգի թվանշանը մեծացած է 3-ով։",
-        "hint": "Հազարյակների կարգում 5-ի փոխարեն դիր 8․ մյուս կարգերը թողնել նույնը։",
-        "checks": [
-          { "type": "composedEquals", "target": 68420 }
-        ]
-      },
-      {
-        "id": "build-40005",
-        "prompt": "Կազմի՛ր 40 005 թիվը և բացատրիր, թե ինչու են մեջտեղի կարգերում զրոներ։",
-        "hint": "Տասնհազարների կարգում՝ 4, միավորների կարգում՝ 5, իսկ հազարների, հարյուրյակների և տասնյակների կարգերում՝ 0։",
-        "checks": [
-          { "type": "composedEquals", "target": 40005 }
-        ]
-      }
-    ],
-    "presets": [
-      { "id": "preset-30004", "label": "30 004", "values": [3, 0, 0, 0, 4] },
-      { "id": "preset-65420", "label": "65 420", "values": [6, 5, 4, 2, 0] },
-      { "id": "preset-68420", "label": "68 420", "values": [6, 8, 4, 2, 0] },
-      { "id": "preset-40005", "label": "40 005", "values": [4, 0, 0, 0, 5] }
-    ],
-    "config": {
-      "places": [
-        { "label": "Տասնհազար", "multiplier": 10000, "tone": "a" },
-        { "label": "Հազար", "multiplier": 1000, "tone": "b" },
-        { "label": "Հարյուրյակ", "multiplier": 100, "tone": "c" },
-        { "label": "Տասնյակ", "multiplier": 10, "tone": "a" },
-        { "label": "Միավոր", "multiplier": 1, "tone": "total" }
-      ],
-      "initialDigits": [6, 5, 4, 2, 0]
-    }
-  },
   "generator": {
     "intro": "Փորձի՛ր գտնել թվանշանի կարգային արժեքը, վերականգնել թիվը կարգային գումարելիներից և հաշվել կարգի փոփոխությունը։",
     "templates": [
@@ -285,21 +372,54 @@
         "label": "Վեցերորդ կարգի թվանշանի արժեքը",
         "description": "Գտիր վեցանիշ թվի վեցերորդ (հարյուր հազարյակների) կարգում գրված թվանշանի կարգային արժեքը։",
         "variables": {
-          "d6": { "type": "int", "min": 1, "max": 9 },
-          "d5": { "type": "int", "min": 0, "max": 9 },
-          "d4": { "type": "int", "min": 0, "max": 9 },
-          "d3": { "type": "int", "min": 0, "max": 9 },
-          "d2": { "type": "int", "min": 0, "max": 9 },
-          "d1": { "type": "int", "min": 0, "max": 9 },
+          "d6": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "d5": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "d4": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "d3": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "d2": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "d1": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
           "num": {
             "type": "derived",
             "expression": "{{d6}} * 100000 + {{d5}} * 10000 + {{d4}} * 1000 + {{d3}} * 100 + {{d2}} * 10 + {{d1}}"
           },
-          "value": { "type": "derived", "expression": "{{d6}} * 100000" }
+          "value": {
+            "type": "derived",
+            "expression": "{{d6}} * 100000"
+          }
         },
         "constraints": {
-          "integer": ["{{num}}", "{{value}}"],
-          "positive": ["{{num}}", "{{value}}"],
+          "integer": [
+            "{{num}}",
+            "{{value}}"
+          ],
+          "positive": [
+            "{{num}}",
+            "{{value}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Որքա՞ն է {{num}} թվի վեցերորդ կարգում գրված թվանշանի կարգային արժեքը։",
@@ -319,17 +439,33 @@
         "label": "Վերականգնիր թիվը գումարից",
         "description": "Գտիր այն թիվը, որի կարգային գումարելիների գումարը տրված է։ Միջանկյալ կարգերում զրոներ կան։",
         "variables": {
-          "m": { "type": "int", "min": 1, "max": 9 },
-          "h": { "type": "int", "min": 1, "max": 9 },
-          "o": { "type": "int", "min": 1, "max": 9 },
+          "m": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "o": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
           "num": {
             "type": "derived",
             "expression": "{{m}} * 1000000 + {{h}} * 100 + {{o}}"
           }
         },
         "constraints": {
-          "integer": ["{{num}}"],
-          "positive": ["{{num}}"],
+          "integer": [
+            "{{num}}"
+          ],
+          "positive": [
+            "{{num}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Գրի՛ր այն թիվը, որի կարգային գումարելիների գումարն է՝ {{m}} × 1 000 000 + {{h}} × 100 + {{o}} × 1։",
@@ -350,13 +486,28 @@
         "label": "Կազմիր թիվը կարգային միավորների քանակից",
         "description": "Կազմիր թիվը՝ ըստ տրված կարգերում եղած կարգային միավորների քանակի։",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 9 },
-          "c": { "type": "int", "min": 1, "max": 9 },
-          "num": { "type": "derived", "expression": "{{a}} * 10000 + {{c}} * 10" }
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "c": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{a}} * 10000 + {{c}} * 10"
+          }
         },
         "constraints": {
-          "integer": ["{{num}}"],
-          "positive": ["{{num}}"],
+          "integer": [
+            "{{num}}"
+          ],
+          "positive": [
+            "{{num}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Գրի՛ր այն թիվը, որը պարունակում է {{a}} կարգային միավոր տասնհազարների կարգում և {{c}} կարգային միավոր տասնյակների կարգում, իսկ մնացած կարգերում՝ 0։",
@@ -377,16 +528,44 @@
         "label": "Որքանո՞վ կփոխվի թիվը",
         "description": "Թվի հարյուրյակների կարգում 0 է։ Որոշիր, թե որքանով կմեծանա թիվը, եթե այն փոխարինես տրված թվանշանով։",
         "variables": {
-          "th": { "type": "int", "min": 1, "max": 9 },
-          "tn": { "type": "int", "min": 1, "max": 9 },
-          "o": { "type": "int", "min": 1, "max": 9 },
-          "d": { "type": "int", "min": 1, "max": 9 },
-          "num": { "type": "derived", "expression": "{{th}} * 1000 + {{tn}} * 10 + {{o}}" },
-          "change": { "type": "derived", "expression": "{{d}} * 100" }
+          "th": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "tn": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "o": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "d": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{th}} * 1000 + {{tn}} * 10 + {{o}}"
+          },
+          "change": {
+            "type": "derived",
+            "expression": "{{d}} * 100"
+          }
         },
         "constraints": {
-          "integer": ["{{num}}", "{{change}}"],
-          "positive": ["{{num}}", "{{change}}"],
+          "integer": [
+            "{{num}}",
+            "{{change}}"
+          ],
+          "positive": [
+            "{{num}}",
+            "{{change}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "{{num}} թվի հարյուրյակների կարգում 0 է։ Որքանո՞վ կմեծանա թիվը, եթե այս կարգում գրենք {{d}}։",

@@ -83,6 +83,129 @@
           "caption": "Ամբողջը բաժանված է 8 հավասար մասի, ներկված է 5-ը․ ուրեմն կոտորակը $\\frac{5}{8}$ է։",
           "svg": "<svg viewBox='0 0 430 120' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><text x='22'  font-size='20' font-weight='bold' fill='#334155' text-anchor='middle' y='57'>5</text><line x1='14' y1='65' x2='30' y2='65' stroke='#334155' stroke-width='1.5'/><text x='22'  font-size='20' font-weight='bold' fill='#334155' text-anchor='middle' y='83'>8</text><g stroke='#334155' stroke-width='2'><rect x='90' y='34' width='40' height='48' fill='#4f46e5'/><rect x='130' y='34' width='40' height='48' fill='#4f46e5'/><rect x='170' y='34' width='40' height='48' fill='#4f46e5'/><rect x='210' y='34' width='40' height='48' fill='#4f46e5'/><rect x='250' y='34' width='40' height='48' fill='#4f46e5'/><rect x='290' y='34' width='40' height='48' fill='#f1f5f9'/><rect x='330' y='34' width='40' height='48' fill='#f1f5f9'/><rect x='370' y='34' width='40' height='48' fill='#f1f5f9'/></g><text x='250' y='108' text-anchor='middle' font-size='14' fill='#475569'>5 ներկված մաս + 3 չներկված մաս = 8 հավասար մաս</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "fraction-builder",
+          "kind": "guided-experiment",
+          "goal": "Հասկանալ համարիչի և հայտարարի իմաստը՝ կառուցելով և ներկելով կոտորակի մասերը։",
+          "instruction": "Փոխի՛ր համարիչն ու հայտարարը և ներկի՛ր մասերը։ Փորձի՛ր կառուցել $\\frac{2}{3}$, $\\frac{4}{4}$ և $\\frac{5}{6}$ կոտորակները և հետևի՛ր, թե ինչպես է փոխվում ներկված մասը։",
+          "conclusion": "Հայտարարը ցույց է տալիս, թե ամբողջը քանի՞ հավասար մասի է բաժանված, իսկ համարիչը՝ քանի՞ այդպիսի մաս է վերցված։",
+          "guidingQuestion": "Ինչո՞ւ $\\frac{4}{4}$ կոտորակը հավասար է 1-ի։",
+          "lab": {
+            "type": "fraction-builder",
+            "title": "Կոտորակների կառուցիչ",
+            "missions": [
+              {
+                "id": "build-two-thirds",
+                "prompt": "Կառուցիր $\\frac{2}{3}$ կոտորակը։",
+                "hint": "Հայտարարը դարձրու 3, ապա ներկիր 2 մաս։",
+                "checks": [
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 2,
+                    "denominator": 3
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 3
+                  }
+                ]
+              },
+              {
+                "id": "build-whole",
+                "prompt": "Կառուցիր $\\frac{4}{4}$ կոտորակը և տես, որ այն հավասար է 1-ի։",
+                "hint": "Հայտարարը դարձրու 4, ապա ներկիր բոլոր 4 մասերը։",
+                "checks": [
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 1,
+                    "denominator": 1
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 4
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 4
+                  }
+                ]
+              },
+              {
+                "id": "build-five-sixths",
+                "prompt": "Կառուցիր $\\frac{5}{6}$ կոտորակը։",
+                "hint": "Հայտարարը դարձրու 6, ապա ներկիր 5 մաս։",
+                "checks": [
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 5,
+                    "denominator": 6
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 5
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 6
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-half",
+                "label": "$\\frac{1}{2}$",
+                "values": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": "preset-two-thirds",
+                "label": "$\\frac{2}{3}$",
+                "values": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "id": "preset-five-sixths",
+                "label": "$\\frac{5}{6}$",
+                "values": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "id": "preset-whole",
+                "label": "$\\frac{4}{4}$",
+                "values": [
+                  4,
+                  4
+                ]
+              }
+            ],
+            "config": {
+              "maxDenominator": 10,
+              "initialNumerator": 3,
+              "initialDenominator": 4,
+              "shape": "bar",
+              "unitLabel": "մաս"
+            }
+          }
+        }
       ]
     },
     {
@@ -213,120 +336,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "fraction-builder",
-    "title": "Կոտորակների կառուցիչ",
-    "description": "Փոխիր համարիչն ու հայտարարը, ներկիր մասերը և ստացիր առաջադրանքներում պահանջված կոտորակները։",
-    "missions": [
-      {
-        "id": "build-two-thirds",
-        "prompt": "Կառուցիր $\\frac{2}{3}$ կոտորակը։",
-        "hint": "Հայտարարը դարձրու 3, ապա ներկիր 2 մաս։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 2,
-            "denominator": 3
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 2
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 3
-          }
-        ]
-      },
-      {
-        "id": "build-whole",
-        "prompt": "Կառուցիր $\\frac{4}{4}$ կոտորակը և տես, որ այն հավասար է 1-ի։",
-        "hint": "Հայտարարը դարձրու 4, ապա ներկիր բոլոր 4 մասերը։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 1,
-            "denominator": 1
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 4
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 4
-          }
-        ]
-      },
-      {
-        "id": "build-five-sixths",
-        "prompt": "Կառուցիր $\\frac{5}{6}$ կոտորակը։",
-        "hint": "Հայտարարը դարձրու 6, ապա ներկիր 5 մաս։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 5,
-            "denominator": 6
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 5
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 6
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-half",
-        "label": "$\\frac{1}{2}$",
-        "values": [
-          1,
-          2
-        ]
-      },
-      {
-        "id": "preset-two-thirds",
-        "label": "$\\frac{2}{3}$",
-        "values": [
-          2,
-          3
-        ]
-      },
-      {
-        "id": "preset-five-sixths",
-        "label": "$\\frac{5}{6}$",
-        "values": [
-          5,
-          6
-        ]
-      },
-      {
-        "id": "preset-whole",
-        "label": "$\\frac{4}{4}$",
-        "values": [
-          4,
-          4
-        ]
-      }
-    ],
-    "config": {
-      "maxDenominator": 10,
-      "initialNumerator": 3,
-      "initialDenominator": 4,
-      "shape": "bar",
-      "unitLabel": "մաս"
-    }
-  },
   "generator": {
     "intro": "Կարդա՛ խնդիրը, մտածիր մոդելի վրա և գրիր կոտորակը կամ համեմատիր դրանք։",
     "templates": [

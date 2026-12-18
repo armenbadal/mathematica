@@ -218,7 +218,178 @@
             "feedback": "36-ը 6 · 6 արտադրյալն է, իսկ մնացորդը տարբերությունն է՝ 38 − 36 = 2։"
           }
         ]
-      }
+      },
+      "interactive": [
+        {
+          "id": "division-parts-builder",
+          "kind": "guided-experiment",
+          "goal": "Տեսնել հավասար բաժանումը և մնացորդը որպես ամբողջի բաժանում մասերի։",
+          "instruction": "Տեղափոխի՛ր մասերի չափերը և հետևի՛ր, թե ինչպես է ամբողջը բաժանվում հավասար մասերի, իսկ ավելացածը մնում է որպես մնացորդ։ Փորձի՛ր 36 կոնֆետը բաժանել 3 հավասար մասի, ապա՝ 47-ը՝ 2 մնացորդով։",
+          "conclusion": "Բաժանելիս ամբողջը կարող է բաժանվել հավասար մասերի և ունենալ մնացորդ, որը փոքր է բաժանարարից։",
+          "guidingQuestion": "Ինչո՞ւ 47 կոնֆետը 3-ի բաժանելիս մնացորդը 2 է, այլ ոչ թե 3։",
+          "lab": {
+            "type": "path-builder",
+            "title": "Բաժանիր հավասար մասերի",
+            "config": {
+              "min": 0,
+              "max": 60,
+              "step": 1,
+              "initial": [
+                8,
+                8,
+                8,
+                0
+              ],
+              "segments": [
+                {
+                  "key": "first",
+                  "label": "1-ին մաս",
+                  "tone": "a"
+                },
+                {
+                  "key": "second",
+                  "label": "2-րդ մաս",
+                  "tone": "b"
+                },
+                {
+                  "key": "third",
+                  "label": "3-րդ մաս",
+                  "tone": "c"
+                },
+                {
+                  "key": "rest",
+                  "label": "Մնացորդ",
+                  "tone": "diff"
+                }
+              ],
+              "totalLabel": "Ընդամենը",
+              "unit": "կոնֆետ"
+            },
+            "missions": [
+              {
+                "id": "share-36",
+                "prompt": "36 կոնֆետը հավասար բաժանիր 3 երեխայի, և մնացորդ չթողնես։",
+                "hint": "Փորձիր ամեն մասը դարձնել 12։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 12
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 12
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 2,
+                    "target": 12
+                  },
+                  {
+                    "type": "totalEquals",
+                    "target": 36
+                  }
+                ]
+              },
+              {
+                "id": "share-47",
+                "prompt": "47 կոնֆետը բաժանիր 3 երեխայի հավասար, իսկ ավելացածը դիր մնացորդի մեջ։",
+                "hint": "3 · 15 = 45, իսկ 47 − 45 = 2։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 15
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 15
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 2,
+                    "target": 15
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 3,
+                    "target": 2
+                  },
+                  {
+                    "type": "totalEquals",
+                    "target": 47
+                  }
+                ]
+              },
+              {
+                "id": "share-46-rest-1",
+                "prompt": "Ընդամենը դարձրու 46, մնացորդում թողնես 1, և երեք մասերը հավասար լինեն։",
+                "hint": "46 − 1 = 45, ապա 45 ÷ 3 = 15։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 15
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 15
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 2,
+                    "target": 15
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 3,
+                    "target": 1
+                  },
+                  {
+                    "type": "totalEquals",
+                    "target": 46
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-12-12-12",
+                "label": "12, 12, 12, 0",
+                "values": [
+                  12,
+                  12,
+                  12,
+                  0
+                ]
+              },
+              {
+                "id": "preset-15-15-15",
+                "label": "15, 15, 15, 2",
+                "values": [
+                  15,
+                  15,
+                  15,
+                  2
+                ]
+              },
+              {
+                "id": "preset-9-9-9",
+                "label": "9, 9, 9, 1",
+                "values": [
+                  9,
+                  9,
+                  9,
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "unknown-components",
@@ -333,168 +504,6 @@
       }
     }
   ],
-  "lab": {
-    "type": "path-builder",
-    "title": "Բաժանիր հավասար մասերի",
-    "description": "Տեղափոխիր մասերի չափերը և տես, թե ինչպես է ամբողջը բաժանվում հավասար մասերի, իսկ ավելացածը մնում է որպես մնացորդ։",
-    "config": {
-      "min": 0,
-      "max": 60,
-      "step": 1,
-      "initial": [
-        8,
-        8,
-        8,
-        0
-      ],
-      "segments": [
-        {
-          "key": "first",
-          "label": "1-ին մաս",
-          "tone": "a"
-        },
-        {
-          "key": "second",
-          "label": "2-րդ մաս",
-          "tone": "b"
-        },
-        {
-          "key": "third",
-          "label": "3-րդ մաս",
-          "tone": "c"
-        },
-        {
-          "key": "rest",
-          "label": "Մնացորդ",
-          "tone": "diff"
-        }
-      ],
-      "totalLabel": "Ընդամենը",
-      "unit": "կոնֆետ"
-    },
-    "missions": [
-      {
-        "id": "share-36",
-        "prompt": "36 կոնֆետը հավասար բաժանիր 3 երեխայի, և մնացորդ չթողնես։",
-        "hint": "Փորձիր ամեն մասը դարձնել 12։",
-        "checks": [
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 12
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 12
-          },
-          {
-            "type": "valueEquals",
-            "index": 2,
-            "target": 12
-          },
-          {
-            "type": "totalEquals",
-            "target": 36
-          }
-        ]
-      },
-      {
-        "id": "share-47",
-        "prompt": "47 կոնֆետը բաժանիր 3 երեխայի հավասար, իսկ ավելացածը դիր մնացորդի մեջ։",
-        "hint": "3 · 15 = 45, իսկ 47 − 45 = 2։",
-        "checks": [
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 15
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 15
-          },
-          {
-            "type": "valueEquals",
-            "index": 2,
-            "target": 15
-          },
-          {
-            "type": "valueEquals",
-            "index": 3,
-            "target": 2
-          },
-          {
-            "type": "totalEquals",
-            "target": 47
-          }
-        ]
-      },
-      {
-        "id": "share-46-rest-1",
-        "prompt": "Ընդամենը դարձրու 46, մնացորդում թողնես 1, և երեք մասերը հավասար լինեն։",
-        "hint": "46 − 1 = 45, ապա 45 ÷ 3 = 15։",
-        "checks": [
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 15
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 15
-          },
-          {
-            "type": "valueEquals",
-            "index": 2,
-            "target": 15
-          },
-          {
-            "type": "valueEquals",
-            "index": 3,
-            "target": 1
-          },
-          {
-            "type": "totalEquals",
-            "target": 46
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-12-12-12",
-        "label": "12, 12, 12, 0",
-        "values": [
-          12,
-          12,
-          12,
-          0
-        ]
-      },
-      {
-        "id": "preset-15-15-15",
-        "label": "15, 15, 15, 2",
-        "values": [
-          15,
-          15,
-          15,
-          2
-        ]
-      },
-      {
-        "id": "preset-9-9-9",
-        "label": "9, 9, 9, 1",
-        "values": [
-          9,
-          9,
-          9,
-          1
-        ]
-      }
-    ]
-  },
   "generator": {
     "intro": "Ընտրիր վարժությունը։ Գրիր միայն թիվը, իսկ հուշումները բացիր հերթականությամբ։",
     "templates": [

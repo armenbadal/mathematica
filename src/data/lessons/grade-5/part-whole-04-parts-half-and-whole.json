@@ -144,7 +144,130 @@
             "feedback": "46-ը 48 − 2-ն է։ Կեսը հանում չէ, այլ բաժանում 2-ի։"
           }
         ]
-      }
+      },
+      "interactive": [
+        {
+          "id": "parts-fraction-builder",
+          "kind": "exploration",
+          "goal": "Տեսնել ամբողջի հավասար մասերը՝ կեսը, քառորդը և այլ կոտորակներ։",
+          "instruction": "Փոխի՛ր հայտարարը և ներկի՛ր մասերը։ Փորձի՛ր ցույց տալ 1/2-ը, 3/4-ը և 5/8-ը և համեմատի՛ր 5/8-ը կեսի հետ։",
+          "conclusion": "Հայտարարը ցույց է տալիս ամբողջի հավասար մասերի քանակը, իսկ համարիչը՝ վերցված մասերի քանակը։ Կեսից մեծ կոտորակներում համարիչը մեծ է հայտարարի կեսից։",
+          "guidingQuestion": "Ինչո՞ւ 5/8-ը մեծ է 1/2-ից, իսկ 3/8-ը՝ փոքր։",
+          "lab": {
+            "type": "fraction-builder",
+            "title": "Կառուցիր մասը",
+            "config": {
+              "maxDenominator": 12,
+              "initialNumerator": 1,
+              "initialDenominator": 3,
+              "shape": "bar",
+              "unitLabel": "մաս"
+            },
+            "missions": [
+              {
+                "id": "build-half",
+                "prompt": "Ցույց տուր ամբողջի կեսը՝ 1/2-ը։",
+                "hint": "Հայտարարը դարձրու 2, ապա ներկիր 1 մաս։",
+                "checks": [
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 1,
+                    "denominator": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 1
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 2
+                  }
+                ]
+              },
+              {
+                "id": "build-three-quarters",
+                "prompt": "Ցույց տուր ամբողջի 3/4-ը։",
+                "hint": "Հայտարարը դարձրու 4, ապա ներկիր 3 մաս։",
+                "checks": [
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 3,
+                    "denominator": 4
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 3
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 4
+                  }
+                ]
+              },
+              {
+                "id": "build-five-eighths",
+                "prompt": "Ցույց տուր 5/8-ը և ստուգիր, որ այն մեծ է կեսից։",
+                "hint": "Հայտարարը դարձրու 8, ապա ներկիր 5 մաս։ Կեսը 4/8-ն է։",
+                "checks": [
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 5,
+                    "denominator": 8
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 5
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 8
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-half",
+                "label": "1/2",
+                "values": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": "preset-three-quarters",
+                "label": "3/4",
+                "values": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "preset-five-eighths",
+                "label": "5/8",
+                "values": [
+                  5,
+                  8
+                ]
+              },
+              {
+                "id": "preset-two-thirds",
+                "label": "2/3",
+                "values": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "quarter",
@@ -331,120 +454,6 @@
       }
     }
   ],
-  "lab": {
-    "type": "fraction-builder",
-    "title": "Կառուցիր մասը",
-    "description": "Փոխիր հայտարարը և ներկիր մասերը։ Փորձիր ստանալ կեսը, քառորդը և այլ մասեր։",
-    "config": {
-      "maxDenominator": 12,
-      "initialNumerator": 1,
-      "initialDenominator": 3,
-      "shape": "bar",
-      "unitLabel": "մաս"
-    },
-    "missions": [
-      {
-        "id": "build-half",
-        "prompt": "Ցույց տուր ամբողջի կեսը՝ 1/2-ը։",
-        "hint": "Հայտարարը դարձրու 2, ապա ներկիր 1 մաս։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 1,
-            "denominator": 2
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 1
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 2
-          }
-        ]
-      },
-      {
-        "id": "build-three-quarters",
-        "prompt": "Ցույց տուր ամբողջի 3/4-ը։",
-        "hint": "Հայտարարը դարձրու 4, ապա ներկիր 3 մաս։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 3,
-            "denominator": 4
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 3
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 4
-          }
-        ]
-      },
-      {
-        "id": "build-five-eighths",
-        "prompt": "Ցույց տուր 5/8-ը և ստուգիր, որ այն մեծ է կեսից։",
-        "hint": "Հայտարարը դարձրու 8, ապա ներկիր 5 մաս։ Կեսը 4/8-ն է։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 5,
-            "denominator": 8
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 5
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 8
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-half",
-        "label": "1/2",
-        "values": [
-          1,
-          2
-        ]
-      },
-      {
-        "id": "preset-three-quarters",
-        "label": "3/4",
-        "values": [
-          3,
-          4
-        ]
-      },
-      {
-        "id": "preset-five-eighths",
-        "label": "5/8",
-        "values": [
-          5,
-          8
-        ]
-      },
-      {
-        "id": "preset-two-thirds",
-        "label": "2/3",
-        "values": [
-          2,
-          3
-        ]
-      }
-    ]
-  },
   "generator": {
     "intro": "Ընտրիր վարժությունը։ Գրիր միայն թիվը, իսկ հուշումները բացիր հերթականությամբ։",
     "templates": [

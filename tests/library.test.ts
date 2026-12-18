@@ -60,6 +60,15 @@ describe('real library data', () => {
     expect(getGradeLessons(library, 'grade-6')).toEqual([]);
   });
 
+  it('embeds an interactive experiment in theory for every lesson', () => {
+    const lessons = [...getGradeLessons(library, 'grade-4'), ...getGradeLessons(library, 'grade-5')];
+    expect(lessons).toHaveLength(30);
+    for (const lesson of lessons) {
+      expect(lesson.lab).toBeUndefined();
+      expect(lesson.theory.flatMap((section) => section.interactive ?? []).length).toBeGreaterThan(0);
+    }
+  });
+
   it('resolves a grade from a lesson id through its module', () => {
     expect(getGradeByLessonId(library, 'fractions-01-fraction-basics')?.id).toBe('grade-5');
     expect(getGradeByLessonId(library, 'missing-lesson')).toBeUndefined();

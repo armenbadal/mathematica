@@ -149,14 +149,171 @@
           "type": "segment-model",
           "label": "444 թվի կարգային արժեքները",
           "values": [
-            { "id": "hundreds", "label": "Հարյուրյակ (4)", "value": 400, "tone": "a" },
-            { "id": "tens", "label": "Տասնյակ (4)", "value": 40, "tone": "b" },
-            { "id": "ones", "label": "Միավոր (4)", "value": 4, "tone": "c" }
+            {
+              "id": "hundreds",
+              "label": "Հարյուրյակ (4)",
+              "value": 400,
+              "tone": "a"
+            },
+            {
+              "id": "tens",
+              "label": "Տասնյակ (4)",
+              "value": 40,
+              "tone": "b"
+            },
+            {
+              "id": "ones",
+              "label": "Միավոր (4)",
+              "value": 4,
+              "tone": "c"
+            }
           ],
           "showTotal": true,
           "totalLabel": "Ընդամենը՝ 444",
           "unit": "",
           "caption": "Թվանշան 4-ը երեք անգամ է գրված, բայց երեք տարբեր արժեք ունի՝ 400, 40 և 4։"
+        }
+      ],
+      "interactive": [
+        {
+          "id": "place-value-builder",
+          "kind": "guided-experiment",
+          "goal": "Հասկանալ, թե ինչպես է թվանշանի դիրքը որոշում նրա կարգային արժեքը։",
+          "instruction": "Փոխի՛ր յուրաքանչյուր կարգի թվանշանը ▲ և ▼ կոճակներով և հետևի՛ր, թե ինչպես են փոխվում թիվն ու նրա կարգային գումարը։ Փորձի՛ր ստանալ 3 405, 34 528 և 90 009 թվերը։",
+          "conclusion": "Թվանշանի արժեքը կախված է նրա գրաված կարգից․ նույն թվանշանը տարբեր կարգերում տարբեր արժեք է ցույց տալիս։",
+          "guidingQuestion": "Ինչո՞ւ 90 009 թվում երկու 9-երը հավասար չեն։",
+          "lab": {
+            "type": "place-value",
+            "title": "Կարգային կառուցիչ",
+            "missions": [
+              {
+                "id": "build-3405",
+                "prompt": "Կազմիր 3 405 թիվը (ուշադրություն դարձրու տասնյակների զրոյին)։",
+                "hint": "Տասնհազարների կարգը՝ 0, հազարյակը՝ 3, հարյուրյակը՝ 4, տասնյակը՝ 0, միավորը՝ 5։",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 3405
+                  }
+                ]
+              },
+              {
+                "id": "add-200-to-4206",
+                "prompt": "Ստացիր 4 406 թիվը՝ մեկնարկային 4 206-ից մեծացնելով ճիշտ 200-ով։",
+                "hint": "Մեծացրու միայն հարյուրյակների կարգը 2-ից 4։",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 4406
+                  }
+                ]
+              },
+              {
+                "id": "build-34528",
+                "prompt": "Կազմիր 34 528 թիվը՝ հիշելով, թե որ կարգում ինչ թվանշան է գրված։",
+                "hint": "Տասնհազարներ՝ 3, հազարներ՝ 4, հարյուրյակ՝ 5, տասնյակ՝ 2, միավոր՝ 8։",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 34528
+                  }
+                ]
+              },
+              {
+                "id": "same-digit-90009",
+                "prompt": "Կազմիր 90 009 թիվը։ Նկատիր՝ 9-ը երկու անգամ է գրված, բայց երկու տարբեր արժեք ունի։",
+                "hint": "9-ը տասնհազարների կարգում է (90 000), իսկ միավորների կարգում՝ 9 (9)։",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 90009
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-3405",
+                "label": "3 405",
+                "values": [
+                  0,
+                  3,
+                  4,
+                  0,
+                  5
+                ]
+              },
+              {
+                "id": "preset-4406",
+                "label": "4 406",
+                "values": [
+                  0,
+                  4,
+                  4,
+                  0,
+                  6
+                ]
+              },
+              {
+                "id": "preset-34528",
+                "label": "34 528",
+                "values": [
+                  3,
+                  4,
+                  5,
+                  2,
+                  8
+                ]
+              },
+              {
+                "id": "preset-90009",
+                "label": "90 009",
+                "values": [
+                  9,
+                  0,
+                  0,
+                  0,
+                  9
+                ]
+              }
+            ],
+            "config": {
+              "places": [
+                {
+                  "label": "Տասնհազար",
+                  "multiplier": 10000,
+                  "tone": "a"
+                },
+                {
+                  "label": "Հազարյակ",
+                  "multiplier": 1000,
+                  "tone": "b"
+                },
+                {
+                  "label": "Հարյուրյակ",
+                  "multiplier": 100,
+                  "tone": "c"
+                },
+                {
+                  "label": "Տասնյակ",
+                  "multiplier": 10,
+                  "tone": "a"
+                },
+                {
+                  "label": "Միավոր",
+                  "multiplier": 1,
+                  "tone": "total"
+                }
+              ],
+              "initialDigits": [
+                0,
+                4,
+                2,
+                0,
+                6
+              ]
+            }
+          }
         }
       ]
     },
@@ -226,13 +383,30 @@
           "type": "segment-model",
           "label": "4 206 թվի կազմությունը ըստ կարգերի",
           "values": [
-            { "id": "thousands", "label": "Հազարյակ", "value": 4000, "tone": "a" },
-            { "id": "hundreds", "label": "Հարյուրյակ", "value": 200, "tone": "b" },
-            { "id": "ones", "label": "Միավոր", "value": 6, "tone": "c" }
+            {
+              "id": "thousands",
+              "label": "Հազարյակ",
+              "value": 4000,
+              "tone": "a"
+            },
+            {
+              "id": "hundreds",
+              "label": "Հարյուրյակ",
+              "value": 200,
+              "tone": "b"
+            },
+            {
+              "id": "ones",
+              "label": "Միավոր",
+              "value": 6,
+              "tone": "c"
+            }
           ],
           "showTotal": true,
           "totalLabel": "Ընդամենը",
-          "highlights": ["thousands"],
+          "highlights": [
+            "thousands"
+          ],
           "highlightNote": "4-ը հազարյակների կարգում նշանակում է 4 000։",
           "unit": "",
           "caption": "4 000 + 200 + 6 = 4 206։"
@@ -363,61 +537,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "place-value",
-    "title": "Կարգային կառուցիչ",
-    "description": "Փոխիր յուրաքանչյուր կարգի թվանշանը ▲ և ▼ կոճակներով և տես, թե ինչպես է փոխվում թիվն ու դրա կարգային գումարը։",
-    "missions": [
-      {
-        "id": "build-3405",
-        "prompt": "Կազմիր 3 405 թիվը (ուշադրություն դարձրու տասնյակների զրոյին)։",
-        "hint": "Տասնհազարների կարգը՝ 0, հազարյակը՝ 3, հարյուրյակը՝ 4, տասնյակը՝ 0, միավորը՝ 5։",
-        "checks": [
-          { "type": "composedEquals", "target": 3405 }
-        ]
-      },
-      {
-        "id": "add-200-to-4206",
-        "prompt": "Ստացիր 4 406 թիվը՝ մեկնարկային 4 206-ից մեծացնելով ճիշտ 200-ով։",
-        "hint": "Մեծացրու միայն հարյուրյակների կարգը 2-ից 4։",
-        "checks": [
-          { "type": "composedEquals", "target": 4406 }
-        ]
-      },
-      {
-        "id": "build-34528",
-        "prompt": "Կազմիր 34 528 թիվը՝ հիշելով, թե որ կարգում ինչ թվանշան է գրված։",
-        "hint": "Տասնհազարներ՝ 3, հազարներ՝ 4, հարյուրյակ՝ 5, տասնյակ՝ 2, միավոր՝ 8։",
-        "checks": [
-          { "type": "composedEquals", "target": 34528 }
-        ]
-      },
-      {
-        "id": "same-digit-90009",
-        "prompt": "Կազմիր 90 009 թիվը։ Նկատիր՝ 9-ը երկու անգամ է գրված, բայց երկու տարբեր արժեք ունի։",
-        "hint": "9-ը տասնհազարների կարգում է (90 000), իսկ միավորների կարգում՝ 9 (9)։",
-        "checks": [
-          { "type": "composedEquals", "target": 90009 }
-        ]
-      }
-    ],
-    "presets": [
-      { "id": "preset-3405", "label": "3 405", "values": [0, 3, 4, 0, 5] },
-      { "id": "preset-4406", "label": "4 406", "values": [0, 4, 4, 0, 6] },
-      { "id": "preset-34528", "label": "34 528", "values": [3, 4, 5, 2, 8] },
-      { "id": "preset-90009", "label": "90 009", "values": [9, 0, 0, 0, 9] }
-    ],
-    "config": {
-      "places": [
-        { "label": "Տասնհազար", "multiplier": 10000, "tone": "a" },
-        { "label": "Հազարյակ", "multiplier": 1000, "tone": "b" },
-        { "label": "Հարյուրյակ", "multiplier": 100, "tone": "c" },
-        { "label": "Տասնյակ", "multiplier": 10, "tone": "a" },
-        { "label": "Միավոր", "multiplier": 1, "tone": "total" }
-      ],
-      "initialDigits": [0, 4, 2, 0, 6]
-    }
-  },
   "generator": {
     "templates": [
       {
@@ -425,10 +544,30 @@
         "label": "Թվանշանի կարգային արժեք",
         "description": "Գտիր տրված թվանշանի կարգային արժեքը չորսանիշ թվում։",
         "variables": {
-          "thousands": { "type": "int", "min": 1, "max": 9, "step": 1 },
-          "hundreds": { "type": "int", "min": 1, "max": 9, "step": 1 },
-          "tens": { "type": "int", "min": 0, "max": 9, "step": 1 },
-          "ones": { "type": "int", "min": 0, "max": 9, "step": 1 },
+          "thousands": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "hundreds": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "tens": {
+            "type": "int",
+            "min": 0,
+            "max": 9,
+            "step": 1
+          },
+          "ones": {
+            "type": "int",
+            "min": 0,
+            "max": 9,
+            "step": 1
+          },
           "number": {
             "type": "derived",
             "expression": "{{thousands}} * 1000 + {{hundreds}} * 100 + {{tens}} * 10 + {{ones}}"
@@ -439,8 +578,12 @@
           }
         },
         "constraints": {
-          "integer": ["{{hundredsValue}}"],
-          "positive": ["{{hundredsValue}}"],
+          "integer": [
+            "{{hundredsValue}}"
+          ],
+          "positive": [
+            "{{hundredsValue}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "{{number}} թվում հարյուրյակների կարգում գտնվող {{hundreds}} թվանշանի կարգային արժեքը որքա՞ն է։",
@@ -460,19 +603,44 @@
         "label": "Թվի կազմում կարգային գումարելիներից",
         "description": "Կազմիր թիվը՝ գումարելով կարգային գումարելիները։ Տասնյակների կարգում միշտ զրո է։",
         "variables": {
-          "thPart": { "type": "int", "min": 1, "max": 8, "step": 1 },
-          "thousandsVal": { "type": "derived", "expression": "{{thPart}} * 1000" },
-          "hPart": { "type": "int", "min": 1, "max": 9, "step": 1 },
-          "hundredsVal": { "type": "derived", "expression": "{{hPart}} * 100" },
-          "oPart": { "type": "int", "min": 1, "max": 9, "step": 1 },
+          "thPart": {
+            "type": "int",
+            "min": 1,
+            "max": 8,
+            "step": 1
+          },
+          "thousandsVal": {
+            "type": "derived",
+            "expression": "{{thPart}} * 1000"
+          },
+          "hPart": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
+          "hundredsVal": {
+            "type": "derived",
+            "expression": "{{hPart}} * 100"
+          },
+          "oPart": {
+            "type": "int",
+            "min": 1,
+            "max": 9,
+            "step": 1
+          },
           "composed": {
             "type": "derived",
             "expression": "{{thousandsVal}} + {{hundredsVal}} + {{oPart}}"
           }
         },
         "constraints": {
-          "integer": ["{{composed}}"],
-          "positive": ["{{composed}}"],
+          "integer": [
+            "{{composed}}"
+          ],
+          "positive": [
+            "{{composed}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ո՞ր թիվն է ստացվում, եթե գումարենք {{thousandsVal}} + {{hundredsVal}} + {{oPart}}։",
@@ -480,9 +648,24 @@
           "type": "segment-model",
           "label": "Թվի կարգային կազմությունը",
           "values": [
-            { "id": "th", "label": "Հազարյակ", "value": "{{thousandsVal}}", "tone": "a" },
-            { "id": "h", "label": "Հարյուրյակ", "value": "{{hundredsVal}}", "tone": "b" },
-            { "id": "o", "label": "Միավոր", "value": "{{oPart}}", "tone": "c" }
+            {
+              "id": "th",
+              "label": "Հազարյակ",
+              "value": "{{thousandsVal}}",
+              "tone": "a"
+            },
+            {
+              "id": "h",
+              "label": "Հարյուրյակ",
+              "value": "{{hundredsVal}}",
+              "tone": "b"
+            },
+            {
+              "id": "o",
+              "label": "Միավոր",
+              "value": "{{oPart}}",
+              "tone": "c"
+            }
           ],
           "showTotal": true,
           "hideTotal": true,
@@ -505,12 +688,33 @@
         "description": "Գտիր հավասարման մեջ բաց թողնված կարգային գումարելին։",
         "kind": "input",
         "variables": {
-          "th": { "type": "int", "min": 1, "max": 8 },
-          "h": { "type": "int", "min": 1, "max": 9 },
-          "o": { "type": "int", "min": 1, "max": 9 },
-          "thVal": { "type": "derived", "expression": "{{th}} * 1000" },
-          "hVal": { "type": "derived", "expression": "{{h}} * 100" },
-          "composed": { "type": "derived", "expression": "{{thVal}} + {{hVal}} + {{o}}" }
+          "th": {
+            "type": "int",
+            "min": 1,
+            "max": 8
+          },
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "o": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "thVal": {
+            "type": "derived",
+            "expression": "{{th}} * 1000"
+          },
+          "hVal": {
+            "type": "derived",
+            "expression": "{{h}} * 100"
+          },
+          "composed": {
+            "type": "derived",
+            "expression": "{{thVal}} + {{hVal}} + {{o}}"
+          }
         },
         "prompt": "Լրացրու բաց թողնված կարգային գումարելին, որ հավասարությունը ճիշտ լինի։",
         "equation": "{{thVal}} + ? + {{o}} = {{composed}}",
@@ -530,10 +734,24 @@
         "description": "Համեմատիր հարյուրյակների և տասնյակների քանակը արժեքով։",
         "kind": "compare",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 9 },
-          "t": { "type": "int", "min": 2, "max": 90 },
-          "leftVal": { "type": "derived", "expression": "{{a}} * 100" },
-          "rightVal": { "type": "derived", "expression": "{{t}} * 10" }
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "t": {
+            "type": "int",
+            "min": 2,
+            "max": 90
+          },
+          "leftVal": {
+            "type": "derived",
+            "expression": "{{a}} * 100"
+          },
+          "rightVal": {
+            "type": "derived",
+            "expression": "{{t}} * 10"
+          }
         },
         "prompt": "Համեմատիր երկու արժեքները և ընտրիր ճիշտ նշանը (<, = կամ >)։",
         "compare": {
@@ -558,14 +776,41 @@
         "description": "Ընտրիր, թե որ գումարն է համապատասխանում զրո պարունակող քառանիշ թվին։",
         "kind": "choice",
         "variables": {
-          "th": { "type": "int", "min": 2, "max": 9 },
-          "t": { "type": "int", "min": 1, "max": 9 },
-          "o": { "type": "int", "min": 1, "max": 9 },
-          "thVal": { "type": "derived", "expression": "{{th}} * 1000" },
-          "tVal": { "type": "derived", "expression": "{{t}} * 10" },
-          "hTrap": { "type": "derived", "expression": "{{t}} * 100" },
-          "thSmallTrap": { "type": "derived", "expression": "{{th}} * 100" },
-          "num": { "type": "derived", "expression": "{{thVal}} + {{tVal}} + {{o}}" }
+          "th": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "t": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "o": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "thVal": {
+            "type": "derived",
+            "expression": "{{th}} * 1000"
+          },
+          "tVal": {
+            "type": "derived",
+            "expression": "{{t}} * 10"
+          },
+          "hTrap": {
+            "type": "derived",
+            "expression": "{{t}} * 100"
+          },
+          "thSmallTrap": {
+            "type": "derived",
+            "expression": "{{th}} * 100"
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{thVal}} + {{tVal}} + {{o}}"
+          }
         },
         "prompt": "Ո՞ր արտահայտությունն է ճիշտ ներկայացնում {{num}} թիվը կարգային գումարելիների տեսքով։",
         "choices": [
@@ -602,16 +847,39 @@
         "label": "Թվանշանի արժեքը հնգանիշ թվում",
         "description": "Գտիր հնգանիշ թվի ձախ կողմի թվանշանի կարգային արժեքը։",
         "variables": {
-          "tp": { "type": "int", "min": 1, "max": 9 },
-          "th": { "type": "int", "min": 0, "max": 9 },
-          "h": { "type": "int", "min": 0, "max": 9 },
-          "t": { "type": "int", "min": 0, "max": 9 },
-          "o": { "type": "int", "min": 0, "max": 9 },
+          "tp": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "th": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "h": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "t": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "o": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
           "num": {
             "type": "derived",
             "expression": "{{tp}} * 10000 + {{th}} * 1000 + {{h}} * 100 + {{t}} * 10 + {{o}}"
           },
-          "tpValue": { "type": "derived", "expression": "{{tp}} * 10000" }
+          "tpValue": {
+            "type": "derived",
+            "expression": "{{tp}} * 10000"
+          }
         },
         "prompt": "{{num}} թվում տասնհազարների կարգում գտնվող {{tp}} թվանշանի կարգային արժեքը որքա՞ն է։",
         "answer": "{{tpValue}}",
@@ -631,9 +899,19 @@
         "description": "Տես, թե ինչ է լինում թվանշանի արժեքը, երբ այն տեղափոխվում է մեկ կարգ ձախ։",
         "kind": "choice",
         "variables": {
-          "d": { "type": "int", "min": 1, "max": 9 },
-          "dTen": { "type": "derived", "expression": "{{d}} * 10" },
-          "dHundred": { "type": "derived", "expression": "{{d}} * 100" }
+          "d": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "dTen": {
+            "type": "derived",
+            "expression": "{{d}} * 10"
+          },
+          "dHundred": {
+            "type": "derived",
+            "expression": "{{d}} * 100"
+          }
         },
         "prompt": "Թվի միավորների կարգում {{d}} թվանշանն է։ Եթե այն տեղափոխենք մեկ կարգ ձախ՝ տասնյակների կարգ, ինչի՞ է հավասար նրա կարգային արժեքը։",
         "choices": [
@@ -671,15 +949,50 @@
         "description": "Բացահայտիր, թե որտեղ է սխալը կարգային գումարելիների մեջ։",
         "kind": "choice",
         "variables": {
-          "name": { "type": "pick", "values": ["Արամը", "Անին", "Տիգրանը", "Մանեն"] },
-          "th": { "type": "int", "min": 1, "max": 9 },
-          "h": { "type": "int", "min": 1, "max": 9 },
-          "o": { "type": "int", "min": 1, "max": 9 },
-          "thVal": { "type": "derived", "expression": "{{th}} * 1000" },
-          "hVal": { "type": "derived", "expression": "{{h}} * 100" },
-          "wrongVal": { "type": "derived", "expression": "{{h}} * 10" },
-          "num": { "type": "derived", "expression": "{{thVal}} + {{hVal}} + {{o}}" },
-          "wrongSum": { "type": "derived", "expression": "{{thVal}} + {{wrongVal}} + {{o}}" }
+          "name": {
+            "type": "pick",
+            "values": [
+              "Արամը",
+              "Անին",
+              "Տիգրանը",
+              "Մանեն"
+            ]
+          },
+          "th": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "o": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "thVal": {
+            "type": "derived",
+            "expression": "{{th}} * 1000"
+          },
+          "hVal": {
+            "type": "derived",
+            "expression": "{{h}} * 100"
+          },
+          "wrongVal": {
+            "type": "derived",
+            "expression": "{{h}} * 10"
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{thVal}} + {{hVal}} + {{o}}"
+          },
+          "wrongSum": {
+            "type": "derived",
+            "expression": "{{thVal}} + {{wrongVal}} + {{o}}"
+          }
         },
         "prompt": "{{name}} թիվը գրեց այսպես՝ {{num}} = {{thVal}} + {{wrongVal}} + {{o}}։ Ո՞րն է նրա սխալը։",
         "choices": [
@@ -717,10 +1030,25 @@
         "description": "Բացատրիր, թե ինչու է թվի մեջ տասնյակների կարգում զրո գրվում։",
         "kind": "choice",
         "variables": {
-          "th": { "type": "int", "min": 1, "max": 9 },
-          "h": { "type": "int", "min": 1, "max": 9 },
-          "o": { "type": "int", "min": 1, "max": 9 },
-          "num": { "type": "derived", "expression": "{{th}} * 1000 + {{h}} * 100 + {{o}}" }
+          "th": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "o": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{th}} * 1000 + {{h}} * 100 + {{o}}"
+          }
         },
         "prompt": "Ինչո՞ւ {{num}} թվի տասնյակների կարգում գրում ենք 0։",
         "choices": [
@@ -758,7 +1086,12 @@
         "description": "Կարդա՛ թիվը՝ առանձնացնելով հազարավորների և միավորների դասերը։",
         "kind": "choice",
         "variables": {
-          "number": { "type": "pick", "values": ["3 507"] }
+          "number": {
+            "type": "pick",
+            "values": [
+              "3 507"
+            ]
+          }
         },
         "prompt": "Ո՞ր ձևով ենք կարդում {{number}} թիվը։",
         "choices": [
@@ -796,7 +1129,12 @@
         "description": "Կարդա՛ հնգանիշ թիվը՝ ճիշտ բաժանելով դասերի։",
         "kind": "choice",
         "variables": {
-          "number": { "type": "pick", "values": ["34 528"] }
+          "number": {
+            "type": "pick",
+            "values": [
+              "34 528"
+            ]
+          }
         },
         "prompt": "Ո՞ր ձևով ենք կարդում {{number}} թիվը։",
         "choices": [
@@ -834,7 +1172,12 @@
         "description": "Կարդա՛ վեցանիշ թիվը և ուշադրություն դարձրու բաց թողնված կարգերին։",
         "kind": "choice",
         "variables": {
-          "number": { "type": "pick", "values": ["264 510"] }
+          "number": {
+            "type": "pick",
+            "values": [
+              "264 510"
+            ]
+          }
         },
         "prompt": "Ո՞ր ձևով ենք կարդում {{number}} թիվը։",
         "choices": [

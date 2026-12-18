@@ -1,6 +1,6 @@
 import type { ArithmeticOperator, FractionOperationsLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { clamp, createCounter, createPresetBar, makeResultCard } from './shared';
 import { setMathText } from '../math';
 
@@ -36,7 +36,7 @@ const operationTex: Record<ArithmeticOperator, string> = {
   '/': ':',
 };
 
-export function renderFractionOperations(lab: FractionOperationsLab): HTMLElement {
+export function renderFractionOperations(lab: FractionOperationsLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   const operations: ArithmeticOperator[] =
     config.operations && config.operations.length > 0 ? config.operations : ['+', '-'];
@@ -51,7 +51,7 @@ export function renderFractionOperations(lab: FractionOperationsLab): HTMLElemen
   let secondNum = config.initialSecondNumerator;
   let secondDen = config.initialSecondDenominator;
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) wrap.append(missionCtrl.element);
 
   const controls = el('div', 'frac-controls');

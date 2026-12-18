@@ -1,6 +1,6 @@
 import type { DataGraphLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { clamp, createPresetBar, makeResultCard } from './shared';
 
 const PIE_COLORS = [
@@ -18,7 +18,7 @@ function formatNumber(value: number): string {
   return Number.isInteger(value) ? String(value) : String(Number(value.toFixed(2)));
 }
 
-export function renderDataGraph(lab: DataGraphLab): HTMLElement {
+export function renderDataGraph(lab: DataGraphLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   let values = [...config.initialValues];
   let mode: 'bar' | 'table' | 'pie' = 'bar';
@@ -27,7 +27,7 @@ export function renderDataGraph(lab: DataGraphLab): HTMLElement {
   let scaleMultiplier = config.initialScaleMultiplier ?? scaleMultipliers[0] ?? 1;
   const initialScaleMultiplier = scaleMultiplier;
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) wrap.append(missionCtrl.element);
 
   const toggle = el('div', 'shape-toggle');
