@@ -1,6 +1,12 @@
 import type { LabConfig } from '../types/schema';
-import { renderLabInto } from './labs/registry';
+import { renderLabInto, type LabRenderer } from './labs/registry';
 
-export function renderLab(lab: LabConfig, container: HTMLElement): void {
-  renderLabInto(lab, container);
+export type { LabRenderer };
+
+export function renderLab(
+  lab: LabConfig,
+  container: HTMLElement,
+  options?: Parameters<LabRenderer>[1],
+): void {
+  renderLabInto(lab, container, options);
 }

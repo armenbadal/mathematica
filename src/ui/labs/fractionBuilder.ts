@@ -1,6 +1,6 @@
 import type { FractionBuilderLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { clamp, createCounter, createPresetBar, createSlider, formatDecimal, makeResultCard } from './shared';
 import { setMathText } from '../math';
 
@@ -8,7 +8,7 @@ function formatValueNumber(value: number): string {
   return Number.isInteger(value) ? String(value) : formatDecimal(value, 2);
 }
 
-export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
+export function renderFractionBuilder(lab: FractionBuilderLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   let denominator = config.initialDenominator;
   let numerator = clamp(config.initialNumerator, 0, denominator);
@@ -21,7 +21,7 @@ export function renderFractionBuilder(lab: FractionBuilderLab): HTMLElement {
   let partValue = (wholeValue * numerator) / denominator;
 
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) {
     wrap.append(missionCtrl.element);
   }

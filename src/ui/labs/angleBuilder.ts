@@ -1,6 +1,6 @@
 import type { AngleBuilderLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { clamp, createPresetBar, createSlider, makeResultCard } from './shared';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -13,7 +13,7 @@ function svgEl(tag: string, attrs: Record<string, string>): SVGElement {
   return node;
 }
 
-export function renderAngleBuilder(lab: AngleBuilderLab): HTMLElement {
+export function renderAngleBuilder(lab: AngleBuilderLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   const minAngle = config.minAngle;
   const maxAngle = config.maxAngle;
@@ -26,7 +26,7 @@ export function renderAngleBuilder(lab: AngleBuilderLab): HTMLElement {
   let submitted: number | null = null;
 
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) wrap.append(missionCtrl.element);
 
   const modeToggle = el('div', 'shape-toggle angle-mode-toggle');

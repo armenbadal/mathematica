@@ -83,10 +83,23 @@
           "type": "segment-model",
           "label": "Ամբողջը 42 է, մի մասը՝ 18",
           "values": [
-            { "id": "first", "label": "Առաջին մաս", "value": 18, "tone": "a" },
-            { "id": "second", "label": "Երկրորդ մաս (գտնել)", "value": 24, "tone": "b", "hideValue": true }
+            {
+              "id": "first",
+              "label": "Առաջին մաս",
+              "value": 18,
+              "tone": "a"
+            },
+            {
+              "id": "second",
+              "label": "Երկրորդ մաս (գտնել)",
+              "value": 24,
+              "tone": "b",
+              "hideValue": true
+            }
           ],
-          "highlights": ["second"],
+          "highlights": [
+            "second"
+          ],
           "highlightNote": "Երկրորդ մասը գտնում ենք՝ 42 − 18 = 24։",
           "showTotal": true,
           "totalLabel": "Ամբողջը",
@@ -150,7 +163,168 @@
             "feedback": "24 − 18-ը 6 է, ոչ թե 42։ Ստուգելու համար մասերը պետք է գումարել, ոչ թե հանել։"
           }
         ]
-      }
+      },
+      "interactive": [
+        {
+          "id": "solution-error-spotter",
+          "kind": "guided-experiment",
+          "goal": "Սովորել գտնել լուծման մեջ թույլ տրված սխալ քայլը և բացատրել այն։",
+          "instruction": "Կարդա՛ լուծումը, սեղմի՛ր այն քայլի վրա, որտեղ սխալ կա, և կարդա՛ բացատրությունը։ Փորձի՛ր գտնել սխալը բոլոր երեք լուծումներում՝ անհայտ գումարելու, ճանապարհի մասի և ընդհանուր ճանապարհի դեպքերում։",
+          "conclusion": "Լուծումը ստուգելիս պետք է նայել ոչ միայն հաշվարկին, այլև՝ արդյոք ընտրված գործողությունը համապատասխանում է խնդրի իմաստին։",
+          "guidingQuestion": "Ինչո՞ւ անհայտ գումարելին գտնելիս պետք է հանել, այլ ոչ թե գումարել։",
+          "lab": {
+            "type": "error-spotter",
+            "title": "Գտիր սխալ քայլը լուծման մեջ",
+            "missions": [
+              {
+                "id": "find-add-mistake",
+                "prompt": "Գտիր առաջին լուծման սխալ քայլը։",
+                "hint": "Անհայտ գումարելին գտնելու համար պետք է հանել, ոչ թե գումարել։",
+                "checks": [
+                  {
+                    "type": "scenarioSelected",
+                    "index": 0
+                  },
+                  {
+                    "type": "errorStepEquals",
+                    "stepId": "wrong-add"
+                  }
+                ]
+              },
+              {
+                "id": "find-subtract-mistake",
+                "prompt": "Անցիր երկրորդ լուծմանը և գտիր սխալ քայլը։",
+                "hint": "Հանելիս առաջինը ամբողջն է գրվում։ Ուշադիր նայիր, թե որ թվից որ թիվն են հանում։",
+                "checks": [
+                  {
+                    "type": "scenarioSelected",
+                    "index": 1
+                  },
+                  {
+                    "type": "errorStepEquals",
+                    "stepId": "wrong-subtract"
+                  }
+                ]
+              },
+              {
+                "id": "find-total-mistake",
+                "prompt": "Անցիր երրորդ լուծմանը և գտիր սխալ քայլը։",
+                "hint": "Երբ հայտնի են մասերը, ամբողջը գտնում ես գումարմամբ։",
+                "checks": [
+                  {
+                    "type": "scenarioSelected",
+                    "index": 2
+                  },
+                  {
+                    "type": "errorStepEquals",
+                    "stepId": "wrong-total"
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "scenario-one",
+                "label": "Ավելացման սխալ",
+                "scenarioId": "scenario-more-add"
+              },
+              {
+                "id": "scenario-two",
+                "label": "Հանման սխալ",
+                "scenarioId": "scenario-subtract-wrong-order"
+              },
+              {
+                "id": "scenario-three",
+                "label": "Ամբողջի սխալ",
+                "scenarioId": "scenario-total-subtract"
+              }
+            ],
+            "config": {
+              "scenarios": [
+                {
+                  "id": "scenario-more-add",
+                  "title": "Լուծում 1․ անհայտ գումարելի",
+                  "problem": "Երկու թվերի գումարը 42 է։ Առաջին թիվը 18 է։ Գտիր երկրորդը։",
+                  "question": "Ո՞ր քայլում է սխալ թույլ տրվել։",
+                  "steps": [
+                    {
+                      "id": "read-total",
+                      "text": "Գումարը 42 է, հայտնի գումարելին՝ 18։",
+                      "correct": true,
+                      "explanation": "Սա ճիշտ մեկնարկ է․ պետք է գտնել անհայտ գումարելին։"
+                    },
+                    {
+                      "id": "wrong-add",
+                      "text": "Երկրորդը գտնելու համար 42-ին գումարում ենք 18․ 42 + 18 = 60։",
+                      "correct": false,
+                      "explanation": "Անհայտ գումարելին գտնելու համար գումարից պետք է հանել հայտնի գումարելին՝ 42 − 18 = 24։"
+                    },
+                    {
+                      "id": "check-total",
+                      "text": "Ստուգում՝ 18 + 60 = 78, իսկ տրված գումարը 42 է, ուստի պատասխանը սխալ է։",
+                      "correct": true,
+                      "explanation": "Ստուգումը ճիշտ է ցույց տալիս, որ 60-ը ճիշտ պատասխան չէ։"
+                    }
+                  ]
+                },
+                {
+                  "id": "scenario-subtract-wrong-order",
+                  "title": "Լուծում 2․ ճանապարհի մասեր",
+                  "problem": "Երկու օրվա ընթացքում տուրիստը քայլեց 65 կմ։ Առաջին օրը քայլեց 28 կմ։ Քանի՞ կիլոմետր քայլեց երկրորդ օրը։",
+                  "question": "Ո՞ր քայլում է սխալ թույլ տրվել։",
+                  "steps": [
+                    {
+                      "id": "read-path",
+                      "text": "Ընդհանուր ճանապարհը 65 կմ է, առաջին օրվանը՝ 28 կմ։",
+                      "correct": true,
+                      "explanation": "Տվյալները ճիշտ են գրված․ պետք է գտնել երկրորդ օրվա մասը։"
+                    },
+                    {
+                      "id": "wrong-subtract",
+                      "text": "Երկրորդ օրվա ճանապարհը գտնելու համար հանում ենք 28 − 65 = −37։",
+                      "correct": false,
+                      "explanation": "Հանման կարգը սխալ է․ ընդհանուր ճանապարհից պետք է հանել առաջին օրվանը՝ 65 − 28 = 37։"
+                    },
+                    {
+                      "id": "correct-check",
+                      "text": "Ճիշտ հաշվարկը՝ 65 − 28 = 37։ Ստուգում՝ 28 + 37 = 65։",
+                      "correct": true,
+                      "explanation": "Ճիշտ է․ երկրորդ օրը տուրիստը քայլեց 37 կմ։"
+                    }
+                  ]
+                },
+                {
+                  "id": "scenario-total-subtract",
+                  "title": "Լուծում 3․ ընդհանուր ճանապարհ",
+                  "problem": "Առաջին օրը աշակերտը քայլեց 28 կմ, իսկ երկրորդ օրը՝ 37 կմ։ Քանի՞ կիլոմետր քայլեց երկու օրում։",
+                  "question": "Ո՞ր քայլում է սխալ թույլ տրվել։",
+                  "steps": [
+                    {
+                      "id": "read-parts",
+                      "text": "Առաջին օրը՝ 28 կմ, երկրորդ օրը՝ 37 կմ։ Պետք է գտնել ընդհանուր ճանապարհը։",
+                      "correct": true,
+                      "explanation": "Ճիշտ է․ ընդհանուրը գտնելու համար մասերը պետք է գումարել։"
+                    },
+                    {
+                      "id": "wrong-total",
+                      "text": "Ընդհանուր ճանապարհը գտնելու համար հանում ենք՝ 37 − 28 = 9 կմ։",
+                      "correct": false,
+                      "explanation": "Ընդհանուրը գտնելու համար մասերը գումարում ենք՝ 28 + 37 = 65 կմ, ոչ թե հանում։"
+                    },
+                    {
+                      "id": "check-total",
+                      "text": "Ճիշտ հաշվարկը՝ 28 + 37 = 65 կմ։ Ստուգում՝ 65 − 37 = 28 կմ։",
+                      "correct": true,
+                      "explanation": "Ճիշտ է․ մասերը գումարելով ստանում ենք ընդհանուրը՝ 65 կմ, իսկ ամբողջից մի մասը հանելով՝ մյուսը։"
+                    }
+                  ]
+                }
+              ],
+              "initialScenario": "scenario-more-add"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "sense-check",
@@ -195,10 +369,23 @@
           "type": "segment-model",
           "label": "65 կմ ճանապարհը երկու օրվա մեջ",
           "values": [
-            { "id": "day-1", "label": "Առաջին օր", "value": 28, "tone": "a" },
-            { "id": "day-2", "label": "Երկրորդ օր (գտնել)", "value": 37, "tone": "b", "hideValue": true }
+            {
+              "id": "day-1",
+              "label": "Առաջին օր",
+              "value": 28,
+              "tone": "a"
+            },
+            {
+              "id": "day-2",
+              "label": "Երկրորդ օր (գտնել)",
+              "value": 37,
+              "tone": "b",
+              "hideValue": true
+            }
           ],
-          "highlights": ["day-2"],
+          "highlights": [
+            "day-2"
+          ],
           "highlightNote": "Երկրորդ օրը՝ 65 − 28 = 37 կմ։",
           "showTotal": true,
           "totalLabel": "Ընդամենը",
@@ -231,128 +418,6 @@
       }
     }
   ],
-  "lab": {
-    "type": "error-spotter",
-    "title": "Գտիր սխալ քայլը լուծման մեջ",
-    "description": "Կարդիր լուծումը, սեղմիր այն քայլի վրա, որտեղ սխալ կա, և ստուգիր բացատրությունը։",
-    "missions": [
-      {
-        "id": "find-add-mistake",
-        "prompt": "Գտիր առաջին լուծման սխալ քայլը։",
-        "hint": "Անհայտ գումարելին գտնելու համար պետք է հանել, ոչ թե գումարել։",
-        "checks": [
-          { "type": "scenarioSelected", "index": 0 },
-          { "type": "errorStepEquals", "stepId": "wrong-add" }
-        ]
-      },
-      {
-        "id": "find-subtract-mistake",
-        "prompt": "Անցիր երկրորդ լուծմանը և գտիր սխալ քայլը։",
-        "hint": "Հանելիս առաջինը ամբողջն է գրվում։ Ուշադիր նայիր, թե որ թվից որ թիվն են հանում։",
-        "checks": [
-          { "type": "scenarioSelected", "index": 1 },
-          { "type": "errorStepEquals", "stepId": "wrong-subtract" }
-        ]
-      },
-      {
-        "id": "find-total-mistake",
-        "prompt": "Անցիր երրորդ լուծմանը և գտիր սխալ քայլը։",
-        "hint": "Երբ հայտնի են մասերը, ամբողջը գտնում ես գումարմամբ։",
-        "checks": [
-          { "type": "scenarioSelected", "index": 2 },
-          { "type": "errorStepEquals", "stepId": "wrong-total" }
-        ]
-      }
-    ],
-    "presets": [
-      { "id": "scenario-one", "label": "Ավելացման սխալ", "scenarioId": "scenario-more-add" },
-      { "id": "scenario-two", "label": "Հանման սխալ", "scenarioId": "scenario-subtract-wrong-order" },
-      { "id": "scenario-three", "label": "Ամբողջի սխալ", "scenarioId": "scenario-total-subtract" }
-    ],
-    "config": {
-      "scenarios": [
-        {
-          "id": "scenario-more-add",
-          "title": "Լուծում 1․ անհայտ գումարելի",
-          "problem": "Երկու թվերի գումարը 42 է։ Առաջին թիվը 18 է։ Գտիր երկրորդը։",
-          "question": "Ո՞ր քայլում է սխալ թույլ տրվել։",
-          "steps": [
-            {
-              "id": "read-total",
-              "text": "Գումարը 42 է, հայտնի գումարելին՝ 18։",
-              "correct": true,
-              "explanation": "Սա ճիշտ մեկնարկ է․ պետք է գտնել անհայտ գումարելին։"
-            },
-            {
-              "id": "wrong-add",
-              "text": "Երկրորդը գտնելու համար 42-ին գումարում ենք 18․ 42 + 18 = 60։",
-              "correct": false,
-              "explanation": "Անհայտ գումարելին գտնելու համար գումարից պետք է հանել հայտնի գումարելին՝ 42 − 18 = 24։"
-            },
-            {
-              "id": "check-total",
-              "text": "Ստուգում՝ 18 + 60 = 78, իսկ տրված գումարը 42 է, ուստի պատասխանը սխալ է։",
-              "correct": true,
-              "explanation": "Ստուգումը ճիշտ է ցույց տալիս, որ 60-ը ճիշտ պատասխան չէ։"
-            }
-          ]
-        },
-        {
-          "id": "scenario-subtract-wrong-order",
-          "title": "Լուծում 2․ ճանապարհի մասեր",
-          "problem": "Երկու օրվա ընթացքում տուրիստը քայլեց 65 կմ։ Առաջին օրը քայլեց 28 կմ։ Քանի՞ կիլոմետր քայլեց երկրորդ օրը։",
-          "question": "Ո՞ր քայլում է սխալ թույլ տրվել։",
-          "steps": [
-            {
-              "id": "read-path",
-              "text": "Ընդհանուր ճանապարհը 65 կմ է, առաջին օրվանը՝ 28 կմ։",
-              "correct": true,
-              "explanation": "Տվյալները ճիշտ են գրված․ պետք է գտնել երկրորդ օրվա մասը։"
-            },
-            {
-              "id": "wrong-subtract",
-              "text": "Երկրորդ օրվա ճանապարհը գտնելու համար հանում ենք 28 − 65 = −37։",
-              "correct": false,
-              "explanation": "Հանման կարգը սխալ է․ ընդհանուր ճանապարհից պետք է հանել առաջին օրվանը՝ 65 − 28 = 37։"
-            },
-            {
-              "id": "correct-check",
-              "text": "Ճիշտ հաշվարկը՝ 65 − 28 = 37։ Ստուգում՝ 28 + 37 = 65։",
-              "correct": true,
-              "explanation": "Ճիշտ է․ երկրորդ օրը տուրիստը քայլեց 37 կմ։"
-            }
-          ]
-        },
-        {
-          "id": "scenario-total-subtract",
-          "title": "Լուծում 3․ ընդհանուր ճանապարհ",
-          "problem": "Առաջին օրը աշակերտը քայլեց 28 կմ, իսկ երկրորդ օրը՝ 37 կմ։ Քանի՞ կիլոմետր քայլեց երկու օրում։",
-          "question": "Ո՞ր քայլում է սխալ թույլ տրվել։",
-          "steps": [
-            {
-              "id": "read-parts",
-              "text": "Առաջին օրը՝ 28 կմ, երկրորդ օրը՝ 37 կմ։ Պետք է գտնել ընդհանուր ճանապարհը։",
-              "correct": true,
-              "explanation": "Ճիշտ է․ ընդհանուրը գտնելու համար մասերը պետք է գումարել։"
-            },
-            {
-              "id": "wrong-total",
-              "text": "Ընդհանուր ճանապարհը գտնելու համար հանում ենք՝ 37 − 28 = 9 կմ։",
-              "correct": false,
-              "explanation": "Ընդհանուրը գտնելու համար մասերը գումարում ենք՝ 28 + 37 = 65 կմ, ոչ թե հանում։"
-            },
-            {
-              "id": "check-total",
-              "text": "Ճիշտ հաշվարկը՝ 28 + 37 = 65 կմ։ Ստուգում՝ 65 − 37 = 28 կմ։",
-              "correct": true,
-              "explanation": "Ճիշտ է․ մասերը գումարելով ստանում ենք ընդհանուրը՝ 65 կմ, իսկ ամբողջից մի մասը հանելով՝ մյուսը։"
-            }
-          ]
-        }
-      ],
-      "initialScenario": "scenario-more-add"
-    }
-  },
   "generator": {
     "intro": "Լուծիր մաս-ամբողջ խնդիրները և ստուգիր պատասխանը։",
     "templates": [
@@ -361,13 +426,30 @@
         "label": "Գտիր ամբողջը",
         "description": "Գումարիր երկու մասերը։",
         "variables": {
-          "first": { "type": "int", "min": 10, "max": 60, "step": 1 },
-          "second": { "type": "int", "min": 10, "max": 60, "step": 1 },
-          "total": { "type": "derived", "expression": "{{first}} + {{second}}" }
+          "first": {
+            "type": "int",
+            "min": 10,
+            "max": 60,
+            "step": 1
+          },
+          "second": {
+            "type": "int",
+            "min": 10,
+            "max": 60,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{first}} + {{second}}"
+          }
         },
         "constraints": {
-          "integer": ["{{total}}"],
-          "positive": ["{{total}}"],
+          "integer": [
+            "{{total}}"
+          ],
+          "positive": [
+            "{{total}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Երկու մասերն են՝ {{first}} և {{second}}։ Որքա՞ն է ամբողջը։",
@@ -387,13 +469,30 @@
         "label": "Գտիր երկրորդ մասը",
         "description": "Ամբողջից հանիր հայտնի մասը։",
         "variables": {
-          "first": { "type": "int", "min": 5, "max": 70, "step": 1 },
-          "second": { "type": "int", "min": 5, "max": 70, "step": 1 },
-          "total": { "type": "derived", "expression": "{{first}} + {{second}}" }
+          "first": {
+            "type": "int",
+            "min": 5,
+            "max": 70,
+            "step": 1
+          },
+          "second": {
+            "type": "int",
+            "min": 5,
+            "max": 70,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{first}} + {{second}}"
+          }
         },
         "constraints": {
-          "integer": ["{{second}}"],
-          "positive": ["{{second}}"],
+          "integer": [
+            "{{second}}"
+          ],
+          "positive": [
+            "{{second}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Երկու մասերի գումարը {{total}} է։ Առաջին մասը {{first}} է։ Որքա՞ն է երկրորդ մասը։",
@@ -413,13 +512,30 @@
         "label": "Գտիր առաջին մասը",
         "description": "Ամբողջից հանիր հայտնի մասը։",
         "variables": {
-          "first": { "type": "int", "min": 5, "max": 70, "step": 1 },
-          "second": { "type": "int", "min": 5, "max": 70, "step": 1 },
-          "total": { "type": "derived", "expression": "{{first}} + {{second}}" }
+          "first": {
+            "type": "int",
+            "min": 5,
+            "max": 70,
+            "step": 1
+          },
+          "second": {
+            "type": "int",
+            "min": 5,
+            "max": 70,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{first}} + {{second}}"
+          }
         },
         "constraints": {
-          "integer": ["{{first}}"],
-          "positive": ["{{first}}"],
+          "integer": [
+            "{{first}}"
+          ],
+          "positive": [
+            "{{first}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Երկու մասերի գումարը {{total}} է։ Երկրորդ մասը {{second}} է։ Որքա՞ն է առաջին մասը։",
@@ -440,8 +556,18 @@
         "description": "Որոշիր՝ ամբողջը գտնելու համար գումարե՞լ, թե՞ հանել։",
         "kind": "choice",
         "variables": {
-          "first": { "type": "int", "min": 10, "max": 50, "step": 1 },
-          "second": { "type": "int", "min": 10, "max": 50, "step": 1 }
+          "first": {
+            "type": "int",
+            "min": 10,
+            "max": 50,
+            "step": 1
+          },
+          "second": {
+            "type": "int",
+            "min": 10,
+            "max": 50,
+            "step": 1
+          }
         },
         "prompt": "Երկու մասերն են՝ {{first}} և {{second}}։ Ո՞ր գործողությամբ կգտնես ամբողջը։",
         "choices": [
@@ -478,13 +604,30 @@
         "label": "Ճանապարհի խնդիր",
         "description": "Գտիր երկրորդ օրվա ճանապարհը։",
         "variables": {
-          "first": { "type": "int", "min": 10, "max": 65, "step": 1 },
-          "second": { "type": "int", "min": 10, "max": 65, "step": 1 },
-          "total": { "type": "derived", "expression": "{{first}} + {{second}}" }
+          "first": {
+            "type": "int",
+            "min": 10,
+            "max": 65,
+            "step": 1
+          },
+          "second": {
+            "type": "int",
+            "min": 10,
+            "max": 65,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{first}} + {{second}}"
+          }
         },
         "constraints": {
-          "integer": ["{{second}}"],
-          "positive": ["{{second}}"],
+          "integer": [
+            "{{second}}"
+          ],
+          "positive": [
+            "{{second}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Երկու օրվա ընթացքում տուրիստը քայլեց {{total}} կմ։ Առաջին օրը նա քայլեց {{first}} կմ։ Քանի՞ կիլոմետր քայլեց երկրորդ օրը։",
@@ -506,9 +649,22 @@
         "description": "Հասկացիր, թե ինչու գումարումը ստուգում է հանումը։",
         "kind": "choice",
         "variables": {
-          "first": { "type": "int", "min": 10, "max": 70, "step": 1 },
-          "second": { "type": "int", "min": 10, "max": 70, "step": 1 },
-          "total": { "type": "derived", "expression": "{{first}} + {{second}}" }
+          "first": {
+            "type": "int",
+            "min": 10,
+            "max": 70,
+            "step": 1
+          },
+          "second": {
+            "type": "int",
+            "min": 10,
+            "max": 70,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{first}} + {{second}}"
+          }
         },
         "prompt": "Լուծումն է՝ {{total}} − {{first}} = {{second}}։ Ինչո՞ւ այն կարելի է ստուգել գումարմամբ՝ {{first}} + {{second}} = {{total}}։",
         "choices": [
@@ -546,9 +702,22 @@
         "description": "Ստուգիր՝ ո՞ր պնդումն է սխալ։",
         "kind": "choice",
         "variables": {
-          "first": { "type": "int", "min": 10, "max": 70, "step": 1 },
-          "second": { "type": "int", "min": 10, "max": 70, "step": 1 },
-          "total": { "type": "derived", "expression": "{{first}} + {{second}}" }
+          "first": {
+            "type": "int",
+            "min": 10,
+            "max": 70,
+            "step": 1
+          },
+          "second": {
+            "type": "int",
+            "min": 10,
+            "max": 70,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{first}} + {{second}}"
+          }
         },
         "prompt": "Ամբողջը {{total}} է, մասերից մեկը՝ {{first}}։ Ո՞ր պնդումն է սխալ։",
         "choices": [
@@ -587,10 +756,26 @@
         "description": "Բացահայտիր, թե ինչ սխալ է թույլ տվել աշակերտը։",
         "kind": "choice",
         "variables": {
-          "first": { "type": "int", "min": 10, "max": 70, "step": 1 },
-          "second": { "type": "int", "min": 10, "max": 70, "step": 1 },
-          "total": { "type": "derived", "expression": "{{first}} + {{second}}" },
-          "wrongSecond": { "type": "derived", "expression": "{{first}} - {{total}}" }
+          "first": {
+            "type": "int",
+            "min": 10,
+            "max": 70,
+            "step": 1
+          },
+          "second": {
+            "type": "int",
+            "min": 10,
+            "max": 70,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{first}} + {{second}}"
+          },
+          "wrongSecond": {
+            "type": "derived",
+            "expression": "{{first}} - {{total}}"
+          }
         },
         "prompt": "Աշակերտը երկրորդ մասը գտնելու համար գրեց՝ {{first}} − {{total}} = {{wrongSecond}}։ Ո՞րն է նրա սխալը։",
         "choices": [
@@ -629,10 +814,26 @@
         "description": "Ստուգիր, արդյոք գտած մասը կարող է լինել ամբողջից մեծ։",
         "kind": "choice",
         "variables": {
-          "first": { "type": "int", "min": 10, "max": 70, "step": 1 },
-          "second": { "type": "int", "min": 10, "max": 70, "step": 1 },
-          "total": { "type": "derived", "expression": "{{first}} + {{second}}" },
-          "wrong": { "type": "derived", "expression": "{{total}} + {{first}}" }
+          "first": {
+            "type": "int",
+            "min": 10,
+            "max": 70,
+            "step": 1
+          },
+          "second": {
+            "type": "int",
+            "min": 10,
+            "max": 70,
+            "step": 1
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{first}} + {{second}}"
+          },
+          "wrong": {
+            "type": "derived",
+            "expression": "{{total}} + {{first}}"
+          }
         },
         "prompt": "Ամբողջը {{total}} է, առաջին մասը՝ {{first}}։ Աշակերտը երկրորդ մասը գտավ՝ {{total}} + {{first}} = {{wrong}}։ Ի՞նչ եզրակացություն ես անում։",
         "choices": [

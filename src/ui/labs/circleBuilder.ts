@@ -1,14 +1,14 @@
 import type { CircleBuilderLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { createPresetBar, createSlider, makeResultCard } from './shared';
 
-export function renderCircleBuilder(lab: CircleBuilderLab): HTMLElement {
+export function renderCircleBuilder(lab: CircleBuilderLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   let radius = config.initialRadius;
   const unit = config.unit ?? 'միավոր';
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) wrap.append(missionCtrl.element);
 
   const slider = createSlider(`Շառավիղ (${unit})`, radius, 1, config.maxRadius, 1, () => { radius = Number(slider.input.value); render(); });

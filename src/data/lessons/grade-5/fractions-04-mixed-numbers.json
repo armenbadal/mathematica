@@ -146,6 +146,145 @@
           "caption": "$2\\frac{3}{4}=2+\\frac{3}{4}$․ երկու ամբողջը և երեք քառորդը միասին $11$ քառորդ են՝ $\\frac{11}{4}$։",
           "svg": "<svg viewBox='0 0 520 245' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><g stroke='#334155' stroke-width='1.5'><rect x='110' y='40' width='60' height='38' fill='#6366f1'/><rect x='170' y='40' width='60' height='38' fill='#6366f1'/><rect x='230' y='40' width='60' height='38' fill='#6366f1'/><rect x='290' y='40' width='60' height='38' fill='#6366f1'/><rect x='110' y='95' width='60' height='38' fill='#6366f1'/><rect x='170' y='95' width='60' height='38' fill='#6366f1'/><rect x='230' y='95' width='60' height='38' fill='#6366f1'/><rect x='290' y='95' width='60' height='38' fill='#6366f1'/><rect x='110' y='150' width='60' height='38' fill='#a855f7'/><rect x='170' y='150' width='60' height='38' fill='#a855f7'/><rect x='230' y='150' width='60' height='38' fill='#a855f7'/><rect x='290' y='150' width='60' height='38' fill='#f1f5f9'/></g><g font-size='15' font-weight='bold' fill='#334155' text-anchor='end'><text x='95' y='66'>1</text><text x='95' y='121'>1</text><text x='95' y='176'>3/4</text></g><text x='260' y='220' text-anchor='middle' font-size='15' font-weight='bold' fill='#475569'>2 3/4 = (2 · 4 + 3) / 4 = 11/4</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "mixed-number-lab",
+          "kind": "exploration",
+          "goal": "Համեմատել խառը թիվը և նրան համապատասխանող անկանոն կոտորակը։",
+          "instruction": "Փոխի՛ր ամբողջ մասը, համարիչը և հայտարարը։ Փորձի՛ր ստանալ 1 1/2, 2 3/4 և 1 3/5 թվերը և հետևի՛ր, թե ինչպես է փոխվում անկանոն կոտորակը։",
+          "conclusion": "Խառը թիվը և նրան համապատասխանող անկանոն կոտորակը նույն մեծությունն են ցույց տալիս տարբեր գրառմամբ։",
+          "guidingQuestion": "Ինչպե՞ս կստանաս 2 3/4-ին համապատասխանող անկանոն կոտորակը։",
+          "lab": {
+            "type": "mixed-number",
+            "title": "Խառը թվերի և անկանոն կոտորակների կապը",
+            "missions": [
+              {
+                "id": "build-one-half",
+                "prompt": "Կառուցիր 1 1/2 խառը թիվը:",
+                "hint": "Ամբողջ մաս՝ 1, համարիչ՝ 1, հայտարար՝ 2:",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 1
+                  },
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 3,
+                    "denominator": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 1
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 2,
+                    "target": 2
+                  }
+                ]
+              },
+              {
+                "id": "build-two-three-fourths",
+                "prompt": "Կառուցիր 2 3/4 խառը թիվը:",
+                "hint": "Ստուգիր անկանոն կոտորակը՝ 2 × 4 + 3 = 11:",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 2
+                  },
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 11,
+                    "denominator": 4
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 3
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 2,
+                    "target": 4
+                  }
+                ]
+              },
+              {
+                "id": "build-one-three-fifths",
+                "prompt": "Կառուցիր 1 3/5 խառը թիվը:",
+                "hint": "Անկանոն կոտորակն է 8/5:",
+                "checks": [
+                  {
+                    "type": "composedEquals",
+                    "target": 1
+                  },
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 8,
+                    "denominator": 5
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 3
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 2,
+                    "target": 5
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-one-half",
+                "label": "1 1/2",
+                "values": [
+                  1,
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": "preset-two-three-fourths",
+                "label": "2 3/4",
+                "values": [
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "preset-one-three-fifths",
+                "label": "1 3/5",
+                "values": [
+                  1,
+                  3,
+                  5
+                ]
+              },
+              {
+                "id": "preset-three-one-fourth",
+                "label": "3 1/4",
+                "values": [
+                  3,
+                  1,
+                  4
+                ]
+              }
+            ],
+            "config": {
+              "maxWhole": 5,
+              "maxDenominator": 10,
+              "initialWhole": 1,
+              "initialNumerator": 1,
+              "initialDenominator": 2
+            }
+          }
+        }
       ]
     },
     {
@@ -279,136 +418,6 @@
       }
     }
   ],
-  "lab": {
-    "type": "mixed-number",
-    "title": "Խառը թվերի լաբորատորիա",
-    "description": "Փոխիր ամբողջ մասը, համարիչը և հայտարարը և համեմատի՛ր խառը թիվը անկանոն կոտորակի հետ:",
-    "missions": [
-      {
-        "id": "build-one-half",
-        "prompt": "Կառուցիր 1 1/2 խառը թիվը:",
-        "hint": "Ամբողջ մաս՝ 1, համարիչ՝ 1, հայտարար՝ 2:",
-        "checks": [
-          {
-            "type": "composedEquals",
-            "target": 1
-          },
-          {
-            "type": "fractionEquals",
-            "numerator": 3,
-            "denominator": 2
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 1
-          },
-          {
-            "type": "valueEquals",
-            "index": 2,
-            "target": 2
-          }
-        ]
-      },
-      {
-        "id": "build-two-three-fourths",
-        "prompt": "Կառուցիր 2 3/4 խառը թիվը:",
-        "hint": "Ստուգիր անկանոն կոտորակը՝ 2 × 4 + 3 = 11:",
-        "checks": [
-          {
-            "type": "composedEquals",
-            "target": 2
-          },
-          {
-            "type": "fractionEquals",
-            "numerator": 11,
-            "denominator": 4
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 3
-          },
-          {
-            "type": "valueEquals",
-            "index": 2,
-            "target": 4
-          }
-        ]
-      },
-      {
-        "id": "build-one-three-fifths",
-        "prompt": "Կառուցիր 1 3/5 խառը թիվը:",
-        "hint": "Անկանոն կոտորակն է 8/5:",
-        "checks": [
-          {
-            "type": "composedEquals",
-            "target": 1
-          },
-          {
-            "type": "fractionEquals",
-            "numerator": 8,
-            "denominator": 5
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 3
-          },
-          {
-            "type": "valueEquals",
-            "index": 2,
-            "target": 5
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-one-half",
-        "label": "1 1/2",
-        "values": [
-          1,
-          1,
-          2
-        ]
-      },
-      {
-        "id": "preset-two-three-fourths",
-        "label": "2 3/4",
-        "values": [
-          2,
-          3,
-          4
-        ]
-      },
-      {
-        "id": "preset-one-three-fifths",
-        "label": "1 3/5",
-        "values": [
-          1,
-          3,
-          5
-        ]
-      },
-      {
-        "id": "preset-three-one-fourth",
-        "label": "3 1/4",
-        "values": [
-          3,
-          1,
-          4
-        ]
-      }
-    ],
-    "config": {
-      "maxWhole": 5,
-      "maxDenominator": 10,
-      "initialWhole": 1,
-      "initialNumerator": 1,
-      "initialDenominator": 2
-    }
-  },
   "generator": {
     "intro": "Կատարիր ոչ շուտ, քան կհասկանաս երկու գրառման կապը:",
     "templates": [
