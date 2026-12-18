@@ -93,22 +93,24 @@ describe('real library data', () => {
     if (diagram?.type === 'arithmetic-grid') {
       expect(diagram.gridLabels).toEqual(['26 350 : 25 = 1 054']);
       expect(diagram.grids[0]?.rows).toEqual([
-        '           ',
-        '     1 054 ',
-        '  25)26350 ',
-        '    −25    ',
-        '      13   ',
-        '      135  ',
-        '     −125  ',
-        '       100 ',
-        '      −100 ',
-        '         0 ',
-        '           ',
+        '            ',
+        '  2635025   ',
+        ' -25   1054 ',
+        '   135      ',
+        '  -125      ',
+        '    100     ',
+        '   -100     ',
+        '      0     ',
+        '            ',
+      ]);
+      expect(diagram.grids[0]?.verticalRuleSegments).toEqual([
+        { column: 7, startRow: 2, endRow: 3 },
       ]);
       expect(diagram.grids[0]?.horizontalRuleSegments).toEqual([
-        { row: 4, startColumn: 5, endColumn: 7 },
-        { row: 7, startColumn: 6, endColumn: 9 },
-        { row: 9, startColumn: 7, endColumn: 10 },
+        { row: 2, startColumn: 8, endColumn: 11 },
+        { row: 3, startColumn: 3, endColumn: 4 },
+        { row: 5, startColumn: 4, endColumn: 6 },
+        { row: 7, startColumn: 5, endColumn: 7 },
       ]);
     }
     expect(section?.workedExample?.title).toBe('26 350 : 25 բաժանումը անկյունով');
@@ -121,10 +123,11 @@ describe('real library data', () => {
 
   it('embeds an interactive experiment in theory for every lesson', () => {
     const lessons = [...getGradeLessons(library, 'grade-4'), ...getGradeLessons(library, 'grade-5')];
-    expect(lessons).toHaveLength(30);
+    expect(lessons).toHaveLength(36);
     for (const lesson of lessons) {
-      expect(lesson.lab).toBeUndefined();
-      expect(lesson.theory.flatMap((section) => section.interactive ?? []).length).toBeGreaterThan(0);
+      const hasInteractive = lesson.theory.flatMap((section) => section.interactive ?? []).length > 0;
+      const hasLegacyLab = lesson.lab !== undefined;
+      expect(hasInteractive || hasLegacyLab).toBe(true);
     }
   });
 

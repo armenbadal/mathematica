@@ -364,139 +364,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "place-value",
-    "title": "Կարգային գումարելիների կառուցիչ",
-    "description": "Փոխիր կարգերի թվանշանները ▲ և ▼ կոճակներով և հետևիր, թե ինչպես են առանձին կարգային գումարելիները միավորվում մեկ բազմանիշ թվի մեջ։",
-    "missions": [
-      {
-        "id": "build-30004",
-        "prompt": "Կազմի՛ր 30 004 թիվը՝ օգտագործելով միայն երկու ոչ զրոյական թվանշան։",
-        "hint": "Տասնհազարների կարգում դիր 3, միավորների կարգում՝ 4, իսկ մնացած երեք կարգերում՝ 0։",
-        "checks": [
-          {
-            "type": "composedEquals",
-            "target": 30004
-          }
-        ]
-      },
-      {
-        "id": "build-65420",
-        "prompt": "Կազմի՛ր 65 420 թիվը և տես, թե որ թվանշանն է գրված հազարյակների կարգում։",
-        "hint": "Տասնհազար՝ 6, հազար՝ 5, հարյուրյակ՝ 4, տասնյակ՝ 2, միավոր՝ 0։",
-        "checks": [
-          {
-            "type": "composedEquals",
-            "target": 65420
-          }
-        ]
-      },
-      {
-        "id": "build-68420",
-        "prompt": "65 420 թվից սկսելով՝ ստացի՛ր նոր թիվը, որում հազարյակների կարգի թվանշանը մեծացած է 3-ով։",
-        "hint": "Հազարյակների կարգում 5-ի փոխարեն դիր 8․ մյուս կարգերը թողնել նույնը։",
-        "checks": [
-          {
-            "type": "composedEquals",
-            "target": 68420
-          }
-        ]
-      },
-      {
-        "id": "build-40005",
-        "prompt": "Կազմի՛ր 40 005 թիվը և բացատրիր, թե ինչու են մեջտեղի կարգերում զրոներ։",
-        "hint": "Տասնհազարների կարգում՝ 4, միավորների կարգում՝ 5, իսկ հազարների, հարյուրյակների և տասնյակների կարգերում՝ 0։",
-        "checks": [
-          {
-            "type": "composedEquals",
-            "target": 40005
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-30004",
-        "label": "30 004",
-        "values": [
-          3,
-          0,
-          0,
-          0,
-          4
-        ]
-      },
-      {
-        "id": "preset-65420",
-        "label": "65 420",
-        "values": [
-          6,
-          5,
-          4,
-          2,
-          0
-        ]
-      },
-      {
-        "id": "preset-68420",
-        "label": "68 420",
-        "values": [
-          6,
-          8,
-          4,
-          2,
-          0
-        ]
-      },
-      {
-        "id": "preset-40005",
-        "label": "40 005",
-        "values": [
-          4,
-          0,
-          0,
-          0,
-          5
-        ]
-      }
-    ],
-    "config": {
-      "places": [
-        {
-          "label": "Տասնհազար",
-          "multiplier": 10000,
-          "tone": "a"
-        },
-        {
-          "label": "Հազար",
-          "multiplier": 1000,
-          "tone": "b"
-        },
-        {
-          "label": "Հարյուրյակ",
-          "multiplier": 100,
-          "tone": "c"
-        },
-        {
-          "label": "Տասնյակ",
-          "multiplier": 10,
-          "tone": "a"
-        },
-        {
-          "label": "Միավոր",
-          "multiplier": 1,
-          "tone": "total"
-        }
-      ],
-      "initialDigits": [
-        6,
-        5,
-        4,
-        2,
-        0
-      ]
-    }
-  },
   "generator": {
     "intro": "Փորձի՛ր գտնել թվանշանի կարգային արժեքը, վերականգնել թիվը կարգային գումարելիներից և հաշվել կարգի փոփոխությունը։",
     "templates": [
@@ -535,36 +402,6 @@
             "min": 0,
             "max": 9
           },
-          "d6": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
-          "d5": {
-            "type": "int",
-            "min": 0,
-            "max": 9
-          },
-          "d4": {
-            "type": "int",
-            "min": 0,
-            "max": 9
-          },
-          "d3": {
-            "type": "int",
-            "min": 0,
-            "max": 9
-          },
-          "d2": {
-            "type": "int",
-            "min": 0,
-            "max": 9
-          },
-          "d1": {
-            "type": "int",
-            "min": 0,
-            "max": 9
-          },
           "num": {
             "type": "derived",
             "expression": "{{d6}} * 100000 + {{d5}} * 10000 + {{d4}} * 1000 + {{d3}} * 100 + {{d2}} * 10 + {{d1}}"
@@ -573,20 +410,8 @@
             "type": "derived",
             "expression": "{{d6}} * 100000"
           }
-          "value": {
-            "type": "derived",
-            "expression": "{{d6}} * 100000"
-          }
         },
         "constraints": {
-          "integer": [
-            "{{num}}",
-            "{{value}}"
-          ],
-          "positive": [
-            "{{num}}",
-            "{{value}}"
-          ],
           "integer": [
             "{{num}}",
             "{{value}}"
@@ -629,33 +454,12 @@
             "min": 1,
             "max": 9
           },
-          "m": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
-          "h": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
-          "o": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
           "num": {
             "type": "derived",
             "expression": "{{m}} * 1000000 + {{h}} * 100 + {{o}}"
           }
         },
         "constraints": {
-          "integer": [
-            "{{num}}"
-          ],
-          "positive": [
-            "{{num}}"
-          ],
           "integer": [
             "{{num}}"
           ],
@@ -696,28 +500,8 @@
             "type": "derived",
             "expression": "{{a}} * 10000 + {{c}} * 10"
           }
-          "a": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
-          "c": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
-          "num": {
-            "type": "derived",
-            "expression": "{{a}} * 10000 + {{c}} * 10"
-          }
         },
         "constraints": {
-          "integer": [
-            "{{num}}"
-          ],
-          "positive": [
-            "{{num}}"
-          ],
           "integer": [
             "{{num}}"
           ],
@@ -772,44 +556,8 @@
             "type": "derived",
             "expression": "{{d}} * 100"
           }
-          "th": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
-          "tn": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
-          "o": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
-          "d": {
-            "type": "int",
-            "min": 1,
-            "max": 9
-          },
-          "num": {
-            "type": "derived",
-            "expression": "{{th}} * 1000 + {{tn}} * 10 + {{o}}"
-          },
-          "change": {
-            "type": "derived",
-            "expression": "{{d}} * 100"
-          }
         },
         "constraints": {
-          "integer": [
-            "{{num}}",
-            "{{change}}"
-          ],
-          "positive": [
-            "{{num}}",
-            "{{change}}"
-          ],
           "integer": [
             "{{num}}",
             "{{change}}"
