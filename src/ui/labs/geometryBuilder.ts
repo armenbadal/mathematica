@@ -1,16 +1,16 @@
 import type { GeometryBuilderLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { clamp, createCounter, createPresetBar, makeResultCard } from './shared';
 
-export function renderGeometryBuilder(lab: GeometryBuilderLab): HTMLElement {
+export function renderGeometryBuilder(lab: GeometryBuilderLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   let width = config.initialWidth;
   let height = config.initialHeight;
   let shape: 'rectangle' | 'right-triangle' = 'rectangle';
   const unit = config.unit ?? 'միավոր';
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) wrap.append(missionCtrl.element);
 
   const controls = el('div', 'frac-controls');

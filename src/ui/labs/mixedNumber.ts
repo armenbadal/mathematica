@@ -1,16 +1,16 @@
 import type { LabPreset, MixedNumberLab } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { clamp, createCounter, createPresetBar, makeResultCard } from './shared';
 import { setMathText } from '../math';
 
-export function renderMixedNumber(lab: MixedNumberLab): HTMLElement {
+export function renderMixedNumber(lab: MixedNumberLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   let whole = config.initialWhole;
   let numerator = config.initialNumerator;
   let denominator = config.initialDenominator;
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) wrap.append(missionCtrl.element);
 
   const controls = el('div', 'frac-controls');

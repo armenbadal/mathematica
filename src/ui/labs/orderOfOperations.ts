@@ -5,7 +5,7 @@ import type {
   OrderOfOperationsLab,
 } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { createPresetBar, formatValue, makeResultCard } from './shared';
 
 const operatorSymbols: Record<ArithmeticOperator, string> = {
@@ -22,7 +22,7 @@ const operatorLabels: Record<ArithmeticOperator, string> = {
   '/': 'բաժանում',
 };
 
-export function renderOrderOfOperations(lab: OrderOfOperationsLab): HTMLElement {
+export function renderOrderOfOperations(lab: OrderOfOperationsLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   const allowed = config.operations;
   let numbers = [...config.numbers];
@@ -36,7 +36,7 @@ export function renderOrderOfOperations(lab: OrderOfOperationsLab): HTMLElement 
   let parenEnd: number | null = config.initialParentheses ? config.initialParentheses[1] : null;
 
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) {
     wrap.append(missionCtrl.element);
   }

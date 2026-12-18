@@ -16,6 +16,7 @@ import {
   type TestQuestion,
   type TheoryCallout,
   type TheoryCheckIn,
+  type TheoryInteractiveBlock,
   type WorkedExample,
 } from '../types/schema';
 import { renderDiagram } from './DiagramRenderer';
@@ -33,14 +34,20 @@ export interface LessonViewOptions {
   onProgressChange: (updater: (progress: LessonProgress) => LessonProgress) => void;
 }
 
-type TabId = 'theory' | 'lab' | 'generator' | 'test';
+type TabId = 'theory' | 'generator' | 'test';
 
 const tabDefinitions: Array<{ id: TabId; label: string; icon: IconName }> = [
   { id: 'theory', label: 'Տեսություն', icon: 'theory' },
-  { id: 'lab', label: 'Փորձարկիր', icon: 'lab' },
   { id: 'generator', label: 'Վարժություններ', icon: 'generator' },
   { id: 'test', label: 'Թեստ', icon: 'test' },
 ];
+
+const interactiveKindLabels: Record<TheoryInteractiveBlock['kind'], string> = {
+  'interactive-model': 'Ինտերակտիվ մոդել',
+  exploration: 'Ուսումնասիրություն',
+  'guided-experiment': 'Ուղղորդված փորձ',
+  prediction: 'Կանխատեսում',
+};
 
 const optionLetters = ['Ա', 'Բ', 'Գ', 'Դ', 'Ե', 'Զ'];
 
@@ -206,6 +213,69 @@ function makeStarRow(stars: number): HTMLElement {
   return row;
 }
 
+function renderTheoryInteractive(block: TheoryInteractiveBlock): HTMLElement {
+  const card = el('div', `theory-interactive is-${block.kind}`);
+  card.setAttribute('role', 'group');
+  const head = el('div', 'theory-interactive-head');
+  const kindLabel = el('span', 'interactive-kind', interactiveKindLabels[block.kind]);
+  kindLabel.id = `interactive-kind-${block.id}`;
+  head.append(kindLabel);
+  if (block.lab.title) {
+    const title = el('h4', 'interactive-title', block.lab.title);
+    title.id = `interactive-title-${block.id}`;
+    head.append(title);
+    card.setAttribute('aria-labelledby', `${kindLabel.id} ${title.id}`);
+  } else {
+    card.setAttribute('aria-labelledby', kindLabel.id);
+  }
+  card.append(head);
+
+  const goal = el('p', 'interactive-goal');
+  goal.append(
+    el('span', 'interactive-field-label', 'Նպատակ'),
+    el('span', 'interactive-goal-text', block.goal),
+  );
+  card.append(goal);
+
+  const instruction = el('p', 'interactive-instruction');
+  instruction.append(
+    el('span', 'interactive-field-label', 'Ինչ անել'),
+    el('span', 'interactive-instruction-text', block.instruction),
+  );
+  card.append(instruction);
+
+  const labHost = el('div', 'lab-host interactive-lab-host');
+  try {
+    renderLab(block.lab, labHost, { embedded: true });
+  } catch (error) {
+    console.error(error);
+    labHost.append(
+      el('p', 'lab-note', 'Փորձը ժամանակավորապես հասանելի չէ։ Փորձիր թարմացնել էջը։'),
+    );
+  }
+  card.append(labHost);
+
+  if (block.conclusion) {
+    const conclusion = el('details', 'interactive-conclusion');
+    conclusion.append(
+      el('summary', undefined, 'Եզրակացություն'),
+      el('p', 'interactive-conclusion-text', block.conclusion),
+    );
+    card.append(conclusion);
+  }
+
+  if (block.guidingQuestion) {
+    const guiding = el('div', 'interactive-guiding');
+    guiding.append(
+      el('span', 'interactive-guiding-label', 'Մտածի՛ր'),
+      el('p', 'interactive-guiding-text', block.guidingQuestion),
+    );
+    card.append(guiding);
+  }
+
+  return card;
+}
+
 export function renderLessonView(root: HTMLElement, options: LessonViewOptions): void {
   let lessonProgress = options.progress;
   const { module, lesson } = options;
@@ -337,12 +407,12 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
   const theoryIntro = el('div', 'panel-intro');
   const theoryIntroCopy = el('div', 'theory-intro-copy');
   theoryIntroCopy.append(el('span', 'eyebrow', 'Քայլ 1 · Տեսություն'));
-  theoryIntroCopy.append(el('h2', 'panel-title', 'Հասկացիր և մոդելավորիր'));
+  theoryIntroCopy.append(el('h2', 'panel-title', 'Սովորիր'));
   theoryIntroCopy.append(
     el(
       'p',
       'panel-lead',
-      'Կարդա՛ բացատրությունները, նայի՛ր գծագրերին և ուշադրություն դարձրու կանոններին։ Այստեղ շտապել պետք չէ․ հասկանալը ամենակարևոր քայլն է։',
+      'Կարդա՛ բացատրությունները, նայի՛ր գծագրերին և ինտերակտիվ մոդելներին, փորձարկիր և ուշադրություն դարձրու կանոններին։ Այստեղ շտապել պետք չէ․ հասկանալը ամենակարևոր քայլն է։',
     ),
   );
   theoryIntro.append(theoryIntroCopy);
@@ -400,6 +470,10 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
       card.append(list);
     }
 
+    for (const interactiveBlock of section.interactive ?? []) {
+      card.append(renderTheoryInteractive(interactiveBlock));
+    }
+
     if (section.workedExample) {
       card.append(renderWorkedExample(section.workedExample));
     }
@@ -420,44 +494,30 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
     theoryPanel.append(card);
   });
 
-  const nextStep = el('div', 'next-step-card');
-  const nextStepText = el('div', 'next-step-text');
-  nextStepText.append(el('h3', undefined, 'Տեսությունը կարդացի՞ր'));
-  nextStepText.append(
-    el('p', undefined, 'Անցիր փորձերի բաժին և սեփական ձեռքով փորձարկիր այս դասի մոդելը։'),
+  const hasEmbeddedInteractive = lesson.theory.some(
+    (section) => (section.interactive?.length ?? 0) > 0,
   );
-  const goLab = el('button', 'btn btn-primary');
-  goLab.type = 'button';
-  goLab.append(el('span', undefined, 'Բացել փորձերը'), svgIcon('arrow', 'button-icon'));
-  goLab.addEventListener('click', () => activateTab('lab'));
-  nextStep.append(nextStepText, goLab);
-  theoryPanel.append(nextStep);
-
-  const labPanel = panels.lab;
-  const labIntro = el('div', 'panel-intro panel-intro-with-mascot');
-  const labIntroCopy = el('div', 'panel-intro-copy');
-  labIntroCopy.append(el('span', 'eyebrow', 'Քայլ 2 · Փորձարկիր'));
-  labIntroCopy.append(el('h2', 'panel-title', lesson.lab.title));
-  labIntroCopy.append(el('p', 'panel-lead', lesson.lab.description));
-  labIntro.append(
-    labIntroCopy,
-    renderContextMascot('ruler', 'small'),
-  );
-  const labHost = el('div', 'lab-host');
-  labPanel.append(labIntro, labHost);
-  try {
-    renderLab(lesson.lab, labHost);
-  } catch (error) {
-    console.error(error);
-    labHost.append(
-      el('p', 'lab-note', 'Փորձը ժամանակավորապես հասանելի չէ։ Փորձիր թարմացնել էջը։'),
+  if (!hasEmbeddedInteractive && lesson.lab) {
+    const legacyLab = lesson.lab;
+    const legacyCard = el('article', 'theory-card theory-card-interactive-legacy');
+    legacyCard.append(
+      renderTheoryInteractive({
+        id: 'legacy-interactive',
+        kind: 'exploration',
+        goal:
+          legacyLab.description ??
+          'Փորձարկիր դասի ինտերակտիվ մոդելը և դիտարկիր՝ ինչպես են փոխվում արդյունքները։',
+        instruction: 'Փոխիր արժեքները, սեղմիր կոճակները և հետևիր արդյունքին։',
+        lab: legacyLab,
+      }),
     );
+    theoryPanel.append(legacyCard);
   }
 
   const generatorPanel = panels.generator;
   const generatorIntro = el('div', 'panel-intro generator-intro');
   const generatorIntroText = el('div', 'generator-intro-text');
-  generatorIntroText.append(el('span', 'eyebrow', 'Քայլ 3 · Փորձիր ինքդ'));
+  generatorIntroText.append(el('span', 'eyebrow', 'Քայլ 2 · Փորձիր ինքդ'));
   generatorIntroText.append(el('h2', 'panel-title', 'Վարժություններ'));
   generatorIntroText.append(
     el(
@@ -890,7 +950,7 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
   const testPanel = panels.test;
   const testIntro = el('div', 'panel-intro panel-intro-with-mascot');
   const testIntroCopy = el('div', 'panel-intro-copy');
-  testIntroCopy.append(el('span', 'eyebrow', 'Քայլ 4 · Ինքնաստուգում'));
+  testIntroCopy.append(el('span', 'eyebrow', 'Քայլ 3 · Ինքնաստուգում'));
   testIntroCopy.append(el('h2', 'panel-title', 'Ստուգիր ինքդ քեզ'));
   testIntroCopy.append(
     el(
@@ -1083,7 +1143,7 @@ export function renderLessonView(root: HTMLElement, options: LessonViewOptions):
   activateTab('theory');
 
   const shell = el('div', 'module-shell');
-  shell.append(topbar, header, tablist, panels.theory, panels.lab, panels.generator, panels.test);
+  shell.append(topbar, header, tablist, panels.theory, panels.generator, panels.test);
   page.append(shell);
   root.replaceChildren(page);
 }

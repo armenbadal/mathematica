@@ -1,14 +1,14 @@
 import type { ClockTimeLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import { createCounter, createPresetBar, makeResultCard } from './shared';
 
-export function renderClockTime(lab: ClockTimeLab): HTMLElement {
+export function renderClockTime(lab: ClockTimeLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   let hour = config.initialHour;
   let minute = config.initialMinute;
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) wrap.append(missionCtrl.element);
 
   const controls = el('div', 'frac-controls');

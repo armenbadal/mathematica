@@ -1,6 +1,6 @@
 import type { GeometryExplorerLab } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 
 type Shape =
   | 'open-broken-line'
@@ -45,7 +45,10 @@ function svgElement(tagName: string, attributes: Record<string, string>): SVGEle
   return element;
 }
 
-export function renderGeometryExplorer(lab: GeometryExplorerLab): HTMLElement {
+export function renderGeometryExplorer(
+  lab: GeometryExplorerLab,
+  renderOptions?: LabRenderOptions,
+): HTMLElement {
   const requestedShapes = lab.config.shapes;
   const visibleOptions =
     requestedShapes && requestedShapes.length > 0
@@ -57,7 +60,7 @@ export function renderGeometryExplorer(lab: GeometryExplorerLab): HTMLElement {
   let selectedArc: 0 | 1 | null = null;
   const unit = lab.config.unit ?? 'սմ';
   const wrap = el('div', 'lab geometry-explorer');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, renderOptions);
   if (missionCtrl.element) wrap.append(missionCtrl.element);
 
   const choices = el('div', 'shape-toggle geometry-explorer-choices');

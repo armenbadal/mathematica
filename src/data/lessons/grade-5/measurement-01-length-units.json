@@ -145,6 +145,173 @@
           "caption": "Մեծ միավորից դեպի փոքր միավոր յուրաքանչյուր քայլում բազմապատկում ենք 10-ով, իսկ հակառակ ուղղությամբ՝ բաժանում 10-ի։",
           "svg": "<svg viewBox='0 0 540 170' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='30' y='46' width='130' height='62' rx='10' fill='#eef2ff' stroke='#4f46e5' stroke-width='2'/><rect x='205' y='46' width='130' height='62' rx='10' fill='#ecfdf5' stroke='#16a34a' stroke-width='2'/><rect x='380' y='46' width='130' height='62' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='95' y='84' text-anchor='middle' font-size='20' font-weight='bold' fill='#312e81'>մետր (մ)</text><text x='270' y='84' text-anchor='middle' font-size='20' font-weight='bold' fill='#166534'>դեցիմետր (դմ)</text><text x='445' y='84' text-anchor='middle' font-size='20' font-weight='bold' fill='#9a3412'>սանտիմետր (սմ)</text><path d='M165 60 H196' stroke='#334155' stroke-width='2'/><path d='M196 60 l-8 -5 v10 z' fill='#334155'/><text x='180' y='42' text-anchor='middle' font-size='13' fill='#334155'>× 10</text><path d='M340 60 H371' stroke='#334155' stroke-width='2'/><path d='M371 60 l-8 -5 v10 z' fill='#334155'/><text x='355' y='42' text-anchor='middle' font-size='13' fill='#334155'>× 10</text><path d='M196 126 H165' stroke='#64748b' stroke-width='2'/><path d='M165 126 l8 -5 v10 z' fill='#64748b'/><text x='180' y='150' text-anchor='middle' font-size='13' fill='#475569'>: 10</text><path d='M371 126 H340' stroke='#64748b' stroke-width='2'/><path d='M340 126 l8 -5 v10 z' fill='#64748b'/><text x='355' y='150' text-anchor='middle' font-size='13' fill='#475569'>: 10</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "unit-converter",
+          "kind": "exploration",
+          "goal": "Հասկանալ, թե ինչպես է նույն երկարությունը տարբեր միավորներով արտահայտվում։",
+          "instruction": "Ընտրի՛ր սկզբնական և նպատակային միավորները, փոխի՛ր արժեքը և դիտի՛ր ստացված արդյունքը։ Փորձի՛ր 2 մետրը սանտիմետրերով, 5 դեցիմետրը սանտիմետրերով և 300 սանտիմետրը մետրերով։",
+          "conclusion": "Մեծ միավորից փոքրին անցնելիս բազմապատկում ենք, իսկ փոքրից մեծին անցնելիս՝ բաժանում։",
+          "guidingQuestion": "Ինչո՞ւ 2 մետրը 200 սանտիմետր է, այլ ոչ թե 20 սանտիմետր։",
+          "lab": {
+            "type": "unit-converter",
+            "title": "Միավորների փոխարկում",
+            "missions": [
+              {
+                "id": "two-meters-to-centimeters",
+                "prompt": "Փոխարկիր 2 մետրը սանտիմետրերի և ստացիր 200։",
+                "hint": "Սկզբնական միավորը՝ մետր, նպատակայինը՝ սանտիմետր։ Արժեքը դիր 2-ը․ 1 մ = 100 սմ, ուստի 2 · 100 = 200։",
+                "checks": [
+                  {
+                    "type": "unitSelected",
+                    "role": "from",
+                    "unit": "m"
+                  },
+                  {
+                    "type": "unitSelected",
+                    "role": "to",
+                    "unit": "cm"
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 2
+                  },
+                  {
+                    "type": "convertedEquals",
+                    "target": 200
+                  }
+                ]
+              },
+              {
+                "id": "five-decimeters-to-centimeters",
+                "prompt": "5 դեցիմետրը արտահայտիր սանտիմետրերով։",
+                "hint": "1 դեցիմետրը 10 սանտիմետր է, ուստի 5 · 10 = 50։",
+                "checks": [
+                  {
+                    "type": "unitSelected",
+                    "role": "from",
+                    "unit": "dm"
+                  },
+                  {
+                    "type": "unitSelected",
+                    "role": "to",
+                    "unit": "cm"
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 5
+                  },
+                  {
+                    "type": "convertedEquals",
+                    "target": 50
+                  }
+                ]
+              },
+              {
+                "id": "three-hundred-centimeters-to-meters",
+                "prompt": "Փոխարկիր 300 սանտիմետրը մետրերի։",
+                "hint": "1 մետրը 100 սանտիմետր է։ 300 սմ-ում քանի՞ 100 կա՝ այնքան մետր է։ 300 : 100 = 3։",
+                "checks": [
+                  {
+                    "type": "unitSelected",
+                    "role": "from",
+                    "unit": "cm"
+                  },
+                  {
+                    "type": "unitSelected",
+                    "role": "to",
+                    "unit": "m"
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 300
+                  },
+                  {
+                    "type": "convertedEquals",
+                    "target": 3
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-2m-cm",
+                "label": "2 մ → սմ",
+                "values": [
+                  2
+                ],
+                "units": [
+                  "m",
+                  "cm"
+                ]
+              },
+              {
+                "id": "preset-5dm-cm",
+                "label": "5 դմ → սմ",
+                "values": [
+                  5
+                ],
+                "units": [
+                  "dm",
+                  "cm"
+                ]
+              },
+              {
+                "id": "preset-3m-dm",
+                "label": "3 մ → դմ",
+                "values": [
+                  3
+                ],
+                "units": [
+                  "m",
+                  "dm"
+                ]
+              },
+              {
+                "id": "preset-300cm-m",
+                "label": "300 սմ → մ",
+                "values": [
+                  300
+                ],
+                "units": [
+                  "cm",
+                  "m"
+                ]
+              }
+            ],
+            "config": {
+              "units": [
+                {
+                  "id": "m",
+                  "label": "մետր (մ)",
+                  "factor": 1
+                },
+                {
+                  "id": "dm",
+                  "label": "դեցիմետր (դմ)",
+                  "factor": 0.1
+                },
+                {
+                  "id": "cm",
+                  "label": "սանտիմետր (սմ)",
+                  "factor": 0.01
+                }
+              ],
+              "min": 1,
+              "max": 300,
+              "step": 1,
+              "initialValue": 1,
+              "initialFrom": "m",
+              "initialTo": "cm",
+              "groupLabel": "Երկարություն",
+              "precision": 2
+            }
+          }
+        }
       ]
     },
     {
@@ -558,164 +725,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "unit-converter",
-    "title": "Միավորների փոխարկման լաբորատորիա",
-    "description": "Ընտրիր միավորները, փոխիր արժեքը և տես՝ ինչպես է նույն երկարությունը ներկայացվում տարբեր միավորներով։",
-    "missions": [
-      {
-        "id": "two-meters-to-centimeters",
-        "prompt": "Փոխարկիր 2 մետրը սանտիմետրերի և ստացիր 200։",
-        "hint": "Սկզբնական միավորը՝ մետր, նպատակայինը՝ սանտիմետր։ Արժեքը դիր 2-ը․ 1 մ = 100 սմ, ուստի 2 · 100 = 200։",
-        "checks": [
-          {
-            "type": "unitSelected",
-            "role": "from",
-            "unit": "m"
-          },
-          {
-            "type": "unitSelected",
-            "role": "to",
-            "unit": "cm"
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 2
-          },
-          {
-            "type": "convertedEquals",
-            "target": 200
-          }
-        ]
-      },
-      {
-        "id": "five-decimeters-to-centimeters",
-        "prompt": "5 դեցիմետրը արտահայտիր սանտիմետրերով։",
-        "hint": "1 դեցիմետրը 10 սանտիմետր է, ուստի 5 · 10 = 50։",
-        "checks": [
-          {
-            "type": "unitSelected",
-            "role": "from",
-            "unit": "dm"
-          },
-          {
-            "type": "unitSelected",
-            "role": "to",
-            "unit": "cm"
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 5
-          },
-          {
-            "type": "convertedEquals",
-            "target": 50
-          }
-        ]
-      },
-      {
-        "id": "three-hundred-centimeters-to-meters",
-        "prompt": "Փոխարկիր 300 սանտիմետրը մետրերի։",
-        "hint": "1 մետրը 100 սանտիմետր է։ 300 սմ-ում քանի՞ 100 կա՝ այնքան մետր է։ 300 : 100 = 3։",
-        "checks": [
-          {
-            "type": "unitSelected",
-            "role": "from",
-            "unit": "cm"
-          },
-          {
-            "type": "unitSelected",
-            "role": "to",
-            "unit": "m"
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 300
-          },
-          {
-            "type": "convertedEquals",
-            "target": 3
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-2m-cm",
-        "label": "2 մ → սմ",
-        "values": [
-          2
-        ],
-        "units": [
-          "m",
-          "cm"
-        ]
-      },
-      {
-        "id": "preset-5dm-cm",
-        "label": "5 դմ → սմ",
-        "values": [
-          5
-        ],
-        "units": [
-          "dm",
-          "cm"
-        ]
-      },
-      {
-        "id": "preset-3m-dm",
-        "label": "3 մ → դմ",
-        "values": [
-          3
-        ],
-        "units": [
-          "m",
-          "dm"
-        ]
-      },
-      {
-        "id": "preset-300cm-m",
-        "label": "300 սմ → մ",
-        "values": [
-          300
-        ],
-        "units": [
-          "cm",
-          "m"
-        ]
-      }
-    ],
-    "config": {
-      "units": [
-        {
-          "id": "m",
-          "label": "մետր (մ)",
-          "factor": 1
-        },
-        {
-          "id": "dm",
-          "label": "դեցիմետր (դմ)",
-          "factor": 0.1
-        },
-        {
-          "id": "cm",
-          "label": "սանտիմետր (սմ)",
-          "factor": 0.01
-        }
-      ],
-      "min": 1,
-      "max": 300,
-      "step": 1,
-      "initialValue": 1,
-      "initialFrom": "m",
-      "initialTo": "cm",
-      "groupLabel": "Երկարություն",
-      "precision": 2
-    }
-  },
   "generator": {
     "intro": "Կիրառիր միավորների փոխարկման կանոնը և ստացիր ճիշտ արժեքը։",
     "templates": [

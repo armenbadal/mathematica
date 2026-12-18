@@ -212,6 +212,238 @@
           "caption": "Միևնույն թվերով փակագծերը փոխում են առաջին կատարվող գործողությունը և արդյունքը։",
           "svg": "<svg viewBox='0 0 520 150' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='18' y='18' width='232' height='112' rx='12' fill='#eef2ff' stroke='#4f46e5' stroke-width='2'/><text x='134' y='48' text-anchor='middle' font-size='17' font-weight='bold' fill='#312e81'>(6 + 4) · 3</text><text x='134' y='78' text-anchor='middle' font-size='14' fill='#4338ca'>նախ՝ 6 + 4 = 10</text><text x='134' y='108' text-anchor='middle' font-size='18' font-weight='bold' fill='#312e81'>10 · 3 = 30</text><rect x='270' y='18' width='232' height='112' rx='12' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='386' y='48' text-anchor='middle' font-size='17' font-weight='bold' fill='#9a3412'>6 + 4 · 3</text><text x='386' y='78' text-anchor='middle' font-size='14' fill='#c2410c'>նախ՝ 4 · 3 = 12</text><text x='386' y='108' text-anchor='middle' font-size='18' font-weight='bold' fill='#9a3412'>6 + 12 = 18</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "order-of-operations-builder",
+          "kind": "guided-experiment",
+          "goal": "Փորձով համոզվել, թե ինչպես են փակագծերն ու գործողությունների կարգը փոխում արտահայտության արժեքը։",
+          "instruction": "Փոխի՛ր գործողությունների նշանները և փակագծերի տիրույթը։ Փորձի՛ր 12, 8, 3, 15 թվերով ստանալ 45, 51, 4 և 75 արժեքները՝ համեմատելով փակագծերով և առանց փակագծերի դեպքերը։",
+          "conclusion": "Նույն թվերով և գործողություններով արտահայտությունը կարող է տարբեր արժեք ունենալ, եթե փոխվում է գործողությունների կատարման հերթականությունը։",
+          "guidingQuestion": "Ինչո՞ւ $(12 + 8) \\cdot 3 - 15$-ը տարբեր արժեք ունի, քան $12 + 8 \\cdot 3 - 15$-ը։",
+          "lab": {
+            "type": "order-of-operations",
+            "title": "Գործողությունների կարգի կոնստրուկտոր",
+            "missions": [
+              {
+                "id": "make-45-with-parentheses",
+                "prompt": "Ստացիր 45՝ նախ գումարելով փակագծերի մեջ, ապա բազմապատկելով և հանելով։",
+                "hint": "Փակագծերի մեջ 12 + 8 = 20-ն է։ Ապա բազմապատկիր 3-ով և հանիր 15։",
+                "checks": [
+                  {
+                    "type": "resultEquals",
+                    "target": 45
+                  },
+                  {
+                    "type": "hasParentheses",
+                    "value": true
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 0,
+                    "operator": "+"
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 1,
+                    "operator": "*"
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 2,
+                    "operator": "-"
+                  }
+                ]
+              },
+              {
+                "id": "make-51-without-parentheses",
+                "prompt": "Ստացիր 51՝ երկու բազմապատկումներից հանումով և առանց փակագծերի։",
+                "hint": "Բարձր կարգի գործողությունները կատարվում են առաջինը․ 12 · 8 = 96 և 3 · 15 = 45։ Ապա հանիր։",
+                "checks": [
+                  {
+                    "type": "resultEquals",
+                    "target": 51
+                  },
+                  {
+                    "type": "hasParentheses",
+                    "value": false
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 0,
+                    "operator": "*"
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 1,
+                    "operator": "-"
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 2,
+                    "operator": "*"
+                  }
+                ]
+              },
+              {
+                "id": "make-4-with-division",
+                "prompt": "Ստացիր 4՝ օգտագործելով փակագծեր, գումարում, բազմապատկում և վերջին բաժանում։",
+                "hint": "Նախ ստացիր 12 + 8 = 20, ապա 20 · 3 = 60, և վերջում՝ 60 : 15։",
+                "checks": [
+                  {
+                    "type": "resultEquals",
+                    "target": 4
+                  },
+                  {
+                    "type": "hasParentheses",
+                    "value": true
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 0,
+                    "operator": "+"
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 1,
+                    "operator": "*"
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 2,
+                    "operator": "/"
+                  }
+                ]
+              },
+              {
+                "id": "make-75-middle-parentheses",
+                "prompt": "Ստացիր 75՝ միջին երկու թվերի շուրջ փակագծերով։",
+                "hint": "Նախ հաշվիր 8 − 3 = 5, ապա 12 · 5 = 60, և գումարիր 15։",
+                "checks": [
+                  {
+                    "type": "resultEquals",
+                    "target": 75
+                  },
+                  {
+                    "type": "hasParentheses",
+                    "value": true
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 0,
+                    "operator": "*"
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 1,
+                    "operator": "-"
+                  },
+                  {
+                    "type": "operatorAt",
+                    "index": 2,
+                    "operator": "+"
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-45",
+                "label": "(12 + 8) · 3 − 15",
+                "values": [
+                  12,
+                  8,
+                  3,
+                  15
+                ],
+                "operators": [
+                  "+",
+                  "*",
+                  "-"
+                ],
+                "parentheses": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "id": "preset-51",
+                "label": "12 · 8 − 3 · 15",
+                "values": [
+                  12,
+                  8,
+                  3,
+                  15
+                ],
+                "operators": [
+                  "*",
+                  "-",
+                  "*"
+                ]
+              },
+              {
+                "id": "preset-4",
+                "label": "(12 + 8) · 3 : 15",
+                "values": [
+                  12,
+                  8,
+                  3,
+                  15
+                ],
+                "operators": [
+                  "+",
+                  "*",
+                  "/"
+                ],
+                "parentheses": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "id": "preset-75",
+                "label": "12 · (8 − 3) + 15",
+                "values": [
+                  12,
+                  8,
+                  3,
+                  15
+                ],
+                "operators": [
+                  "*",
+                  "-",
+                  "+"
+                ],
+                "parentheses": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "config": {
+              "numbers": [
+                12,
+                8,
+                3,
+                15
+              ],
+              "operations": [
+                "+",
+                "-",
+                "*",
+                "/"
+              ],
+              "initialOperators": [
+                "+",
+                "+",
+                "+"
+              ],
+              "initialParentheses": null,
+              "target": 45,
+              "unit": ""
+            }
+          }
+        }
       ]
     },
     {
@@ -278,12 +510,25 @@
           "type": "segment-model",
           "label": "Բաշխական օրենքը գումարի վրա՝ 5 · (6 + 4) = 5 · 6 + 5 · 4",
           "values": [
-            { "id": "part-a", "label": "5 · 6", "value": 30, "tone": "a" },
-            { "id": "part-b", "label": "5 · 4", "value": 20, "tone": "b" }
+            {
+              "id": "part-a",
+              "label": "5 · 6",
+              "value": 30,
+              "tone": "a"
+            },
+            {
+              "id": "part-b",
+              "label": "5 · 4",
+              "value": 20,
+              "tone": "b"
+            }
           ],
           "showTotal": true,
           "totalLabel": "Ընդհանուր արտադրյալը",
-          "highlights": ["part-a", "part-b"],
+          "highlights": [
+            "part-a",
+            "part-b"
+          ],
           "highlightNote": "30 + 20 = 50, որը հավասար է 5 · (6 + 4) = 5 · 10 = 50-ին։",
           "unit": "",
           "caption": "Երկու մասերի գումարը համընկնում է ամբողջ արտադրյալի հետ։"
@@ -414,12 +659,25 @@
           "type": "segment-model",
           "label": "6 · 5 + 6 · 4 = 6 · (5 + 4)",
           "values": [
-            { "id": "first", "label": "6 · 5", "value": 30, "tone": "a" },
-            { "id": "second", "label": "6 · 4", "value": 24, "tone": "b" }
+            {
+              "id": "first",
+              "label": "6 · 5",
+              "value": 30,
+              "tone": "a"
+            },
+            {
+              "id": "second",
+              "label": "6 · 4",
+              "value": 24,
+              "tone": "b"
+            }
           ],
           "showTotal": true,
           "totalLabel": "6 խմբում՝ 5 + 4 առարկա",
-          "highlights": ["first", "second"],
+          "highlights": [
+            "first",
+            "second"
+          ],
           "highlightNote": "30 + 24 = 54, իսկ խմբավորելով՝ 6 · (5 + 4) = 6 · 9 = 54։",
           "unit": "",
           "caption": "Երկու մասում նույն 6 արտադրիչն է, ուստի այն կարելի է դուրս բերել փակագծերից։"
@@ -427,98 +685,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "order-of-operations",
-    "title": "Գործողությունների կարգի կոնստրուկտոր",
-    "description": "Փոխիր գործողությունների նշանները և փակագծերի տիրույթը՝ ստանալով նպատակային արդյունքը։ Համեմատիր, թե ինչպես են փակագծերը փոխում արժեքը։",
-    "missions": [
-      {
-        "id": "make-45-with-parentheses",
-        "prompt": "Ստացիր 45՝ նախ գումարելով փակագծերի մեջ, ապա բազմապատկելով և հանելով։",
-        "hint": "Փակագծերի մեջ 12 + 8 = 20-ն է։ Ապա բազմապատկիր 3-ով և հանիր 15։",
-        "checks": [
-          { "type": "resultEquals", "target": 45 },
-          { "type": "hasParentheses", "value": true },
-          { "type": "operatorAt", "index": 0, "operator": "+" },
-          { "type": "operatorAt", "index": 1, "operator": "*" },
-          { "type": "operatorAt", "index": 2, "operator": "-" }
-        ]
-      },
-      {
-        "id": "make-51-without-parentheses",
-        "prompt": "Ստացիր 51՝ երկու բազմապատկումներից հանումով և առանց փակագծերի։",
-        "hint": "Բարձր կարգի գործողությունները կատարվում են առաջինը․ 12 · 8 = 96 և 3 · 15 = 45։ Ապա հանիր։",
-        "checks": [
-          { "type": "resultEquals", "target": 51 },
-          { "type": "hasParentheses", "value": false },
-          { "type": "operatorAt", "index": 0, "operator": "*" },
-          { "type": "operatorAt", "index": 1, "operator": "-" },
-          { "type": "operatorAt", "index": 2, "operator": "*" }
-        ]
-      },
-      {
-        "id": "make-4-with-division",
-        "prompt": "Ստացիր 4՝ օգտագործելով փակագծեր, գումարում, բազմապատկում և վերջին բաժանում։",
-        "hint": "Նախ ստացիր 12 + 8 = 20, ապա 20 · 3 = 60, և վերջում՝ 60 : 15։",
-        "checks": [
-          { "type": "resultEquals", "target": 4 },
-          { "type": "hasParentheses", "value": true },
-          { "type": "operatorAt", "index": 0, "operator": "+" },
-          { "type": "operatorAt", "index": 1, "operator": "*" },
-          { "type": "operatorAt", "index": 2, "operator": "/" }
-        ]
-      },
-      {
-        "id": "make-75-middle-parentheses",
-        "prompt": "Ստացիր 75՝ միջին երկու թվերի շուրջ փակագծերով։",
-        "hint": "Նախ հաշվիր 8 − 3 = 5, ապա 12 · 5 = 60, և գումարիր 15։",
-        "checks": [
-          { "type": "resultEquals", "target": 75 },
-          { "type": "hasParentheses", "value": true },
-          { "type": "operatorAt", "index": 0, "operator": "*" },
-          { "type": "operatorAt", "index": 1, "operator": "-" },
-          { "type": "operatorAt", "index": 2, "operator": "+" }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-45",
-        "label": "(12 + 8) · 3 − 15",
-        "values": [12, 8, 3, 15],
-        "operators": ["+", "*", "-"],
-        "parentheses": [0, 1]
-      },
-      {
-        "id": "preset-51",
-        "label": "12 · 8 − 3 · 15",
-        "values": [12, 8, 3, 15],
-        "operators": ["*", "-", "*"]
-      },
-      {
-        "id": "preset-4",
-        "label": "(12 + 8) · 3 : 15",
-        "values": [12, 8, 3, 15],
-        "operators": ["+", "*", "/"],
-        "parentheses": [0, 1]
-      },
-      {
-        "id": "preset-75",
-        "label": "12 · (8 − 3) + 15",
-        "values": [12, 8, 3, 15],
-        "operators": ["*", "-", "+"],
-        "parentheses": [1, 2]
-      }
-    ],
-    "config": {
-      "numbers": [12, 8, 3, 15],
-      "operations": ["+", "-", "*", "/"],
-      "initialOperators": ["+", "+", "+"],
-      "initialParentheses": null,
-      "target": 45,
-      "unit": ""
-    }
-  },
   "generator": {
     "templates": [
       {
@@ -526,16 +692,41 @@
         "label": "Նույն կարգի հանումները՝ ձախից աջ",
         "description": "Հաշվիր երկու հանում պարունակող արտահայտությունը։",
         "variables": {
-          "afterSecond": { "type": "int", "min": 1, "max": 40 },
-          "secondSub": { "type": "int", "min": 2, "max": 30 },
-          "afterFirst": { "type": "derived", "expression": "{{afterSecond}} + {{secondSub}}" },
-          "firstSub": { "type": "int", "min": 2, "max": 30 },
-          "start": { "type": "derived", "expression": "{{afterFirst}} + {{firstSub}}" },
-          "result": { "type": "derived", "expression": "{{start}} - {{firstSub}} - {{secondSub}}" }
+          "afterSecond": {
+            "type": "int",
+            "min": 1,
+            "max": 40
+          },
+          "secondSub": {
+            "type": "int",
+            "min": 2,
+            "max": 30
+          },
+          "afterFirst": {
+            "type": "derived",
+            "expression": "{{afterSecond}} + {{secondSub}}"
+          },
+          "firstSub": {
+            "type": "int",
+            "min": 2,
+            "max": 30
+          },
+          "start": {
+            "type": "derived",
+            "expression": "{{afterFirst}} + {{firstSub}}"
+          },
+          "result": {
+            "type": "derived",
+            "expression": "{{start}} - {{firstSub}} - {{secondSub}}"
+          }
         },
         "constraints": {
-          "integer": ["{{result}}"],
-          "positive": ["{{result}}"],
+          "integer": [
+            "{{result}}"
+          ],
+          "positive": [
+            "{{result}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Հաշվի՛ր {{start}} − {{firstSub}} − {{secondSub}} արտահայտության արժեքը։",
@@ -556,15 +747,37 @@
         "label": "Բազմապատկումը՝ գումարումից առաջ",
         "description": "Հաշվիր գումարում և բազմապատկում պարունակող արտահայտության արժեքը՝ պահպանելով կարգը։",
         "variables": {
-          "base": { "type": "int", "min": 3, "max": 90 },
-          "x": { "type": "int", "min": 2, "max": 12 },
-          "y": { "type": "int", "min": 2, "max": 9 },
-          "prod": { "type": "derived", "expression": "{{x}} * {{y}}" },
-          "totalVal": { "type": "derived", "expression": "{{base}} + {{x}} * {{y}}" }
+          "base": {
+            "type": "int",
+            "min": 3,
+            "max": 90
+          },
+          "x": {
+            "type": "int",
+            "min": 2,
+            "max": 12
+          },
+          "y": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "prod": {
+            "type": "derived",
+            "expression": "{{x}} * {{y}}"
+          },
+          "totalVal": {
+            "type": "derived",
+            "expression": "{{base}} + {{x}} * {{y}}"
+          }
         },
         "constraints": {
-          "integer": ["{{totalVal}}"],
-          "positive": ["{{totalVal}}"],
+          "integer": [
+            "{{totalVal}}"
+          ],
+          "positive": [
+            "{{totalVal}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Հաշվի՛ր {{base}} + {{x}} · {{y}} արտահայտության արժեքը։",
@@ -584,16 +797,41 @@
         "label": "Բաժանումը՝ հանումից առաջ",
         "description": "Հաշվիր արտահայտություն, որտեղ բաժանումը կատարվում է առաջինը։",
         "variables": {
-          "quotient": { "type": "int", "min": 2, "max": 12 },
-          "divisor": { "type": "int", "min": 2, "max": 9 },
-          "dividend": { "type": "derived", "expression": "{{divisor}} * {{quotient}}" },
-          "remainder": { "type": "int", "min": 1, "max": 60 },
-          "base": { "type": "derived", "expression": "{{quotient}} + {{remainder}}" },
-          "result": { "type": "derived", "expression": "{{base}} - {{dividend}} / {{divisor}}" }
+          "quotient": {
+            "type": "int",
+            "min": 2,
+            "max": 12
+          },
+          "divisor": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "dividend": {
+            "type": "derived",
+            "expression": "{{divisor}} * {{quotient}}"
+          },
+          "remainder": {
+            "type": "int",
+            "min": 1,
+            "max": 60
+          },
+          "base": {
+            "type": "derived",
+            "expression": "{{quotient}} + {{remainder}}"
+          },
+          "result": {
+            "type": "derived",
+            "expression": "{{base}} - {{dividend}} / {{divisor}}"
+          }
         },
         "constraints": {
-          "integer": ["{{result}}"],
-          "positive": ["{{result}}"],
+          "integer": [
+            "{{result}}"
+          ],
+          "positive": [
+            "{{result}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Հաշվի՛ր {{base}} − {{dividend}} : {{divisor}} արտահայտության արժեքը։",
@@ -613,15 +851,37 @@
         "label": "Փակագծերի ներսը՝ առաջինը",
         "description": "Հաշվիր (a + b) · k արտահայտության արժեքը։",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 20 },
-          "b": { "type": "int", "min": 1, "max": 20 },
-          "k": { "type": "int", "min": 2, "max": 9 },
-          "sumInside": { "type": "derived", "expression": "{{a}} + {{b}}" },
-          "result": { "type": "derived", "expression": "{{sumInside}} * {{k}}" }
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 20
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 20
+          },
+          "k": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "sumInside": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          },
+          "result": {
+            "type": "derived",
+            "expression": "{{sumInside}} * {{k}}"
+          }
         },
         "constraints": {
-          "integer": ["{{result}}"],
-          "positive": ["{{result}}"],
+          "integer": [
+            "{{result}}"
+          ],
+          "positive": [
+            "{{result}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Հաշվի՛ր ({{a}} + {{b}}) · {{k}} արտահայտության արժեքը։",
@@ -641,18 +901,51 @@
         "label": "Փակագծեր, բազմապատկում, հանում",
         "description": "Հաշվիր երեք քայլանոց արտահայտությունը՝ պահպանելով կարգը։",
         "variables": {
-          "a": { "type": "int", "min": 5, "max": 20 },
-          "b": { "type": "int", "min": 5, "max": 20 },
-          "k": { "type": "int", "min": 3, "max": 9 },
-          "sumInside": { "type": "derived", "expression": "{{a}} + {{b}}" },
-          "product": { "type": "derived", "expression": "{{sumInside}} * {{k}}" },
-          "finalVal": { "type": "int", "min": 1, "max": 25 },
-          "subtractPart": { "type": "derived", "expression": "{{product}} - {{finalVal}}" },
-          "result": { "type": "derived", "expression": "{{product}} - {{subtractPart}}" }
+          "a": {
+            "type": "int",
+            "min": 5,
+            "max": 20
+          },
+          "b": {
+            "type": "int",
+            "min": 5,
+            "max": 20
+          },
+          "k": {
+            "type": "int",
+            "min": 3,
+            "max": 9
+          },
+          "sumInside": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          },
+          "product": {
+            "type": "derived",
+            "expression": "{{sumInside}} * {{k}}"
+          },
+          "finalVal": {
+            "type": "int",
+            "min": 1,
+            "max": 25
+          },
+          "subtractPart": {
+            "type": "derived",
+            "expression": "{{product}} - {{finalVal}}"
+          },
+          "result": {
+            "type": "derived",
+            "expression": "{{product}} - {{subtractPart}}"
+          }
         },
         "constraints": {
-          "integer": ["{{result}}"],
-          "positive": ["{{result}}", "{{subtractPart}}"],
+          "integer": [
+            "{{result}}"
+          ],
+          "positive": [
+            "{{result}}",
+            "{{subtractPart}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Հաշվի՛ր ({{a}} + {{b}}) · {{k}} − {{subtractPart}} արտահայտության արժեքը։",
@@ -673,17 +966,45 @@
         "label": "Բաշխական օրենքը գումարի վրա",
         "description": "Հաշվիր a · (b + c)՝ ստուգելով բաշխական եղանակով։",
         "variables": {
-          "factor": { "type": "int", "min": 2, "max": 9 },
-          "addendB": { "type": "int", "min": 2, "max": 20 },
-          "addendC": { "type": "int", "min": 2, "max": 20 },
-          "sumInside": { "type": "derived", "expression": "{{addendB}} + {{addendC}}" },
-          "firstProduct": { "type": "derived", "expression": "{{factor}} * {{addendB}}" },
-          "secondProduct": { "type": "derived", "expression": "{{factor}} * {{addendC}}" },
-          "result": { "type": "derived", "expression": "{{firstProduct}} + {{secondProduct}}" }
+          "factor": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "addendB": {
+            "type": "int",
+            "min": 2,
+            "max": 20
+          },
+          "addendC": {
+            "type": "int",
+            "min": 2,
+            "max": 20
+          },
+          "sumInside": {
+            "type": "derived",
+            "expression": "{{addendB}} + {{addendC}}"
+          },
+          "firstProduct": {
+            "type": "derived",
+            "expression": "{{factor}} * {{addendB}}"
+          },
+          "secondProduct": {
+            "type": "derived",
+            "expression": "{{factor}} * {{addendC}}"
+          },
+          "result": {
+            "type": "derived",
+            "expression": "{{firstProduct}} + {{secondProduct}}"
+          }
         },
         "constraints": {
-          "integer": ["{{result}}"],
-          "positive": ["{{result}}"],
+          "integer": [
+            "{{result}}"
+          ],
+          "positive": [
+            "{{result}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Հաշվի՛ր {{factor}} · ({{addendB}} + {{addendC}}) արտահայտության արժեքը։",
@@ -704,17 +1025,45 @@
         "label": "Բաշխական օրենքը տարբերության վրա",
         "description": "Հաշվիր a · (b − c)՝ ստուգելով բաշխական եղանակով։",
         "variables": {
-          "factor": { "type": "int", "min": 2, "max": 9 },
-          "difference": { "type": "int", "min": 1, "max": 20 },
-          "subtrahend": { "type": "int", "min": 1, "max": 20 },
-          "minuend": { "type": "derived", "expression": "{{difference}} + {{subtrahend}}" },
-          "firstProduct": { "type": "derived", "expression": "{{factor}} * {{minuend}}" },
-          "secondProduct": { "type": "derived", "expression": "{{factor}} * {{subtrahend}}" },
-          "result": { "type": "derived", "expression": "{{firstProduct}} - {{secondProduct}}" }
+          "factor": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "difference": {
+            "type": "int",
+            "min": 1,
+            "max": 20
+          },
+          "subtrahend": {
+            "type": "int",
+            "min": 1,
+            "max": 20
+          },
+          "minuend": {
+            "type": "derived",
+            "expression": "{{difference}} + {{subtrahend}}"
+          },
+          "firstProduct": {
+            "type": "derived",
+            "expression": "{{factor}} * {{minuend}}"
+          },
+          "secondProduct": {
+            "type": "derived",
+            "expression": "{{factor}} * {{subtrahend}}"
+          },
+          "result": {
+            "type": "derived",
+            "expression": "{{firstProduct}} - {{secondProduct}}"
+          }
         },
         "constraints": {
-          "integer": ["{{result}}"],
-          "positive": ["{{result}}"],
+          "integer": [
+            "{{result}}"
+          ],
+          "positive": [
+            "{{result}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Հաշվի՛ր {{factor}} · ({{minuend}} − {{subtrahend}}) արտահայտության արժեքը։",
@@ -736,12 +1085,26 @@
         "description": "Գրիր նույն արտադրիչն ունեցող երկու արտադրյալների գումարը փակագծերով։",
         "kind": "choice",
         "variables": {
-          "factor": { "type": "int", "min": 3, "max": 9 },
-          "b": { "type": "int", "min": 2, "max": 9 },
-          "c": { "type": "int", "min": 2, "max": 8 }
+          "factor": {
+            "type": "int",
+            "min": 3,
+            "max": 9
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "c": {
+            "type": "int",
+            "min": 2,
+            "max": 8
+          }
         },
         "constraints": {
-          "positive": ["{{factor}} - {{c}}"],
+          "positive": [
+            "{{factor}} - {{c}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Ո՞ր արտահայտությունն է համարժեք {{factor}} · {{b}} + {{factor}} · {{c}}-ին՝ ընդհանուր արտադրիչը փակագծերից դուրս բերելով։",
@@ -779,16 +1142,48 @@
         "label": "Կիրառական խնդիր՝ գնումներ",
         "description": "Գտիր տետրերի և գրիչի ընդհանուր գինը։",
         "variables": {
-          "name": { "type": "pick", "values": ["Անին", "Արամը", "Մարին", "Տիգրանը"] },
-          "notebooks": { "type": "int", "min": 2, "max": 9 },
-          "notebookPrice": { "type": "int", "min": 50, "max": 300, "step": 10 },
-          "penPrice": { "type": "int", "min": 100, "max": 800, "step": 50 },
-          "notebookTotal": { "type": "derived", "expression": "{{notebooks}} * {{notebookPrice}}" },
-          "totalVal": { "type": "derived", "expression": "{{notebookTotal}} + {{penPrice}}" }
+          "name": {
+            "type": "pick",
+            "values": [
+              "Անին",
+              "Արամը",
+              "Մարին",
+              "Տիգրանը"
+            ]
+          },
+          "notebooks": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "notebookPrice": {
+            "type": "int",
+            "min": 50,
+            "max": 300,
+            "step": 10
+          },
+          "penPrice": {
+            "type": "int",
+            "min": 100,
+            "max": 800,
+            "step": 50
+          },
+          "notebookTotal": {
+            "type": "derived",
+            "expression": "{{notebooks}} * {{notebookPrice}}"
+          },
+          "totalVal": {
+            "type": "derived",
+            "expression": "{{notebookTotal}} + {{penPrice}}"
+          }
         },
         "constraints": {
-          "integer": ["{{totalVal}}"],
-          "positive": ["{{totalVal}}"],
+          "integer": [
+            "{{totalVal}}"
+          ],
+          "positive": [
+            "{{totalVal}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "{{name}} գնեց {{notebooks}} տետր՝ յուրաքանչյուրը {{notebookPrice}} դրամով, և մեկ գրիչ՝ {{penPrice}} դրամով։ Որքա՞ն վճարեց նա ընդհանուր։",
@@ -810,13 +1205,37 @@
         "label": "Ինչո՞ւ են փակագծերը փոխում արժեքը",
         "description": "Համեմատիր երկու արտահայտությունները և բացատրիր տարբերությունը։",
         "variables": {
-          "a": { "type": "int", "min": 2, "max": 20 },
-          "b": { "type": "int", "min": 2, "max": 20 },
-          "k": { "type": "int", "min": 2, "max": 9 },
-          "sumInside": { "type": "derived", "expression": "{{a}} + {{b}}" },
-          "prod": { "type": "derived", "expression": "{{b}} * {{k}}" },
-          "withParen": { "type": "derived", "expression": "{{sumInside}} * {{k}}" },
-          "withoutParen": { "type": "derived", "expression": "{{a}} + {{prod}}" }
+          "a": {
+            "type": "int",
+            "min": 2,
+            "max": 20
+          },
+          "b": {
+            "type": "int",
+            "min": 2,
+            "max": 20
+          },
+          "k": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "sumInside": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          },
+          "prod": {
+            "type": "derived",
+            "expression": "{{b}} * {{k}}"
+          },
+          "withParen": {
+            "type": "derived",
+            "expression": "{{sumInside}} * {{k}}"
+          },
+          "withoutParen": {
+            "type": "derived",
+            "expression": "{{a}} + {{prod}}"
+          }
         },
         "prompt": "Համեմատիր ({{a}} + {{b}}) · {{k}} = {{withParen}} և {{a}} + {{b}} · {{k}} = {{withoutParen}} արտահայտությունները։ Ինչո՞ւ են դրանց արժեքները տարբեր։",
         "choices": [
@@ -855,14 +1274,46 @@
         "label": "Գտիր սխալը լուծման մեջ",
         "description": "Բացահայտիր սխալ հերթականությամբ կատարված լուծման սխալը։",
         "variables": {
-          "name": { "type": "pick", "values": ["Անին", "Արամը", "Մարին", "Տիգրանը"] },
-          "firstFactor": { "type": "int", "min": 2, "max": 9 },
-          "secondFactor": { "type": "int", "min": 2, "max": 9 },
-          "prod": { "type": "derived", "expression": "{{firstFactor}} * {{secondFactor}}" },
-          "correctResult": { "type": "int", "min": 2, "max": 40 },
-          "base": { "type": "derived", "expression": "{{prod}} + {{correctResult}}" },
-          "wrongFirst": { "type": "derived", "expression": "{{base}} - {{firstFactor}}" },
-          "wrongResult": { "type": "derived", "expression": "{{wrongFirst}} * {{secondFactor}}" }
+          "name": {
+            "type": "pick",
+            "values": [
+              "Անին",
+              "Արամը",
+              "Մարին",
+              "Տիգրանը"
+            ]
+          },
+          "firstFactor": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "secondFactor": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "prod": {
+            "type": "derived",
+            "expression": "{{firstFactor}} * {{secondFactor}}"
+          },
+          "correctResult": {
+            "type": "int",
+            "min": 2,
+            "max": 40
+          },
+          "base": {
+            "type": "derived",
+            "expression": "{{prod}} + {{correctResult}}"
+          },
+          "wrongFirst": {
+            "type": "derived",
+            "expression": "{{base}} - {{firstFactor}}"
+          },
+          "wrongResult": {
+            "type": "derived",
+            "expression": "{{wrongFirst}} * {{secondFactor}}"
+          }
         },
         "prompt": "{{name}} հաշվեց այսպես՝ {{base}} − {{firstFactor}} · {{secondFactor}} = {{wrongFirst}} · {{secondFactor}} = {{wrongResult}}։ Որտե՞ղ է նրա սխալը։",
         "choices": [
@@ -901,13 +1352,37 @@
         "label": "Ճանաչիր սխալ բաշխական հավասարությունը",
         "description": "Ընտրիր այն հավասարությունը, որը սխալ է։",
         "variables": {
-          "factor": { "type": "int", "min": 2, "max": 9 },
-          "addendB": { "type": "int", "min": 2, "max": 20 },
-          "addendC": { "type": "int", "min": 2, "max": 20 },
-          "firstProduct": { "type": "derived", "expression": "{{factor}} * {{addendB}}" },
-          "secondProduct": { "type": "derived", "expression": "{{factor}} * {{addendC}}" },
-          "result": { "type": "derived", "expression": "{{factor}} * ({{addendB}} + {{addendC}})" },
-          "wrongSum": { "type": "derived", "expression": "{{firstProduct}} + {{addendC}}" }
+          "factor": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "addendB": {
+            "type": "int",
+            "min": 2,
+            "max": 20
+          },
+          "addendC": {
+            "type": "int",
+            "min": 2,
+            "max": 20
+          },
+          "firstProduct": {
+            "type": "derived",
+            "expression": "{{factor}} * {{addendB}}"
+          },
+          "secondProduct": {
+            "type": "derived",
+            "expression": "{{factor}} * {{addendC}}"
+          },
+          "result": {
+            "type": "derived",
+            "expression": "{{factor}} * ({{addendB}} + {{addendC}})"
+          },
+          "wrongSum": {
+            "type": "derived",
+            "expression": "{{firstProduct}} + {{addendC}}"
+          }
         },
         "prompt": "Ո՞ր հավասարությունն է սխալ։",
         "choices": [

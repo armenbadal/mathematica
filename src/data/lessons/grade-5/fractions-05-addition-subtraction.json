@@ -226,6 +226,177 @@
           "caption": "Երկու շերտն էլ բաժանված են 12 հավասար մասի։ $\\frac{2}{3}$-ը դառնում է 8 մաս, $\\frac{1}{4}$-ը՝ 3 մաս, իսկ միասին՝ 11 մաս։",
           "svg": "<svg viewBox='0 0 470 160' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><text x='85' y='16' font-size='14' fill='#475569'>2/3 = 8/12</text><text x='85' y='76' font-size='14' fill='#475569'>1/4 = 3/12</text><g stroke='#334155' stroke-width='1.2'><rect x='85' y='24' width='30' height='36' fill='#4f46e5'/><rect x='115' y='24' width='30' height='36' fill='#4f46e5'/><rect x='145' y='24' width='30' height='36' fill='#4f46e5'/><rect x='175' y='24' width='30' height='36' fill='#4f46e5'/><rect x='205' y='24' width='30' height='36' fill='#4f46e5'/><rect x='235' y='24' width='30' height='36' fill='#4f46e5'/><rect x='265' y='24' width='30' height='36' fill='#4f46e5'/><rect x='295' y='24' width='30' height='36' fill='#4f46e5'/><rect x='325' y='24' width='30' height='36' fill='#f1f5f9'/><rect x='355' y='24' width='30' height='36' fill='#f1f5f9'/><rect x='385' y='24' width='30' height='36' fill='#f1f5f9'/><rect x='415' y='24' width='30' height='36' fill='#f1f5f9'/><rect x='85' y='84' width='30' height='36' fill='#a855f7'/><rect x='115' y='84' width='30' height='36' fill='#a855f7'/><rect x='145' y='84' width='30' height='36' fill='#a855f7'/><rect x='175' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='205' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='235' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='265' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='295' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='325' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='355' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='385' y='84' width='30' height='36' fill='#f1f5f9'/><rect x='415' y='84' width='30' height='36' fill='#f1f5f9'/></g><text x='235' y='145' text-anchor='middle' font-size='15' fill='#475569'>8/12 + 3/12 = 11/12</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "fraction-operations-lab",
+          "kind": "exploration",
+          "goal": "Տեսնել, թե ինչպես են գումարվում ու հանվում կոտորակները և ինչպես է գտնվում ընդհանուր հայտարարը։",
+          "instruction": "Կառուցի՛ր երկու կոտորակ, ընտրի՛ր գումարում կամ հանում և հետևի՛ր ընդհանուր հայտարարին ու պատասխանի կրճատմանը։ Փորձի՛ր $\\frac{2}{6}+\\frac{3}{6}$, $\\frac{5}{8}-\\frac{2}{8}$ և $\\frac{1}{2}+\\frac{1}{4}$ արտահայտությունները։",
+          "conclusion": "Նույն հայտարարով կոտորակները գումարելիս կամ հանելիս գործողությունը կատարվում է միայն համարիչներով, իսկ տարբեր հայտարարների դեպքում նախ պետք է ընդհանուր հայտարար գտնել։",
+          "guidingQuestion": "Ինչո՞ւ $\\frac{1}{2}+\\frac{1}{4}$-ը չի կարելի հաշվել՝ ստանալով $\\frac{2}{6}$։",
+          "lab": {
+            "type": "fraction-operations",
+            "title": "Կոտորակների գումարում և հանում",
+            "missions": [
+              {
+                "id": "add-sixths",
+                "prompt": "Կառուցի՛ր $\\frac{2}{6}+\\frac{3}{6}$ արտահայտությունը և ստացի՛ր պատասխանը։",
+                "hint": "Հայտարարները նույնն են․ գումարի՛ր միայն համարիչները։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 6
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 2,
+                    "target": 3
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 3,
+                    "target": 6
+                  },
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 5,
+                    "denominator": 6
+                  }
+                ]
+              },
+              {
+                "id": "subtract-eighths",
+                "prompt": "Կառուցի՛ր $\\frac{5}{8}-\\frac{2}{8}$ արտահայտությունը և ստացի՛ր պատասխանը։",
+                "hint": "Ընտրի՛ր հանում և հանի՛ր համարիչները։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 5
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 8
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 2,
+                    "target": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 3,
+                    "target": 8
+                  },
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 3,
+                    "denominator": 8
+                  }
+                ]
+              },
+              {
+                "id": "add-halves-quarters",
+                "prompt": "Կառուցի՛ր $\\frac{1}{2}+\\frac{1}{4}$ արտահայտությունը և ստացի՛ր պատասխանը։",
+                "hint": "1/2-ը նույնն է, ինչ 2/4-ը։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 1
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 2,
+                    "target": 1
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 3,
+                    "target": 4
+                  },
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 3,
+                    "denominator": 4
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-add-sixths",
+                "label": "2/6 + 3/6",
+                "values": [
+                  2,
+                  6,
+                  3,
+                  6
+                ]
+              },
+              {
+                "id": "preset-subtract-eighths",
+                "label": "5/8 − 2/8",
+                "values": [
+                  5,
+                  8,
+                  2,
+                  8
+                ]
+              },
+              {
+                "id": "preset-add-quarters",
+                "label": "1/2 + 1/4",
+                "values": [
+                  1,
+                  2,
+                  1,
+                  4
+                ]
+              },
+              {
+                "id": "preset-subtract-sixths",
+                "label": "2/3 − 1/6",
+                "values": [
+                  2,
+                  3,
+                  1,
+                  6
+                ]
+              },
+              {
+                "id": "preset-add-sixths-different",
+                "label": "1/3 + 1/6",
+                "values": [
+                  1,
+                  3,
+                  1,
+                  6
+                ]
+              }
+            ],
+            "config": {
+              "maxDenominator": 12,
+              "initialFirstNumerator": 1,
+              "initialFirstDenominator": 2,
+              "initialSecondNumerator": 1,
+              "initialSecondDenominator": 4
+            }
+          }
+        }
       ]
     },
     {
@@ -295,63 +466,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "fraction-operations",
-    "title": "Կոտորակների գումարման և հանման լաբորատորիա",
-    "description": "Կառուցի՛ր երկու կոտորակ, ընտրի՛ր գումարում կամ հանում և տե՛ս ընդհանուր հայտարարն ու կրճատված պատասխանը։",
-    "missions": [
-      {
-        "id": "add-sixths",
-        "prompt": "Կառուցի՛ր $\\frac{2}{6}+\\frac{3}{6}$ արտահայտությունը և ստացի՛ր պատասխանը։",
-        "hint": "Հայտարարները նույնն են․ գումարի՛ր միայն համարիչները։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 2 },
-          { "type": "valueEquals", "index": 1, "target": 6 },
-          { "type": "valueEquals", "index": 2, "target": 3 },
-          { "type": "valueEquals", "index": 3, "target": 6 },
-          { "type": "fractionEquals", "numerator": 5, "denominator": 6 }
-        ]
-      },
-      {
-        "id": "subtract-eighths",
-        "prompt": "Կառուցի՛ր $\\frac{5}{8}-\\frac{2}{8}$ արտահայտությունը և ստացի՛ր պատասխանը։",
-        "hint": "Ընտրի՛ր հանում և հանի՛ր համարիչները։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 5 },
-          { "type": "valueEquals", "index": 1, "target": 8 },
-          { "type": "valueEquals", "index": 2, "target": 2 },
-          { "type": "valueEquals", "index": 3, "target": 8 },
-          { "type": "fractionEquals", "numerator": 3, "denominator": 8 }
-        ]
-      },
-      {
-        "id": "add-halves-quarters",
-        "prompt": "Կառուցի՛ր $\\frac{1}{2}+\\frac{1}{4}$ արտահայտությունը և ստացի՛ր պատասխանը։",
-        "hint": "1/2-ը նույնն է, ինչ 2/4-ը։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 1 },
-          { "type": "valueEquals", "index": 1, "target": 2 },
-          { "type": "valueEquals", "index": 2, "target": 1 },
-          { "type": "valueEquals", "index": 3, "target": 4 },
-          { "type": "fractionEquals", "numerator": 3, "denominator": 4 }
-        ]
-      }
-    ],
-    "presets": [
-      { "id": "preset-add-sixths", "label": "2/6 + 3/6", "values": [2, 6, 3, 6] },
-      { "id": "preset-subtract-eighths", "label": "5/8 − 2/8", "values": [5, 8, 2, 8] },
-      { "id": "preset-add-quarters", "label": "1/2 + 1/4", "values": [1, 2, 1, 4] },
-      { "id": "preset-subtract-sixths", "label": "2/3 − 1/6", "values": [2, 3, 1, 6] },
-      { "id": "preset-add-sixths-different", "label": "1/3 + 1/6", "values": [1, 3, 1, 6] }
-    ],
-    "config": {
-      "maxDenominator": 12,
-      "initialFirstNumerator": 1,
-      "initialFirstDenominator": 2,
-      "initialSecondNumerator": 1,
-      "initialSecondDenominator": 4
-    }
-  },
   "generator": {
     "intro": "Սկսի՛ր հավասար հայտարարներից, հետո անցի՛ր ընդհանուր հայտարարի և պատասխանի կրճատմանը։",
     "templates": [
@@ -360,13 +474,33 @@
         "label": "Նույն հայտարարով գումարում",
         "description": "Գումարի՛ր նույն հայտարարով կոտորակները։",
         "variables": {
-          "d": { "type": "pick", "values": [5, 7, 11] },
-          "a": { "type": "int", "min": 1, "max": 9 },
-          "b": { "type": "int", "min": 1, "max": 9 },
-          "sum": { "type": "derived", "expression": "{{a}} + {{b}}" }
+          "d": {
+            "type": "pick",
+            "values": [
+              5,
+              7,
+              11
+            ]
+          },
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          }
         },
         "constraints": {
-          "positive": ["{{d}} - {{sum}}"],
+          "positive": [
+            "{{d}} - {{sum}}"
+          ],
           "maxAttempts": 200
         },
         "prompt": "Հաշվի՛ր՝ $\\frac{{{a}}}{{{d}}} + \\frac{{{b}}}{{{d}}}$։",
@@ -387,13 +521,34 @@
         "label": "Նույն հայտարարով հանում",
         "description": "Հանի՛ր նույն հայտարարով կոտորակները։",
         "variables": {
-          "d": { "type": "pick", "values": [5, 7, 11] },
-          "a": { "type": "int", "min": 2, "max": 10 },
-          "b": { "type": "int", "min": 1, "max": 9 },
-          "diff": { "type": "derived", "expression": "{{a}} - {{b}}" }
+          "d": {
+            "type": "pick",
+            "values": [
+              5,
+              7,
+              11
+            ]
+          },
+          "a": {
+            "type": "int",
+            "min": 2,
+            "max": 10
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "diff": {
+            "type": "derived",
+            "expression": "{{a}} - {{b}}"
+          }
         },
         "constraints": {
-          "positive": ["{{a}} - {{b}}", "{{d}} - {{a}}"],
+          "positive": [
+            "{{a}} - {{b}}",
+            "{{d}} - {{a}}"
+          ],
           "maxAttempts": 200
         },
         "prompt": "Հաշվի՛ր՝ $\\frac{{{a}}}{{{d}}} - \\frac{{{b}}}{{{d}}}$։",
@@ -415,14 +570,35 @@
         "description": "Գումարի՛ր տարբեր հայտարարով կոտորակները՝ ընտրելով ճիշտ ընդհանուր հայտարարը։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 5 },
-          "b": { "type": "int", "min": 1, "max": 11 },
-          "scaled": { "type": "derived", "expression": "{{a}} * 2" },
-          "num": { "type": "derived", "expression": "{{scaled}} + {{b}}" },
-          "sumAB": { "type": "derived", "expression": "{{a}} + {{b}}" }
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 5
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 11
+          },
+          "scaled": {
+            "type": "derived",
+            "expression": "{{a}} * 2"
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{scaled}} + {{b}}"
+          },
+          "sumAB": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          }
         },
         "constraints": {
-          "positive": ["{{num}} % 2", "{{num}} % 3", "12 - {{num}}"],
+          "positive": [
+            "{{num}} % 2",
+            "{{num}} % 3",
+            "12 - {{num}}"
+          ],
           "maxAttempts": 400
         },
         "prompt": "Հաշվի՛ր՝ $\\frac{{{a}}}{6} + \\frac{{{b}}}{12}$։",
@@ -462,10 +638,24 @@
         "description": "Հանի՛ր տարբեր հայտարարով կոտորակները՝ ընտրելով ճիշտ ընդհանուր հայտարարը։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 5 },
-          "b": { "type": "int", "min": 1, "max": 11 },
-          "scaled": { "type": "derived", "expression": "{{a}} * 2" },
-          "num": { "type": "derived", "expression": "{{scaled}} - {{b}}" }
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 5
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 11
+          },
+          "scaled": {
+            "type": "derived",
+            "expression": "{{a}} * 2"
+          },
+          "num": {
+            "type": "derived",
+            "expression": "{{scaled}} - {{b}}"
+          }
         },
         "constraints": {
           "positive": [
@@ -513,14 +703,38 @@
         "label": "Պատասխանի կրճատում",
         "description": "Կրճատի՛ր կոտորակը՝ համարիչն ու հայտարարը բաժանելով ընդհանուր բաժանարարի։",
         "variables": {
-          "den": { "type": "pick", "values": [2, 3, 5, 7] },
-          "num": { "type": "int", "min": 1, "max": 6 },
-          "k": { "type": "int", "min": 2, "max": 4 },
-          "bigNum": { "type": "derived", "expression": "{{num}} * {{k}}" },
-          "bigDen": { "type": "derived", "expression": "{{den}} * {{k}}" }
+          "den": {
+            "type": "pick",
+            "values": [
+              2,
+              3,
+              5,
+              7
+            ]
+          },
+          "num": {
+            "type": "int",
+            "min": 1,
+            "max": 6
+          },
+          "k": {
+            "type": "int",
+            "min": 2,
+            "max": 4
+          },
+          "bigNum": {
+            "type": "derived",
+            "expression": "{{num}} * {{k}}"
+          },
+          "bigDen": {
+            "type": "derived",
+            "expression": "{{den}} * {{k}}"
+          }
         },
         "constraints": {
-          "positive": ["{{den}} - {{num}}"],
+          "positive": [
+            "{{den}} - {{num}}"
+          ],
           "maxAttempts": 200
         },
         "prompt": "Կրճատի՛ր $\\frac{{{bigNum}}}{{{bigDen}}}$ կոտորակը։",
@@ -541,12 +755,25 @@
         "label": "Խնդիր կոտորակներով",
         "description": "Լուծի՛ր գումարման պարզ խնդիր նույն հայտարարով կոտորակներով։",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 5 },
-          "b": { "type": "int", "min": 1, "max": 5 },
-          "sum": { "type": "derived", "expression": "{{a}} + {{b}}" }
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 5
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 5
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          }
         },
         "constraints": {
-          "positive": ["7 - {{sum}}"],
+          "positive": [
+            "7 - {{sum}}"
+          ],
           "maxAttempts": 200
         },
         "prompt": "Անին կարդաց գրքի $\\frac{{{a}}}{7}$-ը, իսկ Արմանը՝ $\\frac{{{b}}}{7}$-ը։ Գրքի ո՞ր մասը կարդացին նրանք միասին։",

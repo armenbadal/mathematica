@@ -1,6 +1,6 @@
 import type { EqualizerLab, LabPreset } from '../../types/schema';
 import { el } from '../dom';
-import { createMissionController } from './missionController';
+import { createMissionController, type LabRenderOptions } from './missionController';
 import {
   clamp,
   createPresetBar,
@@ -10,13 +10,13 @@ import {
   randomStepValue,
 } from './shared';
 
-export function renderEqualizer(lab: EqualizerLab): HTMLElement {
+export function renderEqualizer(lab: EqualizerLab, options?: LabRenderOptions): HTMLElement {
   const { config } = lab;
   const step = config.step ?? 1;
   const initialA = clamp(config.initial[0], config.min, config.max);
   const initialB = clamp(config.initial[1], config.min, config.max);
   const wrap = el('div', 'lab');
-  const missionCtrl = createMissionController(lab.missions);
+  const missionCtrl = createMissionController(lab.missions, options);
   if (missionCtrl.element) {
     wrap.append(missionCtrl.element);
   }

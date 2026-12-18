@@ -78,8 +78,18 @@
           "type": "segment-model",
           "label": "Մաս-ամբողջ մոդել",
           "values": [
-            { "id": "part-1", "label": "Մաս 1", "value": 14, "tone": "a" },
-            { "id": "part-2", "label": "Մաս 2", "value": 9, "tone": "b" }
+            {
+              "id": "part-1",
+              "label": "Մաս 1",
+              "value": 14,
+              "tone": "a"
+            },
+            {
+              "id": "part-2",
+              "label": "Մաս 2",
+              "value": 9,
+              "tone": "b"
+            }
           ],
           "showTotal": true,
           "totalLabel": "Ամբողջը",
@@ -148,6 +158,114 @@
           "ariaLabel": "Հավասարեցում. 20-ից 3 միավոր տեղափոխելով 14-ին՝ երկու քանակներն էլ դառնում են 17",
           "caption": "20-ից 3 միավոր տեղափոխելով 14-ին՝ երկուսն էլ դառնում են 17։",
           "svg": "<svg class='diagram' viewBox='0 0 660 250' role='img'><text x='50' y='28' class='svg-caption'>Մինչև</text><rect x='50' y='50' width='200' height='42' rx='10' class='svg-part-a'/><rect x='190' y='50' width='60' height='42' rx='10' class='svg-diff'/><text x='150' y='77' text-anchor='middle' class='svg-label'>20</text><text x='220' y='77' text-anchor='middle' class='svg-label svg-diff-label'>6</text><rect x='50' y='112' width='140' height='42' rx='10' class='svg-part-b'/><text x='120' y='139' text-anchor='middle' class='svg-label'>14</text><path d='M235 98 V148' class='svg-arrow'/><text x='260' y='126' class='svg-muted'>տեղափոխել 3</text><line x1='365' y1='30' x2='365' y2='214' class='svg-divider'/><text x='405' y='28' class='svg-caption'>Հետո</text><rect x='405' y='50' width='170' height='42' rx='10' class='svg-part-a'/><text x='490' y='77' text-anchor='middle' class='svg-label'>17</text><rect x='405' y='112' width='170' height='42' rx='10' class='svg-part-b'/><text x='490' y='139' text-anchor='middle' class='svg-label'>17</text><text x='150' y='192' text-anchor='middle' class='svg-muted'>տարբերությունը՝ 20 − 14 = 6</text><text x='490' y='192' text-anchor='middle' class='svg-label svg-strong'>17 = 17</text></svg>"
+        }
+      ],
+      "interactive": [
+        {
+          "id": "equalizer-model",
+          "kind": "guided-experiment",
+          "goal": "Տեսնել, թե ինչպես կարելի է երկու անհավասար մասերը հավասարեցնել՝ ամբողջը պահպանելով։",
+          "instruction": "Շարժի՛ր սահիչները կամ օգտագործի՛ր տեղափոխման կոճակները և փոխի՛ր մասերի մեծությունները։ Փորձի՛ր 18 և 10 մասերը հավասարեցնել՝ ամբողջը թողնելով 28, ապա ստանալ 30 գումար և 6 տարբերություն։",
+          "conclusion": "Մեծ մասից փոքրին տեղափոխելով տարբերության կեսը՝ մասերը հավասարվում են, իսկ ամբողջը մնում է նույնը։",
+          "guidingQuestion": "Ինչո՞ւ 14 և 9 մասերը հնարավոր չէ հավասարեցնել միայն ամբողջ միավորներ տեղափոխելով։",
+          "lab": {
+            "type": "equalizer",
+            "title": "Հավասարեցման փորձեր",
+            "missions": [
+              {
+                "id": "make-equal",
+                "prompt": "Հավասարեցրու երկու մասերը՝ այնպես, որ ամբողջը մնա 28։",
+                "hint": "Մասերի տարբերությունը 18 − 10 = 8 է։ Մեծից տեղափոխիր դրա կեսը՝ 4-ը։",
+                "checks": [
+                  {
+                    "type": "allEqual"
+                  },
+                  {
+                    "type": "totalEquals",
+                    "target": 28
+                  }
+                ]
+              },
+              {
+                "id": "sum-30-diff-6",
+                "prompt": "Սահիչներով դիր երկու թիվ, որոնց գումարը 30 է, իսկ տարբերությունը՝ 6։",
+                "hint": "Մեծ թիվը՝ (30 + 6) : 2 = 18, փոքրը՝ (30 − 6) : 2 = 12։",
+                "checks": [
+                  {
+                    "type": "totalEquals",
+                    "target": 30
+                  },
+                  {
+                    "type": "diffEquals",
+                    "target": 6
+                  }
+                ]
+              },
+              {
+                "id": "first-is-22",
+                "prompt": "Դարձրու առաջին մասը 22, իսկ երկուսի գումարը՝ 34։",
+                "hint": "Եթե առաջինը 22 է, ապա երկրորդը կլինի 34 − 22 = 12։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 22
+                  },
+                  {
+                    "type": "totalEquals",
+                    "target": 34
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "equal-18-10",
+                "label": "18 և 10",
+                "values": [
+                  18,
+                  10
+                ]
+              },
+              {
+                "id": "equal-22-12",
+                "label": "22 և 12",
+                "values": [
+                  22,
+                  12
+                ]
+              },
+              {
+                "id": "equal-26-4",
+                "label": "26 և 4",
+                "values": [
+                  26,
+                  4
+                ]
+              },
+              {
+                "id": "equal-14-9",
+                "label": "14 և 9 (կենտ տարբերություն)",
+                "values": [
+                  14,
+                  9
+                ]
+              }
+            ],
+            "config": {
+              "min": 0,
+              "max": 30,
+              "step": 1,
+              "initial": [
+                18,
+                10
+              ],
+              "labels": [
+                "Առաջին մաս",
+                "Երկրորդ մաս"
+              ]
+            }
+          }
         }
       ]
     },
@@ -404,53 +522,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "equalizer",
-    "title": "Հավասարեցման փորձեր",
-    "description": "Շարժիր սահիչները կամ օգտագործիր տեղափոխման կոճակները, փոխիր մասերի մեծությունները և կատարիր առաջադրանքները։",
-    "missions": [
-      {
-        "id": "make-equal",
-        "prompt": "Հավասարեցրու երկու մասերը՝ այնպես, որ ամբողջը մնա 28։",
-        "hint": "Մասերի տարբերությունը 18 − 10 = 8 է։ Մեծից տեղափոխիր դրա կեսը՝ 4-ը։",
-        "checks": [
-          { "type": "allEqual" },
-          { "type": "totalEquals", "target": 28 }
-        ]
-      },
-      {
-        "id": "sum-30-diff-6",
-        "prompt": "Սահիչներով դիր երկու թիվ, որոնց գումարը 30 է, իսկ տարբերությունը՝ 6։",
-        "hint": "Մեծ թիվը՝ (30 + 6) : 2 = 18, փոքրը՝ (30 − 6) : 2 = 12։",
-        "checks": [
-          { "type": "totalEquals", "target": 30 },
-          { "type": "diffEquals", "target": 6 }
-        ]
-      },
-      {
-        "id": "first-is-22",
-        "prompt": "Դարձրու առաջին մասը 22, իսկ երկուսի գումարը՝ 34։",
-        "hint": "Եթե առաջինը 22 է, ապա երկրորդը կլինի 34 − 22 = 12։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 22 },
-          { "type": "totalEquals", "target": 34 }
-        ]
-      }
-    ],
-    "presets": [
-      { "id": "equal-18-10", "label": "18 և 10", "values": [18, 10] },
-      { "id": "equal-22-12", "label": "22 և 12", "values": [22, 12] },
-      { "id": "equal-26-4", "label": "26 և 4", "values": [26, 4] },
-      { "id": "equal-14-9", "label": "14 և 9 (կենտ տարբերություն)", "values": [14, 9] }
-    ],
-    "config": {
-      "min": 0,
-      "max": 30,
-      "step": 1,
-      "initial": [18, 10],
-      "labels": ["Առաջին մաս", "Երկրորդ մաս"]
-    }
-  },
   "generator": {
     "intro": "Ընտրիր վարժության տեսակը կամ թող խառը լինի։ Ամեն վարժություն նոր թվերով է, իսկ հուշումները բացվում են հերթականությամբ։",
     "templates": [
@@ -459,21 +530,50 @@
         "label": "Գտիր ամբողջը",
         "description": "Տրված են երկու մասեր, պետք է գտնել դրանց գումարը։",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 38 },
-          "b": { "type": "int", "min": 1, "max": 27 },
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 38
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 27
+          },
           "item": {
             "type": "pick",
-            "values": ["խնձոր", "մատիտ", "տետր", "գնդակ", "կոնֆետ", "ծաղիկ", "գիրք"]
+            "values": [
+              "խնձոր",
+              "մատիտ",
+              "տետր",
+              "գնդակ",
+              "կոնֆետ",
+              "ծաղիկ",
+              "գիրք"
+            ]
           },
-          "total": { "type": "derived", "expression": "{{a}} + {{b}}" }
+          "total": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          }
         },
         "prompt": "Առաջին զամբյուղում կա {{a}} {{item}}, երկրորդում՝ {{b}}։ Միասին քանի՞ {{item}} կա երկու զամբյուղում։",
         "diagram": {
           "type": "segment-model",
           "label": "Խնդրի մոդելը",
           "values": [
-            { "id": "part-1", "label": "Առաջին զամբյուղ", "value": "{{a}}", "tone": "a" },
-            { "id": "part-2", "label": "Երկրորդ զամբյուղ", "value": "{{b}}", "tone": "b" }
+            {
+              "id": "part-1",
+              "label": "Առաջին զամբյուղ",
+              "value": "{{a}}",
+              "tone": "a"
+            },
+            {
+              "id": "part-2",
+              "label": "Երկրորդ զամբյուղ",
+              "value": "{{b}}",
+              "tone": "b"
+            }
           ],
           "showTotal": true,
           "hideTotal": true,
@@ -496,12 +596,31 @@
         "label": "Գտիր մասը",
         "description": "Տրված են ամբողջը և մի մասը, պետք է գտնել մյուս մասը։",
         "variables": {
-          "part": { "type": "int", "min": 1, "max": 28 },
-          "rest": { "type": "int", "min": 1, "max": 30 },
-          "total": { "type": "derived", "expression": "{{part}} + {{rest}}" },
+          "part": {
+            "type": "int",
+            "min": 1,
+            "max": 28
+          },
+          "rest": {
+            "type": "int",
+            "min": 1,
+            "max": 30
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{part}} + {{rest}}"
+          },
           "item": {
             "type": "pick",
-            "values": ["խնձոր", "մատիտ", "տետր", "գնդակ", "կոնֆետ", "ծաղիկ", "գիրք"]
+            "values": [
+              "խնձոր",
+              "մատիտ",
+              "տետր",
+              "գնդակ",
+              "կոնֆետ",
+              "ծաղիկ",
+              "գիրք"
+            ]
           }
         },
         "prompt": "Երկու զամբյուղում միասին կա {{total}} {{item}}։ Առաջինում կա {{part}}։ Քանի՞ {{item}} կա երկրորդում։",
@@ -509,8 +628,19 @@
           "type": "segment-model",
           "label": "Խնդրի մոդելը",
           "values": [
-            { "id": "part-1", "label": "Առաջին զամբյուղ", "value": "{{part}}", "tone": "a" },
-            { "id": "part-2", "label": "Երկրորդ զամբյուղ", "value": "{{rest}}", "tone": "b", "hideValue": true }
+            {
+              "id": "part-1",
+              "label": "Առաջին զամբյուղ",
+              "value": "{{part}}",
+              "tone": "a"
+            },
+            {
+              "id": "part-2",
+              "label": "Երկրորդ զամբյուղ",
+              "value": "{{rest}}",
+              "tone": "b",
+              "hideValue": true
+            }
           ],
           "showTotal": true,
           "totalLabel": "Ամբողջը",
@@ -532,19 +662,49 @@
         "label": "Հավասարեցրու",
         "description": "Տարբեր քանակներ հավասարեցնելու համար գտիր տեղափոխվող մասը։",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 22 },
-          "diff": { "type": "int", "min": 2, "max": 12, "step": 2 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "half": { "type": "derived", "expression": "{{diff}} / 2" },
-          "equal": { "type": "derived", "expression": "{{small}} + {{half}}" },
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 22
+          },
+          "diff": {
+            "type": "int",
+            "min": 2,
+            "max": 12,
+            "step": 2
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "half": {
+            "type": "derived",
+            "expression": "{{diff}} / 2"
+          },
+          "equal": {
+            "type": "derived",
+            "expression": "{{small}} + {{half}}"
+          },
           "item": {
             "type": "pick",
-            "values": ["խնձոր", "մատիտ", "տետր", "գնդակ", "կոնֆետ", "ծաղիկ", "գիրք"]
+            "values": [
+              "խնձոր",
+              "մատիտ",
+              "տետր",
+              "գնդակ",
+              "կոնֆետ",
+              "ծաղիկ",
+              "գիրք"
+            ]
           }
         },
         "constraints": {
-          "integer": ["{{half}}"],
-          "positive": ["{{half}}"]
+          "integer": [
+            "{{half}}"
+          ],
+          "positive": [
+            "{{half}}"
+          ]
         },
         "prompt": "Առաջին զամբյուղում կա {{big}} {{item}}, երկրորդում՝ {{small}}։ Քանի՞ {{item}} պետք է տեղափոխել առաջինից երկրորդ, որպեսզի քանակները հավասարվեն։",
         "answer": "{{half}}",
@@ -564,10 +724,24 @@
         "label": "Գումար և տարբերություն․ մեծը",
         "description": "Գումարի և տարբերության միջոցով գտիր մեծ թիվը։",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 40 },
-          "diff": { "type": "int", "min": 1, "max": 15 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "sum": { "type": "derived", "expression": "{{small}} + {{big}}" }
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 40
+          },
+          "diff": {
+            "type": "int",
+            "min": 1,
+            "max": 15
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{small}} + {{big}}"
+          }
         },
         "prompt": "Երկու թվերի գումարը {{sum}} է, իսկ տարբերությունը՝ {{diff}}։ Գտի՛ր մեծ թիվը։",
         "answer": "{{big}}",
@@ -586,10 +760,24 @@
         "label": "Գումար և տարբերություն․ փոքրը",
         "description": "Գումարի և տարբերության միջոցով գտիր փոքր թիվը։",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 40 },
-          "diff": { "type": "int", "min": 1, "max": 15 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "sum": { "type": "derived", "expression": "{{small}} + {{big}}" }
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 40
+          },
+          "diff": {
+            "type": "int",
+            "min": 1,
+            "max": 15
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{small}} + {{big}}"
+          }
         },
         "prompt": "Երկու թվերի գումարը {{sum}} է, իսկ տարբերությունը՝ {{diff}}։ Գտի՛ր փոքր թիվը։",
         "answer": "{{small}}",
@@ -608,13 +796,32 @@
         "label": "Կիրառական խնդիր․ գումար և տարբերություն",
         "description": "Երկու ընկերների ընդհանուր քանակը և տարբերությունը տրված են։ Գտիր ավելի շատ ունեցողի քանակը։",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 30 },
-          "diff": { "type": "int", "min": 1, "max": 12 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "sum": { "type": "derived", "expression": "{{small}} + {{big}}" },
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 30
+          },
+          "diff": {
+            "type": "int",
+            "min": 1,
+            "max": 12
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{small}} + {{big}}"
+          },
           "item": {
             "type": "pick",
-            "values": ["մատիտ", "կարամել", "կոճակ", "ստիկեր"]
+            "values": [
+              "մատիտ",
+              "կարամել",
+              "կոճակ",
+              "ստիկեր"
+            ]
           }
         },
         "prompt": "Երկու ընկեր միասին ունեն {{sum}} {{item}}։ Նրանցից մեկը ունի մյուսից {{diff}}-ով ավելի։ Քանի՞ {{item}} ունի ավելի շատ ունեցողը։",
@@ -636,12 +843,28 @@
         "description": "Գտիր հավասարման մեջ բաց թողնված մասը։",
         "kind": "input",
         "variables": {
-          "a": { "type": "int", "min": 1, "max": 28 },
-          "b": { "type": "int", "min": 1, "max": 25 },
-          "total": { "type": "derived", "expression": "{{a}} + {{b}}" },
+          "a": {
+            "type": "int",
+            "min": 1,
+            "max": 28
+          },
+          "b": {
+            "type": "int",
+            "min": 1,
+            "max": 25
+          },
+          "total": {
+            "type": "derived",
+            "expression": "{{a}} + {{b}}"
+          },
           "place": {
             "type": "pick",
-            "values": ["տուփում", "պահարանում", "գրապահարանում", "դասարանում"]
+            "values": [
+              "տուփում",
+              "պահարանում",
+              "գրապահարանում",
+              "դասարանում"
+            ]
           }
         },
         "prompt": "Երկու {{place}} միասին կա {{total}} իր։ Լրացրո՛ւ բաց թողնված թիվը։",
@@ -662,15 +885,43 @@
         "description": "Համեմատիր հավասարեցումից հետո ստացված քանակը մյուս արժեքի հետ։",
         "kind": "compare",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 18 },
-          "diff": { "type": "int", "min": 2, "max": 12, "step": 2 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "equal": { "type": "derived", "expression": "{{small}} + {{diff}} / 2" },
-          "shift": { "type": "pick", "values": [-2, 0, 2, 3] },
-          "target": { "type": "derived", "expression": "{{equal}} + {{shift}}" }
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 18
+          },
+          "diff": {
+            "type": "int",
+            "min": 2,
+            "max": 12,
+            "step": 2
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "equal": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}} / 2"
+          },
+          "shift": {
+            "type": "pick",
+            "values": [
+              -2,
+              0,
+              2,
+              3
+            ]
+          },
+          "target": {
+            "type": "derived",
+            "expression": "{{equal}} + {{shift}}"
+          }
         },
         "constraints": {
-          "positive": ["{{target}}"]
+          "positive": [
+            "{{target}}"
+          ]
         },
         "prompt": "Համեմատի՛ր երկու մեծությունները և ընտրիր ճիշտ նշանը՝ <, = կամ >։",
         "compare": {
@@ -694,14 +945,37 @@
         "description": "Պարզիր՝ ինչու է առաջարկված լուծումը սխալ։",
         "kind": "choice",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 20 },
-          "diff": { "type": "int", "min": 2, "max": 14, "step": 2 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "half": { "type": "derived", "expression": "{{diff}} / 2" },
-          "equal": { "type": "derived", "expression": "{{small}} + {{half}}" },
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 20
+          },
+          "diff": {
+            "type": "int",
+            "min": 2,
+            "max": 14,
+            "step": 2
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "half": {
+            "type": "derived",
+            "expression": "{{diff}} / 2"
+          },
+          "equal": {
+            "type": "derived",
+            "expression": "{{small}} + {{half}}"
+          },
           "name": {
             "type": "pick",
-            "values": ["Հայկը", "Նարեն", "Դավիթը", "Լիլիթը"]
+            "values": [
+              "Հայկը",
+              "Նարեն",
+              "Դավիթը",
+              "Լիլիթը"
+            ]
           }
         },
         "prompt": "{{name}} ուզում է հավասարեցնել {{big}}-ն ու {{small}}-ը և ասում է․ «Պետք է մեծից {{diff}} տեղափոխել փոքրին»։ Ի՞նչ սխալ արեց {{name}}։",
@@ -741,11 +1015,29 @@
         "description": "Բացատրիր, թե ինչու է հավասարեցման համար բավական տարբերության կեսը։",
         "kind": "choice",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 30 },
-          "diff": { "type": "int", "min": 2, "max": 14, "step": 2 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "half": { "type": "derived", "expression": "{{diff}} / 2" },
-          "equal": { "type": "derived", "expression": "{{small}} + {{half}}" }
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 30
+          },
+          "diff": {
+            "type": "int",
+            "min": 2,
+            "max": 14,
+            "step": 2
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "half": {
+            "type": "derived",
+            "expression": "{{diff}} / 2"
+          },
+          "equal": {
+            "type": "derived",
+            "expression": "{{small}} + {{half}}"
+          }
         },
         "prompt": "{{big}}-ն ու {{small}}-ը հավասարեցնելիս ինչու՞ ենք մեծից տեղափոխում {{half}}-ը, և ոչ թե ամբողջ տարբերությունը՝ {{diff}}-ը։",
         "choices": [
@@ -784,10 +1076,24 @@
         "description": "Բացահայտիր, թե որտեղ է սխալը մեծ թիվը գտնելիս։",
         "kind": "choice",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 40 },
-          "diff": { "type": "int", "min": 1, "max": 15 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "sum": { "type": "derived", "expression": "{{small}} + {{big}}" }
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 40
+          },
+          "diff": {
+            "type": "int",
+            "min": 1,
+            "max": 15
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "sum": {
+            "type": "derived",
+            "expression": "{{small}} + {{big}}"
+          }
         },
         "prompt": "Երկու թվի գումարը {{sum}} է, տարբերությունը՝ {{diff}}։ Մեծ թիվը գտնելիս աշակերտը գրեց՝ ({{sum}} − {{diff}}) : 2 = {{small}}։ Ո՞րն է սխալը։",
         "choices": [
@@ -826,11 +1132,29 @@
         "description": "Ընտրիր այն պնդումը, որը սխալ է հավասարեցման մասին։",
         "kind": "choice",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 20 },
-          "diff": { "type": "int", "min": 2, "max": 14, "step": 2 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "half": { "type": "derived", "expression": "{{diff}} / 2" },
-          "equal": { "type": "derived", "expression": "{{small}} + {{half}}" }
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 20
+          },
+          "diff": {
+            "type": "int",
+            "min": 2,
+            "max": 14,
+            "step": 2
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "half": {
+            "type": "derived",
+            "expression": "{{diff}} / 2"
+          },
+          "equal": {
+            "type": "derived",
+            "expression": "{{small}} + {{half}}"
+          }
         },
         "prompt": "{{big}}-ը և {{small}}-ը հավասարեցնում ենք՝ մեծից փոքրին տեղափոխելով։ Ո՞ր պնդումն է սխալ։",
         "choices": [
@@ -869,8 +1193,18 @@
         "description": "Ստուգիր՝ արդյոք գումարն ու տարբերությունը կարող են պատկանել նույն երկու բնական թվերին։",
         "kind": "choice",
         "variables": {
-          "sum": { "type": "pick", "values": [15] },
-          "diff": { "type": "pick", "values": [4] }
+          "sum": {
+            "type": "pick",
+            "values": [
+              15
+            ]
+          },
+          "diff": {
+            "type": "pick",
+            "values": [
+              4
+            ]
+          }
         },
         "prompt": "Կարո՞ղ են երկու բնական թվերի գումարը լինել {{sum}}, իսկ տարբերությունը՝ {{diff}}։",
         "choices": [
@@ -908,15 +1242,41 @@
         "description": "Պարզիր, թե ինչու կենտ տարբերություն ունեցող քանակները չեն հավասարեցվում ամբողջ միավորներով։",
         "kind": "choice",
         "variables": {
-          "small": { "type": "int", "min": 1, "max": 25 },
-          "diff": { "type": "int", "min": 3, "max": 13, "step": 2 },
-          "big": { "type": "derived", "expression": "{{small}} + {{diff}}" },
-          "halfDown": { "type": "derived", "expression": "({{diff}} - 1) / 2" },
-          "afterBig": { "type": "derived", "expression": "{{big}} - {{halfDown}}" },
-          "afterSmall": { "type": "derived", "expression": "{{small}} + {{halfDown}}" },
+          "small": {
+            "type": "int",
+            "min": 1,
+            "max": 25
+          },
+          "diff": {
+            "type": "int",
+            "min": 3,
+            "max": 13,
+            "step": 2
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          },
+          "halfDown": {
+            "type": "derived",
+            "expression": "({{diff}} - 1) / 2"
+          },
+          "afterBig": {
+            "type": "derived",
+            "expression": "{{big}} - {{halfDown}}"
+          },
+          "afterSmall": {
+            "type": "derived",
+            "expression": "{{small}} + {{halfDown}}"
+          },
           "item": {
             "type": "pick",
-            "values": ["խնձոր", "մատիտ", "տետր", "գնդակ"]
+            "values": [
+              "խնձոր",
+              "մատիտ",
+              "տետր",
+              "գնդակ"
+            ]
           }
         },
         "prompt": "Առաջին զամբյուղում կա {{big}} {{item}}, երկրորդում՝ {{small}}։ Կարելի՞ է քանակները հավասարեցնել՝ տեղափոխելով ամբողջ {{item}}։",
@@ -957,20 +1317,60 @@
       "id": "q1",
       "prompt": "Երկու մասերի գումարը 25 է, առաջին մասը՝ 9։ Ինչի՞ է հավասար երկրորդ մասը։",
       "options": [
-        { "id": "a", "text": "14", "correct": false, "explanation": "Ոչ ճիշտ է․ ստուգի՛ր հանումը՝ 25 − 9 = 16, ոչ թե 14։" },
-        { "id": "b", "text": "16", "correct": true, "explanation": "Ճիշտ է․ ամբողջից հանում ենք հայտնի մասը՝ 25 − 9 = 16։" },
-        { "id": "c", "text": "34", "correct": false, "explanation": "Ոչ ճիշտ է․ 34-ը կստացվեր գումարելով՝ 25 + 9։ Այստեղ պետք է հանել։" },
-        { "id": "d", "text": "9", "correct": false, "explanation": "Ոչ ճիշտ է․ 9-ը հայտնի առաջին մասն է, իսկ մենք փնտրում ենք երկրորդը։" }
+        {
+          "id": "a",
+          "text": "14",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ ստուգի՛ր հանումը՝ 25 − 9 = 16, ոչ թե 14։"
+        },
+        {
+          "id": "b",
+          "text": "16",
+          "correct": true,
+          "explanation": "Ճիշտ է․ ամբողջից հանում ենք հայտնի մասը՝ 25 − 9 = 16։"
+        },
+        {
+          "id": "c",
+          "text": "34",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 34-ը կստացվեր գումարելով՝ 25 + 9։ Այստեղ պետք է հանել։"
+        },
+        {
+          "id": "d",
+          "text": "9",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 9-ը հայտնի առաջին մասն է, իսկ մենք փնտրում ենք երկրորդը։"
+        }
       ]
     },
     {
       "id": "q2",
       "prompt": "Երկու թվերի գումարը 30 է, տարբերությունը՝ 4։ Ո՞րն է մեծ թիվը։",
       "options": [
-        { "id": "a", "text": "13", "correct": false, "explanation": "Ոչ ճիշտ է․ 13-ը փոքր թիվն է՝ (30 − 4) : 2 = 13։" },
-        { "id": "b", "text": "17", "correct": true, "explanation": "Ճիշտ է․ մեծ թիվ = (30 + 4) : 2 = 17։ Ստուգում՝ 17 + 13 = 30։" },
-        { "id": "c", "text": "15", "correct": false, "explanation": "Ոչ ճիշտ է․ 15-ը գումարի կեսն է, բայց թվերը հավասար չեն․ տարբերությունը 4 է։" },
-        { "id": "d", "text": "26", "correct": false, "explanation": "Ոչ ճիշտ է․ 26-ը կստացվեր 30 − 4 հանումով, բայց դա փոքր թվի կրկնապատիկն է։" }
+        {
+          "id": "a",
+          "text": "13",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 13-ը փոքր թիվն է՝ (30 − 4) : 2 = 13։"
+        },
+        {
+          "id": "b",
+          "text": "17",
+          "correct": true,
+          "explanation": "Ճիշտ է․ մեծ թիվ = (30 + 4) : 2 = 17։ Ստուգում՝ 17 + 13 = 30։"
+        },
+        {
+          "id": "c",
+          "text": "15",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 15-ը գումարի կեսն է, բայց թվերը հավասար չեն․ տարբերությունը 4 է։"
+        },
+        {
+          "id": "d",
+          "text": "26",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 26-ը կստացվեր 30 − 4 հանումով, բայց դա փոքր թվի կրկնապատիկն է։"
+        }
       ]
     },
     {
@@ -978,10 +1378,30 @@
       "prompt": "Առաջին զամբյուղում 18 խնձոր է, երկրորդում՝ 10։ Քանի՞ խնձոր պետք է տեղափոխել առաջինից երկրորդ, որ քանակները հավասարվեն։",
       "hint": "Նախ գտիր տարբերությունը (18 − 10), հետո կիսիր 2-ի։",
       "options": [
-        { "id": "a", "text": "8", "correct": false, "explanation": "Ոչ ճիշտ է․ 8-ը ամբողջ տարբերությունն է։ Եթե 8 տեղափոխենք, ապա կստացվի 10 և 18՝ հակառակը։" },
-        { "id": "b", "text": "4", "correct": true, "explanation": "Ճիշտ է․ տարբերությունը 8 է, կեսը՝ 4։ Ստուգում՝ 18 − 4 = 14, 10 + 4 = 14։" },
-        { "id": "c", "text": "5", "correct": false, "explanation": "Ոչ ճիշտ է․ պետք է տեղափոխել տարբերության կեսը՝ 8 : 2 = 4։" },
-        { "id": "d", "text": "2", "correct": false, "explanation": "Ոչ ճիշտ է․ 2 տեղափոխելուց հետո կստացվի 16 և 12, դեռ հավասար չեն։" }
+        {
+          "id": "a",
+          "text": "8",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 8-ը ամբողջ տարբերությունն է։ Եթե 8 տեղափոխենք, ապա կստացվի 10 և 18՝ հակառակը։"
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "correct": true,
+          "explanation": "Ճիշտ է․ տարբերությունը 8 է, կեսը՝ 4։ Ստուգում՝ 18 − 4 = 14, 10 + 4 = 14։"
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ պետք է տեղափոխել տարբերության կեսը՝ 8 : 2 = 4։"
+        },
+        {
+          "id": "d",
+          "text": "2",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 2 տեղափոխելուց հետո կստացվի 16 և 12, դեռ հավասար չեն։"
+        }
       ]
     },
     {
@@ -989,30 +1409,90 @@
       "prompt": "Երեք մասերից առաջինը 12 է, երկրորդը՝ 15, իսկ երրորդը 3-ով փոքր է երկրորդից։ Ինչի՞ է հավասար ամբողջը։",
       "hint": "Նախ հաշվիր երրորդ մասը (15 − 3), հետո գումարիր բոլոր երեքը։",
       "options": [
-        { "id": "a", "text": "39", "correct": true, "explanation": "Ճիշտ է․ երրորդը՝ 15 − 3 = 12, իսկ ամբողջը՝ 12 + 15 + 12 = 39։" },
-        { "id": "b", "text": "36", "correct": false, "explanation": "Ոչ ճիշտ է․ 36 կստացվեր, եթե երրորդը 9 լիներ, այսինքն՝ 15-ից երկու անգամ հանեիր 3։ Բայց երրորդը 15 − 3 = 12 է, ուստի գումարը 39 է։" },
-        { "id": "c", "text": "42", "correct": false, "explanation": "Ոչ ճիշտ է․ 42-ը կստացվեր, եթե երրորդը հավասար լիներ երկրորդին (15)։ Բայց այն 3-ով փոքր է։" },
-        { "id": "d", "text": "27", "correct": false, "explanation": "Ոչ ճիշտ է․ 27-ը ստացվում է միայն առաջին և երկրորդ մասերը գումարելով։" }
+        {
+          "id": "a",
+          "text": "39",
+          "correct": true,
+          "explanation": "Ճիշտ է․ երրորդը՝ 15 − 3 = 12, իսկ ամբողջը՝ 12 + 15 + 12 = 39։"
+        },
+        {
+          "id": "b",
+          "text": "36",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 36 կստացվեր, եթե երրորդը 9 լիներ, այսինքն՝ 15-ից երկու անգամ հանեիր 3։ Բայց երրորդը 15 − 3 = 12 է, ուստի գումարը 39 է։"
+        },
+        {
+          "id": "c",
+          "text": "42",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 42-ը կստացվեր, եթե երրորդը հավասար լիներ երկրորդին (15)։ Բայց այն 3-ով փոքր է։"
+        },
+        {
+          "id": "d",
+          "text": "27",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 27-ը ստացվում է միայն առաջին և երկրորդ մասերը գումարելով։"
+        }
       ]
     },
     {
       "id": "q5",
       "prompt": "Երկու թվից մեկը մյուսից 8-ով մեծ է, իսկ նրանց գումարը 26 է։ Ո՞րն է փոքր թիվը։",
       "options": [
-        { "id": "a", "text": "9", "correct": true, "explanation": "Ճիշտ է․ փոքր թիվ = (26 − 8) : 2 = 9, իսկ մեծը՝ 17։ Ստուգում՝ 9 + 17 = 26։" },
-        { "id": "b", "text": "17", "correct": false, "explanation": "Ոչ ճիշտ է․ 17-ը մեծ թիվն է։ Փոքրը 17 − 8 = 9 է։" },
-        { "id": "c", "text": "13", "correct": false, "explanation": "Ոչ ճիշտ է․ 13-ը գումարի կեսն է, բայց թվերը տարբեր են։" },
-        { "id": "d", "text": "18", "correct": false, "explanation": "Ոչ ճիշտ է․ եթե փոքրը 18 լիներ, մեծը կլիներ 26, և գումարը կլիներ 44։" }
+        {
+          "id": "a",
+          "text": "9",
+          "correct": true,
+          "explanation": "Ճիշտ է․ փոքր թիվ = (26 − 8) : 2 = 9, իսկ մեծը՝ 17։ Ստուգում՝ 9 + 17 = 26։"
+        },
+        {
+          "id": "b",
+          "text": "17",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 17-ը մեծ թիվն է։ Փոքրը 17 − 8 = 9 է։"
+        },
+        {
+          "id": "c",
+          "text": "13",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 13-ը գումարի կեսն է, բայց թվերը տարբեր են։"
+        },
+        {
+          "id": "d",
+          "text": "18",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ եթե փոքրը 18 լիներ, մեծը կլիներ 26, և գումարը կլիներ 44։"
+        }
       ]
     },
     {
       "id": "q6",
       "prompt": "Խանութում կար 48 տետր։ Առաջին օրը վաճառվեց 17 տետր, երկրորդ օրը՝ 15։ Քանի՞ տետր մնաց խանութում։",
       "options": [
-        { "id": "a", "text": "16", "correct": true, "explanation": "Ճիշտ է․ մնացածը = 48 − 17 − 15 = 16։" },
-        { "id": "b", "text": "18", "correct": false, "explanation": "Ոչ ճիշտ է․ 18 կստացվեր, եթե երկու անգամ հանեիր 15-ը (48 − 15 − 15)։ Բայց վաճառվել է 17 + 15 = 32 տետր, իսկ 48 − 32 = 16։" },
-        { "id": "c", "text": "32", "correct": false, "explanation": "Ոչ ճիշտ է․ 32-ը վաճառված տետրերի թիվն է (17 + 15), ոչ թե մնացածը։" },
-        { "id": "d", "text": "31", "correct": false, "explanation": "Ոչ ճիշտ է․ 31-ը մնացել է միայն առաջին օրվա վաճառքից հետո։" }
+        {
+          "id": "a",
+          "text": "16",
+          "correct": true,
+          "explanation": "Ճիշտ է․ մնացածը = 48 − 17 − 15 = 16։"
+        },
+        {
+          "id": "b",
+          "text": "18",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 18 կստացվեր, եթե երկու անգամ հանեիր 15-ը (48 − 15 − 15)։ Բայց վաճառվել է 17 + 15 = 32 տետր, իսկ 48 − 32 = 16։"
+        },
+        {
+          "id": "c",
+          "text": "32",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 32-ը վաճառված տետրերի թիվն է (17 + 15), ոչ թե մնացածը։"
+        },
+        {
+          "id": "d",
+          "text": "31",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 31-ը մնացել է միայն առաջին օրվա վաճառքից հետո։"
+        }
       ]
     },
     {
@@ -1020,29 +1500,84 @@
       "prompt": "Երկու ամբողջ թվի գումարը 25 է, իսկ տարբերությունը՝ 6։ Կարո՞ղ են այդ թվերը գոյություն ունենալ։",
       "hint": "Մեծ թիվը կլիներ (25 + 6) : 2։",
       "options": [
-        { "id": "a", "text": "Այո, թվերն են 16 և 9", "correct": false, "explanation": "Ոչ ճիշտ է․ 16 + 9 = 25 է, բայց տարբերությունը 7 է, ոչ թե 6։" },
-        { "id": "b", "text": "Ոչ, որովհետև (25 + 6) : 2-ը ամբողջ թիվ չէ", "correct": true, "explanation": "Ճիշտ է․ գումարն ու տարբերությունը պետք է լինեն միևնույն զույգության։ 25-ը կենտ է, 6-ը՝ զույգ, ուստի ամբողջ թվերը չեն ստացվի։" },
-        { "id": "c", "text": "Այո, թվերն են 15 և 10", "correct": false, "explanation": "Ոչ ճիշտ է․ 15 + 10 = 25 է, բայց տարբերությունը 5 է, ոչ թե 6։" },
-        { "id": "d", "text": "Այո, թվերն են 19 և 6", "correct": false, "explanation": "Ոչ ճիշտ է․ 19 + 6 = 25 է, բայց տարբերությունը 13 է, ոչ թե 6։" }
+        {
+          "id": "a",
+          "text": "Այո, թվերն են 16 և 9",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 16 + 9 = 25 է, բայց տարբերությունը 7 է, ոչ թե 6։"
+        },
+        {
+          "id": "b",
+          "text": "Ոչ, որովհետև (25 + 6) : 2-ը ամբողջ թիվ չէ",
+          "correct": true,
+          "explanation": "Ճիշտ է․ գումարն ու տարբերությունը պետք է լինեն միևնույն զույգության։ 25-ը կենտ է, 6-ը՝ զույգ, ուստի ամբողջ թվերը չեն ստացվի։"
+        },
+        {
+          "id": "c",
+          "text": "Այո, թվերն են 15 և 10",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 15 + 10 = 25 է, բայց տարբերությունը 5 է, ոչ թե 6։"
+        },
+        {
+          "id": "d",
+          "text": "Այո, թվերն են 19 և 6",
+          "correct": false,
+          "explanation": "Ոչ ճիշտ է․ 19 + 6 = 25 է, բայց տարբերությունը 13 է, ոչ թե 6։"
+        }
       ]
     },
     {
       "id": "q8",
       "prompt": "Ինչու՞ երկու քանակները հավասարեցնելիս մեծից տեղափոխում ենք տարբերության կեսը, ոչ թե ամբողջ տարբերությունը։",
       "options": [
-        { "id": "a", "text": "Որովհետև մեկ միավոր տեղափոխելիս տարբերությունը կրճատվում է 2-ով, ուստի կեսը բավական է", "correct": true, "explanation": "Ճիշտ է․ մեծից մեկ միավոր տեղափոխելիս տարբերությունը նվազում է 2-ով, ուստի տեղափոխում ենք տարբերության կեսը։" },
-        { "id": "b", "text": "Որովհետև ամբողջ տարբերության տեղափոխումը ամբողջը կփոխի", "correct": false, "explanation": "Ոչ․ տեղափոխումը ամբողջը չի փոխում։ Ամբողջ տարբերությունը տեղափոխելիս մեծն ու փոքրը պարզապես կփոխեն տեղերը։" },
-        { "id": "c", "text": "Որովհետև տարբերությունը միշտ կենտ է", "correct": false, "explanation": "Ոչ․ տարբերությունը կարող է լինել և՛ զույգ, և՛ կենտ։ Եթե այն կենտ է, ամբողջ թվերով հավասարեցնել հնարավոր չէ։" }
+        {
+          "id": "a",
+          "text": "Որովհետև մեկ միավոր տեղափոխելիս տարբերությունը կրճատվում է 2-ով, ուստի կեսը բավական է",
+          "correct": true,
+          "explanation": "Ճիշտ է․ մեծից մեկ միավոր տեղափոխելիս տարբերությունը նվազում է 2-ով, ուստի տեղափոխում ենք տարբերության կեսը։"
+        },
+        {
+          "id": "b",
+          "text": "Որովհետև ամբողջ տարբերության տեղափոխումը ամբողջը կփոխի",
+          "correct": false,
+          "explanation": "Ոչ․ տեղափոխումը ամբողջը չի փոխում։ Ամբողջ տարբերությունը տեղափոխելիս մեծն ու փոքրը պարզապես կփոխեն տեղերը։"
+        },
+        {
+          "id": "c",
+          "text": "Որովհետև տարբերությունը միշտ կենտ է",
+          "correct": false,
+          "explanation": "Ոչ․ տարբերությունը կարող է լինել և՛ զույգ, և՛ կենտ։ Եթե այն կենտ է, ամբողջ թվերով հավասարեցնել հնարավոր չէ։"
+        }
       ]
     },
     {
       "id": "q9",
       "prompt": "18 և 10 թվերը հավասարեցնելու համար մեծից տեղափոխում ենք։ Ո՞ր պնդումն է սխալ։",
       "options": [
-        { "id": "a", "text": "Ամբողջը՝ 28-ը, տեղափոխումից հետո մնում է նույնը", "correct": false, "explanation": "Ճիշտ պնդում է։ Տեղափոխումը չի փոխում ամբողջը․ 14 + 14 = 28 և 18 + 10 = 28։" },
-        { "id": "b", "text": "Մեծից 4 տեղափոխելով՝ երկուսն էլ կդառնան 14", "correct": false, "explanation": "Ճիշտ պնդում է։ 18 − 4 = 14 և 10 + 4 = 14։" },
-        { "id": "c", "text": "Մեծից 8 տեղափոխելով՝ 18-ը և 10-ը կհավասարվեն", "correct": true, "explanation": "Սխալ պնդում է։ 8 տեղափոխելիս կստացվի 10 և 18, այսինքն՝ տեղերը կփոխվեն, իսկ հավասար չեն դառնա։" },
-        { "id": "d", "text": "Եթե ամբողջը 28 է, իսկ մեկ մասը 18 է, մյուսը 10 է", "correct": false, "explanation": "Ճիշտ պնդում է։ 18 + 10 = 28։" }
+        {
+          "id": "a",
+          "text": "Ամբողջը՝ 28-ը, տեղափոխումից հետո մնում է նույնը",
+          "correct": false,
+          "explanation": "Ճիշտ պնդում է։ Տեղափոխումը չի փոխում ամբողջը․ 14 + 14 = 28 և 18 + 10 = 28։"
+        },
+        {
+          "id": "b",
+          "text": "Մեծից 4 տեղափոխելով՝ երկուսն էլ կդառնան 14",
+          "correct": false,
+          "explanation": "Ճիշտ պնդում է։ 18 − 4 = 14 և 10 + 4 = 14։"
+        },
+        {
+          "id": "c",
+          "text": "Մեծից 8 տեղափոխելով՝ 18-ը և 10-ը կհավասարվեն",
+          "correct": true,
+          "explanation": "Սխալ պնդում է։ 8 տեղափոխելիս կստացվի 10 և 18, այսինքն՝ տեղերը կփոխվեն, իսկ հավասար չեն դառնա։"
+        },
+        {
+          "id": "d",
+          "text": "Եթե ամբողջը 28 է, իսկ մեկ մասը 18 է, մյուսը 10 է",
+          "correct": false,
+          "explanation": "Ճիշտ պնդում է։ 18 + 10 = 28։"
+        }
       ]
     },
     {
@@ -1050,10 +1585,30 @@
       "prompt": "Երկու դասարանում միասին 36 աշակերտ է, և մեկում աշակերտների թիվը 4-ով ավելի է, քան մյուսում։ Քանի՞ աշակերտ է ավելի քիչ ունեցող դասարանում։",
       "hint": "Գումարից հանիր տարբերությունը և կիսիր 2-ի։",
       "options": [
-        { "id": "a", "text": "16", "correct": true, "explanation": "Ճիշտ է․ (36 − 4) : 2 = 16։ Ավելի շատ ունեցող դասարանում՝ 16 + 4 = 20, և 16 + 20 = 36։" },
-        { "id": "b", "text": "20", "correct": false, "explanation": "Սա ավելի շատ ունեցող դասարանի աշակերտների թիվն է՝ (36 + 4) : 2 = 20։ Հարցը ավելի քիչ ունեցողի մասին է։" },
-        { "id": "c", "text": "32", "correct": false, "explanation": "32-ը ստացվում է 36 − 4 հանումով, բայց այն 2 × 16 է՝ երկու փոքր դասարանների գումարը։ Պետք է կիսել։" },
-        { "id": "d", "text": "40", "correct": false, "explanation": "40-ը 36 + 4 է։ Այն երկու անգամ մեծ դասարանի թիվն է (2 × 20), ոչ թե փոքրինը։" }
+        {
+          "id": "a",
+          "text": "16",
+          "correct": true,
+          "explanation": "Ճիշտ է․ (36 − 4) : 2 = 16։ Ավելի շատ ունեցող դասարանում՝ 16 + 4 = 20, և 16 + 20 = 36։"
+        },
+        {
+          "id": "b",
+          "text": "20",
+          "correct": false,
+          "explanation": "Սա ավելի շատ ունեցող դասարանի աշակերտների թիվն է՝ (36 + 4) : 2 = 20։ Հարցը ավելի քիչ ունեցողի մասին է։"
+        },
+        {
+          "id": "c",
+          "text": "32",
+          "correct": false,
+          "explanation": "32-ը ստացվում է 36 − 4 հանումով, բայց այն 2 × 16 է՝ երկու փոքր դասարանների գումարը։ Պետք է կիսել։"
+        },
+        {
+          "id": "d",
+          "text": "40",
+          "correct": false,
+          "explanation": "40-ը 36 + 4 է։ Այն երկու անգամ մեծ դասարանի թիվն է (2 × 20), ոչ թե փոքրինը։"
+        }
       ]
     }
   ]

@@ -162,6 +162,102 @@
           "caption": "Կենտրոնը դրված է գագաթին, զրոյական գիծը՝ անկյան աջ կողմի վրա։ Անկյան մյուս կողմն անցնում է $65°$ նշանի միջով, ուստի անկյունը $65°$ է։",
           "svg": "<svg viewBox='0 0 560 310' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><path d='M 80 245 A 170 170 0 0 1 420 245 Z' fill='#f1f5f9' fill-opacity='0.82' stroke='#64748b' stroke-width='1.5'/><line x1='406.00' y1='245.00' x2='420.00' y2='245.00' stroke='#475569' stroke-width='1.2'/><text x='393.00' y='245.00' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>0</text><line x1='412.38' y1='230.79' x2='419.35' y2='230.18' stroke='#94a3b8' stroke-width='0.8'/><line x1='403.63' y1='217.91' x2='417.42' y2='215.48' stroke='#475569' stroke-width='1.2'/><text x='390.83' y='220.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>10</text><line x1='407.45' y1='202.81' x2='414.21' y2='201.00' stroke='#94a3b8' stroke-width='0.8'/><line x1='396.59' y1='191.64' x2='409.75' y2='186.86' stroke='#475569' stroke-width='1.2'/><text x='384.38' y='196.09' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>20</text><line x1='397.73' y1='176.11' x2='404.07' y2='173.15' stroke='#94a3b8' stroke-width='0.8'/><line x1='385.10' y1='167.00' x2='397.22' y2='160.00' stroke='#475569' stroke-width='1.2'/><text x='373.84' y='173.50' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>30</text><line x1='383.52' y1='151.51' x2='389.26' y2='147.49' stroke='#94a3b8' stroke-width='0.8'/><line x1='369.50' y1='144.73' x2='380.23' y2='135.73' stroke='#475569' stroke-width='1.2'/><text x='359.54' y='153.08' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>40</text><line x1='365.26' y1='129.74' x2='370.21' y2='124.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='350.27' y1='125.50' x2='359.27' y2='114.77' stroke='#475569' stroke-width='1.2'/><text x='341.92' y='135.46' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>50</text><line x1='343.49' y1='111.48' x2='347.51' y2='105.74' stroke='#94a3b8' stroke-width='0.8'/><line x1='328.00' y1='109.90' x2='335.00' y2='97.78' stroke='#475569' stroke-width='1.2'/><text x='321.50' y='121.16' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>60</text><line x1='318.89' y1='97.27' x2='321.85' y2='90.93' stroke='#94a3b8' stroke-width='0.8'/><line x1='303.36' y1='98.41' x2='308.14' y2='85.25' stroke='#475569' stroke-width='1.2'/><text x='298.91' y='110.62' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>70</text><line x1='292.19' y1='87.55' x2='294.00' y2='80.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='277.09' y1='91.37' x2='279.52' y2='77.58' stroke='#475569' stroke-width='1.2'/><text x='274.83' y='104.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>80</text><line x1='264.21' y1='82.62' x2='264.82' y2='75.65' stroke='#94a3b8' stroke-width='0.8'/><line x1='250.00' y1='89.00' x2='250.00' y2='75.00' stroke='#475569' stroke-width='1.2'/><text x='250.00' y='102.00' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>90</text><line x1='235.79' y1='82.62' x2='235.18' y2='75.65' stroke='#94a3b8' stroke-width='0.8'/><line x1='222.91' y1='91.37' x2='220.48' y2='77.58' stroke='#475569' stroke-width='1.2'/><text x='225.17' y='104.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>100</text><line x1='207.81' y1='87.55' x2='206.00' y2='80.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='196.64' y1='98.41' x2='191.86' y2='85.25' stroke='#475569' stroke-width='1.2'/><text x='201.09' y='110.62' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>110</text><line x1='181.11' y1='97.27' x2='178.15' y2='90.93' stroke='#94a3b8' stroke-width='0.8'/><line x1='172.00' y1='109.90' x2='165.00' y2='97.78' stroke='#475569' stroke-width='1.2'/><text x='178.50' y='121.16' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>120</text><line x1='156.51' y1='111.48' x2='152.49' y2='105.74' stroke='#94a3b8' stroke-width='0.8'/><line x1='149.73' y1='125.50' x2='140.73' y2='114.77' stroke='#475569' stroke-width='1.2'/><text x='158.08' y='135.46' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>130</text><line x1='134.74' y1='129.74' x2='129.79' y2='124.79' stroke='#94a3b8' stroke-width='0.8'/><line x1='130.50' y1='144.73' x2='119.77' y2='135.73' stroke='#475569' stroke-width='1.2'/><text x='140.46' y='153.08' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>140</text><line x1='116.48' y1='151.51' x2='110.74' y2='147.49' stroke='#94a3b8' stroke-width='0.8'/><line x1='114.90' y1='167.00' x2='102.78' y2='160.00' stroke='#475569' stroke-width='1.2'/><text x='126.16' y='173.50' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>150</text><line x1='102.27' y1='176.11' x2='95.93' y2='173.15' stroke='#94a3b8' stroke-width='0.8'/><line x1='103.41' y1='191.64' x2='90.25' y2='186.86' stroke='#475569' stroke-width='1.2'/><text x='115.62' y='196.09' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>160</text><line x1='92.55' y1='202.81' x2='85.79' y2='201.00' stroke='#94a3b8' stroke-width='0.8'/><line x1='96.37' y1='217.91' x2='82.58' y2='215.48' stroke='#475569' stroke-width='1.2'/><text x='109.17' y='220.17' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>170</text><line x1='87.62' y1='230.79' x2='80.65' y2='230.18' stroke='#94a3b8' stroke-width='0.8'/><line x1='94.00' y1='245.00' x2='80.00' y2='245.00' stroke='#475569' stroke-width='1.2'/><text x='107.00' y='245.00' text-anchor='middle' dominant-baseline='middle' font-size='9.5' fill='#475569'>180</text><line x1='250' y1='245' x2='445' y2='245' stroke='#2f5fa8' stroke-width='4' stroke-linecap='round'/><line x1='250' y1='245' x2='328.18' y2='77.33' stroke='#2f5fa8' stroke-width='4' stroke-linecap='round'/><path d='M 308 245 A 58 58 0 0 0 274.51 192.43' fill='none' stroke='#c98a2e' stroke-width='4'/><circle cx='320.15' cy='94.55' r='5' fill='#c98a2e'/><text x='338' y='195' font-size='16' font-weight='bold' fill='#b45309'>65°</text><circle cx='250' cy='245' r='5' fill='#1e293b'/><text x='260' y='263' font-size='14' font-weight='bold' fill='#1e293b'>O</text><text x='250' y='298' text-anchor='middle' font-size='13' fill='#475569'>Կենտրոնը՝ գագաթին, 0° գիծը՝ անկյան աջ կողմի վրա</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "angle-builder",
+          "kind": "guided-experiment",
+          "goal": "Սովորել չափել և կառուցել անկյուններ անկյունաչափի օգնությամբ։",
+          "instruction": "«Կառուցել» ռեժիմում սահիչը դիր $65°$ և $120°$ նշանների վրա, ապա անցի՛ր «Չափել» ռեժիմին և որոշի՛ր տրված անկյան չափը։ Ուշադիր նայի՛ր անկյունաչափի կենտրոնին և սանդղակին։",
+          "conclusion": "Անկյուն կառուցելիս սահիչը տանում ենք պահանջվող աստիճանի նշանի վրա, իսկ չափելիս 0° գծից հաշվում ենք անկյունաչափի ցուցմունքը։",
+          "guidingQuestion": "Ինչպե՞ս կարող ենք անմիջապես տարբերել $40°$-ը $140°$-ից, երբ անկյունը սուր է։",
+          "lab": {
+            "type": "angle-builder",
+            "title": "Անկյունաչափ․ չափում և կառուցում",
+            "missions": [
+              {
+                "id": "construct-65",
+                "prompt": "«Կառուցել» ռեժիմում կառուցիր $65°$ անկյուն։",
+                "hint": "Անկյունաչափի սանդղակով սահիչը դիր 65° նշանի վրա։",
+                "checks": [
+                  {
+                    "type": "modeEquals",
+                    "mode": "construct"
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 65
+                  }
+                ]
+              },
+              {
+                "id": "construct-120",
+                "prompt": "Կառուցիր $120°$ բութ անկյուն։",
+                "hint": "120°-ը 90°-ից մեծ է և 180°-ից փոքր։",
+                "checks": [
+                  {
+                    "type": "modeEquals",
+                    "mode": "construct"
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 120
+                  }
+                ]
+              },
+              {
+                "id": "measure-125",
+                "prompt": "Անցիր «Չափել» ռեժիմին, անկյունաչափով չափիր տրված անկյունը և գրիր աստիճանային չափը։",
+                "hint": "Կենտրոնը գագաթին է, 0° գիծը՝ աջ կողմի վրա։ Կարդա՛ 0-ից սկսվող սանդղակով։",
+                "checks": [
+                  {
+                    "type": "modeEquals",
+                    "mode": "measure"
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 125
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-40",
+                "label": "40°",
+                "values": [
+                  40
+                ]
+              },
+              {
+                "id": "preset-65",
+                "label": "65°",
+                "values": [
+                  65
+                ]
+              },
+              {
+                "id": "preset-120",
+                "label": "120°",
+                "values": [
+                  120
+                ]
+              }
+            ],
+            "config": {
+              "minAngle": 0,
+              "maxAngle": 180,
+              "step": 5,
+              "initialAngle": 40,
+              "targetAngle": 65,
+              "measureAngle": 125,
+              "mode": "both"
+            }
+          }
+        }
       ]
     },
     {
@@ -371,93 +467,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "angle-builder",
-    "title": "Անկյունաչափ․ չափում և կառուցում",
-    "description": "Կառուցի՛ր տրված չափով անկյուն կամ չափի՛ր տրված անկյունը անկյունաչափի օգնությամբ։",
-    "missions": [
-      {
-        "id": "construct-65",
-        "prompt": "«Կառուցել» ռեժիմում կառուցիր $65°$ անկյուն։",
-        "hint": "Անկյունաչափի սանդղակով սահիչը դիր 65° նշանի վրա։",
-        "checks": [
-          {
-            "type": "modeEquals",
-            "mode": "construct"
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 65
-          }
-        ]
-      },
-      {
-        "id": "construct-120",
-        "prompt": "Կառուցիր $120°$ բութ անկյուն։",
-        "hint": "120°-ը 90°-ից մեծ է և 180°-ից փոքր։",
-        "checks": [
-          {
-            "type": "modeEquals",
-            "mode": "construct"
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 120
-          }
-        ]
-      },
-      {
-        "id": "measure-125",
-        "prompt": "Անցիր «Չափել» ռեժիմին, անկյունաչափով չափիր տրված անկյունը և գրիր աստիճանային չափը։",
-        "hint": "Կենտրոնը գագաթին է, 0° գիծը՝ աջ կողմի վրա։ Կարդա՛ 0-ից սկսվող սանդղակով։",
-        "checks": [
-          {
-            "type": "modeEquals",
-            "mode": "measure"
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 125
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-40",
-        "label": "40°",
-        "values": [
-          40
-        ]
-      },
-      {
-        "id": "preset-65",
-        "label": "65°",
-        "values": [
-          65
-        ]
-      },
-      {
-        "id": "preset-120",
-        "label": "120°",
-        "values": [
-          120
-        ]
-      }
-    ],
-    "config": {
-      "minAngle": 0,
-      "maxAngle": 180,
-      "step": 5,
-      "initialAngle": 40,
-      "targetAngle": 65,
-      "measureAngle": 125,
-      "mode": "both"
-    }
-  },
   "generator": {
     "templates": [
       {

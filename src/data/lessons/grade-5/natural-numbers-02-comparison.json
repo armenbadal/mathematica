@@ -132,7 +132,120 @@
             "feedback": "Ճիշտ է․ 1 042 < 1 240, ուստի 1 042-ը ավելի ձախ է։"
           }
         ]
-      }
+      },
+      "interactive": [
+        {
+          "id": "comparison-number-line",
+          "kind": "guided-experiment",
+          "goal": "Տեսնել թվերի համեմատությունը թվային ուղղի վրա և ստուգել սեփական ենթադրությունները։",
+          "instruction": "Սեղմի՛ր կետերի կամ քայլերի կոճակների վրա և ընտրի՛ր տարբեր թվեր։ Հետևի՛ր, թե ընտրված թիվը 150-ի նկատմամբ որտեղ է գտնվում, և փորձի՛ր հերքել Թաթոսի ենթադրությունը 180-ի մասին։",
+          "conclusion": "Թվային ուղղի վրա ավելի աջ գտնվող թիվը մեծ է, իսկ ավելի ձախը՝ փոքր։",
+          "guidingQuestion": "Ինչո՞ւ 180-ը չի կարող 150-ից ձախ գտնվել թվային ուղղի վրա։",
+          "lab": {
+            "type": "number-line",
+            "title": "Թվերի համեմատում թվային ուղղի վրա",
+            "missions": [
+              {
+                "id": "greater-by-30",
+                "prompt": "Ընտրիր թիվ, որը 150-ից մեծ է ճիշտ 30-ով։",
+                "hint": "150 + 30 = 180։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 180
+                  }
+                ]
+              },
+              {
+                "id": "smaller-by-40",
+                "prompt": "Ընտրիր թիվ, որը 150-ից փոքր է ճիշտ 40-ով։",
+                "hint": "150 − 40 = 110։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 110
+                  }
+                ]
+              },
+              {
+                "id": "between-150-and-200",
+                "prompt": "Ընտրիր թիվ, որը 150-ից մեծ է, բայց 200-ից փոքր։",
+                "hint": "Թվային ուղղի վրա գտիր 150-ի և 200-ի միջև ընկած կետը։",
+                "checks": [
+                  {
+                    "type": "valueAtLeast",
+                    "index": 0,
+                    "target": 151
+                  },
+                  {
+                    "type": "valueAtMost",
+                    "index": 0,
+                    "target": 199
+                  }
+                ]
+              },
+              {
+                "id": "tatos-number-line-direction",
+                "prompt": "Թաթոսը կարծում է, որ 180-ը թվային ուղղի վրա 150-ից ձախ է։ Ընտրիր 180-ը և ստուգիր՝ արդյոք նա ճիշտ է։",
+                "hint": "Նայիր՝ ընտրված թիվը 150-ից ձա՞խ է, թե՞ աջ։",
+                "checks": [
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 180
+                  }
+                ],
+                "mascot": {
+                  "character": "tatos",
+                  "pose": "numbers",
+                  "size": "small"
+                }
+              }
+            ],
+            "presets": [
+              {
+                "id": "compare-110",
+                "label": "110",
+                "values": [
+                  110
+                ]
+              },
+              {
+                "id": "compare-150",
+                "label": "150",
+                "values": [
+                  150
+                ]
+              },
+              {
+                "id": "compare-180",
+                "label": "180",
+                "values": [
+                  180
+                ]
+              },
+              {
+                "id": "compare-250",
+                "label": "250",
+                "values": [
+                  250
+                ]
+              }
+            ],
+            "config": {
+              "min": 0,
+              "max": 300,
+              "step": 10,
+              "majorStep": 50,
+              "initial": 120,
+              "compareTo": 150,
+              "label": "Քո թիվը"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "ordering-and-difference",
@@ -194,12 +307,24 @@
           "type": "segment-model",
           "label": "340 և 215 թվերի համեմատությունը",
           "values": [
-            { "id": "smaller", "label": "Փոքր թիվ", "value": 215, "tone": "b" },
-            { "id": "diff", "label": "Տարբերություն", "value": 125, "tone": "diff" }
+            {
+              "id": "smaller",
+              "label": "Փոքր թիվ",
+              "value": 215,
+              "tone": "b"
+            },
+            {
+              "id": "diff",
+              "label": "Տարբերություն",
+              "value": 125,
+              "tone": "diff"
+            }
           ],
           "showTotal": true,
           "totalLabel": "Մեծ թիվ (340)",
-          "highlights": ["diff"],
+          "highlights": [
+            "diff"
+          ],
           "highlightNote": "340-ը 215-ից մեծ է 125-ով (340 - 215 = 125)։",
           "unit": "",
           "caption": "Մեծ թիվը հավասար է փոքր թվի և դրանց տարբերության գումարին։"
@@ -213,66 +338,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "number-line",
-    "title": "Թվերի համեմատում թվային ուղղի վրա",
-    "description": "Սեղմիր կետերի կամ քայլերի կոճակների վրա և տես, թե ինչպես է քո ընտրած թիվը համեմատվում 150-ի հետ։",
-    "missions": [
-      {
-        "id": "greater-by-30",
-        "prompt": "Ընտրիր թիվ, որը 150-ից մեծ է ճիշտ 30-ով։",
-        "hint": "150 + 30 = 180։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 180 }
-        ]
-      },
-      {
-        "id": "smaller-by-40",
-        "prompt": "Ընտրիր թիվ, որը 150-ից փոքր է ճիշտ 40-ով։",
-        "hint": "150 − 40 = 110։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 110 }
-        ]
-      },
-      {
-        "id": "between-150-and-200",
-        "prompt": "Ընտրիր թիվ, որը 150-ից մեծ է, բայց 200-ից փոքր։",
-        "hint": "Թվային ուղղի վրա գտիր 150-ի և 200-ի միջև ընկած կետը։",
-        "checks": [
-          { "type": "valueAtLeast", "index": 0, "target": 151 },
-          { "type": "valueAtMost", "index": 0, "target": 199 }
-        ]
-      },
-      {
-        "id": "tatos-number-line-direction",
-        "prompt": "Թաթոսը կարծում է, որ 180-ը թվային ուղղի վրա 150-ից ձախ է։ Ընտրիր 180-ը և ստուգիր՝ արդյոք նա ճիշտ է։",
-        "hint": "Նայիր՝ ընտրված թիվը 150-ից ձա՞խ է, թե՞ աջ։",
-        "checks": [
-          { "type": "valueEquals", "index": 0, "target": 180 }
-        ],
-        "mascot": {
-          "character": "tatos",
-          "pose": "numbers",
-          "size": "small"
-        }
-      }
-    ],
-    "presets": [
-      { "id": "compare-110", "label": "110", "values": [110] },
-      { "id": "compare-150", "label": "150", "values": [150] },
-      { "id": "compare-180", "label": "180", "values": [180] },
-      { "id": "compare-250", "label": "250", "values": [250] }
-    ],
-    "config": {
-      "min": 0,
-      "max": 300,
-      "step": 10,
-      "majorStep": 50,
-      "initial": 120,
-      "compareTo": 150,
-      "label": "Քո թիվը"
-    }
-  },
   "generator": {
     "templates": [
       {
@@ -280,13 +345,30 @@
         "label": "Որքանո՞վ է մեկ թիվը մեծ մյուսից",
         "description": "Գտիր երկու թվերի տարբերությունը։",
         "variables": {
-          "small": { "type": "int", "min": 120, "max": 450, "step": 5 },
-          "diff": { "type": "int", "min": 25, "max": 240, "step": 5 },
-          "large": { "type": "derived", "expression": "{{small}} + {{diff}}" }
+          "small": {
+            "type": "int",
+            "min": 120,
+            "max": 450,
+            "step": 5
+          },
+          "diff": {
+            "type": "int",
+            "min": 25,
+            "max": 240,
+            "step": 5
+          },
+          "large": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          }
         },
         "constraints": {
-          "integer": ["{{diff}}"],
-          "positive": ["{{diff}}"],
+          "integer": [
+            "{{diff}}"
+          ],
+          "positive": [
+            "{{diff}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Որքանո՞վ է {{large}} թիվը մեծ {{small}} թվից։",
@@ -294,8 +376,19 @@
           "type": "segment-model",
           "label": "Երկու թվերի համեմատությունը",
           "values": [
-            { "id": "small", "label": "Փոքր թիվ", "value": "{{small}}", "tone": "b" },
-            { "id": "diff", "label": "Տարբերություն", "value": "{{diff}}", "tone": "diff", "hideValue": true }
+            {
+              "id": "small",
+              "label": "Փոքր թիվ",
+              "value": "{{small}}",
+              "tone": "b"
+            },
+            {
+              "id": "diff",
+              "label": "Տարբերություն",
+              "value": "{{diff}}",
+              "tone": "diff",
+              "hideValue": true
+            }
           ],
           "showTotal": true,
           "totalLabel": "Մեծ թիվ ({{large}})"
@@ -316,13 +409,30 @@
         "label": "Գտնել տրված թվից որոշակի քանակով մեծ թիվը",
         "description": "Գումարման միջոցով գտիր պահանջվող թիվը։",
         "variables": {
-          "base": { "type": "int", "min": 200, "max": 800, "step": 10 },
-          "add": { "type": "int", "min": 30, "max": 250, "step": 10 },
-          "result": { "type": "derived", "expression": "{{base}} + {{add}}" }
+          "base": {
+            "type": "int",
+            "min": 200,
+            "max": 800,
+            "step": 10
+          },
+          "add": {
+            "type": "int",
+            "min": 30,
+            "max": 250,
+            "step": 10
+          },
+          "result": {
+            "type": "derived",
+            "expression": "{{base}} + {{add}}"
+          }
         },
         "constraints": {
-          "integer": ["{{result}}"],
-          "positive": ["{{result}}"],
+          "integer": [
+            "{{result}}"
+          ],
+          "positive": [
+            "{{result}}"
+          ],
           "maxAttempts": 50
         },
         "prompt": "Գտի՛ր {{base}} թվից {{add}}-ով մեծ թիվը։",
@@ -343,15 +453,49 @@
         "description": "Համեմատիր երկու քառանիշ թիվ՝ ձախից աջ՝ կարգ առ կարգ։",
         "kind": "compare",
         "variables": {
-          "th": { "type": "int", "min": 1, "max": 9 },
-          "b1": { "type": "int", "min": 0, "max": 9 },
-          "c1": { "type": "int", "min": 0, "max": 9 },
-          "d1": { "type": "int", "min": 0, "max": 9 },
-          "b2": { "type": "int", "min": 0, "max": 9 },
-          "c2": { "type": "int", "min": 0, "max": 9 },
-          "d2": { "type": "int", "min": 0, "max": 9 },
-          "left": { "type": "derived", "expression": "{{th}} * 1000 + {{b1}} * 100 + {{c1}} * 10 + {{d1}}" },
-          "right": { "type": "derived", "expression": "{{th}} * 1000 + {{b2}} * 100 + {{c2}} * 10 + {{d2}}" }
+          "th": {
+            "type": "int",
+            "min": 1,
+            "max": 9
+          },
+          "b1": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "c1": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "d1": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "b2": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "c2": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "d2": {
+            "type": "int",
+            "min": 0,
+            "max": 9
+          },
+          "left": {
+            "type": "derived",
+            "expression": "{{th}} * 1000 + {{b1}} * 100 + {{c1}} * 10 + {{d1}}"
+          },
+          "right": {
+            "type": "derived",
+            "expression": "{{th}} * 1000 + {{b2}} * 100 + {{c2}} * 10 + {{d2}}"
+          }
         },
         "prompt": "Համեմատիր երկու թվերը և ընտրիր ճիշտ նշանը (<, = կամ >)։",
         "compare": {
@@ -375,11 +519,31 @@
         "description": "Ավելի շատ նիշ ունեցող թիվը միշտ մեծ է։",
         "kind": "compare",
         "variables": {
-          "small": { "type": "int", "min": 1000, "max": 9999 },
-          "big": { "type": "int", "min": 10000, "max": 99999 },
-          "swap": { "type": "pick", "values": [0, 1] },
-          "left": { "type": "derived", "expression": "{{swap}} * {{big}} + (1 - {{swap}}) * {{small}}" },
-          "right": { "type": "derived", "expression": "(1 - {{swap}}) * {{big}} + {{swap}} * {{small}}" }
+          "small": {
+            "type": "int",
+            "min": 1000,
+            "max": 9999
+          },
+          "big": {
+            "type": "int",
+            "min": 10000,
+            "max": 99999
+          },
+          "swap": {
+            "type": "pick",
+            "values": [
+              0,
+              1
+            ]
+          },
+          "left": {
+            "type": "derived",
+            "expression": "{{swap}} * {{big}} + (1 - {{swap}}) * {{small}}"
+          },
+          "right": {
+            "type": "derived",
+            "expression": "(1 - {{swap}}) * {{big}} + {{swap}} * {{small}}"
+          }
         },
         "prompt": "Համեմատիր երկու թվերը և ընտրիր ճիշտ նշանը (<, = կամ >)։",
         "compare": {
@@ -403,9 +567,22 @@
         "description": "Գտիր՝ որքանով է պետք մեծացնել փոքր թիվը՝ մեծը ստանալու համար։",
         "kind": "input",
         "variables": {
-          "small": { "type": "int", "min": 110, "max": 380, "step": 5 },
-          "diff": { "type": "int", "min": 15, "max": 120, "step": 5 },
-          "large": { "type": "derived", "expression": "{{small}} + {{diff}}" }
+          "small": {
+            "type": "int",
+            "min": 110,
+            "max": 380,
+            "step": 5
+          },
+          "diff": {
+            "type": "int",
+            "min": 15,
+            "max": 120,
+            "step": 5
+          },
+          "large": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          }
         },
         "prompt": "Քանի՞ միավոր պետք է ավելացնել {{small}}-ին, որ ստացվի {{large}}։",
         "equation": "{{small}} + ? = {{large}}",
@@ -425,9 +602,24 @@
         "description": "Գտիր թվերի ճիշտ դասավորությունը փոքրից մեծ։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 820, "max": 980, "step": 5 },
-          "b": { "type": "int", "min": 1020, "max": 1450, "step": 10 },
-          "c": { "type": "int", "min": 1500, "max": 2400, "step": 10 }
+          "a": {
+            "type": "int",
+            "min": 820,
+            "max": 980,
+            "step": 5
+          },
+          "b": {
+            "type": "int",
+            "min": 1020,
+            "max": 1450,
+            "step": 10
+          },
+          "c": {
+            "type": "int",
+            "min": 1500,
+            "max": 2400,
+            "step": 10
+          }
         },
         "prompt": "Ո՞ր շարքում են թվերը դասավորված աճման կարգով (փոքրից մեծ)։",
         "choices": [
@@ -465,9 +657,24 @@
         "description": "Գտիր թվերի ճիշտ դասավորությունը մեծից փոքր։",
         "kind": "choice",
         "variables": {
-          "a": { "type": "int", "min": 820, "max": 980, "step": 5 },
-          "b": { "type": "int", "min": 1020, "max": 1450, "step": 10 },
-          "c": { "type": "int", "min": 1500, "max": 2400, "step": 10 }
+          "a": {
+            "type": "int",
+            "min": 820,
+            "max": 980,
+            "step": 5
+          },
+          "b": {
+            "type": "int",
+            "min": 1020,
+            "max": 1450,
+            "step": 10
+          },
+          "c": {
+            "type": "int",
+            "min": 1500,
+            "max": 2400,
+            "step": 10
+          }
         },
         "prompt": "Ո՞ր շարքում են թվերը դասավորված նվազման կարգով (մեծից փոքր)։",
         "choices": [
@@ -505,8 +712,16 @@
         "description": "Բացատրիր, թե ինչու է հնգանիշ թիվը մեծ քառանիշից։",
         "kind": "choice",
         "variables": {
-          "small": { "type": "int", "min": 1000, "max": 9999 },
-          "big": { "type": "int", "min": 10000, "max": 99999 }
+          "small": {
+            "type": "int",
+            "min": 1000,
+            "max": 9999
+          },
+          "big": {
+            "type": "int",
+            "min": 10000,
+            "max": 99999
+          }
         },
         "prompt": "Ինչո՞ւ {{big}} թիվը մեծ է {{small}} թվից։",
         "choices": [
@@ -544,15 +759,46 @@
         "description": "Ստուգիր թվի կարգերի մասին պնդումները և գտիր սխալը։",
         "kind": "choice",
         "variables": {
-          "th": { "type": "int", "min": 2, "max": 8 },
-          "h": { "type": "int", "min": 1, "max": 8 },
-          "t": { "type": "int", "min": 1, "max": 8 },
-          "o": { "type": "int", "min": 1, "max": 8 },
-          "x": { "type": "derived", "expression": "{{th}} * 1000 + {{h}} * 100 + {{t}} * 10 + {{o}}" },
-          "thVal": { "type": "derived", "expression": "{{th}} * 1000" },
-          "hVal": { "type": "derived", "expression": "{{h}} * 100" },
-          "tVal": { "type": "derived", "expression": "{{t}} * 10" },
-          "wrongVal": { "type": "derived", "expression": "{{h}} * 10" }
+          "th": {
+            "type": "int",
+            "min": 2,
+            "max": 8
+          },
+          "h": {
+            "type": "int",
+            "min": 1,
+            "max": 8
+          },
+          "t": {
+            "type": "int",
+            "min": 1,
+            "max": 8
+          },
+          "o": {
+            "type": "int",
+            "min": 1,
+            "max": 8
+          },
+          "x": {
+            "type": "derived",
+            "expression": "{{th}} * 1000 + {{h}} * 100 + {{t}} * 10 + {{o}}"
+          },
+          "thVal": {
+            "type": "derived",
+            "expression": "{{th}} * 1000"
+          },
+          "hVal": {
+            "type": "derived",
+            "expression": "{{h}} * 100"
+          },
+          "tVal": {
+            "type": "derived",
+            "expression": "{{t}} * 10"
+          },
+          "wrongVal": {
+            "type": "derived",
+            "expression": "{{h}} * 10"
+          }
         },
         "prompt": "{{x}} թվի մասին ո՞ր պնդումն է սխալ։",
         "choices": [
@@ -595,15 +841,39 @@
         },
         "kind": "choice",
         "variables": {
-          "sl": { "type": "int", "min": 2, "max": 9 },
-          "sr": { "type": "int", "min": 0, "max": 99 },
-          "bl": { "type": "int", "min": 1, "max": 8 },
-          "br": { "type": "int", "min": 0, "max": 999 },
-          "small": { "type": "derived", "expression": "{{sl}} * 100 + {{sr}}" },
-          "big": { "type": "derived", "expression": "{{bl}} * 1000 + {{br}}" }
+          "sl": {
+            "type": "int",
+            "min": 2,
+            "max": 9
+          },
+          "sr": {
+            "type": "int",
+            "min": 0,
+            "max": 99
+          },
+          "bl": {
+            "type": "int",
+            "min": 1,
+            "max": 8
+          },
+          "br": {
+            "type": "int",
+            "min": 0,
+            "max": 999
+          },
+          "small": {
+            "type": "derived",
+            "expression": "{{sl}} * 100 + {{sr}}"
+          },
+          "big": {
+            "type": "derived",
+            "expression": "{{bl}} * 1000 + {{br}}"
+          }
         },
         "constraints": {
-          "positive": ["{{sl}} - {{bl}}"],
+          "positive": [
+            "{{sl}} - {{bl}}"
+          ],
           "maxAttempts": 100
         },
         "prompt": "Թաթոսը գրեց՝ {{small}} > {{big}}, որովհետև {{sl}} > {{bl}}։ Ո՞րն է նրա սխալը։",
@@ -641,8 +911,16 @@
         "label": "Գտիր նախորդ թիվը",
         "description": "Գտիր թիվը, որը 1-ով փոքր է տրվածից՝ նույնիսկ կլոր թվերի դեպքում։",
         "variables": {
-          "n": { "type": "int", "min": 1000, "max": 10000, "step": 1000 },
-          "prev": { "type": "derived", "expression": "{{n}} - 1" }
+          "n": {
+            "type": "int",
+            "min": 1000,
+            "max": 10000,
+            "step": 1000
+          },
+          "prev": {
+            "type": "derived",
+            "expression": "{{n}} - 1"
+          }
         },
         "prompt": "Ո՞ր թիվն է անմիջապես նախորդում {{n}} թվին։",
         "answer": "{{prev}}",
@@ -661,9 +939,22 @@
         "label": "Կիրառական խնդիր՝ տոմսերի վաճառք",
         "description": "Որոշիր, թե քանի տոմսով է մեկ շաբաթը գերազանցել մյուսին։",
         "variables": {
-          "small": { "type": "int", "min": 1000, "max": 9000, "step": 10 },
-          "diff": { "type": "int", "min": 10, "max": 900, "step": 10 },
-          "large": { "type": "derived", "expression": "{{small}} + {{diff}}" }
+          "small": {
+            "type": "int",
+            "min": 1000,
+            "max": 9000,
+            "step": 10
+          },
+          "diff": {
+            "type": "int",
+            "min": 10,
+            "max": 900,
+            "step": 10
+          },
+          "large": {
+            "type": "derived",
+            "expression": "{{small}} + {{diff}}"
+          }
         },
         "prompt": "Կինոթատրոնում առաջին շաբաթում վաճառվել է {{small}} տոմս, երկրորդ շաբաթում՝ {{large}} տոմս։ Քանի՞ տոմսով է երկրորդ շաբաթը գերազանցել առաջինին։",
         "answer": "{{diff}}",

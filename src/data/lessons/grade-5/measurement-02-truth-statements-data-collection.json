@@ -150,145 +150,154 @@
           "caption": "Ձախ շրջանում միայն մաթեմատիկայի խմբակին հաճախողներն են՝ $12$, հատման մասում՝ երկուսին միաժամանակ հաճախողները՝ $4$, աջ շրջանում՝ միայն արվեստի խմբակին հաճախողները՝ $6$, իսկ շրջաններից դուրս՝ ոչ մի խմբակի չհաճախող $2$ աշակերտը։",
           "svg": "<svg viewBox='0 0 580 300' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><rect x='40' y='40' width='500' height='220' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='180' y='25' text-anchor='middle' font-size='15' font-weight='bold' fill='#1e3a8a'>Մաթեմատիկայի խմբակ</text><text x='410' y='25' text-anchor='middle' font-size='15' font-weight='bold' fill='#92400e'>Արվեստի խմբակ</text><circle cx='230' cy='150' r='92' fill='#dbeafe' fill-opacity='0.7' stroke='#2563eb' stroke-width='2'/><circle cx='350' cy='150' r='92' fill='#fef3c7' fill-opacity='0.65' stroke='#d97706' stroke-width='2'/><text x='165' y='158' text-anchor='middle' font-size='24' font-weight='bold' fill='#1e293b'>12</text><text x='292' y='158' text-anchor='middle' font-size='24' font-weight='bold' fill='#7c3aed'>4</text><text x='420' y='158' text-anchor='middle' font-size='24' font-weight='bold' fill='#1e293b'>6</text><text x='490' y='230' text-anchor='middle' font-size='22' font-weight='bold' fill='#475569'>2</text><text x='490' y='250' text-anchor='middle' font-size='12' fill='#64748b'>ոչ մեկը</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "frequency-data-graph",
+          "kind": "guided-experiment",
+          "goal": "Տեսնել, թե ինչպես են հաճախականությունները աղյուսակից դառնում սյունակային դիագրամ։",
+          "instruction": "Կարգավորի՛ր զառի նետումների հաճախականությունները կամ օգտագործի՛ր «Նետել 20 անգամ» կոճակը։ Դիտի՛ր աղյուսակն ու սյունակային դիագրամը և փորձի՛ր կարգավորել այնպես, որ 6-ը լինի ամենաշատը, իսկ 1-ը՝ ամենաքիչը։",
+          "conclusion": "Աղյուսակի ամեն սյունակ համապատասխանում է մի դեպքի հաճախականությանը, իսկ սյունակային դիագրամը այդ նույն տվյալները ցույց է տալիս բարձրությամբ։",
+          "guidingQuestion": "Ինչո՞ւ սյունակների բարձրությունների գումարը հավասար է նետումների ընդհանուր քանակին։",
+          "lab": {
+            "type": "data-graph",
+            "title": "Հաճախականության աղյուսակ և սյունակային դիագրամ",
+            "missions": [
+              {
+                "id": "six-is-most",
+                "prompt": "Կարգավորի՛ր զառի $20$ նետման հաճախականությունները այնպես, որ $6$-ը ընկնի ամենաշատը՝ $7$ անգամ։",
+                "hint": "Ընդհանուր գումարը դարձրու $20$, $6$-ի արժեքը՝ $7$, իսկ մնացած բոլոր արժեքները թող $7$-ից փոքր լինեն։",
+                "checks": [
+                  {
+                    "type": "totalEquals",
+                    "target": 20
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 5,
+                    "target": 7
+                  },
+                  {
+                    "type": "uniqueExtreme",
+                    "which": "max",
+                    "index": 5
+                  }
+                ]
+              },
+              {
+                "id": "one-is-fewest",
+                "prompt": "Կարգավորի՛ր $24$ նետման արդյունքները այնպես, որ $1$-ը ընկնի ամենաքիչը՝ $2$ անգամ։",
+                "hint": "Բոլոր վեց արժեքների գումարը դարձրու $24$, առաջինը՝ $2$, իսկ մյուսները՝ $2$-ից մեծ։",
+                "checks": [
+                  {
+                    "type": "totalEquals",
+                    "target": 24
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 2
+                  },
+                  {
+                    "type": "uniqueExtreme",
+                    "which": "min",
+                    "index": 0
+                  }
+                ]
+              },
+              {
+                "id": "all-sides-equal",
+                "prompt": "Կարգավորի՛ր արդյունքները այնպես, որ բոլոր վեց թվերը ընկնեն հավասար քանակով, իսկ ընդամենը լինի $18$։",
+                "hint": "$18$-ը հավասար բաժանի՛ր $6$ երեսների միջև՝ յուրաքանչյուրին կհասնի $3$։",
+                "checks": [
+                  {
+                    "type": "totalEquals",
+                    "target": 18
+                  },
+                  {
+                    "type": "allEqual"
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-balanced",
+                "label": "Հավասար՝ 18 նետում",
+                "values": [
+                  3,
+                  3,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              },
+              {
+                "id": "preset-six-leads",
+                "label": "6-ը առաջ է",
+                "values": [
+                  1,
+                  2,
+                  2,
+                  3,
+                  5,
+                  7
+                ]
+              },
+              {
+                "id": "preset-initial",
+                "label": "Սկզբնական օրինակ",
+                "values": [
+                  2,
+                  4,
+                  3,
+                  5,
+                  1,
+                  5
+                ]
+              },
+              {
+                "id": "preset-one-leads",
+                "label": "1-ը առաջ է",
+                "values": [
+                  8,
+                  4,
+                  3,
+                  2,
+                  2,
+                  3
+                ]
+              }
+            ],
+            "config": {
+              "labels": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "initialValues": [
+                2,
+                4,
+                3,
+                5,
+                1,
+                5
+              ],
+              "maxValue": 35,
+              "simulation": {
+                "buttonLabel": "Նետել 20 անգամ",
+                "times": 20
+              }
+            }
+          }
+        }
       ]
     }
   ],
-  "lab": {
-    "type": "data-graph",
-    "title": "Հաճախականության աղյուսակ և սյունակային դիագրամ",
-    "description": "Կարգավորի՛ր զառի նետումների հաճախականությունները կամ օգտագործիր «Նետել 20 անգամ» կոճակը, դիտի՛ր աղյուսակն ու սյունակային դիագրամը և ստուգի՛ր դատողությունները։",
-    "missions": [
-      {
-        "id": "six-is-most",
-        "prompt": "Կարգավորի՛ր զառի $20$ նետման հաճախականությունները այնպես, որ $6$-ը ընկնի ամենաշատը՝ $7$ անգամ։",
-        "hint": "Ընդհանուր գումարը դարձրու $20$, $6$-ի արժեքը՝ $7$, իսկ մնացած բոլոր արժեքները թող $7$-ից փոքր լինեն։",
-        "checks": [
-          {
-            "type": "totalEquals",
-            "target": 20
-          },
-          {
-            "type": "valueEquals",
-            "index": 5,
-            "target": 7
-          },
-          {
-            "type": "uniqueExtreme",
-            "which": "max",
-            "index": 5
-          }
-        ]
-      },
-      {
-        "id": "one-is-fewest",
-        "prompt": "Կարգավորի՛ր $24$ նետման արդյունքները այնպես, որ $1$-ը ընկնի ամենաքիչը՝ $2$ անգամ։",
-        "hint": "Բոլոր վեց արժեքների գումարը դարձրու $24$, առաջինը՝ $2$, իսկ մյուսները՝ $2$-ից մեծ։",
-        "checks": [
-          {
-            "type": "totalEquals",
-            "target": 24
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 2
-          },
-          {
-            "type": "uniqueExtreme",
-            "which": "min",
-            "index": 0
-          }
-        ]
-      },
-      {
-        "id": "all-sides-equal",
-        "prompt": "Կարգավորի՛ր արդյունքները այնպես, որ բոլոր վեց թվերը ընկնեն հավասար քանակով, իսկ ընդամենը լինի $18$։",
-        "hint": "$18$-ը հավասար բաժանի՛ր $6$ երեսների միջև՝ յուրաքանչյուրին կհասնի $3$։",
-        "checks": [
-          {
-            "type": "totalEquals",
-            "target": 18
-          },
-          {
-            "type": "allEqual"
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-balanced",
-        "label": "Հավասար՝ 18 նետում",
-        "values": [
-          3,
-          3,
-          3,
-          3,
-          3,
-          3
-        ]
-      },
-      {
-        "id": "preset-six-leads",
-        "label": "6-ը առաջ է",
-        "values": [
-          1,
-          2,
-          2,
-          3,
-          5,
-          7
-        ]
-      },
-      {
-        "id": "preset-initial",
-        "label": "Սկզբնական օրինակ",
-        "values": [
-          2,
-          4,
-          3,
-          5,
-          1,
-          5
-        ]
-      },
-      {
-        "id": "preset-one-leads",
-        "label": "1-ը առաջ է",
-        "values": [
-          8,
-          4,
-          3,
-          2,
-          2,
-          3
-        ]
-      }
-    ],
-    "config": {
-      "labels": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6"
-      ],
-      "initialValues": [
-        2,
-        4,
-        3,
-        5,
-        1,
-        5
-      ],
-      "maxValue": 35,
-      "simulation": {
-        "buttonLabel": "Նետել 20 անգամ",
-        "times": 20
-      }
-    }
-  },
   "generator": {
     "intro": "Ստուգի՛ր դատողությունները, գտի՛ր հակաօրինակ և լրացրու աղյուսակի բաց թողնված տվյալները։",
     "templates": [

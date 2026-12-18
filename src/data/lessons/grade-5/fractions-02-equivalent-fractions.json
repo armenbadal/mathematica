@@ -79,6 +79,129 @@
           "caption": "Երեք շերտերի ներկված մասերն ունեն նույն երկարությունը․ $\\frac{1}{2}=\\frac{2}{4}=\\frac{3}{6}$։",
           "svg": "<svg viewBox='0 0 520 280' width='100%' role='img' xmlns='http://www.w3.org/2000/svg'><g stroke='#334155' stroke-width='1.5'><rect x='110' y='35' width='180' height='44' fill='#6366f1'/><rect x='290' y='35' width='180' height='44' fill='#f1f5f9'/><rect x='110' y='105' width='90' height='44' fill='#6366f1'/><rect x='200' y='105' width='90' height='44' fill='#6366f1'/><rect x='290' y='105' width='90' height='44' fill='#f1f5f9'/><rect x='380' y='105' width='90' height='44' fill='#f1f5f9'/><rect x='110' y='175' width='60' height='44' fill='#6366f1'/><rect x='170' y='175' width='60' height='44' fill='#6366f1'/><rect x='230' y='175' width='60' height='44' fill='#6366f1'/><rect x='290' y='175' width='60' height='44' fill='#f1f5f9'/><rect x='350' y='175' width='60' height='44' fill='#f1f5f9'/><rect x='410' y='175' width='60' height='44' fill='#f1f5f9'/></g><g font-size='18' font-weight='bold' fill='#334155' text-anchor='end'><text x='95' y='63'>1/2</text><text x='95' y='133'>2/4</text><text x='95' y='203'>3/6</text></g><text x='290' y='255' text-anchor='middle' font-size='14' fill='#475569'>Ներկված մասը նույնն է՝ ամբողջի կեսը</text></svg>"
         }
+      ],
+      "interactive": [
+        {
+          "id": "fraction-equivalence-explorer",
+          "kind": "exploration",
+          "goal": "Համոզվել, որ տարբեր բաժանումներով կոտորակները կարող են ցույց տալ նույն մեծությունը։",
+          "instruction": "Փոխի՛ր համարիչն ու հայտարարը և համեմատի՛ր ներկված մասի երկարությունը։ Փորձի՛ր հերթով ստանալ 1/2, 2/4 և 3/6 կոտորակները։",
+          "conclusion": "Երբ համարիչը և հայտարարը համապատասխանաբար կրկնապատկվում կամ եռապատկվում են, ներկված մասի մեծությունը չի փոխվում։",
+          "guidingQuestion": "Ինչո՞ւ 2/4-ը և 3/6-ը նույն կեսն են ցույց տալիս, թեև հայտարարները տարբեր են։",
+          "lab": {
+            "type": "fraction-equivalence",
+            "title": "Համարժեք կոտորակների ուսումնասիրություն",
+            "missions": [
+              {
+                "id": "make-half",
+                "prompt": "Կառուցիր 1/2 կոտորակը։",
+                "hint": "Հայտարարը դարձրու 2, համարիչը՝ 1։",
+                "checks": [
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 1,
+                    "denominator": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 1
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 2
+                  }
+                ]
+              },
+              {
+                "id": "make-two-fourths",
+                "prompt": "Կառուցիր 2/4 կոտորակը։ Դրանից հասկացիր, որ այն նույն կեսն է։",
+                "hint": "Հայտարարը դարձրու 4, համարիչը՝ 2։",
+                "checks": [
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 1,
+                    "denominator": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 4
+                  }
+                ]
+              },
+              {
+                "id": "make-three-sixths",
+                "prompt": "Կառուցիր 3/6 կոտորակը և համեմատիր 1/2-ի հետ։",
+                "hint": "Ընտրիր հայտարարը 6, համարիչը՝ 3։",
+                "checks": [
+                  {
+                    "type": "fractionEquals",
+                    "numerator": 1,
+                    "denominator": 2
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 0,
+                    "target": 3
+                  },
+                  {
+                    "type": "valueEquals",
+                    "index": 1,
+                    "target": 6
+                  }
+                ]
+              }
+            ],
+            "presets": [
+              {
+                "id": "preset-half",
+                "label": "1/2",
+                "values": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": "preset-two-fourths",
+                "label": "2/4",
+                "values": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "preset-three-sixths",
+                "label": "3/6",
+                "values": [
+                  3,
+                  6
+                ]
+              },
+              {
+                "id": "preset-three-ninths",
+                "label": "3/9",
+                "values": [
+                  3,
+                  9
+                ]
+              }
+            ],
+            "config": {
+              "maxDenominator": 12,
+              "initialNumerator": 1,
+              "initialDenominator": 2,
+              "targetNumerator": 1,
+              "targetDenominator": 2
+            }
+          }
+        }
       ]
     },
     {
@@ -264,120 +387,6 @@
       ]
     }
   ],
-  "lab": {
-    "type": "fraction-equivalence",
-    "title": "Համարժեք կոտորակների լաբորատորիա",
-    "description": "Փոխիր համարիչն ու հայտարարը և տես, թե երբ երկու տարբեր բաժանումները ներկայացնում են մեկ մեծությունը։",
-    "missions": [
-      {
-        "id": "make-half",
-        "prompt": "Կառուցիր 1/2 կոտորակը։",
-        "hint": "Հայտարարը դարձրու 2, համարիչը՝ 1։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 1,
-            "denominator": 2
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 1
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 2
-          }
-        ]
-      },
-      {
-        "id": "make-two-fourths",
-        "prompt": "Կառուցիր 2/4 կոտորակը։ Դրանից հասկացիր, որ այն նույն կեսն է։",
-        "hint": "Հայտարարը դարձրու 4, համարիչը՝ 2։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 1,
-            "denominator": 2
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 2
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 4
-          }
-        ]
-      },
-      {
-        "id": "make-three-sixths",
-        "prompt": "Կառուցիր 3/6 կոտորակը և համեմատիր 1/2-ի հետ։",
-        "hint": "Ընտրիր հայտարարը 6, համարիչը՝ 3։",
-        "checks": [
-          {
-            "type": "fractionEquals",
-            "numerator": 1,
-            "denominator": 2
-          },
-          {
-            "type": "valueEquals",
-            "index": 0,
-            "target": 3
-          },
-          {
-            "type": "valueEquals",
-            "index": 1,
-            "target": 6
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "id": "preset-half",
-        "label": "1/2",
-        "values": [
-          1,
-          2
-        ]
-      },
-      {
-        "id": "preset-two-fourths",
-        "label": "2/4",
-        "values": [
-          2,
-          4
-        ]
-      },
-      {
-        "id": "preset-three-sixths",
-        "label": "3/6",
-        "values": [
-          3,
-          6
-        ]
-      },
-      {
-        "id": "preset-three-ninths",
-        "label": "3/9",
-        "values": [
-          3,
-          9
-        ]
-      }
-    ],
-    "config": {
-      "maxDenominator": 12,
-      "initialNumerator": 1,
-      "initialDenominator": 2,
-      "targetNumerator": 1,
-      "targetDenominator": 2
-    }
-  },
   "generator": {
     "intro": "Կարդա խնդիրները, ընդլայնիր կամ կրճատիր կոտորակները և ստուգիր հավասարությունը։",
     "templates": [
